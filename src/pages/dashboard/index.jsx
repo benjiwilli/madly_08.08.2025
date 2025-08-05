@@ -18,6 +18,12 @@ import ExportReportModal from "../../components/ui/ExportReportModal";
 import Popover from "../../components/ui/Popover";
 import { Badge } from "../../components/ui/Badge";
 
+// New Dashboard Enhancement Components
+import DashboardPersonalization from "./components/DashboardPersonalization";
+import InteractiveWidgetBuilder from "./components/InteractiveWidgetBuilder";
+import SmartDataStories from "./components/SmartDataStories";
+import RealTimeCollaborationPanel from "./components/RealTimeCollaborationPanel";
+
 import { 
   Eye,
   Shield,
