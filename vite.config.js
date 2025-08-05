@@ -9,9 +9,9 @@ export default defineConfig({
     {
       name: 'mock-api-middleware',
       apply: 'serve',
-      configureServer(server) {
+      async configureServer(server) {
         try {
-          const { registerProspectsApi } = require('./src/mocks/api/prospects.js');
+          const { registerProspectsApi } = await import('./src/mocks/api/prospects.js');
 
           // Simple express-like wrapper
           const app = {

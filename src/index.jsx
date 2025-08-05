@@ -6,9 +6,18 @@ import "./styles/globals.css";
 import "./styles/tailwind.css";
 import "./styles/index.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import GlobalErrorBoundary from "./components/GlobalErrorBoundary";
+import errorTracker from "./utils/errorTracking";
+import performanceMonitor from "./utils/performanceMonitoring";
+import memoryLeakDetector from "./utils/memoryLeakDetection";
 
 const container = document.getElementById("root");
 const root = createRoot(container);
+
+// Initialize error tracking, performance monitoring, and memory leak detection
+errorTracker.init();
+performanceMonitor.init();
+memoryLeakDetector.init();
 
 // Create a single QueryClient instance with sensible defaults
 const queryClient = new QueryClient({
@@ -23,9 +32,11 @@ const queryClient = new QueryClient({
 });
 
 root.render(
-  <QueryClientProvider client={queryClient}>
-    <App />
-  </QueryClientProvider>
+  <GlobalErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
+  </GlobalErrorBoundary>
 );
 
 // Dev-only accessibility checks with axe-core/react

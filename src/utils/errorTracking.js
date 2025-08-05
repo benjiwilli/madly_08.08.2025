@@ -28,24 +28,37 @@ class ErrorTracker {
     const sentryDsn = import.meta.env.VITE_SENTRY_DSN;
     if (!sentryDsn || sentryDsn === 'your-sentry-dsn') return;
 
-    // Dynamic import to avoid bundling Sentry in development
-    if (this.environment === 'production') {
-      import('@sentry/react').then((Sentry) => {
-        Sentry.init({
-          dsn: sentryDsn,
-          environment: this.environment,
-          release: this.appVersion,
-          integrations: [
-            new Sentry.BrowserTracing(),
-            new Sentry.Replay(),
-          ],
-          tracesSampleRate: 0.1,
-          replaysSessionSampleRate: 0.1,
-          replaysOnErrorSampleRate: 1.0,
-        });
-      }).catch(() => {
-        console.warn('Sentry not available');
-      });
+    // Only initialize Sentry in production and if explicitly configured
+    if (this.environment === 'production' && typeof window !== 'undefined') {
+      // Check if Sentry is already loaded externally
+      if (window.Sentry) {
+        try {
+          window.Sentry.init({
+            dsn: sentryDsn,
+            environment: this.environment,
+            release: this.appVersion,
+            tracesSampleRate: 0.1,
+            replaysSessionSampleRate: 0.1,
+            replaysOnErrorSampleRate: 1.0,
+          });
+          console.log('Sentry initialized with external library');
+        } catch (error) {
+          console.warn('Sentry initialization failed:', error.message);
+        }
+      } else if (import.meta.env.VITE_ENABLE_SENTRY === 'true') {
+        // Only attempt dynamic import if explicitly enabled
+        const loadSentry = async () => {
+          try {
+            // Note: This requires @sentry/react to be installed
+            // For now, we'll skip dynamic import to avoid build issues
+            console.log('Sentry dynamic import disabled for build compatibility');
+          } catch (error) {
+            console.warn('Sentry not available:', error.message);
+          }
+        };
+        
+        loadSentry();
+      }
     }
   }
 

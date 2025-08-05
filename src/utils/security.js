@@ -3,6 +3,8 @@
  * Handles input validation, sanitization, rate limiting, and security headers
  */
 
+import DOMPurify from 'dompurify';
+
 // Input validation patterns
 export const validationPatterns = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -118,17 +120,44 @@ export const validation = {
 
 // Input sanitization
 export const sanitization = {
-  // Sanitize HTML content
-  html: (value) => {
+  // Sanitize HTML content using DOMPurify
+  html: (value, options = {}) => {
     if (!value) return value;
     
-    // Remove script tags and event handlers
-    return value
-      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-      .replace(/on\w+\s*=\s*["'][^"']*["']/gi, '')
-      .replace(/javascript:/gi, '')
-      .replace(/vbscript:/gi, '')
-      .replace(/data:/gi, '');
+    const defaultOptions = {
+      ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'p', 'br', 'ul', 'ol', 'li'],
+      ALLOWED_ATTR: ['href', 'title'],
+      ALLOW_DATA_ATTR: false,
+      SANITIZE_DOM: true,
+      RETURN_DOM_FRAGMENT: false,
+      ...options
+    };
+    
+    return DOMPurify.sanitize(value, defaultOptions);
+  },
+
+  // Sanitize rich text content (more permissive)
+  richText: (value) => {
+    if (!value) return value;
+    
+    return DOMPurify.sanitize(value, {
+      ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'p', 'br', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'code', 'pre'],
+      ALLOWED_ATTR: ['href', 'title', 'target', 'rel'],
+      ALLOW_DATA_ATTR: false,
+      SANITIZE_DOM: true
+    });
+  },
+
+  // Strict sanitization for user input
+  userInput: (value) => {
+    if (!value) return value;
+    
+    return DOMPurify.sanitize(value, {
+      ALLOWED_TAGS: [],
+      ALLOWED_ATTR: [],
+      ALLOW_DATA_ATTR: false,
+      SANITIZE_DOM: true
+    });
   },
 
   // Sanitize SQL injection

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { getEnvVar } from './env.js';
+import databaseResilience from './databaseResilience.js';
 
 const supabaseUrl = getEnvVar('VITE_SUPABASE_URL');
 const supabaseAnonKey = getEnvVar('VITE_SUPABASE_ANON_KEY');
@@ -16,6 +17,9 @@ let supabase = null;
 if (hasValidCredentials) {
   // Create real Supabase client
   supabase = createClient(supabaseUrl, supabaseAnonKey);
+  
+  // Initialize database resilience
+  databaseResilience.init(supabase);
 } else if (isDemoMode) {
   // Create mock Supabase client for demo mode
   if (getEnvVar('DEV')) {

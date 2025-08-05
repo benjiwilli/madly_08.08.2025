@@ -129,7 +129,7 @@ export class EnhancedDecisionSupport {
         predictions: predictions,
         keyInsights: this.generateKeyInsights({
           dealData,
-          scores: { financial: financialAnalysis, market: marketAnalysis, operational: operationalAnalyzer },
+          scores: { financial: financialAnalysis, market: marketAnalysis, operational: operationalAnalysis },
           recommendations,
           predictions
         }),
