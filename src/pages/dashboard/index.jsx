@@ -657,8 +657,8 @@ export default function Dashboard() {
           <div className="mb-8 bg-gradient-to-r from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
             <div className="p-8 lg:p-10">
               {/* Primary Executive Metrics */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/30 dark:to-blue-900/20 rounded-2xl p-6 border border-blue-200/50 dark:border-blue-800/30">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" data-testid="kpi-grid">
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/30 dark:to-blue-900/20 rounded-2xl p-6 border border-blue-200/50 dark:border-blue-800/30" data-testid="kpi-card-aum">
                   <div className="flex items-center justify-between mb-3">
                     <div className="p-2 bg-blue-500/10 rounded-lg">
                       <DollarSign className="w-5 h-5 text-blue-600 dark:text-blue-400" />
@@ -672,14 +672,14 @@ export default function Dashboard() {
                       {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })}
                     </div>
                     <div className="text-sm text-blue-800 dark:text-blue-200">Assets Under Management</div>
-        <div className="flex items-center gap-2 text-xs text-muted-foreground" role="status" aria-live="polite">
-          <Wifi className="w-4 h-4" aria-hidden="true" />
-          <span>Last updated: {kpiFormat.date(usageStats?.lastUpdated, { format: 'relative' })}</span>
-        </div>
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground" role="status" aria-live="polite">
+                      <Wifi className="w-4 h-4" aria-hidden="true" />
+                      <span>Last updated: {kpiFormat.date(usageStats?.lastUpdated, { format: 'relative' })}</span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950/30 dark:to-green-900/20 rounded-2xl p-6 border border-green-200/50 dark:border-green-800/30">
+                <div className="bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950/30 dark:to-green-900/20 rounded-2xl p-6 border border-green-200/50 dark:border-green-800/30" data-testid="kpi-card-returns">
                   <div className="flex items-center justify-between mb-3">
                     <div className="p-2 bg-green-500/10 rounded-lg">
                       <Percent className="w-5 h-5 text-green-600 dark:text-green-400" />
@@ -700,7 +700,7 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-950/30 dark:to-purple-900/20 rounded-2xl p-6 border border-purple-200/50 dark:border-purple-800/30">
+                <div className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-950/30 dark:to-purple-900/20 rounded-2xl p-6 border border-purple-200/50 dark:border-purple-800/30" data-testid="kpi-card-pipeline">
                   <div className="flex items-center justify-between mb-3">
                     <div className="p-2 bg-purple-500/10 rounded-lg">
                       <TrendingUpDown className="w-5 h-5 text-purple-600 dark:text-purple-400" />
@@ -721,7 +721,7 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-orange-50 to-orange-100/50 dark:from-orange-950/30 dark:to-orange-900/20 rounded-2xl p-6 border border-orange-200/50 dark:border-orange-800/30">
+                <div className="bg-gradient-to-br from-orange-50 to-orange-100/50 dark:from-orange-950/30 dark:to-orange-900/20 rounded-2xl p-6 border border-orange-200/50 dark:border-orange-800/30" data-testid="kpi-card-performance">
                   <div className="flex items-center justify-between mb-3">
                     <div className="p-2 bg-orange-500/10 rounded-lg">
                       <Gauge className="w-5 h-5 text-orange-600 dark:text-orange-400" />
@@ -984,52 +984,52 @@ export default function Dashboard() {
                           <div className="grid grid-cols-2 gap-4">
                             <div className="p-4 rounded-xl border bg-gradient-to-br from-blue-50/50 to-blue-100/30 dark:from-blue-950/20 dark:to-blue-900/10">
                               <div className="flex items-center gap-2 text-xs text-blue-700 dark:text-blue-300 mb-2">
-                                <TrendingUp className="w-3 h-3" />
-                                Pipeline Value
+                                <DollarSign className="w-3 h-3" />
+                                Assets Under Management
                               </div>
-                              <div className="text-2xl font-bold text-blue-900 dark:text-blue-100" aria-describedby="kpi-pipeline-desc">
-                                {kpiFormat.currency(usageStats?.kpis?.pipelineValue, { abbreviated: true })}
+                              <div className="text-2xl font-bold text-blue-900 dark:text-blue-100" aria-describedby="kpi-aum-desc">
+                                {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })}
                               </div>
                               <div className="text-xs text-blue-800 dark:text-blue-300 mt-1">
-                                {usageStats?.kpis?.dealSourcing?.prospects} active prospects
+                                {usageStats?.kpis?.portfolioCompanies} portfolio companies
                               </div>
-                              <span id="kpi-pipeline-desc" className="sr-only">Total pipeline value</span>
+                              <span id="kpi-aum-desc" className="sr-only">Total assets under management</span>
                             </div>
                             <div className="p-4 rounded-xl border bg-gradient-to-br from-green-50/50 to-green-100/30 dark:from-green-950/20 dark:to-green-900/10">
                               <div className="flex items-center gap-2 text-xs text-green-700 dark:text-green-300 mb-2">
-                                <Target className="w-3 h-3" />
-                                Win Rate
-                              </div>
-                              <div className="text-2xl font-bold text-green-900 dark:text-green-100" aria-describedby="kpi-winrate-desc" title="Closed / (Closed + Lost)">
-                                {kpiFormat.percent(usageStats?.kpis?.winRateFraction)}
-                              </div>
-                              <div className="text-xs text-green-800 dark:text-green-300 mt-1">
-                                {usageStats?.kpis?.closedDeals} closed deals
-                              </div>
-                              <span id="kpi-winrate-desc" className="sr-only">Win rate equals closed deals divided by closed plus lost deals</span>
-                            </div>
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-purple-50/50 to-purple-100/30 dark:from-purple-950/20 dark:to-purple-900/10">
-                              <div className="flex items-center gap-2 text-xs text-purple-700 dark:text-purple-300 mb-2">
                                 <Award className="w-3 h-3" />
-                                Portfolio IRR
+                                Net IRR
                               </div>
-                              <div className="text-2xl font-bold text-purple-900 dark:text-purple-100">
+                              <div className="text-2xl font-bold text-green-900 dark:text-green-100" aria-describedby="kpi-irr-desc">
                                 {kpiFormat.percent(usageStats?.kpis?.irr)}
                               </div>
-                              <div className="text-xs text-purple-700 dark:text-purple-300 mt-1">
+                              <div className="text-xs text-green-800 dark:text-green-300 mt-1">
                                 {usageStats?.kpis?.moic}x MOIC
+                              </div>
+                              <span id="kpi-irr-desc" className="sr-only">Internal Rate of Return</span>
+                            </div>
+                            <div className="p-4 rounded-xl border bg-gradient-to-br from-purple-50/50 to-purple-100/30 dark:from-purple-950/20 dark:to-purple-900/10">
+                               <div className="flex items-center gap-2 text-xs text-purple-700 dark:text-purple-300 mb-2">
+                                <TrendingUpDown className="w-3 h-3" />
+                                Active Pipeline
+                              </div>
+                              <div className="text-2xl font-bold text-purple-900 dark:text-purple-100">
+                                {kpiFormat.currency(usageStats?.kpis?.pipelineValue, { abbreviated: true })}
+                              </div>
+                              <div className="text-xs text-purple-800 dark:text-purple-200 mt-1">
+                                {usageStats?.kpis?.dealSourcing?.prospects} prospects
                               </div>
                             </div>
                             <div className="p-4 rounded-xl border bg-gradient-to-br from-orange-50/50 to-orange-100/30 dark:from-orange-950/20 dark:to-orange-900/10">
                               <div className="flex items-center gap-2 text-xs text-orange-700 dark:text-orange-300 mb-2">
-                                <Building className="w-3 h-3" />
-                                Portfolio
+                                <Gauge className="w-3 h-3" />
+                                Win Rate
                               </div>
                               <div className="text-2xl font-bold text-orange-900 dark:text-orange-100">
-                                {usageStats?.kpis?.portfolioCompanies}
+                                {kpiFormat.percent(usageStats?.kpis?.winRateFraction)}
                               </div>
-                              <div className="text-xs text-orange-700 dark:text-orange-300 mt-1">
-                                {usageStats?.kpis?.exitsPending} exits pending
+                              <div className="text-xs text-orange-800 dark:text-orange-200 mt-1">
+                                {usageStats?.kpis?.closedDeals} closed deals
                               </div>
                             </div>
                           </div>
