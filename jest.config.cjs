@@ -1,12 +1,11 @@
 /** @type {import('jest').Config} */
-const config = {
+/** @type {import('jest').Config} */
+module.exports = {
   testEnvironment: 'jsdom',
   transform: {
     '^.+\\.[jt]sx?$': 'babel-jest',
   },
   moduleFileExtensions: ['js', 'jsx', 'json'],
-  transformIgnorePatterns: ['/node_modules/'],
+  transformIgnorePatterns: ['/node_modules/(?!exceljs|uuid)'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
 };
-
-export default config;
