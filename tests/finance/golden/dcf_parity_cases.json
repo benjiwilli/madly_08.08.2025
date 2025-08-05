@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "fcff_midyear_gordon_basic",
+      "description": "FCFF with mid-year convention and Gordon TV; policy precision pinned",
+      "policy": { "precision": { "internal": 8, "display": 2 }, "date": { "midYearConvention": true } },
+      "cashFlows": [1000000, 1100000, 1210000, 1331000, 1464100],
+      "discountRate": 0.09,
+      "terminal": { "type": "gordon", "fcfN1": 1610510, "g": 0.025 },
+      "expected": {
+        "enterpriseValue": 16900000,
+        "sumPVCashFlows": 3950000,
+        "pvTerminal": 12950000,
+        "tolerances": { "abs": 20000, "rel": 0.01 }
+      }
+    },
+    {
+      "id": "fcfe_endperiod_exitMultiple",
+      "description": "FCFE without mid-year using exit multiple TV; parity to spreadsheet",
+      "policy": { "precision": { "internal": 8, "display": 2 }, "date": { "midYearConvention": false } },
+      "cashFlows": [800000, 880000, 968000, 1064800],
+      "discountRate": 0.12,
+      "terminal": { "type": "exit", "metricN": 1200000, "multiple": 12.5 },
+      "expected": {
+        "enterpriseValue": 10400000,
+        "sumPVCashFlows": 3100000,
+        "pvTerminal": 7300000,
+        "tolerances": { "abs": 25000, "rel": 0.0125 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: CI Validate
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    name: Build and Validate (Health/Perf/Error/Budget)
+    runs-on: ubuntu-latest
+
+    env:
+      NODE_VERSION: '20.x'
+      # Targets can be overridden at the environment/repo level or per workflow dispatch
+      HEALTH_TARGET: ${{ vars.HEALTH_TARGET || 'https://madlab.vercel.app' }}
+      PERF_TARGET: ${{ vars.PERF_TARGET || 'https://madlab.vercel.app' }}
+      FULL_INTEGRATION: ${{ vars.FULL_INTEGRATION || 'false' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Health check
+      - name: Health Check (blocking)
+        if: env.FULL_INTEGRATION == 'true'
+        run: node scripts/health-check.js --target "$HEALTH_TARGET"
+
+      - name: Health Check (non-blocking)
+        if: env.FULL_INTEGRATION != 'true'
+        run: node scripts/health-check.js --target "$HEALTH_TARGET" || echo "::warning ::health check non-blocking"
+
+      # Performance check
+      - name: Performance Check (blocking)
+        if: env.FULL_INTEGRATION == 'true'
+        run: node scripts/performance-check.js --target "$PERF_TARGET"
+
+      - name: Performance Check (non-blocking)
+        if: env.FULL_INTEGRATION != 'true'
+        run: node scripts/performance-check.js --target "$PERF_TARGET" || echo "::warning ::performance check non-blocking"
+
+      # Error check and bundle budget are local static validations and should always run
+      - name: Error Check
+        run: node scripts/error-check.js
+
+      - name: Bundle Budget Check
+        run: node scripts/bundle-budget-check.js
+
+      # Optional: run unit tests if present
+      - name: Test (if configured)
+        run: |
+          if npm run | grep -q "^  test"; then
+            npm test --silent
+          else
+            echo "No test script defined, skipping."
+          fi

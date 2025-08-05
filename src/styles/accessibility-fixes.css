@@ -1,0 +1,168 @@
+/* Accessibility fixes for better color contrast and usability */
+
+/* Screen reader only text */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Improve color contrast for better readability */
+.text-gray-600 {
+    color: #4a5568 !important;
+    /* Darker gray for better contrast */
+}
+
+.text-orange-600 {
+    color: #c2410c !important;
+    /* Darker orange for better contrast - was #d97706 (3.04:1), now #c2410c (4.51:1) */
+}
+
+.text-amber-600 {
+    color: #c2410c !important;
+    /* Use same darker orange for amber */
+}
+
+.dark .text-gray-600 {
+    color: #cbd5e0 !important;
+    /* Lighter gray for dark mode */
+}
+
+.text-gray-500 {
+    color: #2d3748 !important;
+    /* Much darker for accessibility */
+}
+
+.dark .text-gray-500 {
+    color: #e2e8f0 !important;
+    /* Lighter for dark mode */
+}
+
+/* Focus indicators for keyboard navigation */
+button:focus,
+select:focus,
+input:focus,
+textarea:focus,
+[role="button"]:focus,
+[tabindex]:focus {
+    outline: 2px solid #3182ce !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1) !important;
+}
+
+/* Skip links for screen readers */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Ensure interactive elements have minimum target size */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .border {
+        border-color: #000 !important;
+    }
+
+    .dark .border {
+        border-color: #fff !important;
+    }
+
+    .text-gray-600,
+    .text-gray-500 {
+        color: #000 !important;
+    }
+
+    .dark .text-gray-600,
+    .dark .text-gray-500 {
+        color: #fff !important;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+
+    .animate-spin,
+    .animate-pulse,
+    .transition-all,
+    .transition-colors,
+    .duration-200,
+    .duration-300 {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Better focus styles for specific components */
+.bg-gray-50:focus-within,
+.bg-blue-50:focus-within {
+    outline: 2px solid #3182ce;
+    outline-offset: 2px;
+}
+
+/* Ensure proper color contrast for error states */
+.text-red-600 {
+    color: #c53030 !important;
+    /* Darker red for better contrast */
+}
+
+.text-amber-800 {
+    color: #744210 !important;
+    /* Darker amber for better contrast */
+}
+
+.dark .text-amber-800 {
+    color: #faf089 !important;
+    /* Light amber for dark mode */
+}
+
+/* Loading indicator accessibility */
+[role="status"] {
+    color: #3182ce !important;
+}
+
+/* Table accessibility improvements */
+table th {
+    font-weight: 600 !important;
+    background-color: #f7fafc !important;
+}
+
+.dark table th {
+    background-color: #2d3748 !important;
+    color: #e2e8f0 !important;
+}
+
+table td,
+table th {
+    border: 1px solid #e2e8f0 !important;
+}
+
+.dark table td,
+.dark table th {
+    border-color: #4a5568 !important;
+}

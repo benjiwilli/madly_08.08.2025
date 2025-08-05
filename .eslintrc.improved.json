@@ -1,0 +1,107 @@
+{
+    "extends": [
+        "react-app",
+        "react-app/jest",
+        "eslint:recommended"
+    ],
+    "rules": {
+        "react-hooks/exhaustive-deps": "error",
+        "react-hooks/rules-of-hooks": "error",
+        "no-unused-vars": [
+            "error",
+            {
+                "vars": "all",
+                "args": "after-used",
+                "ignoreRestSiblings": true,
+                "argsIgnorePattern": "^_"
+            }
+        ],
+        "import/no-anonymous-default-export": "error",
+        "import/no-unused-modules": "warn",
+        "no-console": [
+            "warn",
+            {
+                "allow": [
+                    "warn",
+                    "error"
+                ]
+            }
+        ],
+        "no-debugger": "error",
+        "no-alert": "error",
+        "jsx-a11y/heading-has-content": "error",
+        "jsx-a11y/no-noninteractive-element-interactions": "error",
+        "jsx-a11y/click-events-have-key-events": "error",
+        "no-eval": "error",
+        "no-implied-eval": "error",
+        "no-new-func": "error",
+        "prefer-const": "error",
+        "no-var": "error",
+        "object-shorthand": "error",
+        "default-case": "error",
+        "consistent-return": "error",
+        "no-mixed-operators": "error"
+    },
+    "overrides": [
+        {
+            "files": [
+                "**/*.ts",
+                "**/*.tsx"
+            ],
+            "extends": [
+                "@typescript-eslint/recommended"
+            ],
+            "rules": {
+                "@typescript-eslint/no-unused-vars": [
+                    "error",
+                    {
+                        "argsIgnorePattern": "^_"
+                    }
+                ],
+                "@typescript-eslint/explicit-function-return-type": "off",
+                "@typescript-eslint/explicit-module-boundary-types": "off",
+                "@typescript-eslint/no-explicit-any": "warn"
+            }
+        }
+    ],
+    "ignorePatterns": [
+        "dist/**",
+        "build/**",
+        "node_modules/**",
+        "coverage/**",
+        "artifacts/**",
+        "*.config.js",
+        "*.config.ts"
+    ],
+    "env": {
+        "browser": true,
+        "es2022": true,
+        "node": true,
+        "jest": true
+    },
+    "parserOptions": {
+        "ecmaVersion": 2022,
+        "sourceType": "module",
+        "ecmaFeatures": {
+            "jsx": true
+        }
+    },
+    "settings": {
+        "react": {
+            "version": "detect"
+        },
+        "import/resolver": {
+            "node": {
+                "paths": [
+                    "src"
+                ],
+                "extensions": [
+                    ".js",
+                    ".jsx",
+                    ".ts",
+                    ".tsx"
+                ]
+            }
+        }
+    }
+}

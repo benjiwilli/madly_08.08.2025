@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo Midnight Theme Test</title>
+    <style>
+        /* Tokyo Midnight Theme Test */
+        :root {
+            --color-background: 255 255 255;
+            --color-foreground: 15 23 42;
+            --color-card: 255 255 255;
+            --color-card-foreground: 15 23 42;
+            --color-primary: 59 130 246;
+            --color-primary-foreground: 255 255 255;
+            --color-secondary: 239 246 255;
+            --color-secondary-foreground: 15 23 42;
+            --color-muted: 248 250 252;
+            --color-muted-foreground: 100 116 139;
+            --color-border: 226 232 240;
+        }
+
+        /* Dark Theme Colors - Tokyo Midnight */
+        [data-theme="dark"] {
+            --color-background: 26 26 26;
+            --color-foreground: 204 204 204;
+            --color-card: 30 30 30;
+            --color-card-foreground: 204 204 204;
+            --color-primary: 86 156 214;
+            --color-primary-foreground: 26 26 26;
+            --color-secondary: 40 40 40;
+            --color-secondary-foreground: 204 204 204;
+            --color-muted: 40 40 40;
+            --color-muted-foreground: 128 128 128;
+            --color-border: 50 50 50;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            background-color: rgb(var(--color-background));
+            color: rgb(var(--color-foreground));
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .card {
+            background-color: rgb(var(--color-card));
+            color: rgb(var(--color-card-foreground));
+            border: 1px solid rgb(var(--color-border));
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+
+        .btn {
+            background-color: rgb(var(--color-primary));
+            color: rgb(var(--color-primary-foreground));
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .muted {
+            color: rgb(var(--color-muted-foreground));
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: rgb(var(--color-card));
+            border: 1px solid rgb(var(--color-border));
+            border-radius: 6px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle">
+        <button class="btn" onclick="toggleTheme()">Toggle Theme</button>
+        <div class="muted" id="current-theme">Current: Light</div>
+    </div>
+
+    <h1>Tokyo Midnight Theme Test</h1>
+    
+    <div class="card">
+        <h2>Background Test</h2>
+        <p>This card should have a different background color in dark mode.</p>
+        <p class="muted">This text should be muted in both themes.</p>
+    </div>
+
+    <div class="card">
+        <h2>Button Test</h2>
+        <button class="btn">Primary Button</button>
+        <button class="btn" style="background-color: rgb(var(--color-secondary)); color: rgb(var(--color-secondary-foreground));">Secondary Button</button>
+    </div>
+
+    <div class="card">
+        <h2>Color Values</h2>
+        <p><strong>Background:</strong> <span id="bg-color">rgb(255, 255, 255)</span></p>
+        <p><strong>Foreground:</strong> <span id="fg-color">rgb(15, 23, 42)</span></p>
+        <p><strong>Primary:</strong> <span id="primary-color">rgb(59, 130, 246)</span></p>
+        <p><strong>Card Background:</strong> <span id="card-bg-color">rgb(255, 255, 255)</span></p>
+    </div>
+
+    <script>
+        let isDark = false;
+
+        function toggleTheme() {
+            isDark = !isDark;
+            const root = document.documentElement;
+            
+            if (isDark) {
+                root.setAttribute('data-theme', 'dark');
+                document.getElementById('current-theme').textContent = 'Current: Dark (Tokyo Midnight)';
+            } else {
+                root.setAttribute('data-theme', 'light');
+                document.getElementById('current-theme').textContent = 'Current: Light';
+            }
+
+            updateColorDisplay();
+        }
+
+        function updateColorDisplay() {
+            const computedStyle = getComputedStyle(document.documentElement);
+            
+            document.getElementById('bg-color').textContent = computedStyle.getPropertyValue('--color-background');
+            document.getElementById('fg-color').textContent = computedStyle.getPropertyValue('--color-foreground');
+            document.getElementById('primary-color').textContent = computedStyle.getPropertyValue('--color-primary');
+            document.getElementById('card-bg-color').textContent = computedStyle.getPropertyValue('--color-card');
+        }
+
+        // Initialize
+        updateColorDisplay();
+    </script>
+</body>
+</html> 

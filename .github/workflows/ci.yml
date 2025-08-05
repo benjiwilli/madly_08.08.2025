@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install dependencies (legacy peer deps)
+        run: npm ci --legacy-peer-deps
+
+      - name: Lint
+        run: npm run lint --if-present
+
+      - name: Type check
+        run: npm run type-check --if-present
+
+      - name: Unit tests
+        run: npm run test:unit --if-present
+
+      - name: Build for CI (mock mode, backend-free)
+        env:
+          VITE_USE_MOCKS: "1"
+        run: npm run build
+
+      - name: Generate bundle analysis
+        run: npm run analyze
+
+      - name: Enforce bundle budget
+        env:
+          BUNDLE_MAX_ENTRY_MB: "1.2"
+          BUNDLE_MAX_ASSET_MB: "0.8"
+          BUNDLE_MAX_TOTAL_MB: "7"
+        run: node scripts/bundle-budget-check.js
+
+      - name: Upload bundle analysis artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-analysis
+          path: artifacts/bundle/
+          if-no-files-found: warn
+
+      - name: Offline smoke test
+        env:
+          VITE_USE_MOCKS: "1"
+        run: node test-enhancements.js
+
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 18.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: |
+          if [ -f tsconfig.json ]; then
+            npm run type-check
+          else
+            echo "No tsconfig.json; skipping type-check."
+          fi
+        shell: bash
+
+      - name: Run unit tests
+        run: npm test -- --run
+
+      - name: Build
+        run: npm run build
