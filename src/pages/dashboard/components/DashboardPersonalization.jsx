@@ -1,21 +1,18 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { 
   Grip, 
-  Settings, 
   Plus, 
   Eye, 
   EyeOff, 
   X, 
   Save, 
   RotateCcw,
-  Palette,
   Layout,
   Grid3x3,
   Grid2x2,
   Columns,
-  Maximize2,
-  Minimize2
+  Maximize2
 } from 'lucide-react';
 import Button from '../../../components/ui/Button';
 import { useUserPrefs } from '../../../contexts/UserPrefsContext';
@@ -33,14 +30,12 @@ const DashboardPersonalization = ({
   isEditMode = false,
   onEditModeToggle 
 }) => {
-  const { state, saveLayout, trackEvent } = useUserPrefs();
+  const { saveLayout, trackEvent } = useUserPrefs();
   const { success, error } = useToast();
   
   // Local state for layout management
   const [localLayout, setLocalLayout] = useState(widgets);
-  const [selectedWidgets, setSelectedWidgets] = useState(new Set());
   const [layoutTemplate, setLayoutTemplate] = useState('grid');
-  const [widgetSizes, setWidgetSizes] = useState({});
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   // Available widget library
@@ -180,11 +175,6 @@ const DashboardPersonalization = ({
   // Remove widget from dashboard
   const removeWidget = useCallback((widgetId) => {
     setLocalLayout(prev => prev.filter(w => w.id !== widgetId));
-    setSelectedWidgets(prev => {
-      const newSet = new Set(prev);
-      newSet.delete(widgetId);
-      return newSet;
-    });
     setHasUnsavedChanges(true);
     
     trackEvent?.('dashboard_widget_remove', { widgetId });
@@ -205,7 +195,6 @@ const DashboardPersonalization = ({
     setLocalLayout(prev => prev.map(w => 
       w.id === widgetId ? { ...w, size: newSize } : w
     ));
-    setWidgetSizes(prev => ({ ...prev, [widgetId]: newSize }));
     setHasUnsavedChanges(true);
     
     trackEvent?.('dashboard_widget_resize', { widgetId, newSize });
@@ -247,12 +236,12 @@ const DashboardPersonalization = ({
   }, [availableWidgets, trackEvent]);
 
   // Widget size options
-  const sizeOptions = [
+  const sizeOptions = useMemo(() => [
     { value: 'small', label: 'Small', classes: 'col-span-1 row-span-1' },
     { value: 'medium', label: 'Medium', classes: 'col-span-2 row-span-1' },
     { value: 'large', label: 'Large', classes: 'col-span-3 row-span-2' },
     { value: 'full', label: 'Full Width', classes: 'col-span-full row-span-1' }
-  ];
+  ], []);
 
   // Get widget size classes
   const getWidgetSizeClasses = useCallback((size) => {

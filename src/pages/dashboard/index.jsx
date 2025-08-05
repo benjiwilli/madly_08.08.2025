@@ -2,7 +2,6 @@ import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import AdaptiveDashboardOrchestrator from "./components/AdaptiveDashboardOrchestrator";
 import { SmartWidgetCatalog } from "./components/SmartWidgetCatalog";
-import AdvancedAnalyticsEngine from "../../components/analytics/AdvancedAnalyticsEngine";
 import { useUserPrefs } from "../../contexts/UserPrefsContext";
 import { useToast } from "../../components/ui/Toast";
 import Button from "../../components/ui/Button.jsx";
@@ -27,43 +26,18 @@ import RealTimeCollaborationPanel from "./components/RealTimeCollaborationPanel"
 import { 
   Eye,
   Shield,
-  TrendingUp,
   Activity,
   DollarSign,
-  AlertTriangle,
   BarChart3,
-  Users,
-  Building,
   Globe,
   Zap,
   Clock,
-  CheckCircle2,
   Target,
-  LineChart,
-  PieChart,
-  TrendingDown,
   Award,
-  Briefcase,
-  Calendar,
-  Database,
-  FileText,
-  Filter,
-  GitBranch,
-  Hash,
-  Home,
-  Info,
-  Lock,
-  Monitor,
-  Network,
   Percent,
-  Plus,
-  Search,
   Settings,
-  Star,
-  Timer,
-  Upload,
   Wifi,
-  XCircle,
+  Lock,
   Layers,
   Server,
   Brain,
@@ -1164,6 +1138,96 @@ export default function Dashboard() {
             );
           }}
         </AdaptiveDashboardOrchestrator>
+
+        {/* Enhanced Dashboard UX Components */}
+        <div className="mt-12 space-y-8">
+          {/* Dashboard Personalization & Widget Builder Row */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+            <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
+              <div className="p-6">
+                <DashboardPersonalization 
+                  onLayoutSave={(layout) => {
+                    showSuccess('Dashboard layout saved successfully');
+                    trackEvent?.('dashboard_personalization_save', { layoutType: layout.type });
+                  }}
+                  onWidgetAdd={(widget) => {
+                    showSuccess(`Widget "${widget.title}" added to dashboard`);
+                    trackEvent?.('dashboard_widget_add', { widgetType: widget.type });
+                  }}
+                />
+              </div>
+            </div>
+            
+            <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
+              <div className="p-6">
+                <InteractiveWidgetBuilder 
+                  onWidgetCreate={(widget) => {
+                    showSuccess(`Custom widget "${widget.title}" created successfully`);
+                    trackEvent?.('custom_widget_create', { 
+                      widgetType: widget.type,
+                      dataSource: widget.dataSource 
+                    });
+                  }}
+                  onPreview={(widget) => {
+                    trackEvent?.('widget_preview', { widgetType: widget.type });
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Smart Data Stories */}
+          <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
+            <SmartDataStories 
+              data={{
+                portfolioValue: usageStats?.kpis?.portfolioValue,
+                quarterlyGrowth: usageStats?.kpis?.quarterlyGrowth,
+                activeDeals: usageStats?.kpis?.activeDeals || 23,
+                growthData: [
+                  { period: 'Q1', value: 7200 },
+                  { period: 'Q2', value: 7800 },
+                  { period: 'Q3', value: 8100 },
+                  { period: 'Q4', value: 8500 }
+                ],
+                dealMetrics: {
+                  closed: usageStats?.kpis?.closedDeals,
+                  lost: usageStats?.kpis?.lostDeals,
+                  avgDealSize: usageStats?.kpis?.avgDealSize,
+                  winRate: usageStats?.kpis?.winRateFraction
+                }
+              }}
+              storyTemplate="portfolio-performance"
+              autoPlay={false}
+              onStoryComplete={() => {
+                showSuccess('Story presentation completed');
+                trackEvent?.('data_story_complete', { template: 'portfolio-performance' });
+              }}
+            />
+          </div>
+
+          {/* Real-time Collaboration Panel */}
+          <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
+            <RealTimeCollaborationPanel 
+              teamMembers={[]}
+              currentUser={{ id: 'current-user', name: 'You' }}
+              showNotifications={true}
+              onMemberAction={(action, member) => {
+                trackEvent?.('collaboration_action', { action, targetUserId: member.id });
+              }}
+              onVideoCall={(member) => {
+                showSuccess(`Starting video call with ${member.name}`);
+                trackEvent?.('collaboration_video_call', { targetUserId: member.id });
+              }}
+              onMessageSend={(member, message) => {
+                showSuccess(`Message sent to ${member.name}`);
+                trackEvent?.('collaboration_message_send', { 
+                  targetUserId: member.id,
+                  messageLength: message.length 
+                });
+              }}
+            />
+          </div>
+        </div>
       </div>
 
       {/* Floating Quick Actions */}

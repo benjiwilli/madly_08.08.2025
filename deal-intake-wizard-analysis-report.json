@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "testType": "MANUAL_TESTING_WITH_STATIC_ANALYSIS",
+    "timestamp": "2025-08-05T15:00:54.713Z",
+    "duration": "0.01 seconds",
+    "recommendations": 6,
+    "criticalIssues": 0,
+    "highIssues": 0,
+    "mediumIssues": 0
+  },
+  "analysis": {
+    "codeAnalysis": {
+      "hasSteps": true,
+      "hasNavigation": true,
+      "hasValidation": true,
+      "hasAccessibility": true,
+      "hasErrorBoundary": false,
+      "hasSessionSecurity": true,
+      "lines": 1944,
+      "functions": 8,
+      "hooks": 41
+    },
+    "components": [
+      "CollaborationPanel.jsx",
+      "DataMappingStep.jsx",
+      "DealScoringPanel.jsx",
+      "FileUploadZone.jsx",
+      "FinancialModelIntegration.jsx",
+      "ValidationSummary.jsx"
+    ]
+  },
+  "issues": [],
+  "recommendations": [
+    {
+      "priority": "HIGH",
+      "title": "Replace Mock Toast with Real Implementation",
+      "description": "The wizard uses mockToast functions which may not provide proper user feedback.",
+      "component": "DealIntakeWizard.jsx - lines 101-106",
+      "suggestedFix": "Replace mockToast with proper useToast hook from toast context.",
+      "codeExample": "\n// Replace:\nconst mockToast = { success: (msg) => console.log('Toast success:', msg) };\n\n// With:\nconst { toast } = useToast();\nconst showToast = { success: toast.success, error: toast.error };"
+    },
+    {
+      "priority": "HIGH",
+      "title": "Implement Real Deal Creation API",
+      "description": "The wizard uses mock deal creation which won't persist data.",
+      "component": "DealIntakeWizard.jsx - lines 108-111",
+      "suggestedFix": "Connect to real createDeal API endpoint from useDeals hook.",
+      "codeExample": "\n// Replace:\nconst mockCreateDeal = async (dealData) => { /* mock */ };\n\n// With:\nconst { createDeal } = useDeals();"
+    },
+    {
+      "priority": "MEDIUM",
+      "title": "Use Real User Profile Data",
+      "description": "Mock user profile may cause authentication and ownership issues.",
+      "component": "DealIntakeWizard.jsx - line 113",
+      "suggestedFix": "Get user profile from AuthContext.",
+      "codeExample": "\n// Replace:\nconst mockUserProfile = { id: 'mock-user-id', full_name: 'Test User' };\n\n// With:\nconst { user } = useAuth();"
+    },
+    {
+      "priority": "MEDIUM",
+      "title": "Add Error Boundary Protection",
+      "description": "Complex wizard needs error boundary to prevent complete crashes.",
+      "component": "DealIntakeWizard.jsx",
+      "suggestedFix": "Wrap wizard content in ErrorBoundary component.",
+      "codeExample": "\n<ErrorBoundary fallback={<div>Something went wrong with the wizard</div>}>\n  {/* wizard content */}\n</ErrorBoundary>"
+    },
+    {
+      "priority": "LOW",
+      "title": "Add Upload Error Recovery",
+      "description": "File upload should handle Supabase connection failures gracefully.",
+      "component": "FileUploadZone.jsx",
+      "suggestedFix": "Add retry mechanism and offline storage for failed uploads."
+    },
+    {
+      "priority": "LOW",
+      "title": "Add Upload Cancellation",
+      "description": "Large file uploads should be cancellable by users.",
+      "component": "FileUploadZone.jsx",
+      "suggestedFix": "Implement AbortController for upload cancellation."
+    }
+  ],
+  "manualTestingRequired": true,
+  "testingInstructionsProvided": true
+}
