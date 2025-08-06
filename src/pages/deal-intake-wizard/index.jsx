@@ -470,6 +470,23 @@ export function DealIntakeWizard() {
   ];
 
   const handleNext = async () => {
+    // Validate current step before proceeding
+    if (currentStep === 1) {
+      const requiredFields = ['name', 'target_company', 'sector', 'deal_size_usd'];
+      const missingFields = requiredFields.filter(field => 
+        !dealData[field] || dealData[field].toString().trim() === ''
+      );
+      
+      if (missingFields.length > 0) {
+        setError(`Please complete all required fields: ${missingFields.join(', ')}`);
+        mockToast.error(`Please complete all required fields: ${missingFields.join(', ')}`);
+        return; // Block progression
+      }
+      
+      // Clear any previous errors
+      setError(null);
+    }
+    
     // Enhanced navigation with automatic processing
     if (currentStep === 2 && financialFiles.length > 0) {
       // Trigger AI analysis after file upload
