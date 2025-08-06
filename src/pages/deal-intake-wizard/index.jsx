@@ -373,8 +373,18 @@ export function DealIntakeWizard() {
   // Enhanced current step validation
   const validateCurrentStep = useCallback(() => {
     switch (currentStep) {
-      case 1: // Basic information
-        return dealData.target_company && dealData.deal_size_usd && dealData.sector;
+      case 1: // Basic information - Fix D-002: Add validation for description and source
+        const isValid = dealData.target_company && 
+               dealData.deal_size_usd && 
+               dealData.sector && 
+               dealData.description && 
+               dealData.description.trim().length >= 10 &&
+               dealData.source && 
+               dealData.source.trim().length >= 1;
+        
+
+        
+        return isValid;
       case 2: // File upload
         return financialFiles.length > 0;
       case 3: // Data mapping
@@ -597,7 +607,7 @@ export function DealIntakeWizard() {
                       id="sector"
                       name="sector"
                       value={dealData?.sector}
-                      onChange={handleDealDataChange}
+                      onChange={(value) => handleDealDataChange({ target: { name: 'sector', value } })}
                       options={sectorOptions}
                       className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
@@ -611,7 +621,7 @@ export function DealIntakeWizard() {
                       id="deal-type"
                       name="deal_type"
                       value={dealData?.deal_type}
-                      onChange={handleDealDataChange}
+                      onChange={(value) => handleDealDataChange({ target: { name: 'deal_type', value } })}
                       options={dealTypeOptions}
                       className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
@@ -625,7 +635,7 @@ export function DealIntakeWizard() {
                       id="priority"
                       name="priority"
                       value={dealData?.priority}
-                      onChange={handleDealDataChange}
+                      onChange={(value) => handleDealDataChange({ target: { name: 'priority', value } })}
                       options={priorityOptions}
                       className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
@@ -758,7 +768,7 @@ export function DealIntakeWizard() {
                       id="current-status"
                       name="status"
                       value={dealData?.status}
-                      onChange={handleDealDataChange}
+                      onChange={(value) => handleDealDataChange({ target: { name: 'status', value } })}
                       options={statusOptions}
                       className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
@@ -766,7 +776,7 @@ export function DealIntakeWizard() {
 
                   <div className="space-y-3">
                     <label htmlFor="deal-source" className="block text-sm font-semibold text-foreground mb-3">
-                      Deal Source
+                      Deal Source *
                     </label>
                     <Input
                       id="deal-source"
@@ -774,13 +784,21 @@ export function DealIntakeWizard() {
                       value={dealData?.source}
                       onChange={handleDealDataChange}
                       placeholder="e.g., Investment Bank, Direct Outreach, Referral"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        !dealData?.source || dealData.source.trim().length === 0 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={(!dealData?.source || dealData.source.trim().length === 0) ? 'source-error' : undefined}
                     />
+                    {(!dealData?.source || dealData.source.trim().length === 0) && (
+                      <p id="source-error" className="text-sm text-red-600 mt-1">
+                        Deal source is required
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
                     <label htmlFor="description" className="block text-sm font-semibold text-foreground mb-3">
-                      Description
+                      Description *
                     </label>
                     <textarea
                       id="description"
@@ -788,9 +806,17 @@ export function DealIntakeWizard() {
                       value={dealData?.description}
                       onChange={handleDealDataChange}
                       rows={4}
-                      className="w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 backdrop-blur-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none"
+                      className={`w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 backdrop-blur-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none ${
+                        !dealData?.description || dealData.description.trim().length < 10 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
                       placeholder="Brief description of the target company and opportunity..."
+                      aria-describedby={(!dealData?.description || dealData.description.trim().length < 10) ? 'description-error' : undefined}
                     />
+                    {(!dealData?.description || dealData.description.trim().length < 10) && (
+                      <p id="description-error" className="text-sm text-red-600 mt-1">
+                        Description must be at least 10 characters
+                      </p>
+                    )}
                   </div>
                 </div>
               </CardContent>
@@ -1846,7 +1872,10 @@ export function DealIntakeWizard() {
                   onClick={handleNext}
                   className="h-12 px-8 bg-primary hover:bg-primary/90 rounded-lg shadow-lg shadow-primary/25 transition-all duration-200 disabled:opacity-50"
                   aria-label="Next step"
-                  disabled={currentStep === 2 && financialFiles.length === 0}
+                  disabled={
+                    (currentStep === 1 && !validateCurrentStep()) ||
+                    (currentStep === 2 && financialFiles.length === 0)
+                  }
                 >
                   Next
                 </Button>

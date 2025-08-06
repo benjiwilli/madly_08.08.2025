@@ -30,6 +30,7 @@
   "dependencies": {
     "@axe-core/react": "^4.10.2",
     "@dhiwise/component-tagger": "^1.0.10",
+    "@hookform/resolvers": "^5.2.1",
     "@radix-ui/react-slot": "^1.2.3",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
@@ -61,8 +62,8 @@
     "html2canvas": "^1.4.1",
     "http-proxy-middleware": "^3.0.3",
     "ioredis": "^5.4.1",
-    "jspdf": "^3.0.1",
     "jsonwebtoken": "^9.0.2",
+    "jspdf": "^3.0.1",
     "lru-cache": "^11.0.3",
     "lucide-react": "^0.484.0",
     "mammoth": "^1.10.0",
@@ -80,7 +81,7 @@
     "react-dom": "^18.2.0",
     "react-dropzone": "^14.3.8",
     "react-helmet": "^6.1.0",
-    "react-hook-form": "^7.55.0",
+    "react-hook-form": "^7.62.0",
     "react-router-dom": "6.0.2",
     "react-router-hash-link": "^2.4.3",
     "recharts": "^2.15.2",
@@ -92,7 +93,8 @@
     "tailwindcss-fluid-type": "^2.0.7",
     "three": "^0.160.1",
     "uuid": "^11.1.0",
-    "vite-plugin-pwa": "^1.0.2"
+    "vite-plugin-pwa": "^1.0.2",
+    "zod": "^4.0.15"
   },
   "scripts": {
     "start": "vite",
@@ -165,6 +167,7 @@
     "@babel/core": "^7.28.0",
     "@babel/preset-env": "^7.28.0",
     "@babel/preset-react": "^7.27.1",
+    "@playwright/test": "^1.54.2",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/container-queries": "^0.1.1",
     "@tailwindcss/line-clamp": "^0.1.0",
