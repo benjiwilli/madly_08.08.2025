@@ -1,6 +1,9 @@
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { DEAL_INTAKE_SECTIONS, defaultValues } from '../../utils/formSchema';
 import { validateAll, validateSection, computeQualityScore } from '../../utils/validation';
+import { Step1Schema, validateStep1, isStep1Complete } from '../../utils/dealIntakeValidation';
 import useAutosaveForm from '../../hooks/useAutosaveForm';
 import { saveDraftToServer, loadDraftFromServer } from '../../api/dealIntakeService';
 import { useAuth } from '../../contexts/AuthContext';
@@ -55,6 +58,41 @@ export function DealIntakeWizard() {
 
   // Enhanced state management with data quality tracking
   const [currentStep, setCurrentStep] = useState(1);
+  
+  // Initialize react-hook-form with zod validation
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isValid, isDirty },
+    watch,
+    setValue,
+    trigger,
+    reset
+  } = useForm({
+    resolver: zodResolver(Step1Schema),
+    mode: 'onChange',
+    defaultValues: {
+      name: '',
+      target_company: '',
+      location: '',
+      deal_size_usd: '',
+      expected_close_date: '',
+      description: '',
+      status: 'prospecting',
+      sector: '',
+      deal_type: '',
+      source: '',
+      priority: 'medium',
+      expected_irr: '',
+      hold_period: '',
+      equity_contribution: '',
+      debt_financing: ''
+    }
+  });
+
+  // Watch form data for validation
+  const watchedData = watch();
+  
   const [dealData, setDealData] = useState({
     name: '',
     target_company: '',
@@ -374,7 +412,7 @@ export function DealIntakeWizard() {
   const validateCurrentStep = useCallback(() => {
     switch (currentStep) {
       case 1: // Basic information
-        return dealData.target_company && dealData.deal_size_usd && dealData.sector;
+        return isValid && isStep1Complete(watchedData);
       case 2: // File upload
         return financialFiles.length > 0;
       case 3: // Data mapping
@@ -384,7 +422,7 @@ export function DealIntakeWizard() {
       default:
         return true;
     }
-  }, [currentStep, dealData, financialFiles, mappingData, validationResults]);
+  }, [currentStep, isValid, watchedData, financialFiles, mappingData, validationResults]);
 
   // Enhanced onboarding help system
   const showHelpTooltip = useCallback((field) => {
@@ -470,6 +508,15 @@ export function DealIntakeWizard() {
   ];
 
   const handleNext = async () => {
+    // Validate current step before proceeding
+    if (currentStep === 1) {
+      const isValid = await trigger();
+      if (!isValid) {
+        setError('Please complete all required fields before proceeding');
+        return;
+      }
+    }
+    
     // Enhanced navigation with automatic processing
     if (currentStep === 2 && financialFiles.length > 0) {
       // Trigger AI analysis after file upload
@@ -551,13 +598,18 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="deal-name"
-                      name="name"
-                      value={dealData?.name}
-                      onChange={handleDealDataChange}
+                      {...register('name')}
                       placeholder="e.g., Beverly Hills Aesthetics Acquisition"
-                      required
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.name ? 'deal-name-error' : undefined}
                     />
+                    {errors.name && (
+                      <p id="deal-name-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -566,13 +618,18 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="target-company"
-                      name="target_company"
-                      value={dealData?.target_company}
-                      onChange={handleDealDataChange}
+                      {...register('target_company')}
                       placeholder="e.g., Beverly Hills Medical Spa"
-                      required
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.target_company ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.target_company ? 'target-company-error' : undefined}
                     />
+                    {errors.target_company && (
+                      <p id="target-company-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.target_company.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -581,54 +638,78 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="location"
-                      name="location"
-                      value={dealData?.location}
-                      onChange={handleDealDataChange}
+                      {...register('location')}
                       placeholder="e.g., Beverly Hills, CA"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.location ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.location ? 'location-error' : undefined}
                     />
+                    {errors.location && (
+                      <p id="location-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.location.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
                     <label htmlFor="sector" className="block text-sm font-semibold text-foreground mb-3">
-                      Sector
+                      Sector *
                     </label>
                     <Select
                       id="sector"
-                      name="sector"
-                      value={dealData?.sector}
-                      onChange={handleDealDataChange}
+                      {...register('sector')}
                       options={sectorOptions}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.sector ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.sector ? 'sector-error' : undefined}
                     />
+                    {errors.sector && (
+                      <p id="sector-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.sector.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
                     <label htmlFor="deal-type" className="block text-sm font-semibold text-foreground mb-3">
-                      Deal Type
+                      Deal Type *
                     </label>
                     <Select
                       id="deal-type"
-                      name="deal_type"
-                      value={dealData?.deal_type}
-                      onChange={handleDealDataChange}
+                      {...register('deal_type')}
                       options={dealTypeOptions}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.deal_type ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.deal_type ? 'deal-type-error' : undefined}
                     />
+                    {errors.deal_type && (
+                      <p id="deal-type-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.deal_type.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
                     <label htmlFor="priority" className="block text-sm font-semibold text-foreground mb-3">
-                      Priority
+                      Priority *
                     </label>
                     <Select
                       id="priority"
-                      name="priority"
-                      value={dealData?.priority}
-                      onChange={handleDealDataChange}
+                      {...register('priority')}
                       options={priorityOptions}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.priority ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.priority ? 'priority-error' : undefined}
                     />
+                    {errors.priority && (
+                      <p id="priority-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.priority.message}
+                      </p>
+                    )}
                   </div>
                 </div>
               </CardContent>
@@ -648,17 +729,23 @@ export function DealIntakeWizard() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-3">
                     <label htmlFor="deal-size" className="block text-sm font-semibold text-foreground mb-3">
-                      Deal Size (USD)
+                      Deal Size (USD) *
                     </label>
                     <Input
                       id="deal-size"
-                      name="deal_size_usd"
                       type="number"
-                      value={dealData?.deal_size_usd}
-                      onChange={handleDealDataChange}
+                      {...register('deal_size_usd')}
                       placeholder="15000000"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.deal_size_usd ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.deal_size_usd ? 'deal-size-error' : undefined}
                     />
+                    {errors.deal_size_usd && (
+                      <p id="deal-size-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.deal_size_usd.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -667,13 +754,19 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="expected-irr"
-                      name="expected_irr"
                       type="number"
-                      value={dealData?.expected_irr}
-                      onChange={handleDealDataChange}
+                      {...register('expected_irr')}
                       placeholder="25"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.expected_irr ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.expected_irr ? 'expected-irr-error' : undefined}
                     />
+                    {errors.expected_irr && (
+                      <p id="expected-irr-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.expected_irr.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -682,13 +775,19 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="equity-contribution"
-                      name="equity_contribution"
                       type="number"
-                      value={dealData?.equity_contribution}
-                      onChange={handleDealDataChange}
+                      {...register('equity_contribution')}
                       placeholder="6000000"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.equity_contribution ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.equity_contribution ? 'equity-contribution-error' : undefined}
                     />
+                    {errors.equity_contribution && (
+                      <p id="equity-contribution-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.equity_contribution.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -697,13 +796,19 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="debt-financing"
-                      name="debt_financing"
                       type="number"
-                      value={dealData?.debt_financing}
-                      onChange={handleDealDataChange}
+                      {...register('debt_financing')}
                       placeholder="9000000"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.debt_financing ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.debt_financing ? 'debt-financing-error' : undefined}
                     />
+                    {errors.debt_financing && (
+                      <p id="debt-financing-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.debt_financing.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -712,13 +817,19 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="hold-period"
-                      name="hold_period"
                       type="number"
-                      value={dealData?.hold_period}
-                      onChange={handleDealDataChange}
+                      {...register('hold_period')}
                       placeholder="5"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.hold_period ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.hold_period ? 'hold-period-error' : undefined}
                     />
+                    {errors.hold_period && (
+                      <p id="hold-period-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.hold_period.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -727,12 +838,18 @@ export function DealIntakeWizard() {
                     </label>
                     <Input
                       id="expected-close-date"
-                      name="expected_close_date"
                       type="date"
-                      value={dealData?.expected_close_date}
-                      onChange={handleDealDataChange}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      {...register('expected_close_date')}
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.expected_close_date ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.expected_close_date ? 'expected-close-date-error' : undefined}
                     />
+                    {errors.expected_close_date && (
+                      <p id="expected-close-date-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.expected_close_date.message}
+                      </p>
+                    )}
                   </div>
                 </div>
               </CardContent>
@@ -752,45 +869,63 @@ export function DealIntakeWizard() {
                 <div className="space-y-6">
                   <div className="space-y-3">
                     <label htmlFor="current-status" className="block text-sm font-semibold text-foreground mb-3">
-                      Current Status
+                      Current Status *
                     </label>
                     <Select
                       id="current-status"
-                      name="status"
-                      value={dealData?.status}
-                      onChange={handleDealDataChange}
+                      {...register('status')}
                       options={statusOptions}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.status ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.status ? 'current-status-error' : undefined}
                     />
+                    {errors.status && (
+                      <p id="current-status-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.status.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
                     <label htmlFor="deal-source" className="block text-sm font-semibold text-foreground mb-3">
-                      Deal Source
+                      Deal Source *
                     </label>
                     <Input
                       id="deal-source"
-                      name="source"
-                      value={dealData?.source}
-                      onChange={handleDealDataChange}
+                      {...register('source')}
                       placeholder="e.g., Investment Bank, Direct Outreach, Referral"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                        errors.source ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
+                      aria-describedby={errors.source ? 'deal-source-error' : undefined}
                     />
+                    {errors.source && (
+                      <p id="deal-source-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.source.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-3">
                     <label htmlFor="description" className="block text-sm font-semibold text-foreground mb-3">
-                      Description
+                      Description *
                     </label>
                     <textarea
                       id="description"
-                      name="description"
-                      value={dealData?.description}
-                      onChange={handleDealDataChange}
+                      {...register('description')}
                       rows={4}
-                      className="w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 backdrop-blur-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none"
+                      className={`w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 backdrop-blur-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none ${
+                        errors.description ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+                      }`}
                       placeholder="Brief description of the target company and opportunity..."
+                      aria-describedby={errors.description ? 'description-error' : undefined}
                     />
+                    {errors.description && (
+                      <p id="description-error" className="text-sm text-red-600 mt-1" role="alert">
+                        {errors.description.message}
+                      </p>
+                    )}
                   </div>
                 </div>
               </CardContent>
@@ -1846,7 +1981,10 @@ export function DealIntakeWizard() {
                   onClick={handleNext}
                   className="h-12 px-8 bg-primary hover:bg-primary/90 rounded-lg shadow-lg shadow-primary/25 transition-all duration-200 disabled:opacity-50"
                   aria-label="Next step"
-                  disabled={currentStep === 2 && financialFiles.length === 0}
+                  disabled={
+                    (currentStep === 1 && !isValid) ||
+                    (currentStep === 2 && financialFiles.length === 0)
+                  }
                 >
                   Next
                 </Button>
