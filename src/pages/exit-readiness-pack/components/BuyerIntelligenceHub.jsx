@@ -132,35 +132,35 @@ export default function BuyerIntelligenceHub({
 
   const getAppetiteColor = (appetite) => {
     switch (appetite) {
-      case 'very_high': return 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400';
-      case 'high': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
-      case 'medium': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
-      case 'low': return 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400';
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
+      case 'very_high': return 'bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400';
+      case 'high': return 'bg-primary/10 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
+      case 'medium': return 'bg-warning/10 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
+      case 'low': return 'bg-destructive/10 text-red-800 dark:bg-red-900/20 dark:text-red-400';
+      default: return 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400';
     }
   };
 
   const getFitScoreColor = (score) => {
-    if (score >= 85) return 'text-green-600 dark:text-green-400';
-    if (score >= 70) return 'text-yellow-600 dark:text-yellow-400';
-    return 'text-red-600 dark:text-red-400';
+    if (score >= 85) return 'text-success dark:text-green-400';
+    if (score >= 70) return 'text-warning dark:text-yellow-400';
+    return 'text-destructive dark:text-red-400';
   };
 
   const getProbabilityColor = (probability) => {
-    if (probability >= 80) return 'text-green-600 dark:text-green-400';
-    if (probability >= 60) return 'text-yellow-600 dark:text-yellow-400';
-    return 'text-red-600 dark:text-red-400';
+    if (probability >= 80) return 'text-success dark:text-green-400';
+    if (probability >= 60) return 'text-warning dark:text-yellow-400';
+    return 'text-destructive dark:text-red-400';
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Users className="w-6 h-6 text-purple-600" />
+          <h2 className="text-xl font-semibold text-foreground dark:text-white flex items-center gap-2">
+            <Users className="w-6 h-6 text-primary" />
             Buyer Intelligence Hub
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground dark:text-gray-400 mt-1">
             Strategic and financial buyer identification and analysis
           </p>
         </div>
@@ -180,7 +180,7 @@ export default function BuyerIntelligenceHub({
             placeholder="Search buyers..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full pl-10 pr-4 py-2 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-foreground dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
           />
         </div>
         <div className="flex gap-2">
@@ -191,7 +191,7 @@ export default function BuyerIntelligenceHub({
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors capitalize ${
                 selectedBuyerType === type
                   ? 'bg-purple-600 text-white'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                  : 'bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
             >
               {type === 'all' ? 'All Buyers' : `${type} Buyers`}
@@ -202,48 +202,48 @@ export default function BuyerIntelligenceHub({
 
       {/* Buyer Summary Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4">
+        <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Building className="w-5 h-5 text-blue-600" />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Strategic</span>
+            <Building className="w-5 h-5 text-primary" />
+            <span className="text-sm font-medium text-foreground dark:text-gray-300">Strategic</span>
           </div>
-          <div className="text-2xl font-bold text-gray-900 dark:text-white">
+          <div className="text-2xl font-bold text-foreground dark:text-white">
             {buyers.filter(b => b.type === 'strategic').length}
           </div>
-          <div className="text-sm text-gray-600 dark:text-gray-400">Identified</div>
+          <div className="text-sm text-muted-foreground dark:text-gray-400">Identified</div>
         </div>
         
-        <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4">
+        <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
-            <TrendingUp className="w-5 h-5 text-green-600" />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Financial</span>
+            <TrendingUp className="w-5 h-5 text-success" />
+            <span className="text-sm font-medium text-foreground dark:text-gray-300">Financial</span>
           </div>
-          <div className="text-2xl font-bold text-gray-900 dark:text-white">
+          <div className="text-2xl font-bold text-foreground dark:text-white">
             {buyers.filter(b => b.type === 'financial').length}
           </div>
-          <div className="text-sm text-gray-600 dark:text-gray-400">Identified</div>
+          <div className="text-sm text-muted-foreground dark:text-gray-400">Identified</div>
         </div>
         
-        <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4">
+        <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Network className="w-5 h-5 text-orange-600" />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Warm Contacts</span>
+            <Network className="w-5 h-5 text-warning" />
+            <span className="text-sm font-medium text-foreground dark:text-gray-300">Warm Contacts</span>
           </div>
-          <div className="text-2xl font-bold text-gray-900 dark:text-white">
+          <div className="text-2xl font-bold text-foreground dark:text-white">
             {buyers.filter(b => b.contact_warm).length}
           </div>
-          <div className="text-sm text-gray-600 dark:text-gray-400">Relationships</div>
+          <div className="text-sm text-muted-foreground dark:text-gray-400">Relationships</div>
         </div>
         
-        <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4">
+        <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Award className="w-5 h-5 text-purple-600" />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Avg Fit Score</span>
+            <Award className="w-5 h-5 text-primary" />
+            <span className="text-sm font-medium text-foreground dark:text-gray-300">Avg Fit Score</span>
           </div>
-          <div className="text-2xl font-bold text-gray-900 dark:text-white">
+          <div className="text-2xl font-bold text-foreground dark:text-white">
             {Math.round(buyers.reduce((sum, b) => sum + b.fit_score, 0) / buyers.length)}
           </div>
-          <div className="text-sm text-gray-600 dark:text-gray-400">Out of 100</div>
+          <div className="text-sm text-muted-foreground dark:text-gray-400">Out of 100</div>
         </div>
       </div>
 
@@ -255,7 +255,7 @@ export default function BuyerIntelligenceHub({
             className={`border rounded-lg p-4 cursor-pointer transition-all ${
               selectedBuyer?.id === buyer.id 
                 ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20' 
-                : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                : 'border-border dark:border-gray-700 hover:border-border dark:hover:border-gray-600'
             }`}
             onClick={() => setSelectedBuyer(selectedBuyer?.id === buyer.id ? null : buyer)}
           >
@@ -264,13 +264,13 @@ export default function BuyerIntelligenceHub({
                 <div className="flex items-center gap-3 mb-2">
                   <div className="flex items-center gap-2">
                     {getTypeIcon(buyer.type)}
-                    <h3 className="font-semibold text-gray-900 dark:text-white">{buyer.name}</h3>
+                    <h3 className="font-semibold text-foreground dark:text-white">{buyer.name}</h3>
                   </div>
                   <div className={`px-2 py-1 rounded text-xs font-medium capitalize ${getAppetiteColor(buyer.acquisition_appetite)}`}>
                     {buyer.acquisition_appetite.replace('_', ' ')} Appetite
                   </div>
                   {buyer.contact_warm && (
-                    <div className="bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400 px-2 py-1 rounded text-xs font-medium">
+                    <div className="bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400 px-2 py-1 rounded text-xs font-medium">
                       Warm Contact
                     </div>
                   )}
@@ -278,24 +278,24 @@ export default function BuyerIntelligenceHub({
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                   <div>
-                    <span className="text-gray-500 dark:text-gray-400">Fit Score</span>
+                    <span className="text-muted-foreground dark:text-gray-400">Fit Score</span>
                     <p className={`font-medium ${getFitScoreColor(buyer.fit_score)}`}>{buyer.fit_score}/100</p>
                   </div>
                   <div>
-                    <span className="text-gray-500 dark:text-gray-400">Capacity</span>
-                    <p className="font-medium text-gray-900 dark:text-white">{buyer.financial_capacity}</p>
+                    <span className="text-muted-foreground dark:text-gray-400">Capacity</span>
+                    <p className="font-medium text-foreground dark:text-white">{buyer.financial_capacity}</p>
                   </div>
                   <div>
-                    <span className="text-gray-500 dark:text-gray-400">Probability</span>
+                    <span className="text-muted-foreground dark:text-gray-400">Probability</span>
                     <p className={`font-medium ${getProbabilityColor(buyer.probability)}`}>{buyer.probability}%</p>
                   </div>
                   <div>
-                    <span className="text-gray-500 dark:text-gray-400">Last Contact</span>
-                    <p className="font-medium text-gray-900 dark:text-white">{buyer.last_contact}</p>
+                    <span className="text-muted-foreground dark:text-gray-400">Last Contact</span>
+                    <p className="font-medium text-foreground dark:text-white">{buyer.last_contact}</p>
                   </div>
                 </div>
 
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                <p className="text-sm text-muted-foreground dark:text-gray-400 mt-2">
                   {buyer.strategic_rationale} • {buyer.recent_activity}
                 </p>
               </div>
@@ -303,13 +303,13 @@ export default function BuyerIntelligenceHub({
               <div className="flex items-center gap-2 ml-4">
                 <button 
                   onClick={(e) => { e.stopPropagation(); setShowContactModal(buyer); }}
-                  className="p-2 text-gray-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
+                  className="p-2 text-gray-400 hover:text-primary hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
                   title="Contact buyer"
                 >
                   <MessageSquare className="w-4 h-4" />
                 </button>
                 <button 
-                  className="p-2 text-gray-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
+                  className="p-2 text-gray-400 hover:text-primary hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
                   title="View details"
                 >
                   <Eye className="w-4 h-4" />
@@ -319,21 +319,21 @@ export default function BuyerIntelligenceHub({
 
             {/* Expanded Details */}
             {selectedBuyer?.id === buyer.id && (
-              <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+              <div className="mt-4 pt-4 border-t border-border dark:border-gray-700">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* Key Metrics */}
                   <div>
-                    <h4 className="font-medium text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                      <DollarSign className="w-4 h-4 text-green-600" />
+                    <h4 className="font-medium text-foreground dark:text-white mb-3 flex items-center gap-2">
+                      <DollarSign className="w-4 h-4 text-success" />
                       Key Metrics
                     </h4>
                     <div className="space-y-2">
                       {Object.entries(buyer.key_metrics).map(([key, value]) => (
                         <div key={key} className="flex justify-between text-sm">
-                          <span className="text-gray-600 dark:text-gray-400 capitalize">
+                          <span className="text-muted-foreground dark:text-gray-400 capitalize">
                             {key.replace('_', ' ')}:
                           </span>
-                          <span className="font-medium text-gray-900 dark:text-white">{value}</span>
+                          <span className="font-medium text-foreground dark:text-white">{value}</span>
                         </div>
                       ))}
                     </div>
@@ -342,13 +342,13 @@ export default function BuyerIntelligenceHub({
                   {/* Pros & Cons */}
                   <div className="space-y-4">
                     <div>
-                      <h4 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-600" />
+                      <h4 className="font-medium text-foreground dark:text-white mb-2 flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-success" />
                         Advantages
                       </h4>
                       <ul className="space-y-1">
                         {buyer.pros.map((pro, idx) => (
-                          <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                          <li key={idx} className="text-sm text-foreground dark:text-gray-300 flex items-center gap-2">
                             <CheckCircle2 className="w-3 h-3 text-green-500 flex-shrink-0" />
                             {pro}
                           </li>
@@ -357,13 +357,13 @@ export default function BuyerIntelligenceHub({
                     </div>
 
                     <div>
-                      <h4 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 text-orange-600" />
+                      <h4 className="font-medium text-foreground dark:text-white mb-2 flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 text-warning" />
                         Considerations
                       </h4>
                       <ul className="space-y-1">
                         {buyer.cons.map((con, idx) => (
-                          <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                          <li key={idx} className="text-sm text-foreground dark:text-gray-300 flex items-center gap-2">
                             <AlertCircle className="w-3 h-3 text-orange-500 flex-shrink-0" />
                             {con}
                           </li>
@@ -374,13 +374,13 @@ export default function BuyerIntelligenceHub({
 
                   {/* Decision Makers */}
                   <div>
-                    <h4 className="font-medium text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                      <Users className="w-4 h-4 text-blue-600" />
+                    <h4 className="font-medium text-foreground dark:text-white mb-3 flex items-center gap-2">
+                      <Users className="w-4 h-4 text-primary" />
                       Decision Makers
                     </h4>
                     <div className="space-y-2">
                       {buyer.decision_makers.map((person, idx) => (
-                        <div key={idx} className="text-sm text-gray-700 dark:text-gray-300">
+                        <div key={idx} className="text-sm text-foreground dark:text-gray-300">
                           {person}
                         </div>
                       ))}
@@ -396,7 +396,7 @@ export default function BuyerIntelligenceHub({
       {intelligenceEnabled && (
         <div className="mt-6 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-800">
           <div className="flex items-center gap-2 mb-2">
-            <Star className="w-5 h-5 text-purple-600" />
+            <Star className="w-5 h-5 text-primary" />
             <h4 className="font-medium text-purple-900 dark:text-purple-100">AI Recommendations</h4>
           </div>
           <p className="text-sm text-purple-800 dark:text-purple-200">

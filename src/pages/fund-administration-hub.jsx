@@ -145,7 +145,7 @@ const FundAdministrationHub = () => {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading fund administration data...</p>
+          <p className="text-muted-foreground">Loading fund administration data...</p>
         </div>
       </div>
     );
@@ -192,17 +192,17 @@ const FundAdministrationHub = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Fund Selector */}
         <div className="mb-6">
-          <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+          <div className="bg-white p-4 rounded-lg shadow-sm border border-border">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
-                <div className="text-sm font-medium text-gray-600">Selected Fund:</div>
+                <div className="text-sm font-medium text-muted-foreground">Selected Fund:</div>
                 <select
                   value={selectedFund?.id || ''}
                   onChange={(e) => {
                     const fund = funds.find(f => f.id === e.target.value);
                     setSelectedFund(fund);
                   }}
-                  className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium"
+                  className="px-3 py-2 border border-border rounded-md text-sm font-medium"
                 >
                   {funds.map(fund => (
                     <option key={fund.id} value={fund.id}>
@@ -284,16 +284,16 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Commitments</p>
-                <p className="text-2xl font-bold text-gray-900">{formatCurrency(fund.total_commitments)}</p>
+                <p className="text-sm font-medium text-muted-foreground">Total Commitments</p>
+                <p className="text-2xl font-bold text-foreground">{formatCurrency(fund.total_commitments)}</p>
               </div>
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <Building className="h-6 w-6 text-blue-600" />
+              <div className="bg-primary/10 p-3 rounded-lg">
+                <Building className="h-6 w-6 text-primary" />
               </div>
             </div>
             <div className="mt-4 flex items-center text-sm">
               <Users className="h-4 w-4 text-gray-400 mr-1" />
-              <span className="text-gray-600">{fund.capital_accounts.length} LPs</span>
+              <span className="text-muted-foreground">{fund.capital_accounts.length} LPs</span>
             </div>
           </CardContent>
         </Card>
@@ -302,16 +302,16 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Current NAV</p>
-                <p className="text-2xl font-bold text-gray-900">{formatCurrency(fund.nav)}</p>
+                <p className="text-sm font-medium text-muted-foreground">Current NAV</p>
+                <p className="text-2xl font-bold text-foreground">{formatCurrency(fund.nav)}</p>
               </div>
-              <div className="bg-green-100 p-3 rounded-lg">
-                <TrendingUp className="h-6 w-6 text-green-600" />
+              <div className="bg-success/10 p-3 rounded-lg">
+                <TrendingUp className="h-6 w-6 text-success" />
               </div>
             </div>
             <div className="mt-4 flex items-center text-sm">
               <ArrowUpRight className="h-4 w-4 text-green-500 mr-1" />
-              <span className="text-green-600">{formatPercentage(fund.irr)} IRR</span>
+              <span className="text-success">{formatPercentage(fund.irr)} IRR</span>
             </div>
           </CardContent>
         </Card>
@@ -320,15 +320,15 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Value / Paid-In</p>
-                <p className="text-2xl font-bold text-gray-900">{formatMultiple(fund.tvpi)}</p>
+                <p className="text-sm font-medium text-muted-foreground">Total Value / Paid-In</p>
+                <p className="text-2xl font-bold text-foreground">{formatMultiple(fund.tvpi)}</p>
               </div>
               <div className="bg-purple-100 p-3 rounded-lg">
-                <Calculator className="h-6 w-6 text-purple-600" />
+                <Calculator className="h-6 w-6 text-primary" />
               </div>
             </div>
             <div className="mt-4 flex items-center text-sm">
-              <span className="text-gray-600">DPI: {formatMultiple(fund.dpi)} | RVPI: {formatMultiple(fund.rvpi)}</span>
+              <span className="text-muted-foreground">DPI: {formatMultiple(fund.dpi)} | RVPI: {formatMultiple(fund.rvpi)}</span>
             </div>
           </CardContent>
         </Card>
@@ -337,15 +337,15 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Unfunded Commitments</p>
-                <p className="text-2xl font-bold text-gray-900">{formatCurrency(unfundedCommitments)}</p>
+                <p className="text-sm font-medium text-muted-foreground">Unfunded Commitments</p>
+                <p className="text-2xl font-bold text-foreground">{formatCurrency(unfundedCommitments)}</p>
               </div>
               <div className="bg-orange-100 p-3 rounded-lg">
-                <Clock className="h-6 w-6 text-orange-600" />
+                <Clock className="h-6 w-6 text-warning" />
               </div>
             </div>
             <div className="mt-4 flex items-center text-sm">
-              <span className="text-gray-600">{formatPercentage(unfundedCommitments / fund.total_commitments)} remaining</span>
+              <span className="text-muted-foreground">{formatPercentage(unfundedCommitments / fund.total_commitments)} remaining</span>
             </div>
           </CardContent>
         </Card>
@@ -363,27 +363,27 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between">
-                <span className="text-gray-600">Fund Type:</span>
+                <span className="text-muted-foreground">Fund Type:</span>
                 <span className="font-medium">{fund.fund_type.replace('_', ' ').toUpperCase()}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Vintage Year:</span>
+                <span className="text-muted-foreground">Vintage Year:</span>
                 <span className="font-medium">{fund.vintage_year}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Management Fee:</span>
+                <span className="text-muted-foreground">Management Fee:</span>
                 <span className="font-medium">{formatPercentage(fund.management_fee_rate)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Carried Interest:</span>
+                <span className="text-muted-foreground">Carried Interest:</span>
                 <span className="font-medium">{formatPercentage(fund.carried_interest_rate)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Preferred Return:</span>
+                <span className="text-muted-foreground">Preferred Return:</span>
                 <span className="font-medium">{formatPercentage(fund.preferred_return_rate)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Fund Life:</span>
+                <span className="text-muted-foreground">Fund Life:</span>
                 <span className="font-medium">{fund.fund_life} years</span>
               </div>
             </div>
@@ -401,7 +401,7 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between mb-2">
-                  <span className="text-gray-600">Contributed Capital</span>
+                  <span className="text-muted-foreground">Contributed Capital</span>
                   <span className="font-medium">{formatCurrency(totalContributed)}</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
@@ -414,7 +414,7 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
               
               <div>
                 <div className="flex justify-between mb-2">
-                  <span className="text-gray-600">Distributed Capital</span>
+                  <span className="text-muted-foreground">Distributed Capital</span>
                   <span className="font-medium">{formatCurrency(totalDistributed)}</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
@@ -425,10 +425,10 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-gray-200">
+              <div className="pt-4 border-t border-border">
                 <div className="flex justify-between">
-                  <span className="text-gray-900 font-medium">Net Cash Flow:</span>
-                  <span className={`font-bold ${totalDistributed - totalContributed >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <span className="text-foreground font-medium">Net Cash Flow:</span>
+                  <span className={`font-bold ${totalDistributed - totalContributed >= 0 ? 'text-success' : 'text-destructive'}`}>
                     {formatCurrency(totalDistributed - totalContributed)}
                   </span>
                 </div>
@@ -449,37 +449,37 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
         <CardContent>
           <div className="space-y-4">
             {/* Sample recent activities */}
-            <div className="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+            <div className="flex items-center space-x-4 p-3 bg-muted/50 rounded-lg">
               <div className="bg-blue-600 p-2 rounded-full">
                 <ArrowUpRight className="h-4 w-4 text-white" />
               </div>
               <div className="flex-1">
-                <p className="font-medium text-gray-900">Capital Call #12 Issued</p>
-                <p className="text-sm text-gray-600">{formatCurrency(15000000)} called for TechCorp acquisition</p>
+                <p className="font-medium text-foreground">Capital Call #12 Issued</p>
+                <p className="text-sm text-muted-foreground">{formatCurrency(15000000)} called for TechCorp acquisition</p>
               </div>
-              <div className="text-sm text-gray-500">2 days ago</div>
+              <div className="text-sm text-muted-foreground">2 days ago</div>
             </div>
             
-            <div className="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+            <div className="flex items-center space-x-4 p-3 bg-muted/50 rounded-lg">
               <div className="bg-green-600 p-2 rounded-full">
                 <ArrowDownRight className="h-4 w-4 text-white" />
               </div>
               <div className="flex-1">
-                <p className="font-medium text-gray-900">Distribution Processed</p>
-                <p className="text-sm text-gray-600">{formatCurrency(8500000)} distributed from RetailCorp exit</p>
+                <p className="font-medium text-foreground">Distribution Processed</p>
+                <p className="text-sm text-muted-foreground">{formatCurrency(8500000)} distributed from RetailCorp exit</p>
               </div>
-              <div className="text-sm text-gray-500">1 week ago</div>
+              <div className="text-sm text-muted-foreground">1 week ago</div>
             </div>
             
-            <div className="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+            <div className="flex items-center space-x-4 p-3 bg-muted/50 rounded-lg">
               <div className="bg-purple-600 p-2 rounded-full">
                 <FileText className="h-4 w-4 text-white" />
               </div>
               <div className="flex-1">
-                <p className="font-medium text-gray-900">Q4 LP Reports Generated</p>
-                <p className="text-sm text-gray-600">Quarterly reports sent to all Limited Partners</p>
+                <p className="font-medium text-foreground">Q4 LP Reports Generated</p>
+                <p className="text-sm text-muted-foreground">Quarterly reports sent to all Limited Partners</p>
               </div>
-              <div className="text-sm text-gray-500">2 weeks ago</div>
+              <div className="text-sm text-muted-foreground">2 weeks ago</div>
             </div>
           </div>
         </CardContent>
@@ -512,13 +512,13 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
           <div className="overflow-x-auto">
             <table className="w-full table-auto">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Call #</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Date</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Amount</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Purpose</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Status</th>
-                  <th className="text-right py-3 px-4 font-medium text-gray-600">Actions</th>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Call #</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Date</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Amount</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Purpose</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -529,7 +529,7 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
                   <td className="py-3 px-4 font-medium">{formatCurrency(15000000)}</td>
                   <td className="py-3 px-4">TechCorp Acquisition</td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning/10 text-yellow-800">
                       Pending
                     </span>
                   </td>
@@ -543,7 +543,7 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
                   <td className="py-3 px-4 font-medium">{formatCurrency(12000000)}</td>
                   <td className="py-3 px-4">Management Fees Q4</td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
                       Completed
                     </span>
                   </td>
@@ -575,13 +575,13 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
           <div className="overflow-x-auto">
             <table className="w-full table-auto">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Date</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Amount</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Source</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Type</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Status</th>
-                  <th className="text-right py-3 px-4 font-medium text-gray-600">Actions</th>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Date</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Amount</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Source</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Type</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -592,7 +592,7 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
                   <td className="py-3 px-4">RetailCorp Exit</td>
                   <td className="py-3 px-4">Capital Gain</td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
                       Completed
                     </span>
                   </td>
@@ -606,7 +606,7 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
                   <td className="py-3 px-4">HealthTech Dividend</td>
                   <td className="py-3 px-4">Income</td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
                       Completed
                     </span>
                   </td>
@@ -631,40 +631,40 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
         <CardContent>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-gray-900 mb-4">Current Waterfall Position</h4>
+              <h4 className="font-medium text-foreground mb-4">Current Waterfall Position</h4>
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Return of Capital:</span>
+                  <span className="text-muted-foreground">Return of Capital:</span>
                   <span className="font-medium">{formatCurrency(45000000)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Preferred Return (8%):</span>
+                  <span className="text-muted-foreground">Preferred Return (8%):</span>
                   <span className="font-medium">{formatCurrency(12000000)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">GP Catch-up (20%):</span>
+                  <span className="text-muted-foreground">GP Catch-up (20%):</span>
                   <span className="font-medium">{formatCurrency(3000000)}</span>
                 </div>
-                <div className="flex justify-between border-t border-gray-200 pt-3">
-                  <span className="text-gray-900 font-medium">Remaining 80/20 Split:</span>
+                <div className="flex justify-between border-t border-border pt-3">
+                  <span className="text-foreground font-medium">Remaining 80/20 Split:</span>
                   <span className="font-medium">{formatCurrency(125000000)}</span>
                 </div>
               </div>
             </div>
             
             <div>
-              <h4 className="font-medium text-gray-900 mb-4">Next Distribution Scenario</h4>
+              <h4 className="font-medium text-foreground mb-4">Next Distribution Scenario</h4>
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Available for Distribution:</span>
+                  <span className="text-muted-foreground">Available for Distribution:</span>
                   <span className="font-medium">{formatCurrency(20000000)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">To LPs (80%):</span>
+                  <span className="text-muted-foreground">To LPs (80%):</span>
                   <span className="font-medium">{formatCurrency(16000000)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">To GP (20%):</span>
+                  <span className="text-muted-foreground">To GP (20%):</span>
                   <span className="font-medium">{formatCurrency(4000000)}</span>
                 </div>
                 <div className="pt-3">
@@ -693,11 +693,11 @@ const LPManagementView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total LPs</p>
-                <p className="text-2xl font-bold text-gray-900">{fund.capital_accounts.length}</p>
+                <p className="text-sm font-medium text-muted-foreground">Total LPs</p>
+                <p className="text-2xl font-bold text-foreground">{fund.capital_accounts.length}</p>
               </div>
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <Users className="h-6 w-6 text-blue-600" />
+              <div className="bg-primary/10 p-3 rounded-lg">
+                <Users className="h-6 w-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -707,13 +707,13 @@ const LPManagementView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Average Commitment</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Average Commitment</p>
+                <p className="text-2xl font-bold text-foreground">
                   {formatCurrency(fund.total_commitments / fund.capital_accounts.length)}
                 </p>
               </div>
-              <div className="bg-green-100 p-3 rounded-lg">
-                <Calculator className="h-6 w-6 text-green-600" />
+              <div className="bg-success/10 p-3 rounded-lg">
+                <Calculator className="h-6 w-6 text-success" />
               </div>
             </div>
           </CardContent>
@@ -723,11 +723,11 @@ const LPManagementView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Largest LP Share</p>
-                <p className="text-2xl font-bold text-gray-900">30%</p>
+                <p className="text-sm font-medium text-muted-foreground">Largest LP Share</p>
+                <p className="text-2xl font-bold text-foreground">30%</p>
               </div>
               <div className="bg-purple-100 p-3 rounded-lg">
-                <PieChart className="h-6 w-6 text-purple-600" />
+                <PieChart className="h-6 w-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -752,15 +752,15 @@ const LPManagementView = ({ fund, formatCurrency, formatPercentage, formatMultip
           <div className="overflow-x-auto">
             <table className="w-full table-auto">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Investor</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Type</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Commitment</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Contributed</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Distributed</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">NAV</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">TVPI</th>
-                  <th className="text-right py-3 px-4 font-medium text-gray-600">Actions</th>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Investor</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Type</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Commitment</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Contributed</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Distributed</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">NAV</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">TVPI</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -768,12 +768,12 @@ const LPManagementView = ({ fund, formatCurrency, formatPercentage, formatMultip
                   <tr key={account.id} className="border-b border-gray-100">
                     <td className="py-3 px-4">
                       <div>
-                        <div className="font-medium text-gray-900">{account.investor_name}</div>
-                        <div className="text-sm text-gray-500">{account.investor_id}</div>
+                        <div className="font-medium text-foreground">{account.investor_name}</div>
+                        <div className="text-sm text-muted-foreground">{account.investor_id}</div>
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-blue-800">
                         {account.investor_type.toUpperCase()}
                       </span>
                     </td>
@@ -821,10 +821,10 @@ const LPReportingView = ({ fund, formatCurrency, formatPercentage }) => {
           <CardContent>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Reporting Period
                 </label>
-                <select className="w-full px-3 py-2 border border-gray-300 rounded-md">
+                <select className="w-full px-3 py-2 border border-border rounded-md">
                   <option>Q4 2024</option>
                   <option>Q3 2024</option>
                   <option>Q2 2024</option>
@@ -833,10 +833,10 @@ const LPReportingView = ({ fund, formatCurrency, formatPercentage }) => {
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Report Template
                 </label>
-                <select className="w-full px-3 py-2 border border-gray-300 rounded-md">
+                <select className="w-full px-3 py-2 border border-border rounded-md">
                   <option>Standard LP Report</option>
                   <option>ILPA Template</option>
                   <option>Custom Format</option>
@@ -866,35 +866,35 @@ const LPReportingView = ({ fund, formatCurrency, formatPercentage }) => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <div className="p-3 bg-blue-50 rounded-lg">
+              <div className="p-3 bg-primary/5 rounded-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium text-blue-900">Q1 2025 Reports Due</p>
-                    <p className="text-sm text-blue-700">April 15, 2025</p>
+                    <p className="text-sm text-primary">April 15, 2025</p>
                   </div>
-                  <span className="text-xs font-medium text-blue-600 bg-blue-100 px-2 py-1 rounded">
+                  <span className="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded">
                     45 days
                   </span>
                 </div>
               </div>
               
-              <div className="p-3 bg-green-50 rounded-lg">
+              <div className="p-3 bg-success/5 rounded-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium text-green-900">Q4 2024 Reports</p>
-                    <p className="text-sm text-green-700">Completed January 15, 2025</p>
+                    <p className="text-sm text-success">Completed January 15, 2025</p>
                   </div>
-                  <CheckCircle className="w-5 h-5 text-green-600" />
+                  <CheckCircle className="w-5 h-5 text-success" />
                 </div>
               </div>
 
-              <div className="p-3 bg-yellow-50 rounded-lg">
+              <div className="p-3 bg-warning/5 rounded-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium text-yellow-900">Annual K-1s</p>
-                    <p className="text-sm text-yellow-700">Due March 15, 2025</p>
+                    <p className="text-sm text-warning">Due March 15, 2025</p>
                   </div>
-                  <span className="text-xs font-medium text-yellow-600 bg-yellow-100 px-2 py-1 rounded">
+                  <span className="text-xs font-medium text-warning bg-warning/10 px-2 py-1 rounded">
                     15 days
                   </span>
                 </div>
@@ -916,12 +916,12 @@ const LPReportingView = ({ fund, formatCurrency, formatPercentage }) => {
           <div className="overflow-x-auto">
             <table className="w-full table-auto">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Period</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Generated</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Recipients</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-600">Status</th>
-                  <th className="text-right py-3 px-4 font-medium text-gray-600">Actions</th>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Period</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Generated</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Recipients</th>
+                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -930,7 +930,7 @@ const LPReportingView = ({ fund, formatCurrency, formatPercentage }) => {
                   <td className="py-3 px-4">Jan 15, 2025</td>
                   <td className="py-3 px-4">{fund.capital_accounts.length} LPs</td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
                       Distributed
                     </span>
                   </td>
@@ -945,7 +945,7 @@ const LPReportingView = ({ fund, formatCurrency, formatPercentage }) => {
                   <td className="py-3 px-4">Oct 15, 2024</td>
                   <td className="py-3 px-4">{fund.capital_accounts.length} LPs</td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
                       Distributed
                     </span>
                   </td>
@@ -976,25 +976,11 @@ const ComplianceView = ({ fund, formatCurrency }) => {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Regulatory Status</p>
-                <p className="text-lg font-bold text-green-600">Compliant</p>
+                <p className="text-sm font-medium text-muted-foreground">Regulatory Status</p>
+                <p className="text-lg font-bold text-success">Compliant</p>
               </div>
-              <div className="bg-green-100 p-3 rounded-lg">
-                <CheckCircle className="h-6 w-6 text-green-600" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Open Issues</p>
-                <p className="text-2xl font-bold text-yellow-600">2</p>
-              </div>
-              <div className="bg-yellow-100 p-3 rounded-lg">
-                <AlertTriangle className="h-6 w-6 text-yellow-600" />
+              <div className="bg-success/10 p-3 rounded-lg">
+                <CheckCircle className="h-6 w-6 text-success" />
               </div>
             </div>
           </CardContent>
@@ -1004,11 +990,11 @@ const ComplianceView = ({ fund, formatCurrency }) => {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Next Audit</p>
-                <p className="text-lg font-bold text-blue-600">Q2 2025</p>
+                <p className="text-sm font-medium text-muted-foreground">Open Issues</p>
+                <p className="text-2xl font-bold text-warning">2</p>
               </div>
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <Calendar className="h-6 w-6 text-blue-600" />
+              <div className="bg-warning/10 p-3 rounded-lg">
+                <AlertTriangle className="h-6 w-6 text-warning" />
               </div>
             </div>
           </CardContent>
@@ -1018,11 +1004,25 @@ const ComplianceView = ({ fund, formatCurrency }) => {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Reporting Rate</p>
-                <p className="text-2xl font-bold text-green-600">100%</p>
+                <p className="text-sm font-medium text-muted-foreground">Next Audit</p>
+                <p className="text-lg font-bold text-primary">Q2 2025</p>
               </div>
-              <div className="bg-green-100 p-3 rounded-lg">
-                <FileText className="h-6 w-6 text-green-600" />
+              <div className="bg-primary/10 p-3 rounded-lg">
+                <Calendar className="h-6 w-6 text-primary" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Reporting Rate</p>
+                <p className="text-2xl font-bold text-success">100%</p>
+              </div>
+              <div className="bg-success/10 p-3 rounded-lg">
+                <FileText className="h-6 w-6 text-success" />
               </div>
             </div>
           </CardContent>
@@ -1039,48 +1039,48 @@ const ComplianceView = ({ fund, formatCurrency }) => {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-success/5 rounded-lg">
               <div className="flex items-center space-x-3">
-                <CheckCircle className="w-5 h-5 text-green-600" />
+                <CheckCircle className="w-5 h-5 text-success" />
                 <div>
                   <p className="font-medium text-green-900">SEC Filings Current</p>
-                  <p className="text-sm text-green-700">All required filings submitted on time</p>
+                  <p className="text-sm text-success">All required filings submitted on time</p>
                 </div>
               </div>
-              <span className="text-sm text-green-600">✓ Complete</span>
+              <span className="text-sm text-success">✓ Complete</span>
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-success/5 rounded-lg">
               <div className="flex items-center space-x-3">
-                <CheckCircle className="w-5 h-5 text-green-600" />
+                <CheckCircle className="w-5 h-5 text-success" />
                 <div>
                   <p className="font-medium text-green-900">ILPA Reporting</p>
-                  <p className="text-sm text-green-700">Following ILPA best practices</p>
+                  <p className="text-sm text-success">Following ILPA best practices</p>
                 </div>
               </div>
-              <span className="text-sm text-green-600">✓ Complete</span>
+              <span className="text-sm text-success">✓ Complete</span>
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-warning/5 rounded-lg">
               <div className="flex items-center space-x-3">
-                <Clock className="w-5 h-5 text-yellow-600" />
+                <Clock className="w-5 h-5 text-warning" />
                 <div>
                   <p className="font-medium text-yellow-900">Annual Audit</p>
-                  <p className="text-sm text-yellow-700">Due Q2 2025 - preparation in progress</p>
+                  <p className="text-sm text-warning">Due Q2 2025 - preparation in progress</p>
                 </div>
               </div>
-              <span className="text-sm text-yellow-600">In Progress</span>
+              <span className="text-sm text-warning">In Progress</span>
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-destructive/5 rounded-lg">
               <div className="flex items-center space-x-3">
-                <AlertTriangle className="w-5 h-5 text-red-600" />
+                <AlertTriangle className="w-5 h-5 text-destructive" />
                 <div>
                   <p className="font-medium text-red-900">Side Letter Review</p>
-                  <p className="text-sm text-red-700">2 side letters require annual review</p>
+                  <p className="text-sm text-destructive">2 side letters require annual review</p>
                 </div>
               </div>
-              <span className="text-sm text-red-600">Action Required</span>
+              <span className="text-sm text-destructive">Action Required</span>
             </div>
           </div>
         </CardContent>
@@ -1098,35 +1098,35 @@ const ComplianceView = ({ fund, formatCurrency }) => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-4">
               <div className="flex justify-between">
-                <span className="text-gray-600">Fund Structure:</span>
+                <span className="text-muted-foreground">Fund Structure:</span>
                 <span className="font-medium">{fund.fund_structure.replace('_', ' ').toUpperCase()}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Regulatory Status:</span>
-                <span className="font-medium text-green-600">{fund.regulatory_status}</span>
+                <span className="text-muted-foreground">Regulatory Status:</span>
+                <span className="font-medium text-success">{fund.regulatory_status}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Auditor:</span>
+                <span className="text-muted-foreground">Auditor:</span>
                 <span className="font-medium">{fund.audit_firm || 'TBD'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Administrator:</span>
+                <span className="text-muted-foreground">Administrator:</span>
                 <span className="font-medium">{fund.administrator || 'TBD'}</span>
               </div>
             </div>
             
             <div className="space-y-4">
               <div className="flex justify-between">
-                <span className="text-gray-600">Last Valuation:</span>
+                <span className="text-muted-foreground">Last Valuation:</span>
                 <span className="font-medium">{fund.last_valuation_date ? new Date(fund.last_valuation_date).toLocaleDateString() : 'TBD'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Next Valuation:</span>
+                <span className="text-muted-foreground">Next Valuation:</span>
                 <span className="font-medium">Mar 31, 2025</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Compliance Flags:</span>
-                <span className="font-medium text-green-600">{fund.compliance_flags.length || 'None'}</span>
+                <span className="text-muted-foreground">Compliance Flags:</span>
+                <span className="font-medium text-success">{fund.compliance_flags.length || 'None'}</span>
               </div>
             </div>
           </div>

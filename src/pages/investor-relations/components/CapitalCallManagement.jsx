@@ -31,37 +31,37 @@ const CapitalCallManagement = ({ capitalCalls, investors }) => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'completed':
-        return 'bg-green-100 text-green-800';
+        return 'bg-success/10 text-green-800';
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-warning/10 text-yellow-800';
       case 'planned':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-primary/10 text-blue-800';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-muted text-foreground';
     }
   };
 
   const getStatusIcon = (status) => {
     switch (status) {
       case 'completed':
-        return <CheckCircle size={16} className="text-green-600" />;
+        return <CheckCircle size={16} className="text-success" />;
       case 'pending':
-        return <Clock size={16} className="text-yellow-600" />;
+        return <Clock size={16} className="text-warning" />;
       case 'planned':
-        return <Clock size={16} className="text-blue-600" />;
+        return <Clock size={16} className="text-primary" />;
       default:
-        return <AlertTriangle size={16} className="text-gray-600" />;
+        return <AlertTriangle size={16} className="text-muted-foreground" />;
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Header and Controls */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Capital Call Management</h2>
-            <p className="text-gray-600 mt-1">Manage capital calls and distributions</p>
+            <h2 className="text-xl font-semibold text-foreground">Capital Call Management</h2>
+            <p className="text-muted-foreground mt-1">Manage capital calls and distributions</p>
           </div>
           <div className="flex items-center space-x-3 mt-4 lg:mt-0">
             <Button variant="outline" iconName="Download">
@@ -78,23 +78,23 @@ const CapitalCallManagement = ({ capitalCalls, investors }) => {
       </div>
 
       {/* Capital Calls List */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900">Recent Capital Calls</h3>
+      <div className="bg-white rounded-xl shadow-sm border border-border">
+        <div className="p-6 border-b border-border">
+          <h3 className="text-lg font-semibold text-foreground">Recent Capital Calls</h3>
         </div>
         <div className="divide-y divide-gray-200">
           {capitalCalls.map((call) => (
-            <div key={call.id} className="p-6 hover:bg-gray-50 transition-colors">
+            <div key={call.id} className="p-6 hover:bg-muted/50 transition-colors">
               <div className="flex items-center justify-between">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3">
-                    <DollarSign className="text-green-600" size={20} />
+                    <DollarSign className="text-success" size={20} />
                     <div>
-                      <h4 className="text-lg font-medium text-gray-900">{call.number}</h4>
+                      <h4 className="text-lg font-medium text-foreground">{call.number}</h4>
                       <div className="flex items-center space-x-4 mt-1">
-                        <span className="text-sm text-gray-600">Amount: {formatCurrency(call.amount)}</span>
-                        <span className="text-sm text-gray-600">Due: {call.due_date}</span>
-                        <span className="text-sm text-gray-600">Response: {call.response_rate}%</span>
+                        <span className="text-sm text-muted-foreground">Amount: {formatCurrency(call.amount)}</span>
+                        <span className="text-sm text-muted-foreground">Due: {call.due_date}</span>
+                        <span className="text-sm text-muted-foreground">Response: {call.response_rate}%</span>
                       </div>
                     </div>
                   </div>
@@ -127,41 +127,41 @@ const CapitalCallManagement = ({ capitalCalls, investors }) => {
 
       {/* Summary Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
           <div className="flex items-center space-x-3">
-            <div className="p-3 bg-green-50 rounded-lg">
-              <CheckCircle className="text-green-600" size={24} />
+            <div className="p-3 bg-success/5 rounded-lg">
+              <CheckCircle className="text-success" size={24} />
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Called</p>
-              <p className="text-2xl font-bold text-gray-900">$325M</p>
-              <p className="text-sm text-green-600">65% of commitments</p>
+              <p className="text-sm font-medium text-muted-foreground">Total Called</p>
+              <p className="text-2xl font-bold text-foreground">$325M</p>
+              <p className="text-sm text-success">65% of commitments</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
           <div className="flex items-center space-x-3">
-            <div className="p-3 bg-blue-50 rounded-lg">
-              <Clock className="text-blue-600" size={24} />
+            <div className="p-3 bg-primary/5 rounded-lg">
+              <Clock className="text-primary" size={24} />
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-600">Pending Calls</p>
-              <p className="text-2xl font-bold text-gray-900">$18.5M</p>
-              <p className="text-sm text-blue-600">Due Feb 15, 2025</p>
+              <p className="text-sm font-medium text-muted-foreground">Pending Calls</p>
+              <p className="text-2xl font-bold text-foreground">$18.5M</p>
+              <p className="text-sm text-primary">Due Feb 15, 2025</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
           <div className="flex items-center space-x-3">
             <div className="p-3 bg-purple-50 rounded-lg">
-              <Users className="text-purple-600" size={24} />
+              <Users className="text-primary" size={24} />
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-600">Response Rate</p>
-              <p className="text-2xl font-bold text-gray-900">98.5%</p>
-              <p className="text-sm text-purple-600">Average LP response</p>
+              <p className="text-sm font-medium text-muted-foreground">Response Rate</p>
+              <p className="text-2xl font-bold text-foreground">98.5%</p>
+              <p className="text-sm text-primary">Average LP response</p>
             </div>
           </div>
         </div>
@@ -169,10 +169,10 @@ const CapitalCallManagement = ({ capitalCalls, investors }) => {
 
       {/* Empty State */}
       {capitalCalls.length === 0 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-12 text-center">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-12 text-center">
           <DollarSign size={48} className="mx-auto text-gray-400 mb-4" />
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">No capital calls yet</h3>
-          <p className="text-gray-600 mb-6">
+          <h3 className="text-lg font-semibold text-foreground mb-2">No capital calls yet</h3>
+          <p className="text-muted-foreground mb-6">
             Create your first capital call to start collecting commitments from your LPs.
           </p>
           <Button 

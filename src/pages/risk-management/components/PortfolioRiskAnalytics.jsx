@@ -84,18 +84,18 @@ export default function PortfolioRiskAnalytics() {
 
   const getRiskColor = (risk) => {
     switch (risk) {
-      case 'LOW': return 'text-green-600 bg-green-50';
-      case 'MEDIUM': return 'text-yellow-600 bg-yellow-50';
-      case 'HIGH': return 'text-red-600 bg-red-50';
-      default: return 'text-gray-600 bg-gray-50';
+      case 'LOW': return 'text-success bg-success/5';
+      case 'MEDIUM': return 'text-warning bg-warning/5';
+      case 'HIGH': return 'text-destructive bg-destructive/5';
+      default: return 'text-muted-foreground bg-muted/50';
     }
   };
 
   const getCorrelationColor = (value) => {
-    if (value >= 0.7) return 'bg-red-100 text-red-800';
-    if (value >= 0.5) return 'bg-yellow-100 text-yellow-800';
-    if (value >= 0.3) return 'bg-blue-100 text-blue-800';
-    return 'bg-gray-100 text-gray-800';
+    if (value >= 0.7) return 'bg-destructive/10 text-red-800';
+    if (value >= 0.5) return 'bg-warning/10 text-yellow-800';
+    if (value >= 0.3) return 'bg-primary/10 text-blue-800';
+    return 'bg-muted text-foreground';
   };
 
   const concentrationAlerts = useMemo(() => {
@@ -198,7 +198,7 @@ export default function PortfolioRiskAnalytics() {
                 <p className="text-sm text-muted-foreground">Total Portfolio Value</p>
                 <p className="text-2xl font-bold">{formatCurrency(portfolioData.totalValue)}</p>
               </div>
-              <DollarSign className="w-8 h-8 text-green-600" />
+              <DollarSign className="w-8 h-8 text-success" />
             </div>
           </CardContent>
         </Card>
@@ -210,7 +210,7 @@ export default function PortfolioRiskAnalytics() {
                 <p className="text-sm text-muted-foreground">Portfolio Companies</p>
                 <p className="text-2xl font-bold">{portfolioData.companies}</p>
               </div>
-              <Building className="w-8 h-8 text-blue-600" />
+              <Building className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -220,9 +220,9 @@ export default function PortfolioRiskAnalytics() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">VaR (95%)</p>
-                <p className="text-2xl font-bold text-red-600">{portfolioData.riskMetrics.var95}%</p>
+                <p className="text-2xl font-bold text-destructive">{portfolioData.riskMetrics.var95}%</p>
               </div>
-              <TrendingDown className="w-8 h-8 text-red-600" />
+              <TrendingDown className="w-8 h-8 text-destructive" />
             </div>
           </CardContent>
         </Card>
@@ -232,9 +232,9 @@ export default function PortfolioRiskAnalytics() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Sharpe Ratio</p>
-                <p className="text-2xl font-bold text-green-600">{portfolioData.riskMetrics.sharpeRatio}</p>
+                <p className="text-2xl font-bold text-success">{portfolioData.riskMetrics.sharpeRatio}</p>
               </div>
-              <Target className="w-8 h-8 text-green-600" />
+              <Target className="w-8 h-8 text-success" />
             </div>
           </CardContent>
         </Card>
@@ -245,7 +245,7 @@ export default function PortfolioRiskAnalytics() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-red-600" />
+              <AlertTriangle className="w-5 h-5 text-destructive" />
               Concentration Risk Alerts
               <Badge variant="destructive">{concentrationAlerts.length}</Badge>
             </CardTitle>
@@ -253,8 +253,8 @@ export default function PortfolioRiskAnalytics() {
           <CardContent>
             <div className="space-y-2">
               {concentrationAlerts.map((alert, index) => (
-                <div key={index} className="flex items-center gap-3 p-3 border border-red-200 bg-red-50 rounded-lg">
-                  <AlertTriangle className="w-4 h-4 text-red-600" />
+                <div key={index} className="flex items-center gap-3 p-3 border border-destructive/20 bg-destructive/5 rounded-lg">
+                  <AlertTriangle className="w-4 h-4 text-destructive" />
                   <div className="flex-1">
                     <p className="text-sm">{alert.message}</p>
                   </div>
@@ -307,23 +307,23 @@ export default function PortfolioRiskAnalytics() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-sm text-muted-foreground">Value at Risk (95%)</p>
-                  <p className="text-xl font-bold text-red-600">{portfolioData.riskMetrics.var95}%</p>
+                  <p className="text-xl font-bold text-destructive">{portfolioData.riskMetrics.var95}%</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Value at Risk (99%)</p>
-                  <p className="text-xl font-bold text-red-600">{portfolioData.riskMetrics.var99}%</p>
+                  <p className="text-xl font-bold text-destructive">{portfolioData.riskMetrics.var99}%</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Expected Shortfall</p>
-                  <p className="text-xl font-bold text-red-600">{portfolioData.riskMetrics.expectedShortfall}%</p>
+                  <p className="text-xl font-bold text-destructive">{portfolioData.riskMetrics.expectedShortfall}%</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Volatility</p>
-                  <p className="text-xl font-bold text-yellow-600">{portfolioData.riskMetrics.volatility}%</p>
+                  <p className="text-xl font-bold text-warning">{portfolioData.riskMetrics.volatility}%</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Max Drawdown</p>
-                  <p className="text-xl font-bold text-red-600">{portfolioData.riskMetrics.maxDrawdown}%</p>
+                  <p className="text-xl font-bold text-destructive">{portfolioData.riskMetrics.maxDrawdown}%</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Beta</p>
@@ -334,8 +334,8 @@ export default function PortfolioRiskAnalytics() {
                 <div className="flex items-center justify-between">
                   <p className="text-sm text-muted-foreground">Risk-Adjusted Return (Alpha)</p>
                   <div className="flex items-center gap-2">
-                    <ArrowUp className="w-4 h-4 text-green-600" />
-                    <span className="text-xl font-bold text-green-600">{portfolioData.riskMetrics.alpha}%</span>
+                    <ArrowUp className="w-4 h-4 text-success" />
+                    <span className="text-xl font-bold text-success">{portfolioData.riskMetrics.alpha}%</span>
                   </div>
                 </div>
               </div>
@@ -367,19 +367,19 @@ export default function PortfolioRiskAnalytics() {
             </p>
             <div className="flex gap-4 text-xs">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-red-100 border border-red-200 rounded"></div>
+                <div className="w-3 h-3 bg-destructive/10 border border-destructive/20 rounded"></div>
                 <span>High (≥0.7)</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-yellow-100 border border-yellow-200 rounded"></div>
+                <div className="w-3 h-3 bg-warning/10 border border-warning/20 rounded"></div>
                 <span>Medium (0.5-0.7)</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-blue-100 border border-blue-200 rounded"></div>
+                <div className="w-3 h-3 bg-primary/10 border border-primary/20 rounded"></div>
                 <span>Low (0.3-0.5)</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-gray-100 border border-gray-200 rounded"></div>
+                <div className="w-3 h-3 bg-muted border border-border rounded"></div>
                 <span>Minimal (&lt;0.3)</span>
               </div>
             </div>
@@ -399,7 +399,7 @@ export default function PortfolioRiskAnalytics() {
         <CardContent>
           <div className="space-y-3">
             <div className="flex items-start gap-3 p-3 border border-orange-200 bg-orange-50 rounded-lg">
-              <AlertTriangle className="w-5 h-5 text-orange-600 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-warning mt-0.5" />
               <div>
                 <h4 className="font-medium">Reduce Technology Concentration</h4>
                 <p className="text-sm text-muted-foreground">
@@ -407,8 +407,8 @@ export default function PortfolioRiskAnalytics() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3 p-3 border border-blue-200 bg-blue-50 rounded-lg">
-              <Target className="w-5 h-5 text-blue-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-primary/20 bg-primary/5 rounded-lg">
+              <Target className="w-5 h-5 text-primary mt-0.5" />
               <div>
                 <h4 className="font-medium">Monitor Financial-Real Estate Correlation</h4>
                 <p className="text-sm text-muted-foreground">
@@ -416,8 +416,8 @@ export default function PortfolioRiskAnalytics() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3 p-3 border border-green-200 bg-green-50 rounded-lg">
-              <TrendingUp className="w-5 h-5 text-green-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-success/20 bg-success/5 rounded-lg">
+              <TrendingUp className="w-5 h-5 text-success mt-0.5" />
               <div>
                 <h4 className="font-medium">Strong Risk-Adjusted Performance</h4>
                 <p className="text-sm text-muted-foreground">

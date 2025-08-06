@@ -30,19 +30,19 @@ import {
 } from 'lucide-react';
 
 const WARNING_TYPES = {
-  THRESHOLD: { label: 'Threshold Alert', icon: Gauge, color: 'text-orange-600' },
-  TREND: { label: 'Trend Warning', icon: TrendingUp, color: 'text-blue-600' },
-  ANOMALY: { label: 'Anomaly Detection', icon: Zap, color: 'text-purple-600' },
+  THRESHOLD: { label: 'Threshold Alert', icon: Gauge, color: 'text-warning' },
+  TREND: { label: 'Trend Warning', icon: TrendingUp, color: 'text-primary' },
+  ANOMALY: { label: 'Anomaly Detection', icon: Zap, color: 'text-primary' },
   PREDICTION: { label: 'Predictive Alert', icon: Brain, color: 'text-cyan-600' },
-  CORRELATION: { label: 'Correlation Alert', icon: BarChart3, color: 'text-green-600' },
-  REGULATORY: { label: 'Regulatory Warning', icon: Shield, color: 'text-red-600' }
+  CORRELATION: { label: 'Correlation Alert', icon: BarChart3, color: 'text-success' },
+  REGULATORY: { label: 'Regulatory Warning', icon: Shield, color: 'text-destructive' }
 };
 
 const SEVERITY_LEVELS = {
-  CRITICAL: { color: 'text-red-800', bg: 'bg-red-100', urgency: 'Immediate' },
-  HIGH: { color: 'text-red-600', bg: 'bg-red-50', urgency: '< 24 hours' },
-  MEDIUM: { color: 'text-yellow-600', bg: 'bg-yellow-50', urgency: '< 3 days' },
-  LOW: { color: 'text-blue-600', bg: 'bg-blue-50', urgency: '< 1 week' }
+  CRITICAL: { color: 'text-red-800', bg: 'bg-destructive/10', urgency: 'Immediate' },
+  HIGH: { color: 'text-destructive', bg: 'bg-destructive/5', urgency: '< 24 hours' },
+  MEDIUM: { color: 'text-warning', bg: 'bg-warning/5', urgency: '< 3 days' },
+  LOW: { color: 'text-primary', bg: 'bg-primary/5', urgency: '< 1 week' }
 };
 
 export default function EarlyWarningSystem() {
@@ -196,10 +196,10 @@ export default function EarlyWarningSystem() {
   const getSeverityIcon = (severity) => {
     switch (severity) {
       case 'CRITICAL': return <XCircle className="w-4 h-4 text-red-800" />;
-      case 'HIGH': return <AlertTriangle className="w-4 h-4 text-red-600" />;
-      case 'MEDIUM': return <AlertCircle className="w-4 h-4 text-yellow-600" />;
-      case 'LOW': return <CheckCircle className="w-4 h-4 text-blue-600" />;
-      default: return <AlertCircle className="w-4 h-4 text-gray-600" />;
+      case 'HIGH': return <AlertTriangle className="w-4 h-4 text-destructive" />;
+      case 'MEDIUM': return <AlertCircle className="w-4 h-4 text-warning" />;
+      case 'LOW': return <CheckCircle className="w-4 h-4 text-primary" />;
+      default: return <AlertCircle className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -256,7 +256,7 @@ export default function EarlyWarningSystem() {
               <Bell className="w-5 h-5" />
               Early Warning System
               <div className="flex items-center gap-1 ml-2">
-                <Radio className={`w-4 h-4 ${isMonitoring ? 'text-green-600' : 'text-red-600'}`} />
+                <Radio className={`w-4 h-4 ${isMonitoring ? 'text-success' : 'text-destructive'}`} />
                 <Badge variant={isMonitoring ? 'default' : 'destructive'}>
                   {isMonitoring ? 'Active' : 'Inactive'}
                 </Badge>
@@ -301,11 +301,11 @@ export default function EarlyWarningSystem() {
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Active Monitors</p>
-              <p className="text-2xl font-bold text-blue-600">{warningData.systemStatus.monitorsRunning}</p>
+              <p className="text-2xl font-bold text-primary">{warningData.systemStatus.monitorsRunning}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Active Warnings</p>
-              <p className="text-2xl font-bold text-red-600">{filteredWarnings.length}</p>
+              <p className="text-2xl font-bold text-destructive">{filteredWarnings.length}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Alerts Today</p>
@@ -313,7 +313,7 @@ export default function EarlyWarningSystem() {
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">False Positive Rate</p>
-              <p className="text-2xl font-bold text-green-600">{Math.round(warningData.systemStatus.falsePositiveRate * 100)}%</p>
+              <p className="text-2xl font-bold text-success">{Math.round(warningData.systemStatus.falsePositiveRate * 100)}%</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Last Update</p>
@@ -338,10 +338,10 @@ export default function EarlyWarningSystem() {
               const WarningIcon = WARNING_TYPES[warning.type].icon;
               return (
                 <div key={warning.id} className={`p-4 border-l-4 rounded-lg ${
-                  warning.severity === 'CRITICAL' ? 'border-l-red-800 bg-red-50' :
-                  warning.severity === 'HIGH' ? 'border-l-red-600 bg-red-50' :
-                  warning.severity === 'MEDIUM' ? 'border-l-yellow-600 bg-yellow-50' :
-                  'border-l-blue-600 bg-blue-50'
+                  warning.severity === 'CRITICAL' ? 'border-l-red-800 bg-destructive/5' :
+                  warning.severity === 'HIGH' ? 'border-l-red-600 bg-destructive/5' :
+                  warning.severity === 'MEDIUM' ? 'border-l-yellow-600 bg-warning/5' :
+                  'border-l-blue-600 bg-primary/5'
                 } ${!warning.acknowledged ? 'ring-2 ring-offset-2 ring-red-200' : ''}`}>
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3 flex-1">
@@ -501,11 +501,11 @@ export default function EarlyWarningSystem() {
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Warning Level:</span>
-                    <span className="font-medium text-yellow-600">{threshold.warning}</span>
+                    <span className="font-medium text-warning">{threshold.warning}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Critical Level:</span>
-                    <span className="font-medium text-red-600">{threshold.critical}</span>
+                    <span className="font-medium text-destructive">{threshold.critical}</span>
                   </div>
                   <div className="relative w-full bg-gray-200 rounded-full h-3">
                     <div 
@@ -516,7 +516,7 @@ export default function EarlyWarningSystem() {
                       }}
                     ></div>
                     <div 
-                      className="absolute bg-red-500 h-3 rounded-full"
+                      className="absolute bg-destructive/50 h-3 rounded-full"
                       style={{ 
                         left: '80%', 
                         width: '20%'

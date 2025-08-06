@@ -377,7 +377,7 @@ const ContextualAIAssistant = ({
                 <div>
                   <div className="font-medium text-sm">{action.title}</div>
                   <div className="text-xs text-gray-600">{action.description}</div>
-                  <div className="text-xs text-blue-600 mt-1">
+                  <div className="text-xs text-primary mt-1">
                     Confidence: {(action.confidence * 100).toFixed(0)}%
                   </div>
                 </div>

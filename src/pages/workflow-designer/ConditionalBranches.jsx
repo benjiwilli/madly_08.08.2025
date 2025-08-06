@@ -60,7 +60,7 @@ export default function ConditionalBranches({ edge, onChange, onClear }) {
         <Button variant="secondary" onClick={() => onChange?.(expr)}>Apply</Button>
         <Button variant="danger" onClick={onClear}>Clear</Button>
       </div>
-      <div className="text-xs text-gray-500">
+      <div className="text-xs text-muted-foreground">
         Supported ops: equals, contains, &gt;, &lt;, in (comma-separated values)
       </div>
     </Card>

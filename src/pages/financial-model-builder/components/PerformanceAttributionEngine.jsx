@@ -171,9 +171,9 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="pie-chart" className="w-6 h-6 text-green-600" />
+            <Icon name="pie-chart" className="w-6 h-6 text-success" />
             <h2 className="text-xl font-semibold">Performance Attribution Engine</h2>
-            <div className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">
+            <div className="px-2 py-1 bg-success/10 text-success text-xs rounded font-medium">
               FACTOR ANALYSIS
             </div>
           </div>
@@ -194,7 +194,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
             >
               <Icon name="x" className="w-5 h-5" />
             </button>
@@ -203,7 +203,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
 
         <div className="flex flex-1 overflow-hidden">
           {/* Attribution Methods Sidebar */}
-          <div className="w-80 border-r bg-gray-50 p-4 overflow-auto">
+          <div className="w-80 border-r bg-muted/50 p-4 overflow-auto">
             <h3 className="font-medium mb-4">Attribution Methods</h3>
             <div className="space-y-2">
               {Object.entries(attributionMethods).map(([key, method]) => (
@@ -213,7 +213,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                   className={`w-full p-3 rounded-lg text-left transition-colors ${
                     activeAnalysis === key
                       ? 'bg-green-600 text-white'
-                      : 'bg-white hover:bg-gray-100 border'
+                      : 'bg-white hover:bg-muted border'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -234,7 +234,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>Portfolio Return:</span>
-                  <span className="font-medium text-green-600">+12.4%</span>
+                  <span className="font-medium text-success">+12.4%</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Benchmark Return:</span>
@@ -242,7 +242,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                 </div>
                 <div className="flex justify-between border-t pt-2">
                   <span>Active Return:</span>
-                  <span className="font-medium text-blue-600">+2.3%</span>
+                  <span className="font-medium text-primary">+2.3%</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Tracking Error:</span>
@@ -262,7 +262,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
               <div className="flex items-center justify-center h-full">
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-2 border-green-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                  <p className="text-gray-600">Calculating performance attribution...</p>
+                  <p className="text-muted-foreground">Calculating performance attribution...</p>
                 </div>
               </div>
             ) : (
@@ -274,16 +274,16 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                     
                     {/* Summary Cards */}
                     <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
-                      <div className="bg-blue-50 p-4 rounded-lg">
+                      <div className="bg-primary/5 p-4 rounded-lg">
                         <h4 className="font-medium text-blue-900 mb-1">Allocation Effect</h4>
-                        <p className="text-2xl font-bold text-blue-700">
+                        <p className="text-2xl font-bold text-primary">
                           {attributionResults['brinson-attribution'].total_allocation_effect > 0 ? '+' : ''}
                           {attributionResults['brinson-attribution'].total_allocation_effect.toFixed(2)}%
                         </p>
                       </div>
-                      <div className="bg-green-50 p-4 rounded-lg">
+                      <div className="bg-success/5 p-4 rounded-lg">
                         <h4 className="font-medium text-green-900 mb-1">Selection Effect</h4>
-                        <p className="text-2xl font-bold text-green-700">
+                        <p className="text-2xl font-bold text-success">
                           {attributionResults['brinson-attribution'].total_selection_effect > 0 ? '+' : ''}
                           {attributionResults['brinson-attribution'].total_selection_effect.toFixed(2)}%
                         </p>
@@ -307,7 +307,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                     {/* Sector Attribution Table */}
                     <div className="bg-white border rounded-lg overflow-auto">
                       <table className="w-full text-sm">
-                        <thead className="bg-gray-50">
+                        <thead className="bg-muted/50">
                           <tr>
                             <th className="p-3 text-left font-medium">Sector</th>
                             <th className="p-3 text-center font-medium">Portfolio Weight</th>
@@ -324,17 +324,17 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                               <td className="p-3 text-center">{(sector.weight_portfolio * 100).toFixed(1)}%</td>
                               <td className="p-3 text-center">{(sector.weight_benchmark * 100).toFixed(1)}%</td>
                               <td className={`p-3 text-center font-medium ${
-                                sector.allocation_effect > 0 ? 'text-green-600' : 'text-red-600'
+                                sector.allocation_effect > 0 ? 'text-success' : 'text-destructive'
                               }`}>
                                 {sector.allocation_effect > 0 ? '+' : ''}{sector.allocation_effect.toFixed(2)}%
                               </td>
                               <td className={`p-3 text-center font-medium ${
-                                sector.selection_effect > 0 ? 'text-green-600' : 'text-red-600'
+                                sector.selection_effect > 0 ? 'text-success' : 'text-destructive'
                               }`}>
                                 {sector.selection_effect > 0 ? '+' : ''}{sector.selection_effect.toFixed(2)}%
                               </td>
                               <td className={`p-3 text-center font-medium ${
-                                sector.total_effect > 0 ? 'text-green-600' : 'text-red-600'
+                                sector.total_effect > 0 ? 'text-success' : 'text-destructive'
                               }`}>
                                 {sector.total_effect > 0 ? '+' : ''}{sector.total_effect.toFixed(2)}%
                               </td>
@@ -352,15 +352,15 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                     <h3 className="text-lg font-semibold mb-4">Factor Attribution Analysis</h3>
                     
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                      <div className="bg-blue-50 p-4 rounded-lg">
+                      <div className="bg-primary/5 p-4 rounded-lg">
                         <h4 className="font-medium text-blue-900 mb-1">Systematic Return</h4>
-                        <p className="text-2xl font-bold text-blue-700">
+                        <p className="text-2xl font-bold text-primary">
                           +{attributionResults['factor-attribution'].systematic_return.toFixed(2)}%
                         </p>
                       </div>
-                      <div className="bg-green-50 p-4 rounded-lg">
+                      <div className="bg-success/5 p-4 rounded-lg">
                         <h4 className="font-medium text-green-900 mb-1">Idiosyncratic Return</h4>
-                        <p className="text-2xl font-bold text-green-700">
+                        <p className="text-2xl font-bold text-success">
                           +{attributionResults['factor-attribution'].idiosyncratic_return.toFixed(2)}%
                         </p>
                       </div>
@@ -376,15 +376,15 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                       <h4 className="font-medium mb-3">Factor Contributions</h4>
                       <div className="space-y-3">
                         {attributionResults['factor-attribution'].factor_contributions.map((factor, index) => (
-                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                          <div key={index} className="flex items-center justify-between p-3 bg-muted/50 rounded">
                             <div className="flex items-center gap-3">
                               <span className="font-medium">{factor.name}</span>
-                              <span className="text-sm text-gray-600">
+                              <span className="text-sm text-muted-foreground">
                                 Exposure: {factor.exposure.toFixed(2)}
                               </span>
                             </div>
                             <div className={`font-medium ${
-                              factor.attribution > 0 ? 'text-green-600' : 'text-red-600'
+                              factor.attribution > 0 ? 'text-success' : 'text-destructive'
                             }`}>
                               {factor.attribution > 0 ? '+' : ''}{factor.attribution.toFixed(2)}%
                             </div>
@@ -402,17 +402,17 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                     
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       <div className="bg-white border rounded-lg p-4">
-                        <h4 className="font-medium mb-3 text-green-700">Top Contributors</h4>
+                        <h4 className="font-medium mb-3 text-success">Top Contributors</h4>
                         <div className="space-y-2">
                           {attributionResults['security-attribution'].top_contributors.map((security, index) => (
-                            <div key={index} className="flex items-center justify-between p-2 bg-green-50 rounded">
+                            <div key={index} className="flex items-center justify-between p-2 bg-success/5 rounded">
                               <div>
                                 <div className="font-medium">{security.symbol}</div>
-                                <div className="text-sm text-gray-600">{security.name}</div>
+                                <div className="text-sm text-muted-foreground">{security.name}</div>
                               </div>
                               <div className="text-right">
-                                <div className="font-medium text-green-600">+{security.contribution.toFixed(2)}%</div>
-                                <div className="text-sm text-gray-600">{(security.weight * 100).toFixed(1)}% weight</div>
+                                <div className="font-medium text-success">+{security.contribution.toFixed(2)}%</div>
+                                <div className="text-sm text-muted-foreground">{(security.weight * 100).toFixed(1)}% weight</div>
                               </div>
                             </div>
                           ))}
@@ -420,17 +420,17 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                       </div>
 
                       <div className="bg-white border rounded-lg p-4">
-                        <h4 className="font-medium mb-3 text-red-700">Top Detractors</h4>
+                        <h4 className="font-medium mb-3 text-destructive">Top Detractors</h4>
                         <div className="space-y-2">
                           {attributionResults['security-attribution'].top_detractors.map((security, index) => (
-                            <div key={index} className="flex items-center justify-between p-2 bg-red-50 rounded">
+                            <div key={index} className="flex items-center justify-between p-2 bg-destructive/5 rounded">
                               <div>
                                 <div className="font-medium">{security.symbol}</div>
-                                <div className="text-sm text-gray-600">{security.name}</div>
+                                <div className="text-sm text-muted-foreground">{security.name}</div>
                               </div>
                               <div className="text-right">
-                                <div className="font-medium text-red-600">{security.contribution.toFixed(2)}%</div>
-                                <div className="text-sm text-gray-600">{(security.weight * 100).toFixed(1)}% weight</div>
+                                <div className="font-medium text-destructive">{security.contribution.toFixed(2)}%</div>
+                                <div className="text-sm text-muted-foreground">{(security.weight * 100).toFixed(1)}% weight</div>
                               </div>
                             </div>
                           ))}
@@ -441,12 +441,12 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                 )}
 
                 {/* Insights and Recommendations */}
-                <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="bg-muted/50 p-4 rounded-lg">
                   <h4 className="font-medium mb-3">Attribution Insights</h4>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm">
                     <div>
                       <h5 className="font-medium mb-2">Key Findings</h5>
-                      <ul className="space-y-1 text-gray-700">
+                      <ul className="space-y-1 text-foreground">
                         <li>• Technology overweight contributed +1.2% to performance</li>
                         <li>• Security selection was the primary driver of outperformance</li>
                         <li>• Factor exposure to momentum added +2.1% return</li>
@@ -455,7 +455,7 @@ const PerformanceAttributionEngine = ({ isOpen, onClose, portfolioData, benchmar
                     </div>
                     <div>
                       <h5 className="font-medium mb-2">Recommendations</h5>
-                      <ul className="space-y-1 text-gray-700">
+                      <ul className="space-y-1 text-foreground">
                         <li>• Consider reducing technology overweight</li>
                         <li>• Maintain strong security selection capabilities</li>
                         <li>• Monitor factor timing for momentum exposure</li>

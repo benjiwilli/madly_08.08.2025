@@ -234,67 +234,67 @@ const RelationshipInsights = () => {
   const getTrendIcon = (trend) => {
     switch (trend) {
       case 'up':
-        return <ArrowUp className="w-4 h-4 text-green-600" />;
+        return <ArrowUp className="w-4 h-4 text-success" />;
       case 'down':
-        return <ArrowDown className="w-4 h-4 text-red-600" />;
+        return <ArrowDown className="w-4 h-4 text-destructive" />;
       default:
-        return <Minus className="w-4 h-4 text-gray-600" />;
+        return <Minus className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getScoreColor = (score) => {
-    if (score >= 8.5) return 'text-green-600';
-    if (score >= 7.0) return 'text-orange-600';
-    return 'text-red-600';
+    if (score >= 8.5) return 'text-success';
+    if (score >= 7.0) return 'text-warning';
+    return 'text-destructive';
   };
 
   const getRiskColor = (risk) => {
     const colors = {
-      'Low': 'bg-green-100 text-green-800',
+      'Low': 'bg-success/10 text-green-800',
       'Medium': 'bg-orange-100 text-orange-800',
-      'High': 'bg-red-100 text-red-800'
+      'High': 'bg-destructive/10 text-red-800'
     };
-    return colors[risk] || 'bg-gray-100 text-gray-800';
+    return colors[risk] || 'bg-muted text-foreground';
   };
 
   const getInfluenceColor = (influence) => {
     const colors = {
       'High': 'bg-purple-100 text-purple-800',
-      'Medium': 'bg-blue-100 text-blue-800',
-      'Low': 'bg-gray-100 text-gray-800'
+      'Medium': 'bg-primary/10 text-blue-800',
+      'Low': 'bg-muted text-foreground'
     };
-    return colors[influence] || 'bg-gray-100 text-gray-800';
+    return colors[influence] || 'bg-muted text-foreground';
   };
 
   const getConnectionStrengthColor = (strength) => {
     const colors = {
-      'Strong': 'bg-green-100 text-green-800',
+      'Strong': 'bg-success/10 text-green-800',
       'Medium': 'bg-orange-100 text-orange-800',
-      'Weak': 'bg-red-100 text-red-800'
+      'Weak': 'bg-destructive/10 text-red-800'
     };
-    return colors[strength] || 'bg-gray-100 text-gray-800';
+    return colors[strength] || 'bg-muted text-foreground';
   };
 
   const getInsightTypeIcon = (type) => {
     switch (type) {
       case 'opportunity':
-        return <Lightbulb className="w-5 h-5 text-yellow-600" />;
+        return <Lightbulb className="w-5 h-5 text-warning" />;
       case 'risk':
-        return <AlertTriangle className="w-5 h-5 text-red-600" />;
+        return <AlertTriangle className="w-5 h-5 text-destructive" />;
       case 'optimization':
-        return <Zap className="w-5 h-5 text-blue-600" />;
+        return <Zap className="w-5 h-5 text-primary" />;
       default:
-        return <Brain className="w-5 h-5 text-gray-600" />;
+        return <Brain className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
   const getInsightPriorityColor = (priority) => {
     const colors = {
-      high: 'bg-red-100 text-red-800 border-red-200',
+      high: 'bg-destructive/10 text-red-800 border-destructive/20',
       medium: 'bg-orange-100 text-orange-800 border-orange-200',
-      low: 'bg-blue-100 text-blue-800 border-blue-200'
+      low: 'bg-primary/10 text-blue-800 border-primary/20'
     };
-    return colors[priority] || 'bg-gray-100 text-gray-800 border-gray-200';
+    return colors[priority] || 'bg-muted text-foreground border-border';
   };
 
   const formatChangePercent = (change) => {
@@ -303,9 +303,9 @@ const RelationshipInsights = () => {
   };
 
   const getChangeColor = (change) => {
-    if (change > 0) return 'text-green-600';
-    if (change < 0) return 'text-red-600';
-    return 'text-gray-600';
+    if (change > 0) return 'text-success';
+    if (change < 0) return 'text-destructive';
+    return 'text-muted-foreground';
   };
 
   return (
@@ -316,16 +316,16 @@ const RelationshipInsights = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Contacts</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Total Contacts</p>
+                <p className="text-2xl font-bold text-foreground">
                   {insightsData.overview.totalContacts}
                 </p>
               </div>
-              <Users className="h-8 w-8 text-blue-600" />
+              <Users className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">+{insightsData.overview.networkGrowth}% growth</span>
+              <TrendingUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">+{insightsData.overview.networkGrowth}% growth</span>
             </div>
           </CardContent>
         </Card>
@@ -334,16 +334,16 @@ const RelationshipInsights = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Relationships</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Active Relationships</p>
+                <p className="text-2xl font-bold text-foreground">
                   {insightsData.overview.activeRelationships}
                 </p>
               </div>
-              <Activity className="h-8 w-8 text-green-600" />
+              <Activity className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <CheckCircle className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">High engagement</span>
+              <CheckCircle className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">High engagement</span>
             </div>
           </CardContent>
         </Card>
@@ -352,16 +352,16 @@ const RelationshipInsights = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Engagement Score</p>
+                <p className="text-sm font-medium text-muted-foreground">Engagement Score</p>
                 <p className={`text-2xl font-bold ${getScoreColor(insightsData.overview.engagementScore)}`}>
                   {insightsData.overview.engagementScore}/10
                 </p>
               </div>
-              <Star className="h-8 w-8 text-yellow-600" />
+              <Star className="h-8 w-8 text-warning" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Award className="h-4 w-4 text-yellow-600 mr-1" />
-              <span className="text-yellow-600">Excellent</span>
+              <Award className="h-4 w-4 text-warning mr-1" />
+              <span className="text-warning">Excellent</span>
             </div>
           </CardContent>
         </Card>
@@ -370,16 +370,16 @@ const RelationshipInsights = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Deal Conversion</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Deal Conversion</p>
+                <p className="text-2xl font-bold text-foreground">
                   {insightsData.overview.dealConversion}%
                 </p>
               </div>
-              <Target className="h-8 w-8 text-purple-600" />
+              <Target className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <DollarSign className="h-4 w-4 text-purple-600 mr-1" />
-              <span className="text-purple-600">Above average</span>
+              <DollarSign className="h-4 w-4 text-primary mr-1" />
+              <span className="text-primary">Above average</span>
             </div>
           </CardContent>
         </Card>
@@ -388,16 +388,16 @@ const RelationshipInsights = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Last Updated</p>
-                <p className="text-lg font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Last Updated</p>
+                <p className="text-lg font-bold text-foreground">
                   {insightsData.overview.lastUpdated.toLocaleDateString()}
                 </p>
               </div>
-              <RefreshCw className="h-8 w-8 text-gray-600" />
+              <RefreshCw className="h-8 w-8 text-muted-foreground" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Clock className="h-4 w-4 text-gray-600 mr-1" />
-              <span className="text-gray-600">Real-time</span>
+              <Clock className="h-4 w-4 text-muted-foreground mr-1" />
+              <span className="text-muted-foreground">Real-time</span>
             </div>
           </CardContent>
         </Card>
@@ -445,7 +445,7 @@ const RelationshipInsights = () => {
               <select
                 value={timeRange}
                 onChange={(e) => setTimeRange(e.target.value)}
-                className="border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                className="border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="7d">Last 7 days</option>
                 <option value="30d">Last 30 days</option>
@@ -477,16 +477,16 @@ const RelationshipInsights = () => {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                   <div className="flex items-center space-x-3">
-                    <MessageSquare className="w-5 h-5 text-blue-600" />
+                    <MessageSquare className="w-5 h-5 text-primary" />
                     <div>
-                      <div className="font-medium text-gray-900">Email Responses</div>
-                      <div className="text-sm text-gray-600">This month</div>
+                      <div className="font-medium text-foreground">Email Responses</div>
+                      <div className="text-sm text-muted-foreground">This month</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-xl font-bold text-gray-900">
+                    <div className="text-xl font-bold text-foreground">
                       {insightsData.engagementMetrics.emailResponses.thisMonth}
                     </div>
                     <div className={`text-sm ${getChangeColor(insightsData.engagementMetrics.emailResponses.change)}`}>
@@ -495,16 +495,16 @@ const RelationshipInsights = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                   <div className="flex items-center space-x-3">
-                    <Calendar className="w-5 h-5 text-green-600" />
+                    <Calendar className="w-5 h-5 text-success" />
                     <div>
-                      <div className="font-medium text-gray-900">Meeting Attendance</div>
-                      <div className="text-sm text-gray-600">Success rate</div>
+                      <div className="font-medium text-foreground">Meeting Attendance</div>
+                      <div className="text-sm text-muted-foreground">Success rate</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-xl font-bold text-gray-900">
+                    <div className="text-xl font-bold text-foreground">
                       {insightsData.engagementMetrics.meetingAttendance.thisMonth}%
                     </div>
                     <div className={`text-sm ${getChangeColor(insightsData.engagementMetrics.meetingAttendance.change)}`}>
@@ -513,16 +513,16 @@ const RelationshipInsights = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                   <div className="flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-purple-600" />
+                    <CheckCircle className="w-5 h-5 text-primary" />
                     <div>
-                      <div className="font-medium text-gray-900">Follow-up Rate</div>
-                      <div className="text-sm text-gray-600">Completion rate</div>
+                      <div className="font-medium text-foreground">Follow-up Rate</div>
+                      <div className="text-sm text-muted-foreground">Completion rate</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-xl font-bold text-gray-900">
+                    <div className="text-xl font-bold text-foreground">
                       {insightsData.engagementMetrics.followUpRate.thisMonth}%
                     </div>
                     <div className={`text-sm ${getChangeColor(insightsData.engagementMetrics.followUpRate.change)}`}>
@@ -531,16 +531,16 @@ const RelationshipInsights = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                   <div className="flex items-center space-x-3">
-                    <Users className="w-5 h-5 text-orange-600" />
+                    <Users className="w-5 h-5 text-warning" />
                     <div>
-                      <div className="font-medium text-gray-900">Referral Generation</div>
-                      <div className="text-sm text-gray-600">New referrals</div>
+                      <div className="font-medium text-foreground">Referral Generation</div>
+                      <div className="text-sm text-muted-foreground">New referrals</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-xl font-bold text-gray-900">
+                    <div className="text-xl font-bold text-foreground">
                       {insightsData.engagementMetrics.referralGeneration.thisMonth}
                     </div>
                     <div className={`text-sm ${getChangeColor(insightsData.engagementMetrics.referralGeneration.change)}`}>
@@ -561,11 +561,11 @@ const RelationshipInsights = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+              <div className="h-64 flex items-center justify-center bg-muted/50 rounded-lg">
                 <div className="text-center">
                   <PieChart className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                  <p className="text-gray-600">Network growth visualization</p>
-                  <p className="text-sm text-gray-500">Chart would render here</p>
+                  <p className="text-muted-foreground">Network growth visualization</p>
+                  <p className="text-sm text-muted-foreground">Chart would render here</p>
                 </div>
               </div>
             </CardContent>
@@ -582,12 +582,12 @@ const RelationshipInsights = () => {
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-start space-x-4">
-                      <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                        <Users className="w-6 h-6 text-blue-600" />
+                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Users className="w-6 h-6 text-primary" />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center space-x-2 mb-2">
-                          <h3 className="text-lg font-semibold text-gray-900">{contact.name}</h3>
+                          <h3 className="text-lg font-semibold text-foreground">{contact.name}</h3>
                           {contact.decisionMaker && (
                             <Badge className="bg-purple-100 text-purple-800">
                               <Star className="w-3 h-3 mr-1" />
@@ -595,7 +595,7 @@ const RelationshipInsights = () => {
                             </Badge>
                           )}
                         </div>
-                        <div className="flex items-center space-x-4 text-sm text-gray-600 mb-3">
+                        <div className="flex items-center space-x-4 text-sm text-muted-foreground mb-3">
                           <span className="flex items-center">
                             <Building className="w-4 h-4 mr-1" />
                             {contact.company}
@@ -616,8 +616,8 @@ const RelationshipInsights = () => {
                           </Badge>
                         </div>
                         <div className="mb-3">
-                          <h4 className="font-medium text-gray-900 mb-2">Key Insights:</h4>
-                          <ul className="text-sm text-gray-600 space-y-1">
+                          <h4 className="font-medium text-foreground mb-2">Key Insights:</h4>
+                          <ul className="text-sm text-muted-foreground space-y-1">
                             {contact.insights.map((insight, index) => (
                               <li key={index} className="flex items-start">
                                 <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-2 mr-2 flex-shrink-0"></span>
@@ -627,9 +627,9 @@ const RelationshipInsights = () => {
                           </ul>
                         </div>
                         <div className="flex items-center space-x-2 text-sm">
-                          <Target className="w-4 h-4 text-blue-600" />
-                          <span className="text-blue-600 font-medium">Next Action:</span>
-                          <span className="text-gray-700">{contact.nextAction}</span>
+                          <Target className="w-4 h-4 text-primary" />
+                          <span className="text-primary font-medium">Next Action:</span>
+                          <span className="text-foreground">{contact.nextAction}</span>
                         </div>
                       </div>
                     </div>
@@ -641,7 +641,7 @@ const RelationshipInsights = () => {
                       </span>
                       {getTrendIcon(contact.trend)}
                     </div>
-                    <div className="text-sm text-gray-600">Relationship Score</div>
+                    <div className="text-sm text-muted-foreground">Relationship Score</div>
                   </div>
                 </div>
               </CardContent>
@@ -657,37 +657,37 @@ const RelationshipInsights = () => {
             <Card key={cluster.id}>
               <CardContent className="p-6">
                 <div className="flex items-center space-x-3 mb-4">
-                  <Network className="w-6 h-6 text-blue-600" />
+                  <Network className="w-6 h-6 text-primary" />
                   <div>
-                    <h3 className="font-semibold text-gray-900">{cluster.name}</h3>
-                    <p className="text-sm text-gray-600">{cluster.contacts} contacts</p>
+                    <h3 className="font-semibold text-foreground">{cluster.name}</h3>
+                    <p className="text-sm text-muted-foreground">{cluster.contacts} contacts</p>
                   </div>
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Avg Score:</span>
+                    <span className="text-sm text-muted-foreground">Avg Score:</span>
                     <span className={`font-medium ${getScoreColor(cluster.avgScore)}`}>
                       {cluster.avgScore}/10
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Total Value:</span>
-                    <span className="font-medium text-gray-900">
+                    <span className="text-sm text-muted-foreground">Total Value:</span>
+                    <span className="font-medium text-foreground">
                       ${(cluster.totalValue / 1000000).toFixed(0)}M
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Growth:</span>
+                    <span className="text-sm text-muted-foreground">Growth:</span>
                     <span className={`font-medium ${getChangeColor(cluster.growth)}`}>
                       {formatChangePercent(cluster.growth)}
                     </span>
                   </div>
                 </div>
                 <div className="mt-4">
-                  <h4 className="text-sm font-medium text-gray-900 mb-2">Key Connections:</h4>
+                  <h4 className="text-sm font-medium text-foreground mb-2">Key Connections:</h4>
                   <div className="space-y-1">
                     {cluster.keyConnections.map((connection, index) => (
-                      <div key={index} className="text-sm text-gray-600 flex items-center">
+                      <div key={index} className="text-sm text-muted-foreground flex items-center">
                         <MapPin className="w-3 h-3 mr-1" />
                         {connection}
                       </div>
@@ -710,7 +710,7 @@ const RelationshipInsights = () => {
                   {getInsightTypeIcon(insight.type)}
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-2">
-                      <h3 className="text-lg font-semibold text-gray-900">{insight.title}</h3>
+                      <h3 className="text-lg font-semibold text-foreground">{insight.title}</h3>
                       <Badge className={getPriorityColor(insight.priority)}>
                         {insight.priority} priority
                       </Badge>
@@ -719,13 +719,13 @@ const RelationshipInsights = () => {
                         {insight.confidence}% confidence
                       </Badge>
                     </div>
-                    <p className="text-gray-700 mb-4">{insight.description}</p>
+                    <p className="text-foreground mb-4">{insight.description}</p>
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-2">Recommended Actions:</h4>
+                      <h4 className="font-medium text-foreground mb-2">Recommended Actions:</h4>
                       <ul className="space-y-1">
                         {insight.actionItems.map((action, index) => (
-                          <li key={index} className="flex items-start text-sm text-gray-600">
-                            <CheckCircle className="w-4 h-4 mr-2 mt-0.5 text-green-600" />
+                          <li key={index} className="flex items-start text-sm text-muted-foreground">
+                            <CheckCircle className="w-4 h-4 mr-2 mt-0.5 text-success" />
                             {action}
                           </li>
                         ))}
@@ -752,11 +752,11 @@ const RelationshipInsights = () => {
 
 const getPriorityColor = (priority) => {
   const colors = {
-    high: 'bg-red-100 text-red-800',
+    high: 'bg-destructive/10 text-red-800',
     medium: 'bg-orange-100 text-orange-800',
-    low: 'bg-green-100 text-green-800'
+    low: 'bg-success/10 text-green-800'
   };
-  return colors[priority] || 'bg-gray-100 text-gray-800';
+  return colors[priority] || 'bg-muted text-foreground';
 };
 
 export default RelationshipInsights;

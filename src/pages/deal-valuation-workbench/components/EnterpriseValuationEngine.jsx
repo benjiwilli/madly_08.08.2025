@@ -250,8 +250,8 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
     <div className="space-y-8">
       {/* DCF Results Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
-          <div className="text-sm font-medium text-blue-600 mb-1">Enterprise Value</div>
+        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+          <div className="text-sm font-medium text-primary mb-1">Enterprise Value</div>
           <div className="text-2xl font-bold text-blue-900">
             ${(calculateDCF.enterpriseValue / 1000).toFixed(1)}B
           </div>
@@ -260,8 +260,8 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-green-200">
-          <div className="text-sm font-medium text-green-600 mb-1">Equity Value</div>
+        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-success/20">
+          <div className="text-sm font-medium text-success mb-1">Equity Value</div>
           <div className="text-2xl font-bold text-green-900">
             ${(calculateDCF.equityValue / 1000).toFixed(1)}B
           </div>
@@ -271,7 +271,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
         </div>
 
         <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
-          <div className="text-sm font-medium text-purple-600 mb-1">Terminal Value</div>
+          <div className="text-sm font-medium text-primary mb-1">Terminal Value</div>
           <div className="text-2xl font-bold text-purple-900">
             ${(calculateDCF.terminalValue / 1000).toFixed(1)}B
           </div>
@@ -281,7 +281,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
         </div>
 
         <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
-          <div className="text-sm font-medium text-orange-600 mb-1">WACC</div>
+          <div className="text-sm font-medium text-warning mb-1">WACC</div>
           <div className="text-2xl font-bold text-orange-900">
             {(calculateDCF.waccResult.wacc * 100).toFixed(1)}%
           </div>
@@ -292,8 +292,8 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
       </div>
 
       {/* Cash Flow Projections Chart */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Free Cash Flow Projections</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Free Cash Flow Projections</h3>
         <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={calculateDCF.projections}>
@@ -341,35 +341,35 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
 
       {/* Stage Analysis */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Value by Stage</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Value by Stage</h3>
           <div className="space-y-4">
             {calculateDCF.stageResults.map((stage, index) => (
-              <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+              <div key={index} className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
                 <div>
-                  <div className="font-medium text-gray-900">{stage.stage}</div>
-                  <div className="text-sm text-gray-500">{stage.years} years</div>
+                  <div className="font-medium text-foreground">{stage.stage}</div>
+                  <div className="text-sm text-muted-foreground">{stage.years} years</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-bold text-gray-900">
+                  <div className="font-bold text-foreground">
                     ${(stage.pv / 1000).toFixed(1)}B
                   </div>
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-muted-foreground">
                     {Math.round((stage.pv / calculateDCF.enterpriseValue) * 100)}% of EV
                   </div>
                 </div>
               </div>
             ))}
-            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+            <div className="flex justify-between items-center p-3 bg-primary/5 rounded-lg border border-primary/20">
               <div>
                 <div className="font-medium text-blue-900">Terminal Value</div>
-                <div className="text-sm text-blue-600">Beyond projection period</div>
+                <div className="text-sm text-primary">Beyond projection period</div>
               </div>
               <div className="text-right">
                 <div className="font-bold text-blue-900">
                   ${(calculateDCF.pvTerminal / 1000).toFixed(1)}B
                 </div>
-                <div className="text-sm text-blue-600">
+                <div className="text-sm text-primary">
                   {Math.round((calculateDCF.pvTerminal / calculateDCF.enterpriseValue) * 100)}% of EV
                 </div>
               </div>
@@ -378,12 +378,12 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
         </div>
 
         {/* WACC Breakdown */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">WACC Components</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">WACC Components</h3>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Risk-Free Rate
                 </label>
                 <input
@@ -394,11 +394,11 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
                     ...prev,
                     riskFreeRate: Number(e.target.value)
                   }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Market Risk Premium
                 </label>
                 <input
@@ -409,11 +409,11 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
                     ...prev,
                     marketRiskPremium: Number(e.target.value)
                   }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Beta
                 </label>
                 <input
@@ -424,11 +424,11 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
                     ...prev,
                     beta: Number(e.target.value)
                   }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Cost of Debt
                 </label>
                 <input
@@ -439,13 +439,13 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
                     ...prev,
                     costOfDebt: Number(e.target.value)
                   }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                  className="w-full px-3 py-2 border border-border rounded-lg text-sm"
                 />
               </div>
             </div>
             
             {/* WACC Result Display */}
-            <div className="bg-gray-50 rounded-lg p-4 mt-4">
+            <div className="bg-muted/50 rounded-lg p-4 mt-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>Cost of Equity: {(calculateDCF.waccResult.costOfEquity * 100).toFixed(2)}%</div>
                 <div>After-tax Cost of Debt: {(calculateDCF.waccResult.afterTaxCostOfDebt * 100).toFixed(2)}%</div>
@@ -458,11 +458,11 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
       </div>
 
       {/* Advanced Settings */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Advanced Settings</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Advanced Settings</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Terminal Method
             </label>
             <select
@@ -471,7 +471,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
                 ...prev,
                 terminalMethod: e.target.value
               }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
             >
               <option value="gordon">Gordon Growth Model</option>
               <option value="multiple">Exit Multiple Method</option>
@@ -480,7 +480,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Illiquidity Discount (%)
             </label>
             <input
@@ -491,12 +491,12 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
                 ...prev,
                 illiquidityDiscount: Number(e.target.value) / 100
               }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Control Premium (%)
             </label>
             <input
@@ -507,7 +507,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
                 ...prev,
                 controlPremium: Number(e.target.value) / 100
               }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
             />
           </div>
         </div>

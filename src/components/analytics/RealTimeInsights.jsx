@@ -427,7 +427,7 @@ const RealTimeInsights = ({
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center space-x-2">
-              <Zap className="w-5 h-5 text-blue-600" />
+              <Zap className="w-5 h-5 text-primary" />
               <span>Real-Time Insights</span>
               {connected && (
                 <div className="flex items-center ml-2">
@@ -441,7 +441,7 @@ const RealTimeInsights = ({
         <CardContent className="pt-0">
           <div className="grid grid-cols-3 gap-4 text-center">
             <div>
-              <div className="text-2xl font-bold text-blue-600">{metrics.totalInsights}</div>
+              <div className="text-2xl font-bold text-primary">{metrics.totalInsights}</div>
               <div className="text-sm text-gray-600">Total Insights</div>
             </div>
             <div>
@@ -449,7 +449,7 @@ const RealTimeInsights = ({
               <div className="text-sm text-gray-600">High Priority</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-green-600">
+              <div className="text-2xl font-bold text-success">
                 {Math.round(metrics.avgConfidence * 100)}%
               </div>
               <div className="text-sm text-gray-600">Avg Confidence</div>
@@ -476,7 +476,7 @@ const RealTimeInsights = ({
               <p className="text-sm">Insights will appear as patterns are detected</p>
               {connected && (
                 <div className="mt-4 p-3 bg-blue-50 rounded-lg">
-                  <div className="flex items-center justify-center space-x-2 text-blue-600">
+                  <div className="flex items-center justify-center space-x-2 text-primary">
                     <Activity className="w-4 h-4 animate-pulse" />
                     <span className="text-sm">Monitoring for patterns...</span>
                   </div>

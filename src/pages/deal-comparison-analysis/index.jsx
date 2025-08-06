@@ -189,7 +189,7 @@ export default function DealComparisonAnalysisPage() {
   }, []);
 
   return (
-    <div className="p-4 bg-gray-50 min-h-screen">
+    <div className="p-4 bg-muted/50 min-h-screen">
       <header role="banner">
         <DealComparisonHeader
           viewMode={viewMode}
@@ -247,7 +247,7 @@ export default function DealComparisonAnalysisPage() {
             </article>
           </div>
           <aside className="lg:col-span-1" aria-label="Deal insights and recommendations">
-            <Suspense fallback={<div className="text-xs text-gray-500" aria-live="polite">Loading insights…</div>}>
+            <Suspense fallback={<div className="text-xs text-muted-foreground" aria-live="polite">Loading insights…</div>}>
               <IntelligentDealInsights
                 enable={state.featureFlags?.enableDealInsights}
                 deal={currentDeal}

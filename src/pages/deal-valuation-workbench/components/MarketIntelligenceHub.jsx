@@ -305,16 +305,16 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
     <div className="space-y-8">
       {/* Market Intelligence Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
-          <div className="text-sm font-medium text-blue-600 mb-1">Market Sentiment</div>
+        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+          <div className="text-sm font-medium text-primary mb-1">Market Sentiment</div>
           <div className="text-2xl font-bold text-blue-900">{aiInsights.marketSentiment}</div>
           <div className="text-xs text-blue-500 mt-1">
             Confidence: {(aiInsights.confidenceScore * 100).toFixed(0)}%
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-green-200">
-          <div className="text-sm font-medium text-green-600 mb-1">Deal Environment</div>
+        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-success/20">
+          <div className="text-sm font-medium text-success mb-1">Deal Environment</div>
           <div className="text-2xl font-bold text-green-900">
             {marketConditionsImpact.recommendation}
           </div>
@@ -324,7 +324,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
         </div>
 
         <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
-          <div className="text-sm font-medium text-purple-600 mb-1">Industry Growth</div>
+          <div className="text-sm font-medium text-primary mb-1">Industry Growth</div>
           <div className="text-2xl font-bold text-purple-900">
             {(industryAnalysis.growthRate * 100).toFixed(1)}%
           </div>
@@ -334,7 +334,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
         </div>
 
         <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
-          <div className="text-sm font-medium text-orange-600 mb-1">Peer EV/EBITDA</div>
+          <div className="text-sm font-medium text-warning mb-1">Peer EV/EBITDA</div>
           <div className="text-2xl font-bold text-orange-900">
             {comparableAnalysis.peerMetrics.avgEvEbitda.toFixed(1)}x
           </div>
@@ -345,11 +345,11 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
       </div>
 
       {/* Real-Time Market Data */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-border p-6">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">Real-Time Market Data</h3>
+          <h3 className="text-lg font-semibold text-foreground">Real-Time Market Data</h3>
           <div className="flex items-center space-x-4">
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-muted-foreground">
               Last Update: {lastUpdate.toLocaleTimeString()}
             </div>
             <div className={`w-3 h-3 rounded-full ${marketSettings.realTimeEnabled ? 'bg-green-400' : 'bg-red-400'}`}></div>
@@ -359,14 +359,14 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {/* Indices */}
           <div>
-            <h4 className="font-medium text-gray-700 mb-3">Market Indices</h4>
+            <h4 className="font-medium text-foreground mb-3">Market Indices</h4>
             <div className="space-y-2">
               {Object.entries(marketData.indices).map(([key, data]) => (
                 <div key={key} className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 uppercase">{key}</span>
+                  <span className="text-sm text-muted-foreground uppercase">{key}</span>
                   <div className="text-right">
                     <div className="font-medium">{data.value.toLocaleString()}</div>
-                    <div className={`text-xs ${data.change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <div className={`text-xs ${data.change >= 0 ? 'text-success' : 'text-destructive'}`}>
                       {data.change >= 0 ? '+' : ''}{data.change.toFixed(1)}%
                     </div>
                   </div>
@@ -377,14 +377,14 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
 
           {/* Interest Rates */}
           <div>
-            <h4 className="font-medium text-gray-700 mb-3">Interest Rates</h4>
+            <h4 className="font-medium text-foreground mb-3">Interest Rates</h4>
             <div className="space-y-2">
               {Object.entries(marketData.rates).map(([key, data]) => (
                 <div key={key} className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}</span>
+                  <span className="text-sm text-muted-foreground">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}</span>
                   <div className="text-right">
                     <div className="font-medium">{data.value.toFixed(2)}%</div>
-                    <div className={`text-xs ${data.change >= 0 ? 'text-red-600' : 'text-green-600'}`}>
+                    <div className={`text-xs ${data.change >= 0 ? 'text-destructive' : 'text-success'}`}>
                       {data.change >= 0 ? '+' : ''}{data.change.toFixed(2)}bps
                     </div>
                   </div>
@@ -395,14 +395,14 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
 
           {/* Commodities */}
           <div>
-            <h4 className="font-medium text-gray-700 mb-3">Commodities</h4>
+            <h4 className="font-medium text-foreground mb-3">Commodities</h4>
             <div className="space-y-2">
               {Object.entries(marketData.commodities).map(([key, data]) => (
                 <div key={key} className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 capitalize">{key}</span>
+                  <span className="text-sm text-muted-foreground capitalize">{key}</span>
                   <div className="text-right">
                     <div className="font-medium">${data.value.toLocaleString()}</div>
-                    <div className={`text-xs ${data.change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <div className={`text-xs ${data.change >= 0 ? 'text-success' : 'text-destructive'}`}>
                       {data.change >= 0 ? '+' : ''}{data.change.toFixed(1)}%
                     </div>
                   </div>
@@ -413,14 +413,14 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
 
           {/* Forex */}
           <div>
-            <h4 className="font-medium text-gray-700 mb-3">Foreign Exchange</h4>
+            <h4 className="font-medium text-foreground mb-3">Foreign Exchange</h4>
             <div className="space-y-2">
               {Object.entries(marketData.forex).map(([key, data]) => (
                 <div key={key} className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 uppercase">{key}</span>
+                  <span className="text-sm text-muted-foreground uppercase">{key}</span>
                   <div className="text-right">
                     <div className="font-medium">{data.value.toFixed(4)}</div>
-                    <div className={`text-xs ${data.change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <div className={`text-xs ${data.change >= 0 ? 'text-success' : 'text-destructive'}`}>
                       {data.change >= 0 ? '+' : ''}{data.change.toFixed(1)}%
                     </div>
                   </div>
@@ -433,41 +433,41 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
 
       {/* AI-Powered Insights */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">AI Market Insights</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">AI Market Insights</h3>
           
           <div className="space-y-6">
             <div>
-              <h4 className="font-medium text-gray-700 mb-2">Key Trends</h4>
+              <h4 className="font-medium text-foreground mb-2">Key Trends</h4>
               <ul className="space-y-2">
                 {aiInsights.keyTrends.map((trend, index) => (
                   <li key={index} className="flex items-start">
                     <div className="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                    <span className="text-sm text-gray-600">{trend}</span>
+                    <span className="text-sm text-muted-foreground">{trend}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h4 className="font-medium text-gray-700 mb-2">Risk Factors</h4>
+              <h4 className="font-medium text-foreground mb-2">Risk Factors</h4>
               <ul className="space-y-2">
                 {aiInsights.riskFactors.map((risk, index) => (
                   <li key={index} className="flex items-start">
                     <div className="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                    <span className="text-sm text-gray-600">{risk}</span>
+                    <span className="text-sm text-muted-foreground">{risk}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h4 className="font-medium text-gray-700 mb-2">Opportunities</h4>
+              <h4 className="font-medium text-foreground mb-2">Opportunities</h4>
               <ul className="space-y-2">
                 {aiInsights.opportunities.map((opportunity, index) => (
                   <li key={index} className="flex items-start">
                     <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                    <span className="text-sm text-gray-600">{opportunity}</span>
+                    <span className="text-sm text-muted-foreground">{opportunity}</span>
                   </li>
                 ))}
               </ul>
@@ -476,40 +476,40 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
         </div>
 
         {/* Transaction Comparable Analysis */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Transaction Comps</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Recent Transaction Comps</h3>
           
           <div className="space-y-4">
             {industryAnalysis.recentTransactions.map((transaction) => (
-              <div key={transaction.id} className="bg-gray-50 rounded-lg p-4">
+              <div key={transaction.id} className="bg-muted/50 rounded-lg p-4">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <div className="font-medium text-gray-900">{transaction.target}</div>
-                    <div className="text-sm text-gray-500">{transaction.date}</div>
+                    <div className="font-medium text-foreground">{transaction.target}</div>
+                    <div className="text-sm text-muted-foreground">{transaction.date}</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-gray-900">
+                    <div className="font-bold text-foreground">
                       ${(transaction.value / 1e9).toFixed(1)}B
                     </div>
-                    <div className="text-sm text-gray-500">{transaction.dealType}</div>
+                    <div className="text-sm text-muted-foreground">{transaction.dealType}</div>
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-gray-500">EV/Revenue:</span>
+                    <span className="text-muted-foreground">EV/Revenue:</span>
                     <span className="font-medium ml-2">{transaction.evRevenue.toFixed(1)}x</span>
                   </div>
                   <div>
-                    <span className="text-gray-500">EV/EBITDA:</span>
+                    <span className="text-muted-foreground">EV/EBITDA:</span>
                     <span className="font-medium ml-2">{transaction.evEbitda.toFixed(1)}x</span>
                   </div>
                   <div>
-                    <span className="text-gray-500">Premium:</span>
+                    <span className="text-muted-foreground">Premium:</span>
                     <span className="font-medium ml-2">{(transaction.premiumToClose * 100).toFixed(0)}%</span>
                   </div>
                   <div>
-                    <span className="text-gray-500">Synergies:</span>
+                    <span className="text-muted-foreground">Synergies:</span>
                     <span className="font-medium ml-2">${(transaction.synergies / 1e6).toFixed(0)}M</span>
                   </div>
                 </div>
@@ -520,28 +520,28 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
       </div>
 
       {/* Market Conditions Impact */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Market Conditions Impact Analysis</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Market Conditions Impact Analysis</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-blue-50 rounded-lg p-4">
+          <div className="bg-primary/5 rounded-lg p-4">
             <h4 className="font-medium text-blue-900 mb-2">Interest Rate Environment</h4>
             <div className="space-y-2">
               <div className="flex justify-between">
-                <span className="text-sm text-blue-700">Current 10Y:</span>
+                <span className="text-sm text-primary">Current 10Y:</span>
                 <span className="font-medium">{marketConditionsImpact.interestRates.current.toFixed(2)}%</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-sm text-blue-700">Impact:</span>
+                <span className="text-sm text-primary">Impact:</span>
                 <span className={`font-medium ${
-                  marketConditionsImpact.interestRates.impact === 'Positive' ? 'text-green-600' : 
-                  marketConditionsImpact.interestRates.impact === 'Negative' ? 'text-red-600' : 'text-yellow-600'
+                  marketConditionsImpact.interestRates.impact === 'Positive' ? 'text-success' : 
+                  marketConditionsImpact.interestRates.impact === 'Negative' ? 'text-destructive' : 'text-warning'
                 }`}>
                   {marketConditionsImpact.interestRates.impact}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-sm text-blue-700">Valuation Effect:</span>
+                <span className="text-sm text-primary">Valuation Effect:</span>
                 <span className="font-medium">
                   {(marketConditionsImpact.interestRates.valuationEffect * 100).toFixed(1)}%
                 </span>
@@ -559,8 +559,8 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
               <div className="flex justify-between">
                 <span className="text-sm text-orange-700">Risk Level:</span>
                 <span className={`font-medium ${
-                  marketConditionsImpact.marketVolatility.impact === 'Low Risk' ? 'text-green-600' : 
-                  marketConditionsImpact.marketVolatility.impact === 'Moderate Risk' ? 'text-yellow-600' : 'text-red-600'
+                  marketConditionsImpact.marketVolatility.impact === 'Low Risk' ? 'text-success' : 
+                  marketConditionsImpact.marketVolatility.impact === 'Moderate Risk' ? 'text-warning' : 'text-destructive'
                 }`}>
                   {marketConditionsImpact.marketVolatility.impact}
                 </span>
@@ -574,24 +574,24 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
             </div>
           </div>
 
-          <div className="bg-green-50 rounded-lg p-4">
+          <div className="bg-success/5 rounded-lg p-4">
             <h4 className="font-medium text-green-900 mb-2">Credit Markets</h4>
             <div className="space-y-2">
               <div className="flex justify-between">
-                <span className="text-sm text-green-700">Credit Spread:</span>
+                <span className="text-sm text-success">Credit Spread:</span>
                 <span className="font-medium">{(marketConditionsImpact.creditMarkets.spread * 100).toFixed(0)}bps</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-sm text-green-700">Conditions:</span>
+                <span className="text-sm text-success">Conditions:</span>
                 <span className={`font-medium ${
-                  marketConditionsImpact.creditMarkets.impact === 'Wide' ? 'text-green-600' : 
-                  marketConditionsImpact.creditMarkets.impact === 'Normal' ? 'text-yellow-600' : 'text-red-600'
+                  marketConditionsImpact.creditMarkets.impact === 'Wide' ? 'text-success' : 
+                  marketConditionsImpact.creditMarkets.impact === 'Normal' ? 'text-warning' : 'text-destructive'
                 }`}>
                   {marketConditionsImpact.creditMarkets.impact}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-sm text-green-700">Financing Effect:</span>
+                <span className="text-sm text-success">Financing Effect:</span>
                 <span className="font-medium">
                   {(marketConditionsImpact.creditMarkets.financingEffect * 100).toFixed(1)}%
                 </span>
@@ -602,18 +602,18 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
       </div>
 
       {/* Settings Panel */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Market Intelligence Settings</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Market Intelligence Settings</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Data Provider
             </label>
             <select
               value={dataProvider}
               onChange={(e) => setDataProvider(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
             >
               <option value="bloomberg">Bloomberg Terminal</option>
               <option value="factset">FactSet</option>
@@ -623,13 +623,13 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Update Interval
             </label>
             <select
               value={updateInterval}
               onChange={(e) => setUpdateInterval(Number(e.target.value))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
             >
               <option value={60000}>1 minute</option>
               <option value={300000}>5 minutes</option>
@@ -649,7 +649,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
                 }))}
                 className="mr-2"
               />
-              <span className="text-sm font-medium text-gray-700">Real-Time Updates</span>
+              <span className="text-sm font-medium text-foreground">Real-Time Updates</span>
             </label>
             <label className="flex items-center">
               <input
@@ -661,7 +661,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
                 }))}
                 className="mr-2"
               />
-              <span className="text-sm font-medium text-gray-700">AI Insights</span>
+              <span className="text-sm font-medium text-foreground">AI Insights</span>
             </label>
           </div>
         </div>

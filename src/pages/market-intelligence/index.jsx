@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import PageScaffold from '../../components/layout/PageScaffold';
 import PageToolbar from '../../components/layout/PageToolbar';
-import Breadcrumb from '../../components/ui/Breadcrumb';
-import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
-import { Badge } from '../../components/ui/Badge';
-import Button from '../../components/ui/Button';
+import { Breadcrumb, Card, CardContent, CardHeader, CardTitle, Badge, Button } from '../../components/ui';
 import { 
   TrendingUp, 
   Search, 
@@ -42,9 +39,9 @@ const MARKET_SECTORS = [
 ];
 
 const TREND_INDICATORS = {
-  BULLISH: { color: 'text-green-600', bg: 'bg-green-50', label: 'Bullish' },
-  NEUTRAL: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Neutral' },
-  BEARISH: { color: 'text-red-600', bg: 'bg-red-50', label: 'Bearish' }
+  BULLISH: { color: 'text-success', bg: 'bg-success/10', label: 'Bullish' },
+  NEUTRAL: { color: 'text-warning', bg: 'bg-warning/10', label: 'Neutral' },
+  BEARISH: { color: 'text-destructive', bg: 'bg-destructive/10', label: 'Bearish' }
 };
 
 export default function MarketIntelligenceCenter() {
@@ -175,16 +172,16 @@ export default function MarketIntelligenceCenter() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Deal Value</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Total Deal Value</p>
+                <p className="text-2xl font-bold text-foreground">
                   ${(marketData.sectorOverview.totalDealValue / 1000000000).toFixed(1)}B
                 </p>
               </div>
-              <DollarSign className="h-8 w-8 text-blue-600" />
+              <DollarSign className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <ArrowUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">
+              <ArrowUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">
                 +{(marketData.sectorOverview.quarterlyChange * 100).toFixed(1)}% QoQ
               </span>
             </div>
@@ -195,16 +192,16 @@ export default function MarketIntelligenceCenter() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Deal Count</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Deal Count</p>
+                <p className="text-2xl font-bold text-foreground">
                   {marketData.sectorOverview.dealCount.toLocaleString()}
                 </p>
               </div>
-              <Activity className="h-8 w-8 text-green-600" />
+              <Activity className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">Active market</span>
+              <TrendingUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">Active market</span>
             </div>
           </CardContent>
         </Card>
@@ -213,16 +210,16 @@ export default function MarketIntelligenceCenter() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Deal Size</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Avg Deal Size</p>
+                <p className="text-2xl font-bold text-foreground">
                   ${(marketData.sectorOverview.avgDealSize / 1000000).toFixed(1)}M
                 </p>
               </div>
-              <BarChart3 className="h-8 w-8 text-purple-600" />
+              <BarChart3 className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Minus className="h-4 w-4 text-gray-600 mr-1" />
-              <span className="text-gray-600">Stable</span>
+              <Minus className="h-4 w-4 text-muted-foreground mr-1" />
+              <span className="text-muted-foreground">Stable</span>
             </div>
           </CardContent>
         </Card>
@@ -231,8 +228,8 @@ export default function MarketIntelligenceCenter() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Market Sentiment</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Market Sentiment</p>
+                <p className="text-2xl font-bold text-foreground">
                   {TREND_INDICATORS[marketData.sectorOverview.marketSentiment].label}
                 </p>
               </div>
@@ -260,24 +257,24 @@ export default function MarketIntelligenceCenter() {
         <CardContent>
           <div className="space-y-3">
             {marketData.marketAlerts.map((alert) => (
-              <div key={alert.id} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+              <div key={alert.id} className="flex items-start space-x-3 p-3 bg-muted/50 rounded-lg">
                 <div className={`p-1 rounded-full ${
-                  alert.type === 'opportunity' ? 'bg-green-100' : 'bg-yellow-100'
+                  alert.type === 'opportunity' ? 'bg-success/10' : 'bg-warning/10'
                 }`}>
                   {alert.type === 'opportunity' ? (
-                    <TrendingUp className="h-4 w-4 text-green-600" />
+                    <TrendingUp className="h-4 w-4 text-success" />
                   ) : (
-                    <AlertCircle className="h-4 w-4 text-yellow-600" />
+                    <AlertCircle className="h-4 w-4 text-warning" />
                   )}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-medium text-gray-900">{alert.title}</h4>
-                    <span className="text-xs text-gray-500">
+                    <h4 className="font-medium text-foreground">{alert.title}</h4>
+                    <span className="text-xs text-muted-foreground">
                       {alert.timestamp.toLocaleTimeString()}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-600 mt-1">{alert.description}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{alert.description}</p>
                   <Badge variant="outline" className="mt-2">
                     {alert.sector}
                   </Badge>
@@ -304,51 +301,51 @@ export default function MarketIntelligenceCenter() {
         <CardContent>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+              <thead className="bg-muted/50">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Target Company
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Deal Value
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Multiple
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Sector
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Status
                   </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
                 {marketData.recentTransactions.map((transaction) => (
-                  <tr key={transaction.id} className="hover:bg-gray-50">
+                  <tr key={transaction.id} className="hover:bg-muted/50">
                     <td className="px-4 py-4 whitespace-nowrap">
                       <div>
-                        <div className="text-sm font-medium text-gray-900">
+                        <div className="text-sm font-medium text-foreground">
                           {transaction.target}
                         </div>
-                        <div className="text-sm text-gray-500">
+                        <div className="text-sm text-muted-foreground">
                           {transaction.subsector}
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">
+                      <div className="text-sm font-medium text-foreground">
                         ${(transaction.dealValue / 1000000).toFixed(0)}M
                       </div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-muted-foreground">
                         {transaction.dealType}
                       </div>
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">
+                      <div className="text-sm font-medium text-foreground">
                         {transaction.multiple}x
                       </div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-muted-foreground">
                         EV/EBITDA
                       </div>
                     </td>
@@ -357,7 +354,7 @@ export default function MarketIntelligenceCenter() {
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap">
                       <Badge className={
-                        transaction.status === 'Completed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                        transaction.status === 'Completed' ? 'bg-success/10 text-green-800' : 'bg-warning/10 text-yellow-800'
                       }>
                         {transaction.status}
                       </Badge>
@@ -472,8 +469,8 @@ export default function MarketIntelligenceCenter() {
                     ${(marketData.sectorOverview.totalDealValue / 1000000000).toFixed(1)}B
                   </p>
                 </div>
-                <div className="p-2 rounded-lg bg-blue-50">
-                  <DollarSign className="text-blue-600" size={20} />
+                <div className="p-2 rounded-lg bg-primary/5">
+                  <DollarSign className="text-primary" size={20} />
                 </div>
               </div>
             </div>
@@ -485,8 +482,8 @@ export default function MarketIntelligenceCenter() {
                     {marketData.sectorOverview.dealCount.toLocaleString()}
                   </p>
                 </div>
-                <div className="p-2 rounded-lg bg-green-50">
-                  <Activity className="text-green-600" size={20} />
+                <div className="p-2 rounded-lg bg-success/5">
+                  <Activity className="text-success" size={20} />
                 </div>
               </div>
             </div>
@@ -499,7 +496,7 @@ export default function MarketIntelligenceCenter() {
                   </p>
                 </div>
                 <div className="p-2 rounded-lg bg-purple-50">
-                  <BarChart3 className="text-purple-600" size={20} />
+                  <BarChart3 className="text-primary" size={20} />
                 </div>
               </div>
             </div>
@@ -511,7 +508,7 @@ export default function MarketIntelligenceCenter() {
                     {TREND_INDICATORS[marketData.sectorOverview.marketSentiment].label}
                   </p>
                 </div>
-                <div className="p-2 rounded-lg bg-gray-50">
+                <div className="p-2 rounded-lg bg-muted/50">
                   <TrendingUp className={TREND_INDICATORS[marketData.sectorOverview.marketSentiment].color} size={20} />
                 </div>
               </div>
@@ -525,13 +522,13 @@ export default function MarketIntelligenceCenter() {
           <CardContent className="p-4">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Sector Focus
                 </label>
                 <select
                   value={selectedSector}
                   onChange={(e) => setSelectedSector(e.target.value)}
-                  className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
                 >
                   {MARKET_SECTORS.map((sector) => (
                     <option key={sector} value={sector}>
@@ -541,13 +538,13 @@ export default function MarketIntelligenceCenter() {
                 </select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Time Period
                 </label>
                 <select
                   value={timeframe}
                   onChange={(e) => setTimeframe(e.target.value)}
-                  className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="3m">Last 3 Months</option>
                   <option value="6m">Last 6 Months</option>
@@ -556,7 +553,7 @@ export default function MarketIntelligenceCenter() {
                 </select>
               </div>
               <div className="flex items-end">
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-muted-foreground">
                   Last updated: {lastUpdated.toLocaleTimeString()}
                 </div>
               </div>

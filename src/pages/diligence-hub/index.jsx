@@ -128,56 +128,56 @@ function DiligenceHubContent() {
     return (
       <div className="space-y-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-            <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+          <div className="p-4 bg-muted/50 dark:bg-gray-700 rounded-lg">
+            <h3 className="text-sm font-medium text-foreground dark:text-gray-300 mb-3">
               Market Inputs
             </h3>
             <dl className="space-y-2">
               <div className="flex justify-between">
-                <dt className="text-sm text-gray-600 dark:text-gray-400">Risk-free rate:</dt>
-                <dd className="text-sm font-semibold text-gray-900 dark:text-white">
+                <dt className="text-sm text-muted-foreground dark:text-gray-400">Risk-free rate:</dt>
+                <dd className="text-sm font-semibold text-foreground dark:text-white">
                   {(marketInputs.rf * 100).toFixed(2)}%
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-sm text-gray-600 dark:text-gray-400">Equity risk premium:</dt>
-                <dd className="text-sm font-semibold text-gray-900 dark:text-white">
+                <dt className="text-sm text-muted-foreground dark:text-gray-400">Equity risk premium:</dt>
+                <dd className="text-sm font-semibold text-foreground dark:text-white">
                   {(marketInputs.erp * 100).toFixed(2)}%
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-sm text-gray-600 dark:text-gray-400">Beta:</dt>
-                <dd className="text-sm font-semibold text-gray-900 dark:text-white">
+                <dt className="text-sm text-muted-foreground dark:text-gray-400">Beta:</dt>
+                <dd className="text-sm font-semibold text-foreground dark:text-white">
                   {marketInputs.beta.toFixed(2)}
                 </dd>
               </div>
             </dl>
           </div>
           {waccSummary && (
-            <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+            <div className="p-4 bg-primary/5 dark:bg-blue-900/20 rounded-lg">
+              <h3 className="text-sm font-medium text-foreground dark:text-gray-300 mb-3">
                 WACC Summary
               </h3>
               <dl className="space-y-2">
                 <div className="flex justify-between">
-                  <dt className="text-sm text-gray-600 dark:text-gray-400">Cost of equity (Ke):</dt>
+                  <dt className="text-sm text-muted-foreground dark:text-gray-400">Cost of equity (Ke):</dt>
                   <dd className="text-sm font-semibold text-blue-900 dark:text-blue-100">
                     {(waccSummary.out.ke * 100).toFixed(2)}%
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-sm text-gray-600 dark:text-gray-400">Post-tax cost of debt:</dt>
+                  <dt className="text-sm text-muted-foreground dark:text-gray-400">Post-tax cost of debt:</dt>
                   <dd className="text-sm font-semibold text-blue-900 dark:text-blue-100">
                     {(waccSummary.out.kdPost * 100).toFixed(2)}%
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-blue-200 dark:border-blue-800 pt-2">
-                  <dt className="text-sm font-medium text-gray-700 dark:text-gray-300">WACC:</dt>
+                <div className="flex justify-between border-t border-primary/20 dark:border-blue-800 pt-2">
+                  <dt className="text-sm font-medium text-foreground dark:text-gray-300">WACC:</dt>
                   <dd className="text-sm font-bold text-blue-900 dark:text-blue-100">
                     {(waccSummary.out.wacc * 100).toFixed(2)}%
                   </dd>
                 </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 pt-1">
+                <div className="text-xs text-muted-foreground dark:text-gray-400 pt-1">
                   Capital structure: {(waccSummary.out.weights.equity * 100).toFixed(0)}% equity, {(waccSummary.out.weights.debt * 100).toFixed(0)}% debt
                 </div>
               </dl>
@@ -186,16 +186,16 @@ function DiligenceHubContent() {
         </div>
 
         {/* Re-usable sensitivity section */}
-        <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+        <div className="border-t border-border dark:border-gray-700 pt-4">
           <InsightPanel>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground dark:text-gray-400">
               Toggle the sensitivity analysis to generate a WACC × growth matrix with detailed policy and audit tracking.
             </p>
           </InsightPanel>
         </div>
 
         {/* Comps summary */}
-        <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+        <div className="border-t border-border dark:border-gray-700 pt-4">
           <CompsSummaryPanel 
             peers={samplePeers} 
             metric="EV/Revenue" 
@@ -217,13 +217,13 @@ function DiligenceHubContent() {
         <header className="space-y-2" aria-label="Page header">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Diligence Hub</h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300">
+              <h1 className="text-3xl font-bold text-foreground dark:text-white">Diligence Hub</h1>
+              <p className="text-lg text-muted-foreground dark:text-gray-300">
                 Comprehensive due diligence management platform
               </p>
             </div>
             <div className="flex items-center space-x-2">
-              <Badge className="bg-blue-100 text-blue-900 dark:text-blue-100 border border-blue-300">
+              <Badge className="bg-primary/10 text-blue-900 dark:text-blue-100 border border-blue-300">
                 <Clock className="h-3 w-3 mr-1" aria-hidden="true" />
                 <span className="sr-only">Deal status:</span>
                 <span>In Progress</span>
@@ -316,8 +316,8 @@ function DiligenceHubContent() {
             {/* Finance Insights Section */}
             {FEATURE_FINANCE_INSIGHTS && (
               <section className="space-y-4" aria-labelledby="finance-insights-heading">
-                <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800 shadow-sm">
-                  <h2 id="finance-insights-heading" className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+                <div className="border border-border dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800 shadow-sm">
+                  <h2 id="finance-insights-heading" className="text-xl font-semibold mb-3 text-foreground dark:text-white">
                     Financial Analytics & Insights
                   </h2>
                   {financeLoading ? (
@@ -326,7 +326,7 @@ function DiligenceHubContent() {
                         className="animate-spin rounded-full h-5 w-5 border-2 border-blue-600 border-t-transparent"
                         aria-label="Loading finance modules"
                       ></div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Loading finance modules...</p>
+                      <p className="text-sm text-muted-foreground dark:text-gray-400">Loading finance modules...</p>
                     </div>
                   ) : (
                     renderFinanceContent()

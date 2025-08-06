@@ -21,7 +21,7 @@ export default function NodeInspector({ node, onChange, onClose }) {
   if (!node) {
     return (
       <Card className="p-3">
-        <div className="text-gray-600">No node selected</div>
+        <div className="text-muted-foreground">No node selected</div>
       </Card>
     );
   }
@@ -48,7 +48,7 @@ export default function NodeInspector({ node, onChange, onClose }) {
       </div>
 
       {fields.length === 0 ? (
-        <div className="text-gray-500 text-sm">No configurable fields for this node.</div>
+        <div className="text-muted-foreground text-sm">No configurable fields for this node.</div>
       ) : (
         <div className="space-y-2">
           <div className="text-sm font-medium">Configuration</div>
@@ -73,7 +73,7 @@ function ConfigField({ name, value, onChange }) {
   if (typeof value === "number" || /duration|hours|count|limit/i.test(name)) {
     return (
       <div className="grid grid-cols-3 gap-2 items-center">
-        <label className="text-sm text-gray-700 col-span-1">{name}</label>
+        <label className="text-sm text-foreground col-span-1">{name}</label>
         <Input
           type="number"
           className="col-span-2"
@@ -87,7 +87,7 @@ function ConfigField({ name, value, onChange }) {
   if (/url/i.test(name)) {
     return (
       <div className="grid grid-cols-3 gap-2 items-center">
-        <label className="text-sm text-gray-700 col-span-1">{name}</label>
+        <label className="text-sm text-foreground col-span-1">{name}</label>
         <Input
           type="url"
           className="col-span-2"
@@ -102,7 +102,7 @@ function ConfigField({ name, value, onChange }) {
   if (/method/i.test(name)) {
     return (
       <div className="grid grid-cols-3 gap-2 items-center">
-        <label className="text-sm text-gray-700 col-span-1">{name}</label>
+        <label className="text-sm text-foreground col-span-1">{name}</label>
         <Select
           className="col-span-2"
           value={value ?? "POST"}
@@ -120,7 +120,7 @@ function ConfigField({ name, value, onChange }) {
 
   return (
     <div className="grid grid-cols-3 gap-2 items-center">
-      <label className="text-sm text-gray-700 col-span-1">{name}</label>
+      <label className="text-sm text-foreground col-span-1">{name}</label>
       <Input
         className="col-span-2"
         value={value ?? ""}
@@ -139,7 +139,7 @@ function ValidationHints({ node }) {
     hints.push("Task should have a title.");
   }
   return hints.length ? (
-    <div className="p-2 border border-yellow-300 rounded bg-yellow-50 text-yellow-800 text-sm">
+    <div className="p-2 border border-yellow-300 rounded bg-warning/5 text-yellow-800 text-sm">
       <div className="font-medium mb-1">Hints</div>
       <ul className="list-disc list-inside">
         {hints.map((h, i) => <li key={i}>{h}</li>)}

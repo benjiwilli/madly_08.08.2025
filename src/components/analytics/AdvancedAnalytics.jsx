@@ -190,7 +190,7 @@ const AdvancedAnalytics = () => {
   };
 
   const getMetricColor = (trend) => {
-    return trend === 'up' ? 'text-green-600' : 'text-red-600';
+    return trend === 'up' ? 'text-success' : 'text-destructive';
   };
 
   const getMetricIcon = (trend) => {
@@ -241,7 +241,7 @@ const AdvancedAnalytics = () => {
                     <p className="text-sm font-medium text-gray-600">{metric.metric}</p>
                     <p className="text-2xl font-bold text-gray-900">{metric.value}</p>
                   </div>
-                  <IconComponent className="w-8 h-8 text-blue-600" />
+                  <IconComponent className="w-8 h-8 text-primary" />
                 </div>
                 <div className="flex items-center mt-2">
                   <TrendIcon className={`w-4 h-4 ${getMetricColor(metric.trend)}`} />
@@ -393,7 +393,7 @@ const AdvancedAnalytics = () => {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-start space-x-3 p-4 bg-green-50 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-green-600 mt-0.5" />
+              <CheckCircle className="w-5 h-5 text-success mt-0.5" />
               <div>
                 <h4 className="font-medium text-green-800">Strong Performance</h4>
                 <p className="text-sm text-green-700">
@@ -402,7 +402,7 @@ const AdvancedAnalytics = () => {
               </div>
             </div>
             <div className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg">
-              <TrendingUp className="w-5 h-5 text-blue-600 mt-0.5" />
+              <TrendingUp className="w-5 h-5 text-primary mt-0.5" />
               <div>
                 <h4 className="font-medium text-blue-800">Growth Opportunity</h4>
                 <p className="text-sm text-blue-700">

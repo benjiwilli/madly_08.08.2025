@@ -17,14 +17,14 @@ import {
 const ValidationSummary = ({ dealData, financialFiles, mappingData, validationResults, dealScore, riskAssessment }) => {
   const getValidationIcon = (isValid) => {
     return isValid ? (
-      <CheckCircle className="w-5 h-5 text-green-600" />
+      <CheckCircle className="w-5 h-5 text-success" />
     ) : (
-      <XCircle className="w-5 h-5 text-red-600" />
+      <XCircle className="w-5 h-5 text-destructive" />
     );
   };
 
   const getValidationColor = (isValid) => {
-    return isValid ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50';
+    return isValid ? 'border-success/20 bg-success/5' : 'border-destructive/20 bg-destructive/5';
   };
 
   const formatCurrency = (value) => {
@@ -118,13 +118,13 @@ const ValidationSummary = ({ dealData, financialFiles, mappingData, validationRe
   const getStatusColor = (status) => {
     switch (status) {
       case 'passed':
-        return 'text-green-600 bg-green-100';
+        return 'text-success bg-success/10';
       case 'failed':
-        return 'text-red-600 bg-red-100';
+        return 'text-destructive bg-destructive/10';
       case 'warning':
-        return 'text-yellow-600 bg-yellow-100';
+        return 'text-warning bg-warning/10';
       default:
-        return 'text-gray-600 bg-gray-100';
+        return 'text-muted-foreground bg-muted';
     }
   };
 
@@ -147,8 +147,8 @@ const ValidationSummary = ({ dealData, financialFiles, mappingData, validationRe
   return (
     <div className="space-y-6">
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Validation Summary</h2>
-        <p className="text-gray-600">Review quality checks and validation results</p>
+        <h2 className="text-2xl font-bold text-foreground mb-2">Validation Summary</h2>
+        <p className="text-muted-foreground">Review quality checks and validation results</p>
       </div>
 
       {/* Overall Status */}
@@ -169,7 +169,7 @@ const ValidationSummary = ({ dealData, financialFiles, mappingData, validationRe
                 {overallStatus === 'passed' ? 'All Checks Passed' :
                  overallStatus === 'failed' ? 'Validation Failed' : 'Warnings Detected'}
               </h3>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 {qualityChecks.filter(c => c.status === 'passed').length} of {qualityChecks.length} checks passed
               </p>
             </div>
@@ -195,7 +195,7 @@ const ValidationSummary = ({ dealData, financialFiles, mappingData, validationRe
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h4 className="font-medium text-gray-900">{check.title}</h4>
+                      <h4 className="font-medium text-foreground">{check.title}</h4>
                       <Badge variant={
                         check.status === 'passed' ? 'default' :
                         check.status === 'failed' ? 'destructive' : 'secondary'
@@ -203,8 +203,8 @@ const ValidationSummary = ({ dealData, financialFiles, mappingData, validationRe
                         {check.status.toUpperCase()}
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-600 mb-2">{check.description}</p>
-                    <p className="text-sm text-gray-500">{check.details}</p>
+                    <p className="text-sm text-muted-foreground mb-2">{check.description}</p>
+                    <p className="text-sm text-muted-foreground">{check.details}</p>
                   </div>
                 </div>
               </div>
@@ -235,12 +235,12 @@ const ValidationSummary = ({ dealData, financialFiles, mappingData, validationRe
                       {getValidationIcon(isValid)}
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-medium text-gray-900 mb-1">{category.title}</h4>
-                      <p className="text-sm text-gray-600 mb-2">{category.description}</p>
+                      <h4 className="font-medium text-foreground mb-1">{category.title}</h4>
+                      <p className="text-sm text-muted-foreground mb-2">{category.description}</p>
                       {issues.length > 0 && (
                         <div className="space-y-1">
                           {issues.map((issue, index) => (
-                            <p key={index} className="text-sm text-red-600 flex items-center gap-1">
+                            <p key={index} className="text-sm text-destructive flex items-center gap-1">
                               <AlertCircle className="w-3 h-3" />
                               {issue}
                             </p>
@@ -267,61 +267,61 @@ const ValidationSummary = ({ dealData, financialFiles, mappingData, validationRe
         <CardContent>
           <div className="space-y-3">
             {!dealData.name && (
-              <div className="flex items-start gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <AlertTriangle className="w-5 h-5 text-yellow-600 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+                <AlertTriangle className="w-5 h-5 text-warning mt-0.5" />
                 <div>
                   <h4 className="font-medium text-yellow-800">Add Deal Name</h4>
-                  <p className="text-sm text-yellow-700">A descriptive deal name helps with organization and tracking.</p>
+                  <p className="text-sm text-warning">A descriptive deal name helps with organization and tracking.</p>
                 </div>
               </div>
             )}
             
             {!dealData.target_company && (
-              <div className="flex items-start gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <AlertTriangle className="w-5 h-5 text-yellow-600 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+                <AlertTriangle className="w-5 h-5 text-warning mt-0.5" />
                 <div>
                   <h4 className="font-medium text-yellow-800">Specify Target Company</h4>
-                  <p className="text-sm text-yellow-700">Target company name is required for deal identification.</p>
+                  <p className="text-sm text-warning">Target company name is required for deal identification.</p>
                 </div>
               </div>
             )}
             
             {financialFiles.length === 0 && (
-              <div className="flex items-start gap-3 p-3 bg-red-50 border border-red-200 rounded-lg">
-                <XCircle className="w-5 h-5 text-red-600 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 bg-destructive/5 border border-destructive/20 rounded-lg">
+                <XCircle className="w-5 h-5 text-destructive mt-0.5" />
                 <div>
                   <h4 className="font-medium text-red-800">Upload Financial Documents</h4>
-                  <p className="text-sm text-red-700">Financial statements are required for deal analysis and scoring.</p>
+                  <p className="text-sm text-destructive">Financial statements are required for deal analysis and scoring.</p>
                 </div>
               </div>
             )}
             
             {dealData.deal_size_usd && parseFloat(dealData.deal_size_usd) < 1000000 && (
-              <div className="flex items-start gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <AlertTriangle className="w-5 h-5 text-yellow-600 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+                <AlertTriangle className="w-5 h-5 text-warning mt-0.5" />
                 <div>
                   <h4 className="font-medium text-yellow-800">Review Deal Size</h4>
-                  <p className="text-sm text-yellow-700">Deal size below $1M may not meet investment criteria.</p>
+                  <p className="text-sm text-warning">Deal size below $1M may not meet investment criteria.</p>
                 </div>
               </div>
             )}
             
             {riskAssessment?.overallRisk === 'high' && (
-              <div className="flex items-start gap-3 p-3 bg-red-50 border border-red-200 rounded-lg">
-                <XCircle className="w-5 h-5 text-red-600 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 bg-destructive/5 border border-destructive/20 rounded-lg">
+                <XCircle className="w-5 h-5 text-destructive mt-0.5" />
                 <div>
                   <h4 className="font-medium text-red-800">High Risk Detected</h4>
-                  <p className="text-sm text-red-700">This deal has high-risk factors that require additional review.</p>
+                  <p className="text-sm text-destructive">This deal has high-risk factors that require additional review.</p>
                 </div>
               </div>
             )}
             
             {dealScore && dealScore < 50 && (
-              <div className="flex items-start gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <AlertTriangle className="w-5 h-5 text-yellow-600 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+                <AlertTriangle className="w-5 h-5 text-warning mt-0.5" />
                 <div>
                   <h4 className="font-medium text-yellow-800">Low Deal Score</h4>
-                  <p className="text-sm text-yellow-700">Deal score of {dealScore}/100 suggests this may not be an optimal investment opportunity.</p>
+                  <p className="text-sm text-warning">Deal score of {dealScore}/100 suggests this may not be an optimal investment opportunity.</p>
                 </div>
               </div>
             )}

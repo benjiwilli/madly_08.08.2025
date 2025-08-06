@@ -161,10 +161,10 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
 
   const getCorrelationColor = (correlation) => {
     const abs = Math.abs(correlation);
-    if (abs >= 0.8) return 'bg-red-500';
+    if (abs >= 0.8) return 'bg-destructive/50';
     if (abs >= 0.6) return 'bg-orange-500';
-    if (abs >= 0.4) return 'bg-yellow-500';
-    if (abs >= 0.2) return 'bg-green-500';
+    if (abs >= 0.4) return 'bg-warning/50';
+    if (abs >= 0.2) return 'bg-success/50';
     return 'bg-gray-300';
   };
 
@@ -181,7 +181,7 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="grid" className="w-6 h-6 text-indigo-600" />
+            <Icon name="grid" className="w-6 h-6 text-primary" />
             <h2 className="text-xl font-semibold">Correlation Analyzer</h2>
             <div className="px-2 py-1 bg-indigo-100 text-indigo-700 text-xs rounded font-medium">
               FACTOR ANALYSIS
@@ -205,7 +205,7 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
             >
               <Icon name="x" className="w-5 h-5" />
             </button>
@@ -218,8 +218,8 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
             onClick={() => setActiveView('correlation-matrix')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeView === 'correlation-matrix'
-                ? 'border-b-2 border-indigo-600 text-indigo-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-indigo-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Correlation Matrix
@@ -228,8 +228,8 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
             onClick={() => setActiveView('factor-analysis')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeView === 'factor-analysis'
-                ? 'border-b-2 border-indigo-600 text-indigo-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-indigo-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Factor Analysis
@@ -238,8 +238,8 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
             onClick={() => setActiveView('risk-attribution')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeView === 'risk-attribution'
-                ? 'border-b-2 border-indigo-600 text-indigo-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-indigo-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Risk Attribution
@@ -248,8 +248,8 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
             onClick={() => setActiveView('portfolio-impact')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeView === 'portfolio-impact'
-                ? 'border-b-2 border-indigo-600 text-indigo-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-indigo-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Portfolio Impact
@@ -261,7 +261,7 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
                 <div className="animate-spin w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                <p className="text-gray-600">Analyzing correlations and factor exposures...</p>
+                <p className="text-muted-foreground">Analyzing correlations and factor exposures...</p>
               </div>
             </div>
           ) : (
@@ -273,7 +273,7 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                     <h3 className="text-lg font-semibold">Asset Correlation Matrix</h3>
                     <div className="flex items-center gap-4 text-sm">
                       <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 bg-red-500 rounded"></div>
+                        <div className="w-4 h-4 bg-destructive/50 rounded"></div>
                         <span>High (≥0.8)</span>
                       </div>
                       <div className="flex items-center gap-2">
@@ -281,11 +281,11 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                         <span>Medium (0.6-0.8)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 bg-yellow-500 rounded"></div>
+                        <div className="w-4 h-4 bg-warning/50 rounded"></div>
                         <span>Low (0.4-0.6)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 bg-green-500 rounded"></div>
+                        <div className="w-4 h-4 bg-success/50 rounded"></div>
                         <span>Very Low (0.2-0.4)</span>
                       </div>
                     </div>
@@ -293,9 +293,9 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
 
                   <div className="bg-white border rounded-lg overflow-auto">
                     <table className="w-full text-sm">
-                      <thead className="bg-gray-50">
+                      <thead className="bg-muted/50">
                         <tr>
-                          <th className="p-2 text-left font-medium sticky left-0 bg-gray-50">Asset</th>
+                          <th className="p-2 text-left font-medium sticky left-0 bg-muted/50">Asset</th>
                           {correlationData.assets.map(asset => (
                             <th key={asset.symbol} className="p-2 text-center font-medium min-w-[60px]">
                               <div className="text-xs">{asset.symbol}</div>
@@ -309,7 +309,7 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                             <td className="p-2 font-medium sticky left-0 bg-white border-r">
                               <div className="flex items-center gap-2">
                                 <span>{asset1.symbol}</span>
-                                <span className="text-xs text-gray-500">{asset1.sector}</span>
+                                <span className="text-xs text-muted-foreground">{asset1.sector}</span>
                               </div>
                             </td>
                             {correlationData.assets.map((asset2, j) => (
@@ -331,12 +331,12 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                   </div>
 
                   {/* High Correlation Warnings */}
-                  <div className="bg-yellow-50 p-4 rounded-lg">
+                  <div className="bg-warning/5 p-4 rounded-lg">
                     <h4 className="font-medium mb-2 flex items-center gap-2">
-                      <Icon name="alert-triangle" className="w-4 h-4 text-yellow-600" />
+                      <Icon name="alert-triangle" className="w-4 h-4 text-warning" />
                       High Correlation Alert
                     </h4>
-                    <p className="text-sm text-yellow-700">
+                    <p className="text-sm text-warning">
                       Several technology stocks show correlations above 0.7, indicating potential concentration risk.
                       Consider diversification to reduce portfolio volatility during sector-specific stress events.
                     </p>
@@ -381,11 +381,11 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                             <span className="text-sm">{factor.name}</span>
                             <div className="flex items-center gap-2">
                               <span className={`text-sm font-medium ${
-                                factor.exposure > 0 ? 'text-green-600' : 'text-red-600'
+                                factor.exposure > 0 ? 'text-success' : 'text-destructive'
                               }`}>
                                 {factor.exposure > 0 ? '+' : ''}{(factor.exposure * 100).toFixed(1)}%
                               </span>
-                              <span className="text-xs text-gray-500">
+                              <span className="text-xs text-muted-foreground">
                                 β={factor.beta.toFixed(2)}
                               </span>
                             </div>
@@ -418,8 +418,8 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                                 <td key={factor} className="p-2 text-center">
                                   <span className={`px-2 py-1 rounded text-xs font-medium ${
                                     Math.abs(loading) > 0.5 ? 
-                                      (loading > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700') :
-                                      'bg-gray-100 text-gray-700'
+                                      (loading > 0 ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive') :
+                                      'bg-muted text-foreground'
                                   }`}>
                                     {loading.toFixed(2)}
                                   </span>
@@ -440,35 +440,35 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                   <h3 className="text-lg font-semibold">Risk Attribution Analysis</h3>
                   
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="bg-blue-50 p-6 rounded-lg">
+                    <div className="bg-primary/5 p-6 rounded-lg">
                       <h4 className="font-medium text-blue-900 mb-2">Systematic Risk</h4>
-                      <p className="text-2xl font-bold text-blue-700">
+                      <p className="text-2xl font-bold text-primary">
                         {(factorAnalysis.risk_attribution.systematic_risk * 100).toFixed(1)}%
                       </p>
-                      <p className="text-sm text-blue-600 mt-1">Market-driven risk</p>
+                      <p className="text-sm text-primary mt-1">Market-driven risk</p>
                     </div>
-                    <div className="bg-green-50 p-6 rounded-lg">
+                    <div className="bg-success/5 p-6 rounded-lg">
                       <h4 className="font-medium text-green-900 mb-2">Idiosyncratic Risk</h4>
-                      <p className="text-2xl font-bold text-green-700">
+                      <p className="text-2xl font-bold text-success">
                         {(factorAnalysis.risk_attribution.idiosyncratic_risk * 100).toFixed(1)}%
                       </p>
-                      <p className="text-sm text-green-600 mt-1">Asset-specific risk</p>
+                      <p className="text-sm text-success mt-1">Asset-specific risk</p>
                     </div>
                     <div className="bg-orange-50 p-6 rounded-lg">
                       <h4 className="font-medium text-orange-900 mb-2">Concentration Risk</h4>
                       <p className="text-2xl font-bold text-orange-700">
                         {(factorAnalysis.risk_attribution.concentration_risk * 100).toFixed(1)}%
                       </p>
-                      <p className="text-sm text-orange-600 mt-1">Position concentration</p>
+                      <p className="text-sm text-warning mt-1">Position concentration</p>
                     </div>
                   </div>
 
-                  <div className="bg-gray-50 p-4 rounded-lg">
+                  <div className="bg-muted/50 p-4 rounded-lg">
                     <h4 className="font-medium mb-3">Risk Decomposition Insights</h4>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm">
                       <div>
                         <h5 className="font-medium mb-2">Systematic Risk Drivers</h5>
-                        <ul className="space-y-1 text-gray-700">
+                        <ul className="space-y-1 text-foreground">
                           <li>• Market factor: 42% of total variance</li>
                           <li>• Size factor: 18% contribution</li>
                           <li>• Momentum factor: 12% contribution</li>
@@ -477,7 +477,7 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                       </div>
                       <div>
                         <h5 className="font-medium mb-2">Risk Management Actions</h5>
-                        <ul className="space-y-1 text-gray-700">
+                        <ul className="space-y-1 text-foreground">
                           <li>• Consider factor-neutral positions</li>
                           <li>• Hedge systematic exposures</li>
                           <li>• Diversify across uncorrelated assets</li>
@@ -508,7 +508,7 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                         </div>
                         <div className="flex justify-between items-center border-t pt-2">
                           <span className="text-sm font-medium">Diversification Benefit</span>
-                          <span className="font-bold text-green-600">-4.5%</span>
+                          <span className="font-bold text-success">-4.5%</span>
                         </div>
                       </div>
                     </div>
@@ -522,33 +522,33 @@ const CorrelationAnalyzer = ({ isOpen, onClose, portfolioData, marketData }) => 
                         </div>
                         <div className="flex justify-between items-center">
                           <span className="text-sm">Max Pairwise Correlation</span>
-                          <span className="font-medium text-red-600">0.87</span>
+                          <span className="font-medium text-destructive">0.87</span>
                         </div>
                         <div className="flex justify-between items-center border-t pt-2">
                           <span className="text-sm font-medium">Correlation Risk Score</span>
-                          <span className="font-bold text-orange-600">Medium</span>
+                          <span className="font-bold text-warning">Medium</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-blue-50 p-4 rounded-lg">
+                  <div className="bg-primary/5 p-4 rounded-lg">
                     <h4 className="font-medium mb-2">Portfolio Optimization Recommendations</h4>
                     <ul className="text-sm space-y-1">
                       <li className="flex items-start gap-2">
-                        <Icon name="trending-up" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                        <Icon name="trending-up" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                         Reduce technology sector concentration to improve diversification
                       </li>
                       <li className="flex items-start gap-2">
-                        <Icon name="shield" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                        <Icon name="shield" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                         Add negatively correlated assets (e.g., utilities, consumer staples)
                       </li>
                       <li className="flex items-start gap-2">
-                        <Icon name="globe" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                        <Icon name="globe" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                         Increase international exposure to reduce US market dependence
                       </li>
                       <li className="flex items-start gap-2">
-                        <Icon name="activity" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                        <Icon name="activity" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                         Consider factor-based strategies to manage systematic risk
                       </li>
                     </ul>

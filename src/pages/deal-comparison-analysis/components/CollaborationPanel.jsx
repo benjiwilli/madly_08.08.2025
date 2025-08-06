@@ -119,7 +119,7 @@ const CollaborationPanel = ({ dealId }) => {
     switch (status) {
       case 'approved': return 'bg-success/10 text-success border-success/20';
       case 'pending': return 'bg-warning/10 text-warning border-warning/20';
-      case 'under_review': return 'bg-blue-50 text-blue-700 border-blue-200';
+      case 'under_review': return 'bg-primary/5 text-primary border-primary/20';
       case 'rejected': return 'bg-destructive/10 text-destructive border-destructive/20';
       default: return 'bg-muted text-muted-foreground border-border';
     }

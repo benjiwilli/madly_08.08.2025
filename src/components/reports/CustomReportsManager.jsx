@@ -324,7 +324,7 @@ const CustomReportsManager = () => {
                   <div className="flex items-start justify-between">
                     <div className="flex items-center space-x-3">
                       <div className="p-2 bg-blue-100 rounded-lg">
-                        <IconComponent className="w-5 h-5 text-blue-600" />
+                        <IconComponent className="w-5 h-5 text-primary" />
                       </div>
                       <div>
                         <h3 className="font-medium text-foreground truncate">{report.name}</h3>

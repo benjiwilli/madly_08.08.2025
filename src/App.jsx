@@ -104,8 +104,10 @@ export default function App() {
                   <a href="#main-content" className="skip-link">
                     Skip to main content
                   </a>
-                  {/* Routes component handles main landmark structure */}
-                  <Routes />
+                  {/* Ensure lazy routes are always wrapped in a Suspense boundary at the top level */}
+                  <React.Suspense fallback={<div className="p-6">Loading application...</div>}>
+                    <Routes />
+                  </React.Suspense>
                 </BrowserRouter>
               </EntityProvider>
             </ToastProvider>

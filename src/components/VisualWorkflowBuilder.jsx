@@ -593,12 +593,12 @@ const VisualWorkflowBuilder = ({ workflowId, initialWorkflow, onSave, onExecute 
               <Panel position="top-right">
                 <Card className="w-64">
                   <CardHeader>
-                    <CardTitle className="text-sm text-red-600">Validation Errors</CardTitle>
+                    <CardTitle className="text-sm text-destructive">Validation Errors</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ul className="text-sm space-y-1">
                       {validationErrors.map((error, index) => (
-                        <li key={index} className="text-red-600 flex items-center gap-1">
+                        <li key={index} className="text-destructive flex items-center gap-1">
                           <AlertCircle className="w-3 h-3" />
                           {error}
                         </li>

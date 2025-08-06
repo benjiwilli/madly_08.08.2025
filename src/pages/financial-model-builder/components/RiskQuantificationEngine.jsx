@@ -228,9 +228,9 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="shield" className="w-6 h-6 text-red-600" />
+            <Icon name="shield" className="w-6 h-6 text-destructive" />
             <h2 className="text-xl font-semibold">Risk Quantification Engine</h2>
-            <div className="px-2 py-1 bg-red-100 text-red-700 text-xs rounded font-medium">
+            <div className="px-2 py-1 bg-destructive/10 text-destructive text-xs rounded font-medium">
               ENTERPRISE RISK
             </div>
           </div>
@@ -263,7 +263,7 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
             >
               <Icon name="x" className="w-5 h-5" />
             </button>
@@ -272,7 +272,7 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
 
         <div className="flex flex-1 overflow-hidden">
           {/* Risk Metrics Sidebar */}
-          <div className="w-80 border-r bg-gray-50 p-4 overflow-auto">
+          <div className="w-80 border-r bg-muted/50 p-4 overflow-auto">
             <h3 className="font-medium mb-4">Risk Metrics</h3>
             <div className="space-y-2">
               {Object.entries(riskMetrics).map(([key, metric]) => (
@@ -282,7 +282,7 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                   className={`w-full p-3 rounded-lg text-left transition-colors ${
                     activeMetric === key
                       ? `bg-${metric.color}-600 text-white`
-                      : 'bg-white hover:bg-gray-100 border'
+                      : 'bg-white hover:bg-muted border'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -301,25 +301,25 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span>VaR ({confidenceLevel}%):</span>
-                    <span className="font-medium text-red-600">
+                    <span className="font-medium text-destructive">
                       ${(riskResults.var.horizon / 1000000).toFixed(1)}M
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Expected Shortfall:</span>
-                    <span className="font-medium text-orange-600">
+                    <span className="font-medium text-warning">
                       ${(riskResults.expectedShortfall.value / 1000000).toFixed(1)}M
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Portfolio Vol:</span>
-                    <span className="font-medium text-blue-600">
+                    <span className="font-medium text-primary">
                       {riskResults.volatility.annual.toFixed(1)}%
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Sharpe Ratio:</span>
-                    <span className="font-medium text-green-600">
+                    <span className="font-medium text-success">
                       {riskResults.sharpe.toFixed(2)}
                     </span>
                   </div>
@@ -334,7 +334,7 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
               <div className="flex items-center justify-center h-full">
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                  <p className="text-gray-600">Calculating risk metrics...</p>
+                  <p className="text-muted-foreground">Calculating risk metrics...</p>
                 </div>
               </div>
             ) : (
@@ -344,12 +344,12 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                   <div>
                     <h3 className="text-lg font-semibold mb-4">Value at Risk Analysis</h3>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                      <div className="bg-red-50 p-6 rounded-lg">
+                      <div className="bg-destructive/5 p-6 rounded-lg">
                         <h4 className="font-medium text-red-900 mb-2">VaR ({timeHorizon} day{timeHorizon > 1 ? 's' : ''})</h4>
-                        <p className="text-2xl font-bold text-red-700">
+                        <p className="text-2xl font-bold text-destructive">
                           ${(riskResults.var.horizon / 1000000).toFixed(1)}M
                         </p>
-                        <p className="text-sm text-red-600 mt-1">
+                        <p className="text-sm text-destructive mt-1">
                           {riskResults.var.percentage.toFixed(2)}% of portfolio value
                         </p>
                       </div>
@@ -358,25 +358,25 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                         <p className="text-2xl font-bold text-orange-700">
                           ${(riskResults.var.daily / 1000000).toFixed(1)}M
                         </p>
-                        <p className="text-sm text-orange-600 mt-1">
+                        <p className="text-sm text-warning mt-1">
                           {confidenceLevel}% confidence level
                         </p>
                       </div>
-                      <div className="bg-yellow-50 p-6 rounded-lg">
+                      <div className="bg-warning/5 p-6 rounded-lg">
                         <h4 className="font-medium text-yellow-900 mb-2">Annualized VaR</h4>
-                        <p className="text-2xl font-bold text-yellow-700">
+                        <p className="text-2xl font-bold text-warning">
                           ${(riskResults.var.daily * Math.sqrt(252) / 1000000).toFixed(1)}M
                         </p>
-                        <p className="text-sm text-yellow-600 mt-1">
+                        <p className="text-sm text-warning mt-1">
                           252-day extrapolation
                         </p>
                       </div>
                     </div>
 
                     {/* VaR Interpretation */}
-                    <div className="bg-gray-50 p-4 rounded-lg">
+                    <div className="bg-muted/50 p-4 rounded-lg">
                       <h4 className="font-medium mb-2">Risk Interpretation</h4>
-                      <p className="text-sm text-gray-700">
+                      <p className="text-sm text-foreground">
                         There is a {100 - confidenceLevel}% probability that the portfolio will lose more than{' '}
                         <span className="font-medium">${(riskResults.var.horizon / 1000000).toFixed(1)}M</span>{' '}
                         over the next {timeHorizon} day{timeHorizon > 1 ? 's' : ''}.
@@ -394,16 +394,16 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                         <p className="text-2xl font-bold text-orange-700">
                           ${(riskResults.expectedShortfall.value / 1000000).toFixed(1)}M
                         </p>
-                        <p className="text-sm text-orange-600 mt-1">
+                        <p className="text-sm text-warning mt-1">
                           Average loss beyond VaR
                         </p>
                       </div>
-                      <div className="bg-red-50 p-6 rounded-lg">
+                      <div className="bg-destructive/5 p-6 rounded-lg">
                         <h4 className="font-medium text-red-900 mb-2">Tail Risk Impact</h4>
-                        <p className="text-2xl font-bold text-red-700">
+                        <p className="text-2xl font-bold text-destructive">
                           {riskResults.expectedShortfall.percentage.toFixed(2)}%
                         </p>
-                        <p className="text-sm text-red-600 mt-1">
+                        <p className="text-sm text-destructive mt-1">
                           Of portfolio value
                         </p>
                       </div>
@@ -416,7 +416,7 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                     <h3 className="text-lg font-semibold mb-4">Asset Correlation Matrix</h3>
                     <div className="bg-white border rounded-lg overflow-hidden">
                       <table className="w-full">
-                        <thead className="bg-gray-50">
+                        <thead className="bg-muted/50">
                           <tr>
                             <th className="p-3 text-left font-medium">Asset</th>
                             {Object.keys(riskResults.correlation).map(asset => (
@@ -433,10 +433,10 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                               {Object.entries(correlations).map(([asset2, corr]) => (
                                 <td key={asset2} className="p-3 text-center">
                                   <span className={`px-2 py-1 rounded text-xs font-medium ${
-                                    corr === 1 ? 'bg-gray-100 text-gray-800' :
-                                    corr > 0.5 ? 'bg-red-100 text-red-700' :
-                                    corr > 0 ? 'bg-yellow-100 text-yellow-700' :
-                                    'bg-green-100 text-green-700'
+                                    corr === 1 ? 'bg-muted text-foreground' :
+                                    corr > 0.5 ? 'bg-destructive/10 text-destructive' :
+                                    corr > 0 ? 'bg-warning/10 text-warning' :
+                                    'bg-success/10 text-success'
                                   }`}>
                                     {corr.toFixed(2)}
                                   </span>
@@ -459,20 +459,20 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                         <div key={key} className="bg-white border rounded-lg p-4">
                           <div className="flex items-center justify-between mb-3">
                             <h4 className="font-medium">{data.name}</h4>
-                            <div className="text-sm text-gray-600">
+                            <div className="text-sm text-muted-foreground">
                               Sensitivity Score: {data.sensitivity_score.toFixed(1)}%
                             </div>
                           </div>
                           <div className="grid grid-cols-7 gap-2">
                             {data.impacts.map((impact, index) => (
                               <div key={index} className="text-center">
-                                <div className="text-xs text-gray-600 mb-1">
+                                <div className="text-xs text-muted-foreground mb-1">
                                   {impact.shockLabel}
                                 </div>
                                 <div className={`p-2 rounded text-xs font-medium ${
-                                  impact.impact > 0 ? 'bg-green-100 text-green-700' : 
-                                  impact.impact < -5 ? 'bg-red-100 text-red-700' :
-                                  'bg-yellow-100 text-yellow-700'
+                                  impact.impact > 0 ? 'bg-success/10 text-success' : 
+                                  impact.impact < -5 ? 'bg-destructive/10 text-destructive' :
+                                  'bg-warning/10 text-warning'
                                 }`}>
                                   {impact.impact > 0 ? '+' : ''}{impact.impact.toFixed(1)}%
                                 </div>
@@ -486,23 +486,23 @@ const RiskQuantificationEngine = ({ isOpen, onClose, gridData, assumptions, port
                 )}
 
                 {/* Action Items */}
-                <div className="bg-blue-50 p-4 rounded-lg">
+                <div className="bg-primary/5 p-4 rounded-lg">
                   <h4 className="font-medium mb-2">Risk Management Recommendations</h4>
                   <ul className="text-sm space-y-1">
                     <li className="flex items-start gap-2">
-                      <Icon name="check-circle" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <Icon name="check-circle" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                       Consider hedging interest rate exposure through derivatives
                     </li>
                     <li className="flex items-start gap-2">
-                      <Icon name="check-circle" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <Icon name="check-circle" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                       Monitor correlation changes during market stress
                     </li>
                     <li className="flex items-start gap-2">
-                      <Icon name="check-circle" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <Icon name="check-circle" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                       Implement dynamic position sizing based on VaR limits
                     </li>
                     <li className="flex items-start gap-2">
-                      <Icon name="check-circle" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <Icon name="check-circle" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                       Regular stress testing of extreme scenarios
                     </li>
                   </ul>

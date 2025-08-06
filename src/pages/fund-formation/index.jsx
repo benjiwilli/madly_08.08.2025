@@ -275,27 +275,27 @@ const FundFormationHub = () => {
 
   const getStatusColor = (status) => {
     const colors = {
-      'formation': 'bg-blue-100 text-blue-800',
-      'active': 'bg-green-100 text-green-800',
-      'pending': 'bg-yellow-100 text-yellow-800',
-      'completed': 'bg-green-100 text-green-800',
-      'draft': 'bg-gray-100 text-gray-800',
+      'formation': 'bg-primary/10 text-blue-800',
+      'active': 'bg-success/10 text-green-800',
+      'pending': 'bg-warning/10 text-yellow-800',
+      'completed': 'bg-success/10 text-green-800',
+      'draft': 'bg-muted text-foreground',
       'review': 'bg-orange-100 text-orange-800',
-      'approved': 'bg-green-100 text-green-800',
-      'submitted': 'bg-blue-100 text-blue-800',
-      'in_progress': 'bg-yellow-100 text-yellow-800',
-      'incorporated': 'bg-green-100 text-green-800'
+      'approved': 'bg-success/10 text-green-800',
+      'submitted': 'bg-primary/10 text-blue-800',
+      'in_progress': 'bg-warning/10 text-yellow-800',
+      'incorporated': 'bg-success/10 text-green-800'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800';
+    return colors[status] || 'bg-muted text-foreground';
   };
 
   const getPriorityColor = (priority) => {
     const colors = {
-      'high': 'text-red-600',
-      'medium': 'text-yellow-600',
-      'low': 'text-green-600'
+      'high': 'text-destructive',
+      'medium': 'text-warning',
+      'low': 'text-success'
     };
-    return colors[priority] || 'text-gray-600';
+    return colors[priority] || 'text-muted-foreground';
   };
 
   return (
@@ -364,14 +364,14 @@ const FundFormationHub = () => {
           <div className="rhythm-card">
             {/* Fund Selector */}
             <div className="mb-6">
-              <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+              <div className="bg-white p-4 rounded-lg shadow-sm border border-border">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4">
-                    <div className="text-sm font-medium text-gray-600">Active Fund Formation:</div>
+                    <div className="text-sm font-medium text-muted-foreground">Active Fund Formation:</div>
                     <select
                       value={selectedFund}
                       onChange={(e) => setSelectedFund(e.target.value)}
-                      className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium"
+                      className="px-3 py-2 border border-border rounded-md text-sm font-medium"
                     >
                       {formationData.funds.map(fund => (
                         <option key={fund.id} value={fund.id}>
@@ -497,11 +497,11 @@ const OverviewTab = ({ currentFund, formationData, formatCurrency, getStatusColo
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold">{currentFund.name}</h3>
-                <p className="text-gray-600">{currentFund.fundType} • Target: {formatCurrency(currentFund.targetSize)}</p>
+                <p className="text-muted-foreground">{currentFund.fundType} • Target: {formatCurrency(currentFund.targetSize)}</p>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">{currentFund.progress}%</div>
-                <div className="text-sm text-gray-600">Complete</div>
+                <div className="text-2xl font-bold text-primary">{currentFund.progress}%</div>
+                <div className="text-sm text-muted-foreground">Complete</div>
               </div>
             </div>
 
@@ -513,21 +513,21 @@ const OverviewTab = ({ currentFund, formationData, formatCurrency, getStatusColo
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <div className="font-semibold text-gray-900">Launch Date</div>
-                <div className="text-sm text-gray-600">{new Date(currentFund.launchDate).toLocaleDateString()}</div>
+              <div className="text-center p-3 bg-muted/50 rounded-lg">
+                <div className="font-semibold text-foreground">Launch Date</div>
+                <div className="text-sm text-muted-foreground">{new Date(currentFund.launchDate).toLocaleDateString()}</div>
               </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <div className="font-semibold text-gray-900">Target Close</div>
-                <div className="text-sm text-gray-600">{new Date(currentFund.targetClose).toLocaleDateString()}</div>
+              <div className="text-center p-3 bg-muted/50 rounded-lg">
+                <div className="font-semibold text-foreground">Target Close</div>
+                <div className="text-sm text-muted-foreground">{new Date(currentFund.targetClose).toLocaleDateString()}</div>
               </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <div className="font-semibold text-gray-900">Jurisdiction</div>
-                <div className="text-sm text-gray-600">{currentFund.jurisdiction}</div>
+              <div className="text-center p-3 bg-muted/50 rounded-lg">
+                <div className="font-semibold text-foreground">Jurisdiction</div>
+                <div className="text-sm text-muted-foreground">{currentFund.jurisdiction}</div>
               </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <div className="font-semibold text-gray-900">Legal Counsel</div>
-                <div className="text-sm text-gray-600">{currentFund.legalCounsel}</div>
+              <div className="text-center p-3 bg-muted/50 rounded-lg">
+                <div className="font-semibold text-foreground">Legal Counsel</div>
+                <div className="text-sm text-muted-foreground">{currentFund.legalCounsel}</div>
               </div>
             </div>
           </div>
@@ -537,61 +537,61 @@ const OverviewTab = ({ currentFund, formationData, formatCurrency, getStatusColo
       {/* Key Metrics & Status */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="padding-rhythm-md">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Documents</p>
+                <p className="text-sm text-muted-foreground">Documents</p>
                 <p className="text-2xl font-bold">{formationData.documentation.fundDocuments.length}</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   {formationData.documentation.fundDocuments.filter(d => d.status === 'approved').length} approved
                 </p>
               </div>
-              <FileText className="w-8 h-8 text-blue-600" />
+              <FileText className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="padding-rhythm-md">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Legal Entities</p>
+                <p className="text-sm text-muted-foreground">Legal Entities</p>
                 <p className="text-2xl font-bold">{formationData.entities.length}</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   {formationData.entities.filter(e => e.status === 'incorporated').length} incorporated
                 </p>
               </div>
-              <Building className="w-8 h-8 text-green-600" />
+              <Building className="w-8 h-8 text-success" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="padding-rhythm-md">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Regulatory Filings</p>
+                <p className="text-sm text-muted-foreground">Regulatory Filings</p>
                 <p className="text-2xl font-bold">{formationData.regulatory.filings.length}</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   {formationData.regulatory.filings.filter(f => f.status === 'submitted').length} submitted
                 </p>
               </div>
-              <Shield className="w-8 h-8 text-purple-600" />
+              <Shield className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-4">
+          <CardContent className="padding-rhythm-md">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Active Negotiations</p>
+                <p className="text-sm text-muted-foreground">Active Negotiations</p>
                 <p className="text-2xl font-bold">{formationData.lpaTracking.negotiations.filter(n => n.status === 'active').length}</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted-foreground">
                   {formationData.lpaTracking.negotiations.filter(n => n.status === 'resolved').length} resolved
                 </p>
               </div>
-              <Users className="w-8 h-8 text-orange-600" />
+              <Users className="w-8 h-8 text-warning" />
             </div>
           </CardContent>
         </Card>
@@ -609,14 +609,14 @@ const OverviewTab = ({ currentFund, formationData, formatCurrency, getStatusColo
           <CardContent>
             <div className="space-y-3">
               {upcomingDeadlines.map((deadline, index) => (
-                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 border border-border rounded-lg">
                   <div>
                     <div className="font-medium">{deadline.task}</div>
-                    <div className="text-sm text-gray-600">{deadline.type}</div>
+                    <div className="text-sm text-muted-foreground">{deadline.type}</div>
                   </div>
                   <div className="text-right">
                     <div className="font-medium">{new Date(deadline.date).toLocaleDateString()}</div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted-foreground">
                       {Math.ceil((new Date(deadline.date) - new Date()) / (1000 * 60 * 60 * 24))} days
                     </div>
                   </div>
@@ -636,11 +636,11 @@ const OverviewTab = ({ currentFund, formationData, formatCurrency, getStatusColo
           <CardContent>
             <div className="space-y-3">
               {recentActivity.map(activity => (
-                <div key={activity.id} className="flex items-start gap-3 p-3 border border-gray-200 rounded-lg">
+                <div key={activity.id} className="flex items-start gap-3 p-3 border border-border rounded-lg">
                   <div className="w-2 h-2 bg-blue-600 rounded-full mt-2"></div>
                   <div className="flex-1">
                     <div className="font-medium">{activity.action}</div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-muted-foreground">
                       {activity.user} • {activity.timestamp}
                     </div>
                   </div>
@@ -655,17 +655,17 @@ const OverviewTab = ({ currentFund, formationData, formatCurrency, getStatusColo
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-red-600" />
+            <AlertTriangle className="w-5 h-5 text-destructive" />
             Critical Actions Required
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-start gap-3 p-3 border border-red-200 bg-red-50 rounded-lg">
-              <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-destructive/20 bg-destructive/5 rounded-lg">
+              <AlertTriangle className="w-5 h-5 text-destructive mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-red-900">LPA Key Person Provision</h4>
-                <p className="text-sm text-red-700">
+                <p className="text-sm text-destructive">
                   Key person provision requires finalization before investor presentations begin in April.
                 </p>
                 <div className="mt-2">
@@ -679,11 +679,11 @@ const OverviewTab = ({ currentFund, formationData, formatCurrency, getStatusColo
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 border border-yellow-200 bg-yellow-50 rounded-lg">
-              <Clock className="w-5 h-5 text-yellow-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-warning/20 bg-warning/5 rounded-lg">
+              <Clock className="w-5 h-5 text-warning mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-yellow-900">Form D Filing Deadline</h4>
-                <p className="text-sm text-yellow-700">
+                <p className="text-sm text-warning">
                   SEC Form D filing due February 20, 2024. Requires completion of LPA terms.
                 </p>
                 <div className="mt-2">

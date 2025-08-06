@@ -132,12 +132,12 @@ const DataMappingStep = ({ files, onMappingChange, mappingData = {}, extractedDa
       {selectedFile && (
         <>
           {/* Auto-mapping */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
             <div className="flex items-start space-x-3">
-              <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-primary mt-0.5" />
               <div className="flex-1">
                 <h3 className="font-medium text-blue-800">Smart Mapping Available</h3>
-                <p className="text-blue-700 text-sm mt-1">
+                <p className="text-primary text-sm mt-1">
                   Our AI can automatically suggest field mappings based on column names and data patterns.
                 </p>
                 <Button

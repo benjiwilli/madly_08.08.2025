@@ -151,43 +151,43 @@ const VendorDatabase = () => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow"
+      className="bg-white rounded-lg shadow-sm border border-border p-6 hover:shadow-md transition-shadow"
     >
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center space-x-3">
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-            <Building2 className="h-6 w-6 text-blue-600" />
+          <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+            <Building2 className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h3 className="font-semibold text-gray-900">{vendor.name}</h3>
-            <p className="text-sm text-gray-600">{vendor.category}</p>
+            <h3 className="font-semibold text-foreground">{vendor.name}</h3>
+            <p className="text-sm text-muted-foreground">{vendor.category}</p>
           </div>
         </div>
         <div className="flex items-center space-x-1">
           <Star className="h-4 w-4 text-yellow-400 fill-current" />
-          <span className="text-sm font-medium text-gray-900">{vendor.rating}</span>
+          <span className="text-sm font-medium text-foreground">{vendor.rating}</span>
         </div>
       </div>
 
       <div className="space-y-3 mb-4">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Annual Spend</span>
+          <span className="text-muted-foreground">Annual Spend</span>
           <span className="font-medium">${(vendor.totalSpend / 1000).toFixed(0)}K</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Contract Value</span>
+          <span className="text-muted-foreground">Contract Value</span>
           <span className="font-medium">${(vendor.contractValue / 1000).toFixed(0)}K</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Location</span>
+          <span className="text-muted-foreground">Location</span>
           <span className="font-medium">{vendor.location}</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Status</span>
+          <span className="text-muted-foreground">Status</span>
           <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-            vendor.status === 'Active' ? 'bg-green-100 text-green-800' :
-            vendor.status === 'Under Review' ? 'bg-yellow-100 text-yellow-800' :
-            'bg-gray-100 text-gray-800'
+            vendor.status === 'Active' ? 'bg-success/10 text-green-800' :
+            vendor.status === 'Under Review' ? 'bg-warning/10 text-yellow-800' :
+            'bg-muted text-foreground'
           }`}>
             {vendor.status}
           </span>
@@ -195,15 +195,15 @@ const VendorDatabase = () => {
       </div>
 
       <div className="mb-4">
-        <p className="text-sm text-gray-600 mb-2">Services</p>
+        <p className="text-sm text-muted-foreground mb-2">Services</p>
         <div className="flex flex-wrap gap-1">
           {vendor.services.slice(0, 3).map((service, index) => (
-            <span key={index} className="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-md">
+            <span key={index} className="px-2 py-1 bg-primary/5 text-primary text-xs rounded-md">
               {service}
             </span>
           ))}
           {vendor.services.length > 3 && (
-            <span className="px-2 py-1 bg-gray-50 text-gray-600 text-xs rounded-md">
+            <span className="px-2 py-1 bg-muted/50 text-muted-foreground text-xs rounded-md">
               +{vendor.services.length - 3} more
             </span>
           )}
@@ -211,7 +211,7 @@ const VendorDatabase = () => {
       </div>
 
       <div className="mb-4">
-        <p className="text-sm text-gray-600 mb-2">Performance Score</p>
+        <p className="text-sm text-muted-foreground mb-2">Performance Score</p>
         <div className="w-full bg-gray-200 rounded-full h-2">
           <div
             className="bg-blue-600 h-2 rounded-full"
@@ -220,31 +220,31 @@ const VendorDatabase = () => {
             }}
           />
         </div>
-        <p className="text-xs text-gray-500 mt-1">
+        <p className="text-xs text-muted-foreground mt-1">
           {Math.round((vendor.performance.onTime + vendor.performance.quality + vendor.performance.responsiveness) / 3)}% overall
         </p>
       </div>
 
       <div className="flex items-center justify-between pt-4 border-t border-gray-100">
         <div className="flex items-center space-x-2">
-          <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md">
+          <button className="p-2 text-gray-400 hover:text-primary hover:bg-primary/5 rounded-md">
             <Eye className="h-4 w-4" />
           </button>
-          <button className="p-2 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-md">
+          <button className="p-2 text-gray-400 hover:text-success hover:bg-success/5 rounded-md">
             <Edit className="h-4 w-4" />
           </button>
-          <button className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-md">
+          <button className="p-2 text-gray-400 hover:text-destructive hover:bg-destructive/5 rounded-md">
             <Trash2 className="h-4 w-4" />
           </button>
         </div>
         <div className="flex items-center space-x-2">
-          <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md">
+          <button className="p-2 text-gray-400 hover:text-primary hover:bg-primary/5 rounded-md">
             <Phone className="h-4 w-4" />
           </button>
-          <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md">
+          <button className="p-2 text-gray-400 hover:text-primary hover:bg-primary/5 rounded-md">
             <Mail className="h-4 w-4" />
           </button>
-          <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md">
+          <button className="p-2 text-gray-400 hover:text-primary hover:bg-primary/5 rounded-md">
             <Globe className="h-4 w-4" />
           </button>
         </div>
@@ -264,7 +264,7 @@ const VendorDatabase = () => {
               placeholder="Search vendors, services, or locations..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
         </div>
@@ -272,7 +272,7 @@ const VendorDatabase = () => {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {categories.map(category => (
               <option key={category} value={category}>
@@ -283,7 +283,7 @@ const VendorDatabase = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             <option value="name">Sort by Name</option>
             <option value="rating">Sort by Rating</option>
@@ -298,16 +298,16 @@ const VendorDatabase = () => {
       </div>
 
       {/* Results Summary */}
-      <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-4 rounded-lg shadow-sm border border-border">
         <div className="flex items-center justify-between">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted-foreground">
             Showing {sortedVendors.length} of {vendors.length} vendors
           </p>
           <div className="flex items-center space-x-2">
             <button
               onClick={() => setViewMode('grid')}
               className={`p-2 rounded-md ${
-                viewMode === 'grid' ? 'bg-blue-100 text-blue-600' : 'text-gray-400 hover:text-gray-600'
+                viewMode === 'grid' ? 'bg-primary/10 text-primary' : 'text-gray-400 hover:text-muted-foreground'
               }`}
             >
               <div className="grid grid-cols-2 gap-1 w-4 h-4">
@@ -320,7 +320,7 @@ const VendorDatabase = () => {
             <button
               onClick={() => setViewMode('list')}
               className={`p-2 rounded-md ${
-                viewMode === 'list' ? 'bg-blue-100 text-blue-600' : 'text-gray-400 hover:text-gray-600'
+                viewMode === 'list' ? 'bg-primary/10 text-primary' : 'text-gray-400 hover:text-muted-foreground'
               }`}
             >
               <div className="space-y-1 w-4 h-4">
@@ -343,8 +343,8 @@ const VendorDatabase = () => {
       {sortedVendors.length === 0 && (
         <div className="text-center py-12">
           <Building2 className="mx-auto h-12 w-12 text-gray-400" />
-          <h3 className="mt-2 text-sm font-medium text-gray-900">No vendors found</h3>
-          <p className="mt-1 text-sm text-gray-500">
+          <h3 className="mt-2 text-sm font-medium text-foreground">No vendors found</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
             Try adjusting your search criteria or add a new vendor.
           </p>
           <div className="mt-6">

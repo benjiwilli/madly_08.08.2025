@@ -429,7 +429,7 @@ const InteractiveAnalyticsDashboard = ({
                 </p>
               </div>
               <div className="p-3 bg-blue-100 dark:bg-blue-900/40 rounded-full ring-1 ring-blue-200/50 dark:ring-blue-800/50">
-                <Activity className="w-5 h-5 md:w-6 md:h-6 text-blue-600 dark:text-blue-400" />
+                <Activity className="w-5 h-5 md:w-6 md:h-6 text-primary dark:text-blue-400" />
               </div>
             </div>
             <div className="flex items-center space-x-3">
@@ -611,7 +611,7 @@ const InteractiveAnalyticsDashboard = ({
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <Brain className="w-5 h-5 text-blue-600" />
+                    <Brain className="w-5 h-5 text-primary" />
                     <span>AI-Powered Recommendations</span>
                   </div>
                   <div className="flex items-center space-x-2">
@@ -662,10 +662,10 @@ const InteractiveAnalyticsDashboard = ({
                             <div className="flex items-center space-x-2 mb-2">
                               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
                                 rec.priority === 'high' 
-                                  ? 'bg-red-100 text-red-600' 
+                                  ? 'bg-red-100 text-destructive' 
                                   : rec.priority === 'medium'
                                   ? 'bg-yellow-100 text-yellow-600'
-                                  : 'bg-blue-100 text-blue-600'
+                                  : 'bg-blue-100 text-primary'
                               }`}>
                                 {index + 1}
                               </div>
@@ -693,10 +693,10 @@ const InteractiveAnalyticsDashboard = ({
                             {rec.reasoning && (
                               <div className={`text-xs mb-3 p-2 rounded ${
                                 rec.priority === 'high' 
-                                  ? 'bg-red-100 text-red-600' 
+                                  ? 'bg-red-100 text-destructive' 
                                   : rec.priority === 'medium'
                                   ? 'bg-yellow-100 text-yellow-600'
-                                  : 'bg-blue-100 text-blue-600'
+                                  : 'bg-blue-100 text-primary'
                               }`}>
                                 <strong>Why:</strong> {rec.reasoning}
                               </div>
@@ -774,7 +774,7 @@ const InteractiveAnalyticsDashboard = ({
                       const categoryRecs = recommendations.filter(r => r.category === category);
                       return (
                         <div key={category} className="text-center">
-                          <div className="text-2xl font-bold text-blue-600">
+                          <div className="text-2xl font-bold text-primary">
                             {categoryRecs.length}
                           </div>
                           <div className="text-sm text-gray-600 capitalize">

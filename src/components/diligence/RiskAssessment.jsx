@@ -17,14 +17,14 @@ const RISK_CATEGORIES = {
   financial: {
     name: 'Financial Risk',
     icon: DollarSign,
-    color: 'text-blue-600',
+    color: 'text-primary',
     bgColor: 'bg-blue-50 dark:bg-blue-950',
     borderColor: 'border-blue-200 dark:border-blue-800'
   },
   operational: {
     name: 'Operational Risk',
     icon: Target,
-    color: 'text-green-600',
+    color: 'text-success',
     bgColor: 'bg-green-50 dark:bg-green-950',
     borderColor: 'border-green-200 dark:border-green-800'
   },
@@ -45,7 +45,7 @@ const RISK_CATEGORIES = {
   management: {
     name: 'Management Risk',
     icon: Users,
-    color: 'text-red-600',
+    color: 'text-destructive',
     bgColor: 'bg-red-50 dark:bg-red-950',
     borderColor: 'border-red-200 dark:border-red-800'
   }
@@ -205,10 +205,10 @@ export default function RiskAssessment({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <TrendingUp className="h-5 w-5 text-red-600" />
+              <TrendingUp className="h-5 w-5 text-destructive" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">High/Critical</p>
-                <p className="text-2xl font-bold text-red-600">
+                <p className="text-2xl font-bold text-destructive">
                   {(riskSummary.byLevel?.high || 0) + (riskSummary.byLevel?.critical || 0)}
                 </p>
               </div>
@@ -219,10 +219,10 @@ export default function RiskAssessment({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <Target className="h-5 w-5 text-blue-600" />
+              <Target className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Avg Risk Score</p>
-                <p className="text-2xl font-bold text-blue-600">{riskSummary.avgScore}</p>
+                <p className="text-2xl font-bold text-primary">{riskSummary.avgScore}</p>
               </div>
             </div>
           </CardContent>
@@ -231,10 +231,10 @@ export default function RiskAssessment({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <Clock className="h-5 w-5 text-green-600" />
+              <Clock className="h-5 w-5 text-success" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Resolved</p>
-                <p className="text-2xl font-bold text-green-600">
+                <p className="text-2xl font-bold text-success">
                   {risks.filter(r => r.status === 'resolved').length}
                 </p>
               </div>

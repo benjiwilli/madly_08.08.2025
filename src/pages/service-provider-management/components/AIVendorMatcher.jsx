@@ -68,7 +68,7 @@ const AIVendorMatcher = () => {
 
   const WeightSlider = ({ id, label }) => (
     <div className="space-y-1">
-      <div className="flex items-center justify-between text-xs text-gray-600">
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>{label}</span>
         <span>{Math.round(weights[id] * 100)}%</span>
       </div>
@@ -91,8 +91,8 @@ const AIVendorMatcher = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-          <Sparkles className="h-5 w-5 text-blue-600 mr-2" />
+        <h3 className="text-lg font-semibold text-foreground flex items-center">
+          <Sparkles className="h-5 w-5 text-primary mr-2" />
           AI Vendor Matcher
         </h3>
         <div className="flex items-center gap-2">
@@ -103,10 +103,10 @@ const AIVendorMatcher = () => {
 
       {/* Requirements and Weights */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-gray-200">
+        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h4 className="font-semibold text-gray-900 flex items-center">
-              <Filter className="h-5 w-5 text-blue-600 mr-2" />
+            <h4 className="font-semibold text-foreground flex items-center">
+              <Filter className="h-5 w-5 text-primary mr-2" />
               Requirements
             </h4>
             <div className="relative">
@@ -115,29 +115,29 @@ const AIVendorMatcher = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search candidates..."
-                className="pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="pl-9 pr-3 py-2 text-sm border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
             <div>
-              <p className="text-gray-500">Category</p>
+              <p className="text-muted-foreground">Category</p>
               <p className="font-medium">{requirements.category}</p>
             </div>
             <div>
-              <p className="text-gray-500">Budget</p>
+              <p className="text-muted-foreground">Budget</p>
               <p className="font-medium">${(requirements.budget / 1000).toFixed(0)}K</p>
             </div>
             <div>
-              <p className="text-gray-500">Timeline</p>
+              <p className="text-muted-foreground">Timeline</p>
               <p className="font-medium">{requirements.timeline}</p>
             </div>
             <div>
-              <p className="text-gray-500">Region</p>
+              <p className="text-muted-foreground">Region</p>
               <p className="font-medium">{requirements.region}</p>
             </div>
             <div className="col-span-2">
-              <p className="text-gray-500">Required Certs</p>
+              <p className="text-muted-foreground">Required Certs</p>
               <div className="flex flex-wrap gap-1">
                 {requirements.certifications.map((c) => (
                   <Pill key={c}>{c}</Pill>
@@ -146,8 +146,8 @@ const AIVendorMatcher = () => {
             </div>
           </div>
           <div className="mt-6">
-            <h5 className="text-sm font-semibold text-gray-900 mb-2 flex items-center">
-              <SlidersHorizontal className="h-4 w-4 text-blue-600 mr-2" />
+            <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center">
+              <SlidersHorizontal className="h-4 w-4 text-primary mr-2" />
               Matching Weights
             </h5>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -160,62 +160,62 @@ const AIVendorMatcher = () => {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg border border-gray-200">
-          <h4 className="font-semibold text-gray-900 mb-4 flex items-center">
-            <Users className="h-5 w-5 text-blue-600 mr-2" />
+        <div className="bg-white p-6 rounded-lg border border-border">
+          <h4 className="font-semibold text-foreground mb-4 flex items-center">
+            <Users className="h-5 w-5 text-primary mr-2" />
             Top Matches
           </h4>
           <div className="space-y-3">
             {filtered.map((c) => (
-              <div key={c.id} className="p-3 rounded-lg border border-gray-100 hover:bg-gray-50">
+              <div key={c.id} className="p-3 rounded-lg border border-gray-100 hover:bg-muted/50">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-gray-900">{c.name}</p>
-                    <p className="text-xs text-gray-500">{c.category} • {c.region}</p>
+                    <p className="font-medium text-foreground">{c.name}</p>
+                    <p className="text-xs text-muted-foreground">{c.category} • {c.region}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-semibold text-gray-900">{c.match}% match</p>
+                    <p className="text-sm font-semibold text-foreground">{c.match}% match</p>
                     <ScoreBar score={c.match} />
                   </div>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {c.certifications.map((x) => <Pill key={x}>{x}</Pill>)}
                 </div>
-                <div className="mt-2 grid grid-cols-5 gap-2 text-[11px] text-gray-600">
-                  <div>Cost: <span className="font-medium text-gray-900">{c.metrics.cost}</span></div>
-                  <div>Quality: <span className="font-medium text-gray-900">{c.metrics.quality}</span></div>
-                  <div>On-time: <span className="font-medium text-gray-900">{c.metrics.onTime}</span></div>
-                  <div>Resp: <span className="font-medium text-gray-900">{c.metrics.responsiveness}</span></div>
-                  <div>Risk: <span className="font-medium text-gray-900">{c.metrics.risk}</span></div>
+                <div className="mt-2 grid grid-cols-5 gap-2 text-[11px] text-muted-foreground">
+                  <div>Cost: <span className="font-medium text-foreground">{c.metrics.cost}</span></div>
+                  <div>Quality: <span className="font-medium text-foreground">{c.metrics.quality}</span></div>
+                  <div>On-time: <span className="font-medium text-foreground">{c.metrics.onTime}</span></div>
+                  <div>Resp: <span className="font-medium text-foreground">{c.metrics.responsiveness}</span></div>
+                  <div>Risk: <span className="font-medium text-foreground">{c.metrics.risk}</span></div>
                 </div>
                 <div className="mt-2 flex items-center justify-between text-xs">
-                  <p className="text-gray-600">Est. Cost: <span className="font-medium text-gray-900">${(c.estCost / 1000).toFixed(0)}K</span></p>
-                  <button className="text-blue-600 hover:text-blue-700 inline-flex items-center">
+                  <p className="text-muted-foreground">Est. Cost: <span className="font-medium text-foreground">${(c.estCost / 1000).toFixed(0)}K</span></p>
+                  <button className="text-primary hover:text-primary inline-flex items-center">
                     Shortlist <ArrowRight className="h-3.5 w-3.5 ml-1" />
                   </button>
                 </div>
-                <div className="mt-2 text-xs text-gray-600">
+                <div className="mt-2 text-xs text-muted-foreground">
                   {c.reasons.slice(0, 2).map((r, i) => (
                     <div key={i} className="flex items-center gap-1">
-                      <CheckCircle className="h-3.5 w-3.5 text-green-600" /> <span>{r}</span>
+                      <CheckCircle className="h-3.5 w-3.5 text-success" /> <span>{r}</span>
                     </div>
                   ))}
                 </div>
               </div>
             ))}
             {filtered.length === 0 && (
-              <div className="text-xs text-gray-500">No candidates match the current search.</div>
+              <div className="text-xs text-muted-foreground">No candidates match the current search.</div>
             )}
           </div>
         </div>
       </div>
 
       {/* Rationale */}
-      <div className="bg-white p-6 rounded-lg border border-gray-200">
-        <h4 className="font-semibold text-gray-900 mb-2 flex items-center">
-          <Sparkles className="h-5 w-5 text-blue-600 mr-2" /> AI Rationale
+      <div className="bg-white p-6 rounded-lg border border-border">
+        <h4 className="font-semibold text-foreground mb-2 flex items-center">
+          <Sparkles className="h-5 w-5 text-primary mr-2" /> AI Rationale
         </h4>
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-foreground">
           Recommendations leverage historical performance, benchmark pricing, certification compliance, and current workload fit.
           Weight sliders adjust the multi-factor scoring to align with strategic priorities.
         </p>

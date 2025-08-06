@@ -24,40 +24,40 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
   const getStatusIcon = (status) => {
     switch (status) {
       case 'completed':
-        return <CheckCircle className="w-5 h-5 text-green-600" />;
+        return <CheckCircle className="w-5 h-5 text-success" />;
       case 'in-progress':
-        return <Clock className="w-5 h-5 text-orange-600" />;
+        return <Clock className="w-5 h-5 text-warning" />;
       case 'upcoming':
-        return <Calendar className="w-5 h-5 text-blue-600" />;
+        return <Calendar className="w-5 h-5 text-primary" />;
       case 'delayed':
-        return <AlertTriangle className="w-5 h-5 text-red-600" />;
+        return <AlertTriangle className="w-5 h-5 text-destructive" />;
       default:
-        return <Calendar className="w-5 h-5 text-gray-600" />;
+        return <Calendar className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
   const getStatusColor = (status) => {
     const colors = {
-      'completed': 'bg-green-100 text-green-800',
+      'completed': 'bg-success/10 text-green-800',
       'in-progress': 'bg-orange-100 text-orange-800',
-      'upcoming': 'bg-blue-100 text-blue-800',
-      'delayed': 'bg-red-100 text-red-800'
+      'upcoming': 'bg-primary/10 text-blue-800',
+      'delayed': 'bg-destructive/10 text-red-800'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800';
+    return colors[status] || 'bg-muted text-foreground';
   };
 
   const getPhaseIcon = (phase) => {
     switch (phase) {
       case 'Legal Structure':
-        return <Building className="w-5 h-5 text-blue-600" />;
+        return <Building className="w-5 h-5 text-primary" />;
       case 'Documentation':
-        return <FileText className="w-5 h-5 text-green-600" />;
+        return <FileText className="w-5 h-5 text-success" />;
       case 'Fundraising':
-        return <Users className="w-5 h-5 text-purple-600" />;
+        return <Users className="w-5 h-5 text-primary" />;
       case 'Operations':
-        return <Target className="w-5 h-5 text-orange-600" />;
+        return <Target className="w-5 h-5 text-warning" />;
       default:
-        return <Calendar className="w-5 h-5 text-gray-600" />;
+        return <Calendar className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
@@ -85,26 +85,26 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="text-center p-4 bg-blue-50 rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">
+            <div className="text-center p-4 bg-primary/5 rounded-lg">
+              <div className="text-2xl font-bold text-primary">
                 {fundDetails.targetFirstClose}
               </div>
-              <div className="text-sm text-blue-700">Target First Close</div>
+              <div className="text-sm text-primary">Target First Close</div>
             </div>
-            <div className="text-center p-4 bg-green-50 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">
+            <div className="text-center p-4 bg-success/5 rounded-lg">
+              <div className="text-2xl font-bold text-success">
                 {fundDetails.targetFinalClose}
               </div>
-              <div className="text-sm text-green-700">Target Final Close</div>
+              <div className="text-sm text-success">Target Final Close</div>
             </div>
             <div className="text-center p-4 bg-purple-50 rounded-lg">
-              <div className="text-2xl font-bold text-purple-600">
+              <div className="text-2xl font-bold text-primary">
                 {fundDetails.fundingTarget}
               </div>
               <div className="text-sm text-purple-700">Funding Target</div>
             </div>
             <div className="text-center p-4 bg-orange-50 rounded-lg">
-              <div className="text-2xl font-bold text-orange-600">
+              <div className="text-2xl font-bold text-warning">
                 {fundDetails.overallProgress}%
               </div>
               <div className="text-sm text-orange-700">Overall Progress</div>
@@ -117,31 +117,31 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-red-600" />
+            <AlertTriangle className="w-5 h-5 text-destructive" />
             Critical Path Activities
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            <div className="flex items-center gap-4 p-4 border border-red-200 bg-red-50 rounded-lg">
-              <AlertTriangle className="w-6 h-6 text-red-600" />
+            <div className="flex items-center gap-4 p-4 border border-destructive/20 bg-destructive/5 rounded-lg">
+              <AlertTriangle className="w-6 h-6 text-destructive" />
               <div className="flex-1">
                 <h4 className="font-medium text-red-900">SEC Form D Filing</h4>
-                <p className="text-sm text-red-700">
+                <p className="text-sm text-destructive">
                   Required before first closing - currently 5 days behind schedule
                 </p>
                 <div className="mt-2">
-                  <Badge className="bg-red-100 text-red-800">Delayed</Badge>
-                  <span className="ml-2 text-sm text-red-600">Due: Mar 15, 2024</span>
+                  <Badge className="bg-destructive/10 text-red-800">Delayed</Badge>
+                  <span className="ml-2 text-sm text-destructive">Due: Mar 15, 2024</span>
                 </div>
               </div>
-              <Button size="sm" variant="outline" className="text-red-600 border-red-600">
+              <Button size="sm" variant="outline" className="text-destructive border-red-600">
                 Expedite
               </Button>
             </div>
 
             <div className="flex items-center gap-4 p-4 border border-orange-200 bg-orange-50 rounded-lg">
-              <Clock className="w-6 h-6 text-orange-600" />
+              <Clock className="w-6 h-6 text-warning" />
               <div className="flex-1">
                 <h4 className="font-medium text-orange-900">LPA Final Review</h4>
                 <p className="text-sm text-orange-700">
@@ -149,27 +149,27 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
                 </p>
                 <div className="mt-2">
                   <Badge className="bg-orange-100 text-orange-800">In Progress</Badge>
-                  <span className="ml-2 text-sm text-orange-600">Due: Mar 20, 2024</span>
+                  <span className="ml-2 text-sm text-warning">Due: Mar 20, 2024</span>
                 </div>
               </div>
-              <Button size="sm" variant="outline" className="text-orange-600 border-orange-600">
+              <Button size="sm" variant="outline" className="text-warning border-orange-600">
                 Track
               </Button>
             </div>
 
-            <div className="flex items-center gap-4 p-4 border border-blue-200 bg-blue-50 rounded-lg">
-              <Calendar className="w-6 h-6 text-blue-600" />
+            <div className="flex items-center gap-4 p-4 border border-primary/20 bg-primary/5 rounded-lg">
+              <Calendar className="w-6 h-6 text-primary" />
               <div className="flex-1">
                 <h4 className="font-medium text-blue-900">Investor Commitments</h4>
-                <p className="text-sm text-blue-700">
+                <p className="text-sm text-primary">
                   $180M committed, need $220M more for first close minimum
                 </p>
                 <div className="mt-2">
-                  <Badge className="bg-blue-100 text-blue-800">On Track</Badge>
-                  <span className="ml-2 text-sm text-blue-600">Target: Apr 1, 2024</span>
+                  <Badge className="bg-primary/10 text-blue-800">On Track</Badge>
+                  <span className="ml-2 text-sm text-primary">Target: Apr 1, 2024</span>
                 </div>
               </div>
-              <Button size="sm" variant="outline" className="text-blue-600 border-blue-600">
+              <Button size="sm" variant="outline" className="text-primary border-blue-600">
                 Review
               </Button>
             </div>
@@ -190,7 +190,7 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
                     {phase.name}
                   </div>
                   <div className="flex items-center gap-4">
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-muted-foreground">
                       {progress}% Complete
                     </div>
                     <div className="w-32 bg-gray-200 rounded-full h-2">
@@ -216,16 +216,16 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
                         </div>
                         <div className="flex-1 pb-4">
                           <div className="flex items-center justify-between">
-                            <h4 className="font-medium text-gray-900">{milestone.title}</h4>
+                            <h4 className="font-medium text-foreground">{milestone.title}</h4>
                             <div className="flex items-center gap-2">
                               <Badge className={getStatusColor(milestone.status)}>
                                 {milestone.status}
                               </Badge>
                               {milestone.dueDate && (
                                 <div className={`text-sm ${
-                                  daysFromToday && daysFromToday < 0 ? 'text-red-600' :
-                                  daysFromToday && daysFromToday < 7 ? 'text-orange-600' :
-                                  'text-gray-600'
+                                  daysFromToday && daysFromToday < 0 ? 'text-destructive' :
+                                  daysFromToday && daysFromToday < 7 ? 'text-warning' :
+                                  'text-muted-foreground'
                                 }`}>
                                   {new Date(milestone.dueDate).toLocaleDateString()}
                                   {daysFromToday && (
@@ -238,16 +238,16 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
                               )}
                             </div>
                           </div>
-                          <p className="text-sm text-gray-600 mt-1">{milestone.description}</p>
+                          <p className="text-sm text-muted-foreground mt-1">{milestone.description}</p>
                           {milestone.owner && (
                             <div className="flex items-center gap-2 mt-2">
-                              <span className="text-xs text-gray-500">Owner:</span>
-                              <span className="text-xs font-medium text-gray-700">{milestone.owner}</span>
+                              <span className="text-xs text-muted-foreground">Owner:</span>
+                              <span className="text-xs font-medium text-foreground">{milestone.owner}</span>
                             </div>
                           )}
                           {milestone.dependencies && milestone.dependencies.length > 0 && (
                             <div className="mt-2">
-                              <span className="text-xs text-gray-500">Dependencies:</span>
+                              <span className="text-xs text-muted-foreground">Dependencies:</span>
                               <div className="flex flex-wrap gap-1 mt-1">
                                 {milestone.dependencies.map(dep => (
                                   <Badge key={dep} variant="outline" className="text-xs">
@@ -278,40 +278,40 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+            <div className="flex items-center gap-3 p-3 border border-border rounded-lg">
               <div className="w-2 h-2 bg-red-600 rounded-full" />
               <div className="flex-1">
                 <div className="font-medium">Complete SEC Form D filing</div>
-                <div className="text-sm text-gray-600">Due: March 15, 2024</div>
+                <div className="text-sm text-muted-foreground">Due: March 15, 2024</div>
               </div>
-              <Badge className="bg-red-100 text-red-800">Overdue</Badge>
+              <Badge className="bg-destructive/10 text-red-800">Overdue</Badge>
             </div>
 
-            <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+            <div className="flex items-center gap-3 p-3 border border-border rounded-lg">
               <div className="w-2 h-2 bg-orange-600 rounded-full" />
               <div className="flex-1">
                 <div className="font-medium">Finalize LPA with investor comments</div>
-                <div className="text-sm text-gray-600">Due: March 20, 2024</div>
+                <div className="text-sm text-muted-foreground">Due: March 20, 2024</div>
               </div>
               <Badge className="bg-orange-100 text-orange-800">This Week</Badge>
             </div>
 
-            <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+            <div className="flex items-center gap-3 p-3 border border-border rounded-lg">
               <div className="w-2 h-2 bg-blue-600 rounded-full" />
               <div className="flex-1">
                 <div className="font-medium">Launch formal fundraising campaign</div>
-                <div className="text-sm text-gray-600">Due: March 25, 2024</div>
+                <div className="text-sm text-muted-foreground">Due: March 25, 2024</div>
               </div>
-              <Badge className="bg-blue-100 text-blue-800">Upcoming</Badge>
+              <Badge className="bg-primary/10 text-blue-800">Upcoming</Badge>
             </div>
 
-            <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+            <div className="flex items-center gap-3 p-3 border border-border rounded-lg">
               <div className="w-2 h-2 bg-green-600 rounded-full" />
               <div className="flex-1">
                 <div className="font-medium">First investor call commitments</div>
-                <div className="text-sm text-gray-600">Due: April 1, 2024</div>
+                <div className="text-sm text-muted-foreground">Due: April 1, 2024</div>
               </div>
-              <Badge className="bg-green-100 text-green-800">On Track</Badge>
+              <Badge className="bg-success/10 text-green-800">On Track</Badge>
             </div>
           </div>
         </CardContent>
@@ -341,13 +341,13 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
                   <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center bg-white ${
                     item.status === 'completed' ? 'border-green-600' :
                     item.status === 'in-progress' ? 'border-orange-600' :
-                    'border-gray-300'
+                    'border-border'
                   }`}>
                     {item.status === 'completed' && (
-                      <CheckCircle className="w-5 h-5 text-green-600" />
+                      <CheckCircle className="w-5 h-5 text-success" />
                     )}
                     {item.status === 'in-progress' && (
-                      <Clock className="w-5 h-5 text-orange-600" />
+                      <Clock className="w-5 h-5 text-warning" />
                     )}
                     {item.status === 'upcoming' && (
                       <div className="w-3 h-3 bg-gray-400 rounded-full" />
@@ -355,7 +355,7 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
                   </div>
                   <div className="flex-1">
                     <div className="font-medium">{item.title}</div>
-                    <div className="text-sm text-gray-600">{item.date}</div>
+                    <div className="text-sm text-muted-foreground">{item.date}</div>
                   </div>
                   <Badge className={getStatusColor(item.status)}>
                     {item.status}

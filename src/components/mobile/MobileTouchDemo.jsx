@@ -334,13 +334,13 @@ export const TouchDealCard = ({ deal, onAction }) => {
             className="absolute left-0 top-0 h-full bg-green-100 flex items-center justify-center"
             style={{ width: `${swipeProgress * 100}%` }}
           >
-            <span className="text-green-600 font-medium">Approve</span>
+            <span className="text-success font-medium">Approve</span>
           </div>
           <div 
             className="absolute right-0 top-0 h-full bg-red-100 flex items-center justify-center"
             style={{ width: `${swipeProgress * 100}%` }}
           >
-            <span className="text-red-600 font-medium">Reject</span>
+            <span className="text-destructive font-medium">Reject</span>
           </div>
         </>
       )}
@@ -451,7 +451,7 @@ const MobileTouchDemo = () => {
             <div className="text-center">
               {activeGesture ? (
                 <div className="animate-pulse">
-                  <Touch3 className="w-12 h-12 text-blue-600 mx-auto mb-2" />
+                  <Touch3 className="w-12 h-12 text-primary mx-auto mb-2" />
                   <p className="text-lg font-semibold text-blue-700">{activeGesture}</p>
                 </div>
               ) : (
@@ -503,7 +503,7 @@ const MobileTouchDemo = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
-                <Touch3 className="w-5 h-5 text-blue-600" />
+                <Touch3 className="w-5 h-5 text-primary" />
                 <div>
                   <p className="font-medium">Single Tap</p>
                   <p className="text-sm text-gray-600">Quick selection and activation</p>
@@ -511,7 +511,7 @@ const MobileTouchDemo = () => {
               </div>
               
               <div className="flex items-center space-x-3">
-                <Touch3 className="w-5 h-5 text-green-600" />
+                <Touch3 className="w-5 h-5 text-success" />
                 <div>
                   <p className="font-medium">Double Tap</p>
                   <p className="text-sm text-gray-600">Zoom to fit or reset view</p>
@@ -537,7 +537,7 @@ const MobileTouchDemo = () => {
               </div>
               
               <div className="flex items-center space-x-3">
-                <ZoomIn className="w-5 h-5 text-red-600" />
+                <ZoomIn className="w-5 h-5 text-destructive" />
                 <div>
                   <p className="font-medium">Pinch</p>
                   <p className="text-sm text-gray-600">Zoom in/out controls</p>

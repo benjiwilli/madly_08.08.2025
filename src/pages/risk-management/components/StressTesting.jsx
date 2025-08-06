@@ -32,13 +32,13 @@ import {
 } from 'lucide-react';
 
 const SCENARIO_TYPES = {
-  MARKET_CRASH: { name: 'Market Crash', severity: 'SEVERE', color: 'text-red-600' },
-  RECESSION: { name: 'Economic Recession', severity: 'MODERATE', color: 'text-orange-600' },
-  INTEREST_RATE: { name: 'Interest Rate Shock', severity: 'MODERATE', color: 'text-yellow-600' },
-  SECTOR_STRESS: { name: 'Sector-Specific Stress', severity: 'MILD', color: 'text-blue-600' },
-  LIQUIDITY_CRISIS: { name: 'Liquidity Crisis', severity: 'SEVERE', color: 'text-red-600' },
+  MARKET_CRASH: { name: 'Market Crash', severity: 'SEVERE', color: 'text-destructive' },
+  RECESSION: { name: 'Economic Recession', severity: 'MODERATE', color: 'text-warning' },
+  INTEREST_RATE: { name: 'Interest Rate Shock', severity: 'MODERATE', color: 'text-warning' },
+  SECTOR_STRESS: { name: 'Sector-Specific Stress', severity: 'MILD', color: 'text-primary' },
+  LIQUIDITY_CRISIS: { name: 'Liquidity Crisis', severity: 'SEVERE', color: 'text-destructive' },
   CREDIT_CRISIS: { name: 'Credit Crisis', severity: 'SEVERE', color: 'text-red-800' },
-  CUSTOM: { name: 'Custom Scenario', severity: 'VARIABLE', color: 'text-purple-600' }
+  CUSTOM: { name: 'Custom Scenario', severity: 'VARIABLE', color: 'text-primary' }
 };
 
 export default function StressTesting() {
@@ -269,10 +269,10 @@ export default function StressTesting() {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'PASSED': return 'text-green-600 bg-green-50';
-      case 'WARNING': return 'text-yellow-600 bg-yellow-50';
-      case 'FAILED': return 'text-red-600 bg-red-50';
-      default: return 'text-gray-600 bg-gray-50';
+      case 'PASSED': return 'text-success bg-success/5';
+      case 'WARNING': return 'text-warning bg-warning/5';
+      case 'FAILED': return 'text-destructive bg-destructive/5';
+      default: return 'text-muted-foreground bg-muted/50';
     }
   };
 
@@ -404,17 +404,17 @@ export default function StressTesting() {
               </div>
               <div className="text-center p-4 border border-border rounded-lg">
                 <p className="text-sm text-muted-foreground">Stressed Value</p>
-                <p className="text-xl font-bold text-red-600">{formatCurrency(currentResults.overallImpact.stressedValue)}</p>
+                <p className="text-xl font-bold text-destructive">{formatCurrency(currentResults.overallImpact.stressedValue)}</p>
               </div>
               <div className="text-center p-4 border border-border rounded-lg">
                 <p className="text-sm text-muted-foreground">Absolute Loss</p>
-                <p className="text-xl font-bold text-red-600">{formatCurrency(currentResults.overallImpact.absoluteLoss)}</p>
+                <p className="text-xl font-bold text-destructive">{formatCurrency(currentResults.overallImpact.absoluteLoss)}</p>
               </div>
               <div className="text-center p-4 border border-border rounded-lg">
                 <p className="text-sm text-muted-foreground">Percentage Loss</p>
                 <div className="flex items-center justify-center gap-2">
-                  <ArrowDown className="w-4 h-4 text-red-600" />
-                  <p className="text-xl font-bold text-red-600">{currentResults.overallImpact.percentageLoss}%</p>
+                  <ArrowDown className="w-4 h-4 text-destructive" />
+                  <p className="text-xl font-bold text-destructive">{currentResults.overallImpact.percentageLoss}%</p>
                 </div>
               </div>
             </div>
@@ -433,31 +433,31 @@ export default function StressTesting() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div>
                 <p className="text-sm text-muted-foreground">VaR (95%)</p>
-                <p className="text-2xl font-bold text-red-600">{currentResults.riskMetrics.var95}%</p>
+                <p className="text-2xl font-bold text-destructive">{currentResults.riskMetrics.var95}%</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Expected Shortfall</p>
-                <p className="text-2xl font-bold text-red-600">{currentResults.riskMetrics.expectedShortfall}%</p>
+                <p className="text-2xl font-bold text-destructive">{currentResults.riskMetrics.expectedShortfall}%</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Max Drawdown</p>
-                <p className="text-2xl font-bold text-red-600">{currentResults.riskMetrics.maximumDrawdown}%</p>
+                <p className="text-2xl font-bold text-destructive">{currentResults.riskMetrics.maximumDrawdown}%</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Liquidity Ratio</p>
-                <p className="text-2xl font-bold text-yellow-600">{currentResults.riskMetrics.liquidityRatio}</p>
+                <p className="text-2xl font-bold text-warning">{currentResults.riskMetrics.liquidityRatio}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Capital Adequacy</p>
-                <p className="text-2xl font-bold text-yellow-600">{currentResults.riskMetrics.capitalAdequacy}</p>
+                <p className="text-2xl font-bold text-warning">{currentResults.riskMetrics.capitalAdequacy}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Sharpe Ratio</p>
-                <p className="text-2xl font-bold text-red-600">{currentResults.riskMetrics.sharpeRatio}</p>
+                <p className="text-2xl font-bold text-destructive">{currentResults.riskMetrics.sharpeRatio}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">VaR (99%)</p>
-                <p className="text-2xl font-bold text-red-600">{currentResults.riskMetrics.var99}%</p>
+                <p className="text-2xl font-bold text-destructive">{currentResults.riskMetrics.var99}%</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Recovery Time</p>
@@ -488,8 +488,8 @@ export default function StressTesting() {
                     </div>
                     <div className="text-right">
                       <div className="flex items-center gap-2">
-                        <ArrowDown className="w-4 h-4 text-red-600" />
-                        <span className="font-bold text-red-600">{company.loss}%</span>
+                        <ArrowDown className="w-4 h-4 text-destructive" />
+                        <span className="font-bold text-destructive">{company.loss}%</span>
                       </div>
                       <p className="text-xs text-muted-foreground">
                         Risk: {company.riskContribution}%
@@ -515,8 +515,8 @@ export default function StressTesting() {
                     <div className="flex justify-between items-center">
                       <span className="font-medium">{sector.sector}</span>
                       <div className="flex items-center gap-2">
-                        <ArrowDown className="w-4 h-4 text-red-600" />
-                        <span className="font-bold text-red-600">{sector.loss}%</span>
+                        <ArrowDown className="w-4 h-4 text-destructive" />
+                        <span className="font-bold text-destructive">{sector.loss}%</span>
                       </div>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
@@ -552,9 +552,9 @@ export default function StressTesting() {
             <div key={index} className="flex items-center justify-between p-3 border border-border rounded-lg">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  {test.status === 'PASSED' && <CheckCircle className="w-4 h-4 text-green-600" />}
-                  {test.status === 'WARNING' && <AlertCircle className="w-4 h-4 text-yellow-600" />}
-                  {test.status === 'FAILED' && <XCircle className="w-4 h-4 text-red-600" />}
+                  {test.status === 'PASSED' && <CheckCircle className="w-4 h-4 text-success" />}
+                  {test.status === 'WARNING' && <AlertCircle className="w-4 h-4 text-warning" />}
+                  {test.status === 'FAILED' && <XCircle className="w-4 h-4 text-destructive" />}
                 </div>
                 <div>
                   <h4 className="font-medium">{test.scenario}</h4>
@@ -563,8 +563,8 @@ export default function StressTesting() {
               </div>
               <div className="text-right">
                 <div className="flex items-center gap-2">
-                  <ArrowDown className="w-4 h-4 text-red-600" />
-                  <span className="font-bold text-red-600">{test.loss}%</span>
+                  <ArrowDown className="w-4 h-4 text-destructive" />
+                  <span className="font-bold text-destructive">{test.loss}%</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Calendar className="w-3 h-3 text-muted-foreground" />

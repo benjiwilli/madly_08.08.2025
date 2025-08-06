@@ -349,16 +349,16 @@ const VisualizationDashboard = ({ modelData, dcfResults, riskAssessment, monteCa
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {activeChart === 'waterfall' && (
                 <>
-                  <div className="p-4 bg-blue-50 rounded-lg">
+                  <div className="p-4 bg-primary/5 rounded-lg">
                     <h4 className="font-semibold text-blue-800 mb-2">Valuation Components</h4>
-                    <p className="text-sm text-blue-700">
+                    <p className="text-sm text-primary">
                       The DCF premium contributes the largest positive adjustment to the base multiple valuation,
                       indicating strong cash flow generation prospects.
                     </p>
                   </div>
-                  <div className="p-4 bg-green-50 rounded-lg">
+                  <div className="p-4 bg-success/5 rounded-lg">
                     <h4 className="font-semibold text-green-800 mb-2">Market Position</h4>
-                    <p className="text-sm text-green-700">
+                    <p className="text-sm text-success">
                       Comparable analysis suggests the target trades at a discount to market multiples,
                       presenting potential upside opportunity.
                     </p>
@@ -394,9 +394,9 @@ const VisualizationDashboard = ({ modelData, dcfResults, riskAssessment, monteCa
                       with median valuation of ${(monteCarloResults.percentiles.p50 / 1000).toFixed(1)}M.
                     </p>
                   </div>
-                  <div className="p-4 bg-red-50 rounded-lg">
+                  <div className="p-4 bg-destructive/5 rounded-lg">
                     <h4 className="font-semibold text-red-800 mb-2">Value at Risk</h4>
-                    <p className="text-sm text-red-700">
+                    <p className="text-sm text-destructive">
                       5% probability of valuation below ${(monteCarloResults.riskMetrics.valueAtRisk / 1000).toFixed(1)}M,
                       indicating downside protection at current pricing levels.
                     </p>

@@ -360,8 +360,8 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
     <div className="space-y-8">
       {/* Risk Dashboard Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 border border-red-200">
-          <div className="text-sm font-medium text-red-600 mb-1">Value at Risk (95%)</div>
+        <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 border border-destructive/20">
+          <div className="text-sm font-medium text-destructive mb-1">Value at Risk (95%)</div>
           <div className="text-2xl font-bold text-red-900">
             ${(riskMetrics.valueAtRisk / 1000)?.toFixed(1) || '0.0'}B
           </div>
@@ -371,7 +371,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
         </div>
 
         <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
-          <div className="text-sm font-medium text-orange-600 mb-1">Expected Shortfall</div>
+          <div className="text-sm font-medium text-warning mb-1">Expected Shortfall</div>
           <div className="text-2xl font-bold text-orange-900">
             ${(riskMetrics.expectedShortfall / 1000)?.toFixed(1) || '0.0'}B
           </div>
@@ -380,8 +380,8 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl p-6 border border-yellow-200">
-          <div className="text-sm font-medium text-yellow-600 mb-1">Probability of Loss</div>
+        <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl p-6 border border-warning/20">
+          <div className="text-sm font-medium text-warning mb-1">Probability of Loss</div>
           <div className="text-2xl font-bold text-yellow-900">
             {(riskMetrics.probabilityOfLoss * 100)?.toFixed(1) || '0'}%
           </div>
@@ -390,8 +390,8 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
-          <div className="text-sm font-medium text-blue-600 mb-1">Sharpe Ratio</div>
+        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+          <div className="text-sm font-medium text-primary mb-1">Sharpe Ratio</div>
           <div className="text-2xl font-bold text-blue-900">
             {riskMetrics.sharpeRatio?.toFixed(2) || '0.00'}
           </div>
@@ -403,8 +403,8 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
 
       {/* Monte Carlo Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Equity Value Distribution</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Equity Value Distribution</h3>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={histogramData}>
@@ -456,8 +456,8 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
         </div>
 
         {/* Percentile Analysis */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Percentile Analysis</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Percentile Analysis</h3>
           <div className="space-y-4">
             {Object.entries(riskMetrics.percentiles || {}).map(([percentile, value]) => {
               const pct = percentile.replace('p', '');
@@ -466,16 +466,16 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
               const isPositive = delta >= 0;
               
               return (
-                <div key={percentile} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <div key={percentile} className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
                   <div>
-                    <div className="font-medium text-gray-900">P{pct}</div>
-                    <div className="text-sm text-gray-500">{pct}th percentile</div>
+                    <div className="font-medium text-foreground">P{pct}</div>
+                    <div className="text-sm text-muted-foreground">{pct}th percentile</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-gray-900">
+                    <div className="font-bold text-foreground">
                       ${(value / 1000).toFixed(1)}B
                     </div>
-                    <div className={`text-sm ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
+                    <div className={`text-sm ${isPositive ? 'text-success' : 'text-destructive'}`}>
                       {isPositive ? '+' : ''}{delta.toFixed(1)}%
                     </div>
                   </div>
@@ -487,13 +487,13 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
       </div>
 
       {/* Stress Test Results */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Stress Test Scenarios</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Stress Test Scenarios</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {Object.entries(stressTestResults).map(([key, scenario]) => (
-            <div key={key} className="bg-gray-50 rounded-lg p-4">
-              <div className="text-sm font-medium text-gray-900 mb-2">{scenario.name}</div>
-              <div className="text-xs text-gray-500 mb-3">
+            <div key={key} className="bg-muted/50 rounded-lg p-4">
+              <div className="text-sm font-medium text-foreground mb-2">{scenario.name}</div>
+              <div className="text-xs text-muted-foreground mb-3">
                 Probability: {(scenario.probability * 100).toFixed(0)}%
               </div>
               
@@ -508,7 +508,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
                 </div>
                 <div className="flex justify-between text-xs font-medium">
                   <span>Impact:</span>
-                  <span className={scenario.impact >= 0 ? 'text-green-600' : 'text-red-600'}>
+                  <span className={scenario.impact >= 0 ? 'text-success' : 'text-destructive'}>
                     {(scenario.impact * 100).toFixed(1)}%
                   </span>
                 </div>
@@ -519,17 +519,17 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
       </div>
 
       {/* ESG Risk Factors */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">ESG Risk Assessment</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">ESG Risk Assessment</h3>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {Object.entries(esgFactors).map(([category, factors]) => (
             <div key={category} className="space-y-4">
-              <h4 className="font-medium text-gray-900 capitalize">{category}</h4>
+              <h4 className="font-medium text-foreground capitalize">{category}</h4>
               <div className="space-y-3">
                 {Object.entries(factors).map(([factor, risk]) => (
                   <div key={factor} className="space-y-1">
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600 capitalize">
+                      <span className="text-muted-foreground capitalize">
                         {factor.replace('Risk', '')}
                       </span>
                       <span className="font-medium">{(risk * 100).toFixed(0)}%</span>
@@ -537,8 +537,8 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div 
                         className={`h-2 rounded-full ${
-                          risk < 0.15 ? 'bg-green-500' :
-                          risk < 0.25 ? 'bg-yellow-500' : 'bg-red-500'
+                          risk < 0.15 ? 'bg-success/50' :
+                          risk < 0.25 ? 'bg-warning/50' : 'bg-destructive/50'
                         }`}
                         style={{ width: `${risk * 100}%` }}
                       />
@@ -552,11 +552,11 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
       </div>
 
       {/* Monte Carlo Settings */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Monte Carlo Settings</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Monte Carlo Settings</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Number of Scenarios
             </label>
             <input
@@ -569,12 +569,12 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
                 ...prev,
                 scenarios: Number(e.target.value)
               }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Confidence Level
             </label>
             <select
@@ -583,7 +583,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
                 ...prev,
                 confidenceLevel: Number(e.target.value)
               }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm"
             >
               <option value={0.90}>90%</option>
               <option value={0.95}>95%</option>
@@ -602,7 +602,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
                 }))}
                 className="mr-2"
               />
-              <span className="text-sm font-medium text-gray-700">ESG Integration</span>
+              <span className="text-sm font-medium text-foreground">ESG Integration</span>
             </label>
             <label className="flex items-center">
               <input
@@ -614,7 +614,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
                 }))}
                 className="mr-2"
               />
-              <span className="text-sm font-medium text-gray-700">Stress Testing</span>
+              <span className="text-sm font-medium text-foreground">Stress Testing</span>
             </label>
           </div>
         </div>

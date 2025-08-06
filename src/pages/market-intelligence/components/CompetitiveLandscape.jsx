@@ -84,39 +84,39 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
   const getStrengthColor = (strength) => {
     switch (strength) {
       case 'high':
-        return 'text-green-600 bg-green-50';
+        return 'text-success bg-success/5';
       case 'medium':
-        return 'text-yellow-600 bg-yellow-50';
+        return 'text-warning bg-warning/5';
       case 'low':
-        return 'text-red-600 bg-red-50';
+        return 'text-destructive bg-destructive/5';
       default:
-        return 'text-gray-600 bg-gray-50';
+        return 'text-muted-foreground bg-muted/50';
     }
   };
 
   const getThreatColor = (threat) => {
     switch (threat) {
       case 'high':
-        return 'text-red-600 bg-red-50';
+        return 'text-destructive bg-destructive/5';
       case 'medium':
-        return 'text-yellow-600 bg-yellow-50';
+        return 'text-warning bg-warning/5';
       case 'low':
-        return 'text-green-600 bg-green-50';
+        return 'text-success bg-success/5';
       default:
-        return 'text-gray-600 bg-gray-50';
+        return 'text-muted-foreground bg-muted/50';
     }
   };
 
   const getActivityIcon = (activity) => {
     switch (activity) {
       case 'Very Active':
-        return <Zap className="h-4 w-4 text-red-600" />;
+        return <Zap className="h-4 w-4 text-destructive" />;
       case 'Active':
-        return <TrendingUp className="h-4 w-4 text-orange-600" />;
+        return <TrendingUp className="h-4 w-4 text-warning" />;
       case 'Moderate':
-        return <Shield className="h-4 w-4 text-blue-600" />;
+        return <Shield className="h-4 w-4 text-primary" />;
       default:
-        return <Building className="h-4 w-4 text-gray-600" />;
+        return <Building className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -133,14 +133,14 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
         <CardContent>
           <div className="space-y-4">
             {competitiveData.marketLeaders.map((competitor, index) => (
-              <div key={index} className="border rounded-lg p-4 hover:bg-gray-50">
+              <div key={index} className="border rounded-lg p-4 hover:bg-muted/50">
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <h4 className="font-medium text-gray-900 flex items-center">
-                      <Building className="h-4 w-4 mr-2 text-blue-600" />
+                    <h4 className="font-medium text-foreground flex items-center">
+                      <Building className="h-4 w-4 mr-2 text-primary" />
                       {competitor.name}
                     </h4>
-                    <p className="text-sm text-gray-600">{competitor.position}</p>
+                    <p className="text-sm text-muted-foreground">{competitor.position}</p>
                   </div>
                   <div className="flex space-x-2">
                     <Badge className={getStrengthColor(competitor.strength)}>
@@ -154,20 +154,20 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                   <div>
-                    <span className="text-gray-500">Market Share:</span>
+                    <span className="text-muted-foreground">Market Share:</span>
                     <div className="font-medium">
                       {(competitor.marketShare * 100).toFixed(0)}%
                     </div>
                   </div>
                   <div>
-                    <span className="text-gray-500">Deal Activity:</span>
+                    <span className="text-muted-foreground">Deal Activity:</span>
                     <div className="flex items-center font-medium">
                       {getActivityIcon(competitor.dealActivity)}
                       <span className="ml-1">{competitor.dealActivity}</span>
                     </div>
                   </div>
                   <div>
-                    <span className="text-gray-500">Key Advantages:</span>
+                    <span className="text-muted-foreground">Key Advantages:</span>
                     <div className="flex space-x-1 mt-1">
                       {competitor.keyAdvantages.map((advantage, i) => (
                         <Badge key={i} variant="outline" className="text-xs">
@@ -196,7 +196,7 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
             {competitiveData.emergingCompetitors.map((competitor, index) => (
               <div key={index} className="border rounded-lg p-4">
                 <div className="flex items-start justify-between mb-3">
-                  <h4 className="font-medium text-gray-900">{competitor.name}</h4>
+                  <h4 className="font-medium text-foreground">{competitor.name}</h4>
                   <Badge className={getStrengthColor(competitor.disruptionPotential)}>
                     {competitor.disruptionPotential} disruption
                   </Badge>
@@ -204,19 +204,19 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
                 
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Funding Raised:</span>
+                    <span className="text-muted-foreground">Funding Raised:</span>
                     <span className="font-medium">
                       ${(competitor.fundingRaised / 1000000).toFixed(0)}M
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Growth Rate:</span>
-                    <span className="font-medium text-green-600">
+                    <span className="text-muted-foreground">Growth Rate:</span>
+                    <span className="font-medium text-success">
                       {competitor.growth}x
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Key Technology:</span>
+                    <span className="text-muted-foreground">Key Technology:</span>
                     <Badge variant="outline">{competitor.keyTechnology}</Badge>
                   </div>
                 </div>
@@ -237,19 +237,19 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
         <CardContent>
           <div className="space-y-4">
             {competitiveData.competitiveThreats.map((threat, index) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+              <div key={index} className="flex items-start space-x-3 p-3 bg-muted/50 rounded-lg">
                 <div className={`p-1 rounded-full ${
-                  threat.impact === 'high' ? 'bg-red-100' : 
-                  threat.impact === 'medium' ? 'bg-yellow-100' : 'bg-green-100'
+                  threat.impact === 'high' ? 'bg-destructive/10' : 
+                  threat.impact === 'medium' ? 'bg-warning/10' : 'bg-success/10'
                 }`}>
                   <Shield className={`h-4 w-4 ${
-                    threat.impact === 'high' ? 'text-red-600' : 
-                    threat.impact === 'medium' ? 'text-yellow-600' : 'text-green-600'
+                    threat.impact === 'high' ? 'text-destructive' : 
+                    threat.impact === 'medium' ? 'text-warning' : 'text-success'
                   }`} />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-medium text-gray-900">{threat.threat}</h4>
+                    <h4 className="font-medium text-foreground">{threat.threat}</h4>
                     <div className="flex space-x-2">
                       <Badge className={getThreatColor(threat.impact)}>
                         {threat.impact} impact
@@ -257,7 +257,7 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
                       <Badge variant="outline">{threat.probability} probability</Badge>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-600 mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     Expected timeframe: {threat.timeframe}
                   </p>
                 </div>
@@ -278,36 +278,36 @@ export default function CompetitiveLandscape({ sector = 'Technology' }) {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-gray-900 mb-3">Market Gaps</h4>
+              <h4 className="font-medium text-foreground mb-3">Market Gaps</h4>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-success/50 rounded-full"></div>
                   <span>SME market segment underserved</span>
                 </li>
                 <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-warning/50 rounded-full"></div>
                   <span>Integration capabilities lacking</span>
                 </li>
                 <li className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-primary/50 rounded-full"></div>
                   <span>Mobile-first solutions needed</span>
                 </li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-medium text-gray-900 mb-3">Strategic Recommendations</h4>
+              <h4 className="font-medium text-foreground mb-3">Strategic Recommendations</h4>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center space-x-2">
-                  <Users className="h-4 w-4 text-blue-600" />
+                  <Users className="h-4 w-4 text-primary" />
                   <span>Focus on niche specialization</span>
                 </li>
                 <li className="flex items-center space-x-2">
-                  <TrendingUp className="h-4 w-4 text-green-600" />
+                  <TrendingUp className="h-4 w-4 text-success" />
                   <span>Accelerate technology development</span>
                 </li>
                 <li className="flex items-center space-x-2">
-                  <Globe className="h-4 w-4 text-purple-600" />
+                  <Globe className="h-4 w-4 text-primary" />
                   <span>Consider strategic partnerships</span>
                 </li>
               </ul>

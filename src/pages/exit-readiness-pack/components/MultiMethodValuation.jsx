@@ -115,31 +115,31 @@ export default function MultiMethodValuation({
   };
 
   const getConfidenceColor = (confidence) => {
-    if (confidence >= 80) return 'text-green-600 dark:text-green-400';
-    if (confidence >= 70) return 'text-yellow-600 dark:text-yellow-400';
-    return 'text-red-600 dark:text-red-400';
+    if (confidence >= 80) return 'text-success dark:text-green-400';
+    if (confidence >= 70) return 'text-warning dark:text-yellow-400';
+    return 'text-destructive dark:text-red-400';
   };
 
   const getConfidenceBackground = (confidence) => {
-    if (confidence >= 80) return 'bg-green-100 dark:bg-green-900/20';
-    if (confidence >= 70) return 'bg-yellow-100 dark:bg-yellow-900/20';
-    return 'bg-red-100 dark:bg-red-900/20';
+    if (confidence >= 80) return 'bg-success/10 dark:bg-green-900/20';
+    if (confidence >= 70) return 'bg-warning/10 dark:bg-yellow-900/20';
+    return 'bg-destructive/10 dark:bg-red-900/20';
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Calculator className="w-6 h-6 text-green-600" />
+          <h2 className="text-xl font-semibold text-foreground dark:text-white flex items-center gap-2">
+            <Calculator className="w-6 h-6 text-success" />
             Multi-Method Valuation
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground dark:text-gray-400 mt-1">
             Comprehensive valuation analysis across methodologies
           </p>
         </div>
         {intelligenceEnabled && (
-          <div className="bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded text-xs font-medium text-green-700 dark:text-green-300">
+          <div className="bg-success/5 dark:bg-green-900/20 px-2 py-1 rounded text-xs font-medium text-success dark:text-green-300">
             AI Optimized
           </div>
         )}
@@ -149,25 +149,25 @@ export default function MultiMethodValuation({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
         <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Award className="w-5 h-5 text-green-600" />
+            <Award className="w-5 h-5 text-success" />
             <span className="font-medium text-green-900 dark:text-green-100">Weighted Average</span>
           </div>
           <div className="text-2xl font-bold text-green-900 dark:text-green-100">
             ${calculateWeightedValuation()}B
           </div>
-          <div className="text-sm text-green-700 dark:text-green-300">Primary Valuation</div>
+          <div className="text-sm text-success dark:text-green-300">Primary Valuation</div>
         </div>
 
         {Object.entries(valuationMethods).slice(0, 3).map(([key, method]) => (
-          <div key={key} className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2 text-gray-700 dark:text-gray-300">
+          <div key={key} className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-4">
+            <div className="flex items-center gap-2 mb-2 text-foreground dark:text-gray-300">
               {method.icon}
               <span className="font-medium text-sm">{method.name.split(' ')[0]}</span>
             </div>
-            <div className="text-xl font-bold text-gray-900 dark:text-white">
+            <div className="text-xl font-bold text-foreground dark:text-white">
               {method.valuation}
             </div>
-            <div className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="text-sm text-muted-foreground dark:text-gray-400">
               Multiple: {method.multiple}
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function MultiMethodValuation({
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               activeMethod === key
                 ? 'bg-green-600 text-white'
-                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                : 'bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
             }`}
           >
             {method.icon}
@@ -197,10 +197,10 @@ export default function MultiMethodValuation({
 
       {/* Active Method Details */}
       {activeMethod && (
-        <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 mb-6">
+        <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             {valuationMethods[activeMethod].icon}
-            <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-xl font-semibold text-foreground dark:text-white">
               {valuationMethods[activeMethod].name}
             </h3>
             <div className={`px-3 py-1 rounded ${getConfidenceBackground(valuationMethods[activeMethod].confidence)}`}>
@@ -213,30 +213,30 @@ export default function MultiMethodValuation({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Valuation Summary */}
             <div>
-              <h4 className="font-medium text-gray-900 dark:text-white mb-3">Valuation Summary</h4>
+              <h4 className="font-medium text-foreground dark:text-white mb-3">Valuation Summary</h4>
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Enterprise Value</span>
-                  <span className="font-semibold text-gray-900 dark:text-white">
+                  <span className="text-muted-foreground dark:text-gray-400">Enterprise Value</span>
+                  <span className="font-semibold text-foreground dark:text-white">
                     {valuationMethods[activeMethod].valuation}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Valuation Range</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
+                  <span className="text-muted-foreground dark:text-gray-400">Valuation Range</span>
+                  <span className="font-medium text-foreground dark:text-white">
                     {valuationMethods[activeMethod].range}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">EBITDA Multiple</span>
-                  <span className="font-medium text-gray-900 dark:text-white">
+                  <span className="text-muted-foreground dark:text-gray-400">EBITDA Multiple</span>
+                  <span className="font-medium text-foreground dark:text-white">
                     {valuationMethods[activeMethod].multiple}
                   </span>
                 </div>
                 {valuationMethods[activeMethod].ev_revenue && (
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Revenue Multiple</span>
-                    <span className="font-medium text-gray-900 dark:text-white">
+                    <span className="text-muted-foreground dark:text-gray-400">Revenue Multiple</span>
+                    <span className="font-medium text-foreground dark:text-white">
                       {valuationMethods[activeMethod].ev_revenue}
                     </span>
                   </div>
@@ -248,28 +248,28 @@ export default function MultiMethodValuation({
             <div className="lg:col-span-2">
               {activeMethod === 'dcf' && (
                 <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-3">Key Assumptions</h4>
+                  <h4 className="font-medium text-foreground dark:text-white mb-3">Key Assumptions</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <ul className="space-y-2">
                         {valuationMethods.dcf.key_assumptions.map((assumption, idx) => (
-                          <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                          <li key={idx} className="text-sm text-foreground dark:text-gray-300 flex items-center gap-2">
+                            <div className="w-2 h-2 bg-success/50 rounded-full"></div>
                             {assumption}
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h5 className="font-medium text-gray-900 dark:text-white mb-2">Sensitivity Analysis</h5>
+                      <h5 className="font-medium text-foreground dark:text-white mb-2">Sensitivity Analysis</h5>
                       <div className="space-y-2">
                         {valuationMethods.dcf.sensitivity_factors.map((factor, idx) => (
                           <div key={idx} className="text-sm">
                             <div className="flex justify-between">
-                              <span className="text-gray-600 dark:text-gray-400">{factor.factor}</span>
-                              <span className="font-medium text-gray-900 dark:text-white">{factor.impact}</span>
+                              <span className="text-muted-foreground dark:text-gray-400">{factor.factor}</span>
+                              <span className="font-medium text-foreground dark:text-white">{factor.impact}</span>
                             </div>
-                            <div className="text-xs text-gray-500 dark:text-gray-500">Range: {factor.range}</div>
+                            <div className="text-xs text-muted-foreground dark:text-muted-foreground">Range: {factor.range}</div>
                           </div>
                         ))}
                       </div>
@@ -280,22 +280,22 @@ export default function MultiMethodValuation({
 
               {activeMethod === 'comparable' && (
                 <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-3">Peer Companies</h4>
+                  <h4 className="font-medium text-foreground dark:text-white mb-3">Peer Companies</h4>
                   <div className="space-y-3">
                     {valuationMethods.comparable.peer_companies.map((peer, idx) => (
                       <div key={idx} className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded border">
-                        <span className="font-medium text-gray-900 dark:text-white">{peer.name}</span>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
+                        <span className="font-medium text-foreground dark:text-white">{peer.name}</span>
+                        <div className="text-sm text-muted-foreground dark:text-gray-400">
                           EV/Rev: {peer.ev_revenue} • EV/EBITDA: {peer.ev_ebitda} • Growth: {peer.growth}
                         </div>
                       </div>
                     ))}
                   </div>
                   <div className="mt-4">
-                    <h5 className="font-medium text-gray-900 dark:text-white mb-2">Valuation Adjustments</h5>
+                    <h5 className="font-medium text-foreground dark:text-white mb-2">Valuation Adjustments</h5>
                     <ul className="space-y-1">
                       {valuationMethods.comparable.adjustments.map((adj, idx) => (
-                        <li key={idx} className="text-sm text-gray-700 dark:text-gray-300">{adj}</li>
+                        <li key={idx} className="text-sm text-foreground dark:text-gray-300">{adj}</li>
                       ))}
                     </ul>
                   </div>
@@ -304,21 +304,21 @@ export default function MultiMethodValuation({
 
               {activeMethod === 'precedent' && (
                 <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-3">Recent Transactions</h4>
+                  <h4 className="font-medium text-foreground dark:text-white mb-3">Recent Transactions</h4>
                   <div className="space-y-3">
                     {valuationMethods.precedent.transactions.map((txn, idx) => (
                       <div key={idx} className="p-3 bg-white dark:bg-gray-800 rounded border">
                         <div className="flex justify-between items-center mb-2">
-                          <span className="font-medium text-gray-900 dark:text-white">{txn.target}</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-400">{txn.date}</span>
+                          <span className="font-medium text-foreground dark:text-white">{txn.target}</span>
+                          <span className="text-sm text-muted-foreground dark:text-gray-400">{txn.date}</span>
                         </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
+                        <div className="text-sm text-muted-foreground dark:text-gray-400">
                           EV/Rev: {txn.ev_revenue} • EV/EBITDA: {txn.ev_ebitda} • Premium: {txn.premium}
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded">
+                  <div className="mt-4 p-3 bg-primary/5 dark:bg-blue-900/20 rounded">
                     <span className="text-sm font-medium text-blue-900 dark:text-blue-100">
                       Average Control Premium: {valuationMethods.precedent.control_premium}
                     </span>
@@ -328,23 +328,23 @@ export default function MultiMethodValuation({
 
               {activeMethod === 'lbo' && (
                 <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-3">LBO Analysis</h4>
+                  <h4 className="font-medium text-foreground dark:text-white mb-3">LBO Analysis</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <h5 className="font-medium text-gray-900 dark:text-white mb-2">Key Assumptions</h5>
+                      <h5 className="font-medium text-foreground dark:text-white mb-2">Key Assumptions</h5>
                       <ul className="space-y-1">
                         {valuationMethods.lbo.assumptions.map((assumption, idx) => (
-                          <li key={idx} className="text-sm text-gray-700 dark:text-gray-300">{assumption}</li>
+                          <li key={idx} className="text-sm text-foreground dark:text-gray-300">{assumption}</li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h5 className="font-medium text-gray-900 dark:text-white mb-2">Return Scenarios</h5>
+                      <h5 className="font-medium text-foreground dark:text-white mb-2">Return Scenarios</h5>
                       <div className="space-y-2">
                         {valuationMethods.lbo.returns.map((scenario, idx) => (
                           <div key={idx} className="flex justify-between text-sm">
-                            <span className="text-gray-600 dark:text-gray-400">{scenario.scenario}</span>
-                            <span className="font-medium text-gray-900 dark:text-white">
+                            <span className="text-muted-foreground dark:text-gray-400">{scenario.scenario}</span>
+                            <span className="font-medium text-foreground dark:text-white">
                               IRR: {scenario.irr} • MOIC: {scenario.moic}
                             </span>
                           </div>
@@ -362,13 +362,13 @@ export default function MultiMethodValuation({
       {/* Valuation Controls */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
             Weighting Approach
           </label>
           <select 
             value={scenarioWeighting}
             onChange={(e) => setScenarioWeighting(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+            className="w-full px-3 py-2 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-foreground dark:text-white"
           >
             <option value="equal">Equal Weighting</option>
             <option value="dcf_weighted">DCF Weighted</option>
@@ -381,7 +381,7 @@ export default function MultiMethodValuation({
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               sensitivityAnalysis
                 ? 'bg-green-600 text-white'
-                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                : 'bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300'
             }`}
           >
             <Zap className="w-4 h-4" />
@@ -396,11 +396,11 @@ export default function MultiMethodValuation({
           <Calculator className="w-4 h-4" />
           Recalculate
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <PieChart className="w-4 h-4" />
           Scenario Analysis
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <Star className="w-4 h-4" />
           Export Valuation
         </button>

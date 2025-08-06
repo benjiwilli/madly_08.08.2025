@@ -298,36 +298,36 @@ const MeetingNotes = () => {
 
   const getStatusColor = (status) => {
     const colors = {
-      completed: 'bg-green-100 text-green-800',
-      scheduled: 'bg-blue-100 text-blue-800',
+      completed: 'bg-success/10 text-green-800',
+      scheduled: 'bg-primary/10 text-blue-800',
       pending: 'bg-orange-100 text-orange-800',
-      cancelled: 'bg-red-100 text-red-800',
-      in_progress: 'bg-blue-100 text-blue-800'
+      cancelled: 'bg-destructive/10 text-red-800',
+      in_progress: 'bg-primary/10 text-blue-800'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800';
+    return colors[status] || 'bg-muted text-foreground';
   };
 
   const getPriorityColor = (priority) => {
     const colors = {
-      high: 'bg-red-100 text-red-800',
+      high: 'bg-destructive/10 text-red-800',
       medium: 'bg-orange-100 text-orange-800',
-      low: 'bg-green-100 text-green-800'
+      low: 'bg-success/10 text-green-800'
     };
-    return colors[priority] || 'bg-gray-100 text-gray-800';
+    return colors[priority] || 'bg-muted text-foreground';
   };
 
   const getMeetingTypeIcon = (type) => {
     switch (type) {
       case 'Management Presentation':
-        return <Users className="w-4 h-4 text-blue-600" />;
+        return <Users className="w-4 h-4 text-primary" />;
       case 'Investment Committee':
-        return <Star className="w-4 h-4 text-yellow-600" />;
+        return <Star className="w-4 h-4 text-warning" />;
       case 'Team Meeting':
-        return <MessageSquare className="w-4 h-4 text-green-600" />;
+        return <MessageSquare className="w-4 h-4 text-success" />;
       case 'Client Call':
-        return <Video className="w-4 h-4 text-purple-600" />;
+        return <Video className="w-4 h-4 text-primary" />;
       default:
-        return <Calendar className="w-4 h-4 text-gray-600" />;
+        return <Calendar className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -359,12 +359,12 @@ const MeetingNotes = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Meetings</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Total Meetings</p>
+                <p className="text-2xl font-bold text-foreground">
                   {meetingData.summary.totalMeetings}
                 </p>
               </div>
-              <Calendar className="h-8 w-8 text-blue-600" />
+              <Calendar className="h-8 w-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -373,12 +373,12 @@ const MeetingNotes = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">This Week</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">This Week</p>
+                <p className="text-2xl font-bold text-foreground">
                   {meetingData.summary.thisWeek}
                 </p>
               </div>
-              <Clock className="h-8 w-8 text-green-600" />
+              <Clock className="h-8 w-8 text-success" />
             </div>
           </CardContent>
         </Card>
@@ -387,12 +387,12 @@ const MeetingNotes = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pending Actions</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Pending Actions</p>
+                <p className="text-2xl font-bold text-foreground">
                   {meetingData.summary.pendingActionItems}
                 </p>
               </div>
-              <CheckSquare className="h-8 w-8 text-orange-600" />
+              <CheckSquare className="h-8 w-8 text-warning" />
             </div>
           </CardContent>
         </Card>
@@ -401,12 +401,12 @@ const MeetingNotes = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Follow-ups Done</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Follow-ups Done</p>
+                <p className="text-2xl font-bold text-foreground">
                   {meetingData.summary.completedFollowUps}
                 </p>
               </div>
-              <CheckSquare className="h-8 w-8 text-green-600" />
+              <CheckSquare className="h-8 w-8 text-success" />
             </div>
           </CardContent>
         </Card>
@@ -415,12 +415,12 @@ const MeetingNotes = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Duration</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Avg Duration</p>
+                <p className="text-2xl font-bold text-foreground">
                   {formatDuration(meetingData.summary.avgMeetingDuration)}
                 </p>
               </div>
-              <Clock className="h-8 w-8 text-purple-600" />
+              <Clock className="h-8 w-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -438,7 +438,7 @@ const MeetingNotes = () => {
                   placeholder="Search meetings, deals, or companies..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full pl-10 pr-3 py-2 border border-border rounded-md focus:ring-blue-500 focus:border-blue-500"
                 />
               </div>
             </div>
@@ -499,10 +499,10 @@ const MeetingNotes = () => {
                   <div className="flex items-start space-x-3">
                     {getMeetingTypeIcon(meeting.type)}
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      <h3 className="text-lg font-semibold text-foreground mb-1">
                         {meeting.title}
                       </h3>
-                      <div className="flex items-center space-x-4 text-sm text-gray-600 mb-2">
+                      <div className="flex items-center space-x-4 text-sm text-muted-foreground mb-2">
                         <span className="flex items-center">
                           <Calendar className="w-4 h-4 mr-1" />
                           {new Date(meeting.date).toLocaleDateString()}
@@ -541,7 +541,7 @@ const MeetingNotes = () => {
                         <span><strong>Deal:</strong> {meeting.dealName}</span>
                         <span><strong>Company:</strong> {meeting.company}</span>
                         {countPendingActions(meeting) > 0 && (
-                          <span className="flex items-center text-orange-600">
+                          <span className="flex items-center text-warning">
                             <AlertTriangle className="w-4 h-4 mr-1" />
                             {countPendingActions(meeting)} pending actions
                           </span>
@@ -572,25 +572,25 @@ const MeetingNotes = () => {
 
               {/* Meeting Details (Expandable) */}
               {selectedMeeting === meeting.id && (
-                <div className="mt-6 pt-6 border-t border-gray-200">
+                <div className="mt-6 pt-6 border-t border-border">
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Attendees */}
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                      <h4 className="font-medium text-foreground mb-3 flex items-center">
                         <Users className="w-4 h-4 mr-2" />
                         Attendees ({meeting.attendees.length})
                       </h4>
                       <div className="space-y-2">
                         {meeting.attendees.map((attendee, index) => (
                           <div key={index} className="flex items-center space-x-2">
-                            <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
-                              <User className="w-3 h-3 text-blue-600" />
+                            <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
+                              <User className="w-3 h-3 text-primary" />
                             </div>
                             <div>
-                              <div className="text-sm font-medium text-gray-900">
+                              <div className="text-sm font-medium text-foreground">
                                 {attendee.name}
                               </div>
-                              <div className="text-xs text-gray-600">
+                              <div className="text-xs text-muted-foreground">
                                 {attendee.role} {attendee.internal ? '(Internal)' : '(External)'}
                               </div>
                             </div>
@@ -601,19 +601,19 @@ const MeetingNotes = () => {
 
                     {/* Action Items */}
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                      <h4 className="font-medium text-foreground mb-3 flex items-center">
                         <CheckSquare className="w-4 h-4 mr-2" />
                         Action Items ({meeting.actionItems.length})
                       </h4>
                       <div className="space-y-2">
                         {meeting.actionItems.map((item) => (
-                          <div key={item.id} className="border border-gray-200 rounded p-2">
+                          <div key={item.id} className="border border-border rounded p-2">
                             <div className="flex items-start justify-between">
                               <div className="flex-1">
-                                <div className="text-sm font-medium text-gray-900">
+                                <div className="text-sm font-medium text-foreground">
                                   {item.task}
                                 </div>
-                                <div className="text-xs text-gray-600 mt-1">
+                                <div className="text-xs text-muted-foreground mt-1">
                                   {item.assignee} • Due: {new Date(item.dueDate).toLocaleDateString()}
                                 </div>
                               </div>
@@ -628,7 +628,7 @@ const MeetingNotes = () => {
 
                     {/* Tags & Controls */}
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                      <h4 className="font-medium text-foreground mb-3 flex items-center">
                         <Tag className="w-4 h-4 mr-2" />
                         Tags & Actions
                       </h4>
@@ -668,12 +668,12 @@ const MeetingNotes = () => {
 
                   {/* Meeting Notes */}
                   <div className="mt-6">
-                    <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                    <h4 className="font-medium text-foreground mb-3 flex items-center">
                       <FileText className="w-4 h-4 mr-2" />
                       Meeting Notes
                     </h4>
-                    <div className="bg-gray-50 rounded-lg p-4">
-                      <pre className="whitespace-pre-wrap text-sm text-gray-700 font-mono">
+                    <div className="bg-muted/50 rounded-lg p-4">
+                      <pre className="whitespace-pre-wrap text-sm text-foreground font-mono">
                         {meeting.notes}
                       </pre>
                     </div>

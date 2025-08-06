@@ -109,35 +109,35 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
   const getTrendIcon = (trend) => {
     switch (trend) {
       case 'up':
-        return <ArrowUp className="h-4 w-4 text-green-600" />;
+        return <ArrowUp className="h-4 w-4 text-success" />;
       case 'down':
-        return <ArrowDown className="h-4 w-4 text-red-600" />;
+        return <ArrowDown className="h-4 w-4 text-destructive" />;
       default:
-        return <Minus className="h-4 w-4 text-gray-600" />;
+        return <Minus className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
   const getTrendColor = (trend) => {
     switch (trend) {
       case 'up':
-        return 'text-green-600';
+        return 'text-success';
       case 'down':
-        return 'text-red-600';
+        return 'text-destructive';
       default:
-        return 'text-gray-600';
+        return 'text-muted-foreground';
     }
   };
 
   const getImpactBadge = (impact) => {
     const colors = {
-      high: 'bg-red-100 text-red-800',
-      medium: 'bg-yellow-100 text-yellow-800',
-      low: 'bg-green-100 text-green-800',
-      positive: 'bg-green-100 text-green-800',
-      negative: 'bg-red-100 text-red-800',
-      mixed: 'bg-yellow-100 text-yellow-800'
+      high: 'bg-destructive/10 text-red-800',
+      medium: 'bg-warning/10 text-yellow-800',
+      low: 'bg-success/10 text-green-800',
+      positive: 'bg-success/10 text-green-800',
+      negative: 'bg-destructive/10 text-red-800',
+      mixed: 'bg-warning/10 text-yellow-800'
     };
-    return colors[impact] || 'bg-gray-100 text-gray-800';
+    return colors[impact] || 'bg-muted text-foreground';
   };
 
   return (
@@ -148,12 +148,12 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Market Growth Rate</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Market Growth Rate</p>
+                <p className="text-2xl font-bold text-foreground">
                   {(trendData.marketGrowth.current * 100).toFixed(1)}%
                 </p>
               </div>
-              <TrendingUp className="h-8 w-8 text-blue-600" />
+              <TrendingUp className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
               {getTrendIcon(trendData.marketGrowth.trend)}
@@ -168,12 +168,12 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Deal Volume</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Deal Volume</p>
+                <p className="text-2xl font-bold text-foreground">
                   {trendData.dealActivity.volume.toLocaleString()}
                 </p>
               </div>
-              <Activity className="h-8 w-8 text-green-600" />
+              <Activity className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
               {getTrendIcon(trendData.dealActivity.trend)}
@@ -188,16 +188,16 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Market Projection</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Market Projection</p>
+                <p className="text-2xl font-bold text-foreground">
                   {(trendData.marketGrowth.projection * 100).toFixed(1)}%
                 </p>
               </div>
-              <Target className="h-8 w-8 text-purple-600" />
+              <Target className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <ArrowUp className="h-4 w-4 text-green-600" />
-              <span className="text-green-600 ml-1">
+              <ArrowUp className="h-4 w-4 text-success" />
+              <span className="text-success ml-1">
                 Next 12 months outlook
               </span>
             </div>
@@ -216,21 +216,21 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-gray-900 mb-3">EV/EBITDA Multiples</h4>
+              <h4 className="font-medium text-foreground mb-3">EV/EBITDA Multiples</h4>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Current</span>
+                  <span className="text-sm text-muted-foreground">Current</span>
                   <div className="flex items-center">
                     <span className="font-medium">{trendData.valuationTrends.evEbitda.current}x</span>
                     {getTrendIcon(trendData.valuationTrends.evEbitda.trend)}
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Median</span>
+                  <span className="text-sm text-muted-foreground">Median</span>
                   <span className="font-medium">{trendData.valuationTrends.evEbitda.median}x</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Range</span>
+                  <span className="text-sm text-muted-foreground">Range</span>
                   <span className="font-medium">
                     {trendData.valuationTrends.evEbitda.low}x - {trendData.valuationTrends.evEbitda.high}x
                   </span>
@@ -239,21 +239,21 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
             </div>
 
             <div>
-              <h4 className="font-medium text-gray-900 mb-3">EV/Revenue Multiples</h4>
+              <h4 className="font-medium text-foreground mb-3">EV/Revenue Multiples</h4>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Current</span>
+                  <span className="text-sm text-muted-foreground">Current</span>
                   <div className="flex items-center">
                     <span className="font-medium">{trendData.valuationTrends.evRevenue.current}x</span>
                     {getTrendIcon(trendData.valuationTrends.evRevenue.trend)}
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Median</span>
+                  <span className="text-sm text-muted-foreground">Median</span>
                   <span className="font-medium">{trendData.valuationTrends.evRevenue.median}x</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Range</span>
+                  <span className="text-sm text-muted-foreground">Range</span>
                   <span className="font-medium">
                     {trendData.valuationTrends.evRevenue.low}x - {trendData.valuationTrends.evRevenue.high}x
                   </span>
@@ -275,26 +275,26 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {trendData.emergingThemes.map((theme, index) => (
-              <div key={index} className="border rounded-lg p-4 hover:bg-gray-50">
+              <div key={index} className="border rounded-lg p-4 hover:bg-muted/50">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-medium text-gray-900">{theme.theme}</h4>
+                  <h4 className="font-medium text-foreground">{theme.theme}</h4>
                   <Badge className={getImpactBadge(theme.impact)}>
                     {theme.impact} impact
                   </Badge>
                 </div>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Growth Rate:</span>
-                    <span className="font-medium text-green-600">
+                    <span className="text-muted-foreground">Growth Rate:</span>
+                    <span className="font-medium text-success">
                       +{(theme.growth * 100).toFixed(0)}%
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Deal Count:</span>
+                    <span className="text-muted-foreground">Deal Count:</span>
                     <span className="font-medium">{theme.dealCount}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Avg Valuation:</span>
+                    <span className="text-muted-foreground">Avg Valuation:</span>
                     <span className="font-medium">{theme.avgValuation}x</span>
                   </div>
                 </div>
@@ -315,22 +315,22 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
         <CardContent>
           <div className="space-y-4">
             {trendData.marketDrivers.map((driver, index) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+              <div key={index} className="flex items-start space-x-3 p-3 bg-muted/50 rounded-lg">
                 <div className={`p-1 rounded-full ${
-                  driver.impact === 'positive' ? 'bg-green-100' : 
-                  driver.impact === 'negative' ? 'bg-red-100' : 'bg-yellow-100'
+                  driver.impact === 'positive' ? 'bg-success/10' : 
+                  driver.impact === 'negative' ? 'bg-destructive/10' : 'bg-warning/10'
                 }`}>
                   {driver.impact === 'positive' ? (
-                    <TrendingUp className="h-4 w-4 text-green-600" />
+                    <TrendingUp className="h-4 w-4 text-success" />
                   ) : driver.impact === 'negative' ? (
-                    <TrendingDown className="h-4 w-4 text-red-600" />
+                    <TrendingDown className="h-4 w-4 text-destructive" />
                   ) : (
-                    <AlertCircle className="h-4 w-4 text-yellow-600" />
+                    <AlertCircle className="h-4 w-4 text-warning" />
                   )}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-medium text-gray-900">{driver.driver}</h4>
+                    <h4 className="font-medium text-foreground">{driver.driver}</h4>
                     <div className="flex space-x-2">
                       <Badge className={getImpactBadge(driver.impact)}>
                         {driver.impact}
@@ -338,7 +338,7 @@ export default function IndustryTrends({ sector = 'Technology', timeframe = '12m
                       <Badge variant="outline">{driver.strength} impact</Badge>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-600 mt-1">{driver.description}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{driver.description}</p>
                 </div>
               </div>
             ))}

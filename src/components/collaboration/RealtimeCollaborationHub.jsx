@@ -317,7 +317,7 @@ const RealtimeCollaborationHub = ({ workspaceId, dealId, userId, userName }) => 
             {/* Collaboration Score */}
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-blue-600" />
+                <TrendingUp className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <div className="text-sm text-gray-600">Collaboration Score</div>
@@ -328,7 +328,7 @@ const RealtimeCollaborationHub = ({ workspaceId, dealId, userId, userName }) => 
             {/* Active Edits */}
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                <Edit3 className="w-5 h-5 text-green-600" />
+                <Edit3 className="w-5 h-5 text-success" />
               </div>
               <div>
                 <div className="text-sm text-gray-600">Recent Edits</div>
@@ -374,7 +374,7 @@ const RealtimeCollaborationHub = ({ workspaceId, dealId, userId, userName }) => 
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full" />
-                  <span className="text-sm text-green-600">Active</span>
+                  <span className="text-sm text-success">Active</span>
                 </div>
               </div>
 
@@ -392,7 +392,7 @@ const RealtimeCollaborationHub = ({ workspaceId, dealId, userId, userName }) => 
                   </div>
                   <div className="flex items-center space-x-2">
                     <div className="w-2 h-2 bg-green-500 rounded-full" />
-                    <span className="text-sm text-green-600">Active</span>
+                    <span className="text-sm text-success">Active</span>
                     {typingUsers.has(user.user_name) && (
                       <Badge variant="outline" className="text-xs">
                         typing...
@@ -451,7 +451,7 @@ const RealtimeCollaborationHub = ({ workspaceId, dealId, userId, userName }) => 
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <div className="flex items-center">
-                <Video className="w-5 h-5 mr-2 text-blue-600" />
+                <Video className="w-5 h-5 mr-2 text-primary" />
                 <span>Team Video Call</span>
                 <Badge variant="outline" className="ml-2">Live</Badge>
               </div>
@@ -525,7 +525,7 @@ const RealtimeCollaborationHub = ({ workspaceId, dealId, userId, userName }) => 
                 recentEdits.map((edit) => (
                   <div key={edit.id} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
                     <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                      <Edit3 className="w-4 h-4 text-blue-600" />
+                      <Edit3 className="w-4 h-4 text-primary" />
                     </div>
                     <div className="flex-1">
                       <div className="text-sm">

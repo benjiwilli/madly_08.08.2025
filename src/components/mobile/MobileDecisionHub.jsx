@@ -281,20 +281,20 @@ const MobileDecisionHub = ({
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-1">
               {connectionStatus === 'online' ? (
-                <Wifi className="w-4 h-4 text-green-600" />
+                <Wifi className="w-4 h-4 text-success" />
               ) : (
-                <WifiOff className="w-4 h-4 text-red-600" />
+                <WifiOff className="w-4 h-4 text-destructive" />
               )}
               <span className="text-xs text-gray-600 capitalize">{connectionStatus}</span>
             </div>
             
             <div className="flex items-center space-x-1">
-              <Battery className={`w-4 h-4 ${batteryLevel > 20 ? 'text-green-600' : 'text-red-600'}`} />
+              <Battery className={`w-4 h-4 ${batteryLevel > 20 ? 'text-success' : 'text-destructive'}`} />
               <span className="text-xs text-gray-600">{batteryLevel}%</span>
             </div>
             
             {locationAccess && (
-              <MapPin className="w-4 h-4 text-blue-600" />
+              <MapPin className="w-4 h-4 text-primary" />
             )}
           </div>
           
@@ -304,7 +304,7 @@ const MobileDecisionHub = ({
               className="p-1"
             >
               {secureMode ? (
-                <Lock className="w-4 h-4 text-red-600" />
+                <Lock className="w-4 h-4 text-destructive" />
               ) : (
                 <Unlock className="w-4 h-4 text-gray-600" />
               )}
@@ -328,11 +328,11 @@ const MobileDecisionHub = ({
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-white rounded-lg p-4 shadow-sm">
           <div className="flex items-center space-x-2 mb-2">
-            <Target className="w-5 h-5 text-blue-600" />
+            <Target className="w-5 h-5 text-primary" />
             <span className="text-sm font-medium text-gray-600">Active Deals</span>
           </div>
           <p className="text-2xl font-bold text-gray-900">{deals.length}</p>
-          <p className="text-xs text-green-600">↑ 12% this month</p>
+          <p className="text-xs text-success">↑ 12% this month</p>
         </div>
         
         <div className="bg-white rounded-lg p-4 shadow-sm">
@@ -341,7 +341,7 @@ const MobileDecisionHub = ({
             <span className="text-sm font-medium text-gray-600">Quick Decisions</span>
           </div>
           <p className="text-2xl font-bold text-gray-900">{quickDecisions.length}</p>
-          <p className="text-xs text-blue-600">Today</p>
+          <p className="text-xs text-primary">Today</p>
         </div>
       </div>
 
@@ -437,7 +437,7 @@ const MobileDecisionHub = ({
               onClick={() => setActiveTab(tab.id)}
               className={`flex-1 py-2 px-3 text-xs font-medium flex items-center justify-center space-x-1 ${
                 activeTab === tab.id 
-                  ? 'text-blue-600 border-b-2 border-blue-600 bg-white' 
+                  ? 'text-primary border-b-2 border-blue-600 bg-white' 
                   : 'text-gray-600'
               }`}
             >

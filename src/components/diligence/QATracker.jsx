@@ -246,7 +246,7 @@ export default function QATracker({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <MessageSquare className="h-5 w-5 text-blue-600" />
+              <MessageSquare className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Questions</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{statusSummary.total}</p>
@@ -270,10 +270,10 @@ export default function QATracker({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <CheckCircle className="h-5 w-5 text-green-600" />
+              <CheckCircle className="h-5 w-5 text-success" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Answered</p>
-                <p className="text-2xl font-bold text-green-600">{statusSummary.answered}</p>
+                <p className="text-2xl font-bold text-success">{statusSummary.answered}</p>
               </div>
             </div>
           </CardContent>

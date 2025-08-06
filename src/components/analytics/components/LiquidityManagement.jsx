@@ -194,10 +194,10 @@ const LiquidityManagement = ({
   ], []);
 
   const getFlowColor = (value) => {
-    if (value > 20) return 'text-green-600';
+    if (value > 20) return 'text-success';
     if (value > 0) return 'text-green-500';
     if (value > -20) return 'text-orange-500';
-    return 'text-red-600';
+    return 'text-destructive';
   };
 
   const getFlowIcon = (value) => {
@@ -221,11 +221,11 @@ const LiquidityManagement = ({
   const getRiskColor = (impact) => {
     switch (impact) {
       case 'high':
-        return 'text-red-600 bg-red-50';
+        return 'text-destructive bg-red-50';
       case 'medium':
         return 'text-orange-600 bg-orange-50';
       case 'low':
-        return 'text-green-600 bg-green-50';
+        return 'text-success bg-green-50';
       default:
         return 'text-gray-600 bg-gray-50';
     }
@@ -236,7 +236,7 @@ const LiquidityManagement = ({
       {/* Cash Flow Chart */}
       <Card className="p-6">
         <h5 className="font-semibold mb-4 flex items-center space-x-2">
-          <BarChart3 className="h-5 w-5 text-blue-600" />
+          <BarChart3 className="h-5 w-5 text-primary" />
           <span>Quarterly Cash Flow Forecast</span>
         </h5>
         
@@ -255,10 +255,10 @@ const LiquidityManagement = ({
               {cashFlowForecast.map((period) => (
                 <tr key={period.period} className="border-b border-gray-100">
                   <td className="py-3 font-medium">{period.period}</td>
-                  <td className="text-right py-3 text-green-600 font-semibold">
+                  <td className="text-right py-3 text-success font-semibold">
                     ${period.inflows.total}M
                   </td>
-                  <td className="text-right py-3 text-red-600 font-semibold">
+                  <td className="text-right py-3 text-destructive font-semibold">
                     ${period.outflows.total}M
                   </td>
                   <td className={`text-right py-3 font-semibold flex items-center justify-end space-x-1 ${getFlowColor(period.netFlow)}`}>
@@ -322,11 +322,11 @@ const LiquidityManagement = ({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         <Card className="p-4 text-center">
           <h5 className="font-semibold text-gray-700 mb-2">Total Committed</h5>
-          <p className="text-2xl font-bold text-blue-600">${capitalDeployment.totalCommitted}M</p>
+          <p className="text-2xl font-bold text-primary">${capitalDeployment.totalCommitted}M</p>
         </Card>
         <Card className="p-4 text-center">
           <h5 className="font-semibold text-gray-700 mb-2">Deployed</h5>
-          <p className="text-2xl font-bold text-green-600">${capitalDeployment.totalDeployed}M</p>
+          <p className="text-2xl font-bold text-success">${capitalDeployment.totalDeployed}M</p>
         </Card>
         <Card className="p-4 text-center">
           <h5 className="font-semibold text-gray-700 mb-2">Deployment Rate</h5>
@@ -359,7 +359,7 @@ const LiquidityManagement = ({
                 {data.variance && (
                   <div className="flex justify-between">
                     <span className="text-gray-600">Variance</span>
-                    <span className={`font-semibold ${data.variance > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <span className={`font-semibold ${data.variance > 0 ? 'text-success' : 'text-destructive'}`}>
                       {data.variance > 0 ? '+' : ''}{data.variance}%
                     </span>
                   </div>
@@ -389,11 +389,11 @@ const LiquidityManagement = ({
                 </div>
                 <div>
                   <p className="text-gray-600">Deployed</p>
-                  <p className="font-semibold text-green-600">${sector.deployed}M</p>
+                  <p className="font-semibold text-success">${sector.deployed}M</p>
                 </div>
                 <div>
                   <p className="text-gray-600">Remaining</p>
-                  <p className="font-semibold text-blue-600">${sector.remaining}M</p>
+                  <p className="font-semibold text-primary">${sector.remaining}M</p>
                 </div>
               </div>
               <div className="mt-2">
@@ -476,10 +476,10 @@ const LiquidityManagement = ({
 
         <Card className="p-4">
           <div className="flex items-center space-x-2 mb-2">
-            <Wallet className="h-5 w-5 text-green-600" />
+            <Wallet className="h-5 w-5 text-success" />
             <h4 className="font-semibold">Available Cash</h4>
           </div>
-          <div className="text-2xl font-bold text-green-600">
+          <div className="text-2xl font-bold text-success">
             ${liquidityOverview.availableCash}M
           </div>
           <p className="text-sm text-gray-600">Ready to deploy</p>
@@ -487,10 +487,10 @@ const LiquidityManagement = ({
 
         <Card className="p-4">
           <div className="flex items-center space-x-2 mb-2">
-            <CreditCard className="h-5 w-5 text-blue-600" />
+            <CreditCard className="h-5 w-5 text-primary" />
             <h4 className="font-semibold">Undrawn Commitments</h4>
           </div>
-          <div className="text-2xl font-bold text-blue-600">
+          <div className="text-2xl font-bold text-primary">
             ${liquidityOverview.undrawnCommitments}M
           </div>
           <p className="text-sm text-gray-600">LP commitments</p>
@@ -559,7 +559,7 @@ const LiquidityManagement = ({
       {/* Liquidity Events */}
       <Card className="p-6">
         <h4 className="font-semibold mb-4 flex items-center space-x-2">
-          <Target className="h-5 w-5 text-green-600" />
+          <Target className="h-5 w-5 text-success" />
           <span>Upcoming Liquidity Events</span>
         </h4>
 
@@ -573,7 +573,7 @@ const LiquidityManagement = ({
                   {getStatusBadge(event.status)}
                 </div>
                 <div className="text-right">
-                  <p className="font-semibold text-green-600">${event.expectedValue}M</p>
+                  <p className="font-semibold text-success">${event.expectedValue}M</p>
                   <p className="text-sm text-gray-600">{Math.round(event.probability * 100)}% probability</p>
                 </div>
               </div>

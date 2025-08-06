@@ -152,12 +152,12 @@ const InteractiveWidgetBuilder = ({
 
   // Color themes
   const colorThemes = useMemo(() => [
-    { id: 'blue', name: 'Professional Blue', bg: 'bg-blue-500', text: 'text-blue-600' },
-    { id: 'green', name: 'Success Green', bg: 'bg-green-500', text: 'text-green-600' },
-    { id: 'purple', name: 'Executive Purple', bg: 'bg-purple-500', text: 'text-purple-600' },
-    { id: 'orange', name: 'Energy Orange', bg: 'bg-orange-500', text: 'text-orange-600' },
-    { id: 'red', name: 'Alert Red', bg: 'bg-red-500', text: 'text-red-600' },
-    { id: 'gray', name: 'Neutral Gray', bg: 'bg-gray-500', text: 'text-gray-600' }
+    { id: 'blue', name: 'Professional Blue', bg: 'bg-primary/50', text: 'text-primary' },
+    { id: 'green', name: 'Success Green', bg: 'bg-success/50', text: 'text-success' },
+    { id: 'purple', name: 'Executive Purple', bg: 'bg-purple-500', text: 'text-primary' },
+    { id: 'orange', name: 'Energy Orange', bg: 'bg-orange-500', text: 'text-warning' },
+    { id: 'red', name: 'Alert Red', bg: 'bg-destructive/50', text: 'text-destructive' },
+    { id: 'gray', name: 'Neutral Gray', bg: 'bg-muted/500', text: 'text-muted-foreground' }
   ], []);
 
   // Icon options
@@ -293,25 +293,25 @@ const InteractiveWidgetBuilder = ({
             <SelectedIcon className={`w-5 h-5 ${selectedColor?.text}`} />
           </div>
           <div>
-            <h3 className="font-medium text-gray-900 dark:text-white">
+            <h3 className="font-medium text-foreground dark:text-white">
               {widgetConfig.title || 'Widget Title'}
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground dark:text-gray-400">
               {widgetConfig.description || 'Widget description'}
             </p>
           </div>
         </div>
         
-        <div className="h-32 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center">
-          <span className="text-sm text-gray-500 dark:text-gray-400">
+        <div className="h-32 bg-muted dark:bg-gray-700 rounded flex items-center justify-center">
+          <span className="text-sm text-muted-foreground dark:text-gray-400">
             {selectedType?.preview || 'Widget preview'}
           </span>
         </div>
         
         {widgetConfig.displayOptions.showTrend && (
           <div className="mt-3 flex items-center justify-between text-sm">
-            <span className="text-gray-600 dark:text-gray-400">Trend: +12.5%</span>
-            <span className="text-green-600">↗</span>
+            <span className="text-muted-foreground dark:text-gray-400">Trend: +12.5%</span>
+            <span className="text-success">↗</span>
           </div>
         )}
       </div>
@@ -324,12 +324,12 @@ const InteractiveWidgetBuilder = ({
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between p-6 border-b border-border dark:border-gray-700">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+            <h2 className="text-xl font-semibold text-foreground dark:text-white">
               {existingWidget ? 'Edit Widget' : 'Create Custom Widget'}
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground dark:text-gray-400">
               Step {step} of 4 - {step === 1 ? 'Basic Info' : step === 2 ? 'Data Source' : step === 3 ? 'Appearance' : 'Preview & Create'}
             </p>
           </div>
@@ -353,13 +353,13 @@ const InteractiveWidgetBuilder = ({
         {/* Content */}
         <div className="flex h-[calc(90vh-140px)]">
           {/* Configuration Panel */}
-          <div className={`${previewMode ? 'w-1/2' : 'w-full'} p-6 overflow-y-auto border-r border-gray-200 dark:border-gray-700`}>
+          <div className={`${previewMode ? 'w-1/2' : 'w-full'} p-6 overflow-y-auto border-r border-border dark:border-gray-700`}>
             
             {/* Step 1: Basic Information */}
             {step === 1 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
                     Widget Title *
                   </label>
                   <input
@@ -367,12 +367,12 @@ const InteractiveWidgetBuilder = ({
                     value={widgetConfig.title}
                     onChange={(e) => updateConfig('title', e.target.value)}
                     placeholder="Enter widget title"
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                    className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
                     Description
                   </label>
                   <textarea
@@ -380,12 +380,12 @@ const InteractiveWidgetBuilder = ({
                     onChange={(e) => updateConfig('description', e.target.value)}
                     placeholder="Describe what this widget shows"
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                    className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-3">
                     Widget Type *
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -397,15 +397,15 @@ const InteractiveWidgetBuilder = ({
                           onClick={() => updateConfig('type', type.id)}
                           className={`p-3 border-2 rounded-lg text-left transition-all ${
                             widgetConfig.type === type.id
-                              ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                              : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                              ? 'border-blue-500 bg-primary/5 dark:bg-blue-900/20'
+                              : 'border-border dark:border-gray-700 hover:border-border'
                           }`}
                         >
-                          <IconComponent className="w-6 h-6 mb-2 text-gray-600 dark:text-gray-400" />
-                          <div className="font-medium text-sm text-gray-900 dark:text-white">
+                          <IconComponent className="w-6 h-6 mb-2 text-muted-foreground dark:text-gray-400" />
+                          <div className="font-medium text-sm text-foreground dark:text-white">
                             {type.name}
                           </div>
-                          <div className="text-xs text-gray-500 dark:text-gray-400">
+                          <div className="text-xs text-muted-foreground dark:text-gray-400">
                             {type.description}
                           </div>
                         </button>
@@ -415,13 +415,13 @@ const InteractiveWidgetBuilder = ({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
                     Widget Size
                   </label>
                   <select
                     value={widgetConfig.size}
                     onChange={(e) => updateConfig('size', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                    className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground dark:text-white"
                   >
                     <option value="small">Small (1x1)</option>
                     <option value="medium">Medium (2x1)</option>
@@ -436,7 +436,7 @@ const InteractiveWidgetBuilder = ({
             {step === 2 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-3">
                     Data Source
                   </label>
                   <div className="space-y-3">
@@ -446,17 +446,17 @@ const InteractiveWidgetBuilder = ({
                         onClick={() => updateConfig('dataSource', source.id)}
                         className={`w-full p-3 border-2 rounded-lg text-left transition-all ${
                           widgetConfig.dataSource === source.id
-                            ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                            ? 'border-blue-500 bg-primary/5 dark:bg-blue-900/20'
+                            : 'border-border dark:border-gray-700 hover:border-border'
                         }`}
                       >
-                        <div className="font-medium text-sm text-gray-900 dark:text-white">
+                        <div className="font-medium text-sm text-foreground dark:text-white">
                           {source.name}
                         </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                        <div className="text-xs text-muted-foreground dark:text-gray-400 mb-2">
                           {source.description}
                         </div>
-                        <div className="text-xs text-blue-600 dark:text-blue-400">
+                        <div className="text-xs text-primary dark:text-blue-400">
                           Tables: {source.tables.join(', ')}
                         </div>
                       </button>
@@ -465,13 +465,13 @@ const InteractiveWidgetBuilder = ({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
                     Refresh Interval
                   </label>
                   <select
                     value={widgetConfig.refreshInterval}
                     onChange={(e) => updateConfig('refreshInterval', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                    className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground dark:text-white"
                   >
                     <option value="60">1 minute</option>
                     <option value="300">5 minutes</option>
@@ -485,7 +485,7 @@ const InteractiveWidgetBuilder = ({
                 {/* Filters */}
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <label className="block text-sm font-medium text-foreground dark:text-gray-300">
                       Data Filters
                     </label>
                     <Button variant="outline" size="sm" onClick={addFilter}>
@@ -496,18 +496,18 @@ const InteractiveWidgetBuilder = ({
                   
                   <div className="space-y-3">
                     {widgetConfig.filters.map((filter) => (
-                      <div key={filter.id} className="flex items-center gap-2 p-3 border border-gray-200 dark:border-gray-700 rounded-lg">
+                      <div key={filter.id} className="flex items-center gap-2 p-3 border border-border dark:border-gray-700 rounded-lg">
                         <input
                           type="text"
                           placeholder="Field name"
                           value={filter.field}
                           onChange={(e) => updateFilter(filter.id, 'field', e.target.value)}
-                          className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800"
+                          className="flex-1 px-2 py-1 text-sm border border-border dark:border-gray-600 rounded bg-white dark:bg-gray-800"
                         />
                         <select
                           value={filter.operator}
                           onChange={(e) => updateFilter(filter.id, 'operator', e.target.value)}
-                          className="px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800"
+                          className="px-2 py-1 text-sm border border-border dark:border-gray-600 rounded bg-white dark:bg-gray-800"
                         >
                           <option value="equals">Equals</option>
                           <option value="contains">Contains</option>
@@ -519,7 +519,7 @@ const InteractiveWidgetBuilder = ({
                           placeholder="Value"
                           value={filter.value}
                           onChange={(e) => updateFilter(filter.id, 'value', e.target.value)}
-                          className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800"
+                          className="flex-1 px-2 py-1 text-sm border border-border dark:border-gray-600 rounded bg-white dark:bg-gray-800"
                         />
                         <Button
                           variant="ghost"
@@ -537,7 +537,7 @@ const InteractiveWidgetBuilder = ({
                 {/* Custom SQL for advanced users */}
                 {widgetConfig.type === 'custom' && (
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
                       Custom SQL Query
                     </label>
                     <textarea
@@ -545,7 +545,7 @@ const InteractiveWidgetBuilder = ({
                       onChange={(e) => updateConfig('customSql', e.target.value)}
                       placeholder="SELECT * FROM deals WHERE status = 'active'"
                       rows={6}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-mono text-sm"
+                      className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground dark:text-white font-mono text-sm"
                     />
                   </div>
                 )}
@@ -556,7 +556,7 @@ const InteractiveWidgetBuilder = ({
             {step === 3 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-3">
                     Color Theme
                   </label>
                   <div className="grid grid-cols-3 gap-3">
@@ -567,11 +567,11 @@ const InteractiveWidgetBuilder = ({
                         className={`p-3 border-2 rounded-lg transition-all ${
                           widgetConfig.color === color.id
                             ? 'border-blue-500'
-                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                            : 'border-border dark:border-gray-700 hover:border-border'
                         }`}
                       >
                         <div className={`w-8 h-8 ${color.bg} rounded mx-auto mb-2`}></div>
-                        <div className="text-xs text-gray-900 dark:text-white">
+                        <div className="text-xs text-foreground dark:text-white">
                           {color.name}
                         </div>
                       </button>
@@ -580,7 +580,7 @@ const InteractiveWidgetBuilder = ({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-3">
                     Icon
                   </label>
                   <div className="grid grid-cols-6 gap-2">
@@ -592,11 +592,11 @@ const InteractiveWidgetBuilder = ({
                           onClick={() => updateConfig('icon', icon.name)}
                           className={`p-3 border-2 rounded-lg transition-all ${
                             widgetConfig.icon === icon.name
-                              ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                              : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                              ? 'border-blue-500 bg-primary/5 dark:bg-blue-900/20'
+                              : 'border-border dark:border-gray-700 hover:border-border'
                           }`}
                         >
-                          <IconComponent className="w-5 h-5 mx-auto text-gray-600 dark:text-gray-400" />
+                          <IconComponent className="w-5 h-5 mx-auto text-muted-foreground dark:text-gray-400" />
                         </button>
                       );
                     })}
@@ -604,7 +604,7 @@ const InteractiveWidgetBuilder = ({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-3">
                     Display Options
                   </label>
                   <div className="space-y-3">
@@ -619,9 +619,9 @@ const InteractiveWidgetBuilder = ({
                           type="checkbox"
                           checked={widgetConfig.displayOptions[option.key]}
                           onChange={(e) => updateDisplayOption(option.key, e.target.checked)}
-                          className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                          className="w-4 h-4 text-primary border-border rounded focus:ring-blue-500"
                         />
-                        <span className="text-sm text-gray-700 dark:text-gray-300">
+                        <span className="text-sm text-foreground dark:text-gray-300">
                           {option.label}
                         </span>
                       </label>
@@ -635,37 +635,37 @@ const InteractiveWidgetBuilder = ({
             {step === 4 && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
+                  <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">
                     Widget Summary
                   </h3>
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 space-y-3">
+                  <div className="bg-muted/50 dark:bg-gray-800 rounded-lg p-4 space-y-3">
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Title:</span>
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm text-muted-foreground dark:text-gray-400">Title:</span>
+                      <span className="text-sm font-medium text-foreground dark:text-white">
                         {widgetConfig.title}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Type:</span>
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm text-muted-foreground dark:text-gray-400">Type:</span>
+                      <span className="text-sm font-medium text-foreground dark:text-white">
                         {widgetTypes.find(t => t.id === widgetConfig.type)?.name}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Data Source:</span>
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm text-muted-foreground dark:text-gray-400">Data Source:</span>
+                      <span className="text-sm font-medium text-foreground dark:text-white">
                         {dataSources.find(s => s.id === widgetConfig.dataSource)?.name}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Size:</span>
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm text-muted-foreground dark:text-gray-400">Size:</span>
+                      <span className="text-sm font-medium text-foreground dark:text-white">
                         {widgetConfig.size}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Filters:</span>
-                      <span className="text-sm font-medium text-gray-900 dark:text-white">
+                      <span className="text-sm text-muted-foreground dark:text-gray-400">Filters:</span>
+                      <span className="text-sm font-medium text-foreground dark:text-white">
                         {widgetConfig.filters.length} applied
                       </span>
                     </div>
@@ -689,8 +689,8 @@ const InteractiveWidgetBuilder = ({
 
           {/* Preview Panel */}
           {previewMode && (
-            <div className="w-1/2 p-6 bg-gray-50 dark:bg-gray-800">
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
+            <div className="w-1/2 p-6 bg-muted/50 dark:bg-gray-800">
+              <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">
                 Widget Preview
               </h3>
               {renderPreview()}
@@ -699,15 +699,15 @@ const InteractiveWidgetBuilder = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between p-6 border-t border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between p-6 border-t border-border dark:border-gray-700">
           <div className="flex items-center gap-2">
             {[1, 2, 3, 4].map((stepNumber) => (
               <div
                 key={stepNumber}
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
                   step >= stepNumber
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                    ? 'bg-primary/50 text-white'
+                    : 'bg-gray-200 dark:bg-gray-700 text-muted-foreground dark:text-gray-400'
                 }`}
               >
                 {stepNumber}

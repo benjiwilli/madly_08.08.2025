@@ -190,9 +190,9 @@ const RealTimeCollaborationPanel = ({
   // Get status color
   const getStatusColor = useCallback((status) => {
     switch (status) {
-      case 'online': return 'bg-green-500';
-      case 'busy': return 'bg-red-500';
-      case 'away': return 'bg-yellow-500';
+      case 'online': return 'bg-success/50';
+      case 'busy': return 'bg-destructive/50';
+      case 'away': return 'bg-warning/50';
       default: return 'bg-gray-400';
     }
   }, []);
@@ -282,15 +282,15 @@ const RealTimeCollaborationPanel = ({
   }, [success, trackEvent]);
 
   return (
-    <div className={`real-time-collaboration-panel bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 ${className}`}>
+    <div className={`real-time-collaboration-panel bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700 ${className}`}>
       {/* Panel Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between p-4 border-b border-border dark:border-gray-700">
         <div className="flex items-center gap-2">
-          <Users className="w-5 h-5 text-blue-600" />
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <Users className="w-5 h-5 text-primary" />
+          <h3 className="text-lg font-semibold text-foreground dark:text-white">
             Team Collaboration
           </h3>
-          <span className="px-2 py-1 text-xs bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 rounded-full">
+          <span className="px-2 py-1 text-xs bg-success/10 text-green-800 dark:bg-green-900 dark:text-green-200 rounded-full">
             {enhancedTeamMembers.filter(m => m.status === 'online').length} online
           </span>
         </div>
@@ -309,13 +309,13 @@ const RealTimeCollaborationPanel = ({
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex border-b border-gray-200 dark:border-gray-700">
+      <div className="flex border-b border-border dark:border-gray-700">
         <button
           onClick={() => setActiveTab('team')}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === 'team'
-              ? 'text-blue-600 border-b-2 border-blue-600'
-              : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+              ? 'text-primary border-b-2 border-blue-600'
+              : 'text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-white'
           }`}
         >
           Team ({filteredMembers.length})
@@ -324,8 +324,8 @@ const RealTimeCollaborationPanel = ({
           onClick={() => setActiveTab('activity')}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === 'activity'
-              ? 'text-blue-600 border-b-2 border-blue-600'
-              : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+              ? 'text-primary border-b-2 border-blue-600'
+              : 'text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-white'
           }`}
         >
           Activity ({realtimeActivities.length})
@@ -335,13 +335,13 @@ const RealTimeCollaborationPanel = ({
             onClick={() => setActiveTab('notifications')}
             className={`px-4 py-2 text-sm font-medium transition-colors relative ${
               activeTab === 'notifications'
-                ? 'text-blue-600 border-b-2 border-blue-600'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                ? 'text-primary border-b-2 border-blue-600'
+                : 'text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-white'
             }`}
           >
             Notifications
             {notifications.filter(n => !n.read).length > 0 && (
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-destructive/50 rounded-full" />
             )}
           </button>
         )}
@@ -361,14 +361,14 @@ const RealTimeCollaborationPanel = ({
                   placeholder="Search team members..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400"
+                  className="w-full pl-9 pr-3 py-2 text-sm border border-border dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-foreground dark:text-white placeholder-gray-400"
                 />
               </div>
               
               <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                className="px-3 py-2 text-sm border border-border dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-foreground dark:text-white"
               >
                 <option value="all">All Status</option>
                 <option value="online">Online</option>
@@ -388,7 +388,7 @@ const RealTimeCollaborationPanel = ({
               {filteredMembers.map((member) => (
                 <div
                   key={member.id}
-                  className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  className="flex items-center justify-between p-3 bg-muted/50 dark:bg-gray-700/50 rounded-lg hover:bg-muted dark:hover:bg-gray-700 transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <div className="relative">
@@ -400,20 +400,20 @@ const RealTimeCollaborationPanel = ({
                     
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-gray-900 dark:text-white">
+                        <span className="font-medium text-foreground dark:text-white">
                           {member.name}
                         </span>
                         {member.id === currentUser.id && (
-                          <span className="px-2 py-0.5 text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded">
+                          <span className="px-2 py-0.5 text-xs bg-primary/10 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded">
                             You
                           </span>
                         )}
                       </div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="text-sm text-muted-foreground dark:text-gray-400">
                         {member.role}
                       </div>
                       {member.activity && (
-                        <div className="text-xs text-gray-500 dark:text-gray-500">
+                        <div className="text-xs text-muted-foreground dark:text-muted-foreground">
                           {member.activity}
                         </div>
                       )}
@@ -453,18 +453,18 @@ const RealTimeCollaborationPanel = ({
                       </Button>
                       
                       {showMemberActions[member.id] && (
-                        <div className="absolute right-0 top-full mt-1 z-10 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 min-w-[160px]">
+                        <div className="absolute right-0 top-full mt-1 z-10 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-border dark:border-gray-700 min-w-[160px]">
                           <div className="py-1">
                             <button
                               onClick={() => handleMemberAction('view-activity', member)}
-                              className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
+                              className="w-full px-3 py-2 text-left text-sm text-foreground dark:text-gray-300 hover:bg-muted dark:hover:bg-gray-700 flex items-center gap-2"
                             >
                               <Eye className="w-4 h-4" />
                               View Activity
                             </button>
                             <button
                               onClick={() => handleMemberAction('share-screen', member)}
-                              className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
+                              className="w-full px-3 py-2 text-left text-sm text-foreground dark:text-gray-300 hover:bg-muted dark:hover:bg-gray-700 flex items-center gap-2"
                             >
                               <Users className="w-4 h-4" />
                               Share Screen
@@ -484,7 +484,7 @@ const RealTimeCollaborationPanel = ({
         {activeTab === 'activity' && (
           <div>
             <div className="mb-4">
-              <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+              <h4 className="text-sm font-medium text-foreground dark:text-white mb-2">
                 Recent Team Activity
               </h4>
             </div>
@@ -493,17 +493,17 @@ const RealTimeCollaborationPanel = ({
               {realtimeActivities.map((activity) => (
                 <div
                   key={activity.id}
-                  className="flex items-start gap-3 p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg"
+                  className="flex items-start gap-3 p-3 bg-muted/50 dark:bg-gray-700/50 rounded-lg"
                 >
-                  <div className={`p-1.5 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400`}>
+                  <div className={`p-1.5 rounded-full bg-primary/10 dark:bg-blue-900 text-primary dark:text-blue-400`}>
                     {getActivityIcon(activity.type)}
                   </div>
                   
                   <div className="flex-1">
-                    <div className="text-sm text-gray-900 dark:text-white">
+                    <div className="text-sm text-foreground dark:text-white">
                       <span className="font-medium">{activity.userName}</span>
                       {' '}
-                      <span className="text-gray-600 dark:text-gray-400">
+                      <span className="text-muted-foreground dark:text-gray-400">
                         {activity.action}
                       </span>
                       {' '}
@@ -511,11 +511,11 @@ const RealTimeCollaborationPanel = ({
                     </div>
                     <div className="flex items-center gap-2 mt-1">
                       <Clock className="w-3 h-3 text-gray-400" />
-                      <span className="text-xs text-gray-500 dark:text-gray-500">
+                      <span className="text-xs text-muted-foreground dark:text-muted-foreground">
                         {getTimeAgo(activity.timestamp)}
                       </span>
                       {activity.priority === 'high' && (
-                        <span className="px-1.5 py-0.5 text-xs bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 rounded">
+                        <span className="px-1.5 py-0.5 text-xs bg-destructive/10 text-red-800 dark:bg-red-900 dark:text-red-200 rounded">
                           High Priority
                         </span>
                       )}
@@ -531,7 +531,7 @@ const RealTimeCollaborationPanel = ({
         {activeTab === 'notifications' && showNotifications && (
           <div>
             <div className="mb-4">
-              <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+              <h4 className="text-sm font-medium text-foreground dark:text-white mb-2">
                 Real-time Notifications
               </h4>
             </div>
@@ -542,15 +542,15 @@ const RealTimeCollaborationPanel = ({
                   key={notification.id}
                   className={`flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
                     notification.read 
-                      ? 'bg-gray-50 dark:bg-gray-700/50' 
-                      : 'bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800'
+                      ? 'bg-muted/50 dark:bg-gray-700/50' 
+                      : 'bg-primary/5 dark:bg-blue-900/20 border border-primary/20 dark:border-blue-800'
                   }`}
                   onClick={() => markNotificationRead(notification.id)}
                 >
                   <div className={`p-1.5 rounded-full ${
                     notification.priority === 'high' 
-                      ? 'bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-400'
-                      : 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400'
+                      ? 'bg-destructive/10 dark:bg-red-900 text-destructive dark:text-red-400'
+                      : 'bg-primary/10 dark:bg-blue-900 text-primary dark:text-blue-400'
                   }`}>
                     {notification.priority === 'high' ? (
                       <AlertCircle className="w-3 h-3" />
@@ -560,16 +560,16 @@ const RealTimeCollaborationPanel = ({
                   </div>
                   
                   <div className="flex-1">
-                    <div className="text-sm font-medium text-gray-900 dark:text-white">
+                    <div className="text-sm font-medium text-foreground dark:text-white">
                       {notification.title}
                     </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+                    <div className="text-xs text-muted-foreground dark:text-muted-foreground mt-1">
                       {notification.message}
                     </div>
                   </div>
                   
                   {!notification.read && (
-                    <div className="w-2 h-2 bg-blue-500 rounded-full" />
+                    <div className="w-2 h-2 bg-primary/50 rounded-full" />
                   )}
                 </div>
               ))}

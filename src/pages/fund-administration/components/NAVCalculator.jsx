@@ -138,11 +138,11 @@ const NAVCalculator = () => {
 
   const getValuationMethodColor = (method) => {
     switch (method) {
-      case 'Revenue Multiple': return 'bg-blue-100 text-blue-800';
-      case 'DCF': return 'bg-green-100 text-green-800';
+      case 'Revenue Multiple': return 'bg-primary/10 text-blue-800';
+      case 'DCF': return 'bg-success/10 text-green-800';
       case 'Comparable Transactions': return 'bg-purple-100 text-purple-800';
       case 'Asset-Based': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -172,27 +172,27 @@ const NAVCalculator = () => {
           className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-auto"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-xl font-bold text-gray-900">Edit Valuation - {company.name}</h2>
+          <div className="p-6 border-b border-border">
+            <h2 className="text-xl font-bold text-foreground">Edit Valuation - {company.name}</h2>
           </div>
           
           <div className="p-6 space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Current Valuation</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Current Valuation</label>
                 <input
                   type="number"
                   value={editedCompany.current_valuation}
                   onChange={(e) => setEditedCompany({...editedCompany, current_valuation: Number(e.target.value)})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Valuation Method</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Valuation Method</label>
                 <select
                   value={editedCompany.valuation_method}
                   onChange={(e) => setEditedCompany({...editedCompany, valuation_method: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="Revenue Multiple">Revenue Multiple</option>
                   <option value="DCF">DCF</option>
@@ -201,49 +201,49 @@ const NAVCalculator = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Revenue (TTM)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Revenue (TTM)</label>
                 <input
                   type="number"
                   value={editedCompany.revenue_ttm}
                   onChange={(e) => setEditedCompany({...editedCompany, revenue_ttm: Number(e.target.value)})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">EBITDA (TTM)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">EBITDA (TTM)</label>
                 <input
                   type="number"
                   value={editedCompany.ebitda_ttm}
                   onChange={(e) => setEditedCompany({...editedCompany, ebitda_ttm: Number(e.target.value)})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Fair Value Adjustment</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Fair Value Adjustment</label>
                 <input
                   type="number"
                   value={editedCompany.fair_value_adjustment}
                   onChange={(e) => setEditedCompany({...editedCompany, fair_value_adjustment: Number(e.target.value)})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Notes</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Notes</label>
               <textarea
                 value={editedCompany.notes}
                 onChange={(e) => setEditedCompany({...editedCompany, notes: e.target.value})}
                 rows={3}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
           
-          <div className="p-6 border-t border-gray-200 flex justify-end space-x-3">
+          <div className="p-6 border-t border-border flex justify-end space-x-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
+              className="px-4 py-2 text-foreground bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
             >
               Cancel
             </button>
@@ -305,7 +305,7 @@ const NAVCalculator = () => {
             <button
               onClick={handleCalculateNAV}
               disabled={isCalculating}
-              className="flex items-center justify-center space-x-2 bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors disabled:opacity-50"
+              className="flex items-center justify-center space-x-2 bg-white text-primary px-4 py-2 rounded-lg hover:bg-primary/5 transition-colors disabled:opacity-50"
             >
               {isCalculating ? (
                 <RefreshCw size={20} className="animate-spin" />
@@ -315,11 +315,11 @@ const NAVCalculator = () => {
               <span>{isCalculating ? 'Calculating...' : 'Recalculate NAV'}</span>
             </button>
             <div className="grid grid-cols-2 gap-2">
-              <button className="flex items-center justify-center space-x-1 bg-blue-500 text-white px-3 py-2 rounded text-sm hover:bg-blue-400">
+              <button className="flex items-center justify-center space-x-1 bg-primary/50 text-white px-3 py-2 rounded text-sm hover:bg-blue-400">
                 <Save size={16} />
                 <span>Save</span>
               </button>
-              <button className="flex items-center justify-center space-x-1 bg-blue-500 text-white px-3 py-2 rounded text-sm hover:bg-blue-400">
+              <button className="flex items-center justify-center space-x-1 bg-primary/50 text-white px-3 py-2 rounded text-sm hover:bg-blue-400">
                 <Download size={16} />
                 <span>Export</span>
               </button>
@@ -331,14 +331,14 @@ const NAVCalculator = () => {
       {/* NAV Calculation Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Portfolio Valuation Summary */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Portfolio Valuation Summary</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Portfolio Valuation Summary</h3>
           <div className="space-y-3">
-            <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+            <div className="flex justify-between items-center p-3 bg-success/5 rounded-lg">
               <span className="font-medium text-green-800">Total Fair Value</span>
               <span className="font-bold text-green-900">{formatCurrency(navCalculation.total_fair_value)}</span>
             </div>
-            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+            <div className="flex justify-between items-center p-3 bg-primary/5 rounded-lg">
               <span className="font-medium text-blue-800">Total Cost Basis</span>
               <span className="font-bold text-blue-900">{formatCurrency(navCalculation.total_cost_basis)}</span>
             </div>
@@ -352,31 +352,31 @@ const NAVCalculator = () => {
         </div>
 
         {/* NAV Adjustments */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">NAV Adjustments</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">NAV Adjustments</h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Cash & Equivalents</span>
-              <span className="font-semibold text-green-600">+{formatCurrency(navCalculation.cash_and_equivalents)}</span>
+              <span className="text-muted-foreground">Cash & Equivalents</span>
+              <span className="font-semibold text-success">+{formatCurrency(navCalculation.cash_and_equivalents)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Accrued Expenses</span>
-              <span className="font-semibold text-red-600">-{formatCurrency(navCalculation.accrued_expenses)}</span>
+              <span className="text-muted-foreground">Accrued Expenses</span>
+              <span className="font-semibold text-destructive">-{formatCurrency(navCalculation.accrued_expenses)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Management Fee Accrual</span>
-              <span className="font-semibold text-red-600">-{formatCurrency(navCalculation.management_fee_accrual)}</span>
+              <span className="text-muted-foreground">Management Fee Accrual</span>
+              <span className="font-semibold text-destructive">-{formatCurrency(navCalculation.management_fee_accrual)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Other Adjustments</span>
-              <span className={`font-semibold ${navCalculation.other_adjustments >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+              <span className="text-muted-foreground">Other Adjustments</span>
+              <span className={`font-semibold ${navCalculation.other_adjustments >= 0 ? 'text-success' : 'text-destructive'}`}>
                 {navCalculation.other_adjustments >= 0 ? '+' : ''}{formatCurrency(navCalculation.other_adjustments)}
               </span>
             </div>
-            <div className="border-t border-gray-200 pt-3">
+            <div className="border-t border-border pt-3">
               <div className="flex justify-between items-center">
-                <span className="font-semibold text-gray-900">Net Asset Value</span>
-                <span className="font-bold text-xl text-gray-900">{formatCurrency(navCalculation.net_asset_value)}</span>
+                <span className="font-semibold text-foreground">Net Asset Value</span>
+                <span className="font-bold text-xl text-foreground">{formatCurrency(navCalculation.net_asset_value)}</span>
               </div>
             </div>
           </div>
@@ -384,10 +384,10 @@ const NAVCalculator = () => {
       </div>
 
       {/* Portfolio Companies */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
+      <div className="bg-white rounded-xl shadow-sm border border-border">
+        <div className="p-6 border-b border-border">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900">Portfolio Company Valuations</h3>
+            <h3 className="text-lg font-semibold text-foreground">Portfolio Company Valuations</h3>
             <button className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
               <Plus size={20} className="mr-2" />
               Add Company
@@ -397,27 +397,27 @@ const NAVCalculator = () => {
         
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+            <thead className="bg-muted/50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Company
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Cost Basis
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Fair Value
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Ownership
                 </th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Method
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Multiple
                 </th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
@@ -428,25 +428,25 @@ const NAVCalculator = () => {
                 const multiple = totalValue / (company.cost_basis * company.ownership_percentage);
                 
                 return (
-                  <tr key={company.id} className="hover:bg-gray-50">
+                  <tr key={company.id} className="hover:bg-muted/50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div>
-                        <div className="text-sm font-medium text-gray-900">{company.name}</div>
-                        <div className="text-sm text-gray-500">{company.sector}</div>
+                        <div className="text-sm font-medium text-foreground">{company.name}</div>
+                        <div className="text-sm text-muted-foreground">{company.sector}</div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                       {formatCurrency(company.cost_basis * company.ownership_percentage)}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                       {formatCurrency(totalValue)}
                       {company.fair_value_adjustment !== 0 && (
-                        <div className={`text-xs ${company.fair_value_adjustment > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        <div className={`text-xs ${company.fair_value_adjustment > 0 ? 'text-success' : 'text-destructive'}`}>
                           {company.fair_value_adjustment > 0 ? '+' : ''}{formatCurrency(company.fair_value_adjustment * company.ownership_percentage)}
                         </div>
                       )}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                       {(company.ownership_percentage * 100).toFixed(1)}%
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-center">
@@ -457,11 +457,11 @@ const NAVCalculator = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="flex items-center justify-end space-x-1">
                         {multiple >= 2.0 ? (
-                          <TrendingUp size={16} className="text-green-600" />
+                          <TrendingUp size={16} className="text-success" />
                         ) : multiple < 1.0 ? (
-                          <TrendingDown size={16} className="text-red-600" />
+                          <TrendingDown size={16} className="text-destructive" />
                         ) : null}
-                        <span className={`${multiple >= 2.0 ? 'text-green-600' : multiple < 1.0 ? 'text-red-600' : 'text-gray-900'}`}>
+                        <span className={`${multiple >= 2.0 ? 'text-success' : multiple < 1.0 ? 'text-destructive' : 'text-foreground'}`}>
                           {multiple.toFixed(2)}x
                         </span>
                       </div>
@@ -469,7 +469,7 @@ const NAVCalculator = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
                       <button
                         onClick={() => setEditingCompany(company)}
-                        className="text-blue-600 hover:text-blue-900"
+                        className="text-primary hover:text-blue-900"
                       >
                         <Edit size={16} />
                       </button>

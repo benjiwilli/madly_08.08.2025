@@ -98,7 +98,7 @@ export function LoginForm({ onToggleMode }) {
 
           {authError && (
             <div className="bg-red-50 border border-red-200 rounded-md p-3">
-              <p className="text-red-600 text-sm">{authError}</p>
+              <p className="text-destructive text-sm">{authError}</p>
             </div>
           )}
 
@@ -116,7 +116,7 @@ export function LoginForm({ onToggleMode }) {
             Do not have an account?{' '}
             <button
               onClick={onToggleMode}
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="text-primary hover:text-blue-700 font-medium"
             >
               Sign up here
             </button>

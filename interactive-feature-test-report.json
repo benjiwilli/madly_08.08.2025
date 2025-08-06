@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "totalTests": 14,
+    "passed": 13,
+    "failed": 1,
+    "warnings": 0,
+    "duration": "0s",
+    "successRate": "93%"
+  },
+  "tests": [
+    {
+      "name": "Deal Intake Form Structure",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Financial Model Builder Calculations",
+      "status": "FAILED",
+      "error": "No financial calculation elements found"
+    },
+    {
+      "name": "Data Table Functionality",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Chart and Visualization Components",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Responsive Design Elements",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Accessibility Features",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "JavaScript Functionality",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "CSS Animation Classes",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Error Handling Components",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Security Features",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Performance Optimization Features",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "React Component Structure",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "React Hooks Usage",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Integration Points",
+      "status": "PASSED",
+      "error": null
+    }
+  ],
+  "timestamp": "2025-08-06T15:59:48.683Z"
+}

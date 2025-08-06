@@ -25,14 +25,15 @@ import {
   Award,
   Brain,
   Home,
-  Download
+  Download,
+  Stethoscope
 } from 'lucide-react';
 
 // Layout Components
-import Breadcrumb from '../components/ui/Breadcrumb';
-import QuickActionToolbar from '../components/ui/QuickActionToolbar';
+import { Breadcrumb, QuickActionToolbar } from '../components/ui';
 import PageToolbar from '../components/layout/PageToolbar';
 import Modal from '../components/ui/Modal';
+import MedispaPortfolioDashboard from '../components/medispa/MedispaPortfolioDashboard';
 
 // Mock implementations for missing dependencies
 const PORTFOLIO_STAGE_CONFIG = {
@@ -416,9 +417,9 @@ const PortfolioPerformanceTrendsChart = ({ companies, formatCurrency, getPerform
               value="performance"
               checked={selectedMetric === 'performance'}
               onChange={(e) => setSelectedMetric(e.target.value)}
-              className="text-blue-600"
+              className="text-primary"
             />
-            <span className="text-sm font-medium text-gray-700">Performance Score</span>
+            <span className="text-sm font-medium text-foreground">Performance Score</span>
           </label>
           <label className="flex items-center space-x-2">
             <input
@@ -427,19 +428,19 @@ const PortfolioPerformanceTrendsChart = ({ companies, formatCurrency, getPerform
               value="valuation"
               checked={selectedMetric === 'valuation'}
               onChange={(e) => setSelectedMetric(e.target.value)}
-              className="text-blue-600"
+              className="text-primary"
             />
-            <span className="text-sm font-medium text-gray-700">Portfolio Valuation</span>
+            <span className="text-sm font-medium text-foreground">Portfolio Valuation</span>
           </label>
         </div>
         <div className="flex items-center space-x-4 text-sm">
           <div className="flex items-center space-x-2">
             <div className="w-3 h-0.5 bg-blue-600"></div>
-            <span className="text-gray-600">Portfolio Average</span>
+            <span className="text-muted-foreground">Portfolio Average</span>
           </div>
           <div className="flex items-center space-x-2">
             <div className="w-3 h-0.5 bg-gray-400"></div>
-            <span className="text-gray-600">Individual Companies</span>
+            <span className="text-muted-foreground">Individual Companies</span>
           </div>
         </div>
       </div>
@@ -666,33 +667,33 @@ const PortfolioPerformanceTrendsChart = ({ companies, formatCurrency, getPerform
       )}
 
       {/* Performance Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6 pt-4 border-t border-gray-200">
-        <div className="bg-gray-50 p-4 rounded-lg">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6 pt-4 border-t border-border">
+        <div className="surface-raised padding-rhythm-md rounded-lg">
           <div className="flex items-center space-x-2">
-            <TrendingUp className="h-5 w-5 text-green-600" />
+            <TrendingUp className="h-5 w-5 text-success" />
             <div>
-              <p className="text-sm text-gray-600">Current Avg</p>
-              <p className="text-lg font-bold text-gray-900">{data[data.length - 1]?.portfolioAvg || 0}</p>
+              <p className="text-sm text-muted-foreground">Current Avg</p>
+              <p className="text-lg font-bold text-foreground">{data[data.length - 1]?.portfolioAvg || 0}</p>
             </div>
           </div>
         </div>
-        <div className="bg-gray-50 p-4 rounded-lg">
+        <div className="surface-raised padding-rhythm-md rounded-lg">
           <div className="flex items-center space-x-2">
-            <ArrowUpRight className="h-5 w-5 text-blue-600" />
+            <ArrowUpRight className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-sm text-gray-600">Monthly Growth</p>
-              <p className="text-lg font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Monthly Growth</p>
+              <p className="text-lg font-bold text-foreground">
                 {data.length > 1 ? `+${(data[data.length - 1]?.portfolioAvg - data[data.length - 2]?.portfolioAvg || 0).toFixed(1)}` : '0'}
               </p>
             </div>
           </div>
         </div>
-        <div className="bg-gray-50 p-4 rounded-lg">
+        <div className="surface-raised padding-rhythm-md rounded-lg">
           <div className="flex items-center space-x-2">
-            <Target className="h-5 w-5 text-purple-600" />
+            <Target className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-sm text-gray-600">Top Performer</p>
-              <p className="text-lg font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Top Performer</p>
+              <p className="text-lg font-bold text-foreground">
                 {companies.reduce((prev, current) => 
                   (prev.performance_score > current.performance_score) ? prev : current
                 ).performance_score}
@@ -700,12 +701,12 @@ const PortfolioPerformanceTrendsChart = ({ companies, formatCurrency, getPerform
             </div>
           </div>
         </div>
-        <div className="bg-gray-50 p-4 rounded-lg">
+        <div className="surface-raised padding-rhythm-md rounded-lg">
           <div className="flex items-center space-x-2">
             <DollarSign className="h-5 w-5 text-emerald-600" />
             <div>
-              <p className="text-sm text-gray-600">Total Value</p>
-              <p className="text-lg font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Total Value</p>
+              <p className="text-lg font-bold text-foreground">
                 {formatCurrency(data[data.length - 1]?.totalValuation || 0)}
               </p>
             </div>
@@ -773,17 +774,17 @@ const PortfolioOperationsHub = () => {
   };
 
   const getPerformanceColor = (score) => {
-    if (score >= 90) return 'text-green-600';
-    if (score >= 75) return 'text-blue-600';
-    if (score >= 60) return 'text-yellow-600';
-    return 'text-red-600';
+    if (score >= 90) return 'text-success';
+    if (score >= 75) return 'text-primary';
+    if (score >= 60) return 'text-warning';
+    return 'text-destructive';
   };
 
   const getPerformanceBgColor = (score) => {
-    if (score >= 90) return 'bg-green-100';
-    if (score >= 75) return 'bg-blue-100';
-    if (score >= 60) return 'bg-yellow-100';
-    return 'bg-red-100';
+    if (score >= 90) return 'bg-success/10';
+    if (score >= 75) return 'bg-primary/10';
+    if (score >= 60) return 'bg-warning/10';
+    return 'bg-destructive/10';
   };
 
   const filteredCompanies = useMemo(() => applyCompanyFilters(portfolioCompanies, { ...selectedFilters, text: searchQuery }), [portfolioCompanies, selectedFilters, searchQuery]);
@@ -830,12 +831,12 @@ const PortfolioOperationsHub = () => {
       <Modal isOpen={!!company} onClose={onClose} title={`${company.company_name} — Details`}>
         <div className="space-y-3 text-sm">
           <div className="grid grid-cols-2 gap-2">
-            <div><span className="text-gray-500">Industry:</span> <span className="font-medium">{company.industry}</span></div>
-            <div><span className="text-gray-500">Sector:</span> <span className="font-medium">{company.sector}</span></div>
-            <div><span className="text-gray-500">Investment:</span> <span className="font-medium">${(company.investment_amount||0).toLocaleString()}</span></div>
-            <div><span className="text-gray-500">Ownership:</span> <span className="font-medium">{company.ownership_percentage}%</span></div>
-            <div><span className="text-gray-500">Current Value:</span> <span className="font-medium">${(company.current_valuation||0).toLocaleString()}</span></div>
-            <div><span className="text-gray-500">Multiple:</span> <span className="font-medium">{company.getCurrentMultiple?.()||'-'}x</span></div>
+            <div><span className="text-muted-foreground">Industry:</span> <span className="font-medium">{company.industry}</span></div>
+            <div><span className="text-muted-foreground">Sector:</span> <span className="font-medium">{company.sector}</span></div>
+            <div><span className="text-muted-foreground">Investment:</span> <span className="font-medium">${(company.investment_amount||0).toLocaleString()}</span></div>
+            <div><span className="text-muted-foreground">Ownership:</span> <span className="font-medium">{company.ownership_percentage}%</span></div>
+            <div><span className="text-muted-foreground">Current Value:</span> <span className="font-medium">${(company.current_valuation||0).toLocaleString()}</span></div>
+            <div><span className="text-muted-foreground">Multiple:</span> <span className="font-medium">{company.getCurrentMultiple?.()||'-'}x</span></div>
           </div>
         </div>
       </Modal>
@@ -861,11 +862,11 @@ const PortfolioOperationsHub = () => {
       <Modal isOpen={!!company} onClose={onClose} title={`Configure ${company.company_name}`}>
         <div className="space-y-4">
           <label className="block text-sm">
-            <span className="text-gray-600">Performance Score</span>
+            <span className="text-muted-foreground">Performance Score</span>
             <input type="number" min={0} max={100} value={form.performance_score} onChange={e=>setForm(f=>({...f, performance_score:+e.target.value}))} className="mt-1 w-full border rounded px-3 py-2" />
           </label>
           <label className="block text-sm">
-            <span className="text-gray-600">Stage</span>
+            <span className="text-muted-foreground">Stage</span>
             <select value={form.current_stage} onChange={e=>setForm(f=>({...f, current_stage:e.target.value}))} className="mt-1 w-full border rounded px-3 py-2">
               {Object.keys(PORTFOLIO_STAGE_CONFIG).map(k=> (
                 <option key={k} value={k}>{PORTFOLIO_STAGE_CONFIG[k].name}</option>
@@ -894,8 +895,8 @@ const PortfolioOperationsHub = () => {
       <Modal isOpen={!!company} onClose={onClose} title={`${company.company_name} — Analytics`}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {kpis.map(k=> (
-            <div key={k.label} className="p-3 rounded border bg-gray-50">
-              <div className="text-xs text-gray-500">{k.label}</div>
+            <div key={k.label} className="p-3 rounded border bg-muted/50">
+              <div className="text-xs text-muted-foreground">{k.label}</div>
               <div className="text-lg font-semibold">{k.value}</div>
             </div>
           ))}
@@ -906,10 +907,10 @@ const PortfolioOperationsHub = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-muted/50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading Portfolio Operations Hub...</p>
+          <p className="mt-4 text-muted-foreground">Loading Portfolio Operations Hub...</p>
         </div>
       </div>
     );
@@ -989,6 +990,7 @@ const PortfolioOperationsHub = () => {
                 { id: 'companies', label: 'Portfolio Companies', icon: Building2 },
                 { id: 'initiatives', label: 'Strategic Initiatives', icon: Target },
                 { id: 'opportunities', label: 'Value Creation', icon: Lightbulb },
+                { id: 'medispa', label: 'Medispa Portfolio', icon: Stethoscope },
                 { id: 'analytics', label: 'Performance Analytics', icon: TrendingUp }
               ].map(tab => (
                 <button
@@ -996,8 +998,8 @@ const PortfolioOperationsHub = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
                     activeTab === tab.id
-                      ? 'border-blue-500 text-blue-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      ? 'border-blue-500 text-primary'
+                      : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                   }`}
                 >
                   <tab.icon className="h-5 w-5" />
@@ -1062,6 +1064,10 @@ const PortfolioOperationsHub = () => {
                 formatCurrency={formatCurrency}
                 formatPercentage={formatPercentage}
               />
+            )}
+
+            {activeTab === 'medispa' && (
+              <MedispaPortfolioDashboard />
             )}
 
             {activeTab === 'analytics' && (
@@ -1174,100 +1180,100 @@ const PortfolioOverview = ({ dashboardData, companies, initiatives, opportunitie
     <div className="space-y-6">
       {/* Key Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Portfolio Value</p>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-sm font-medium text-muted-foreground">Portfolio Value</p>
+              <p className="text-2xl font-bold text-foreground">
                 {formatCurrency(portfolio_overview.total_valuation)}
               </p>
             </div>
-            <div className="bg-green-100 p-3 rounded-lg">
-              <DollarSign className="h-6 w-6 text-green-600" />
+            <div className="bg-success/10 p-3 rounded-lg">
+              <DollarSign className="h-6 w-6 text-success" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <ArrowUpRight className="h-4 w-4 text-green-500 mr-1" />
-            <span className="text-green-600">+12.5% from last quarter</span>
+            <span className="text-success">+12.5% from last quarter</span>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Avg Performance</p>
+              <p className="text-sm font-medium text-muted-foreground">Avg Performance</p>
               <p className={`text-2xl font-bold ${getPerformanceColor(portfolio_overview.average_performance_score)}`}>
                 {portfolio_overview.average_performance_score}
               </p>
             </div>
-            <div className="bg-blue-100 p-3 rounded-lg">
-              <TrendingUp className="h-6 w-6 text-blue-600" />
+            <div className="bg-primary/10 p-3 rounded-lg">
+              <TrendingUp className="h-6 w-6 text-primary" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <Star className="h-4 w-4 text-yellow-500 mr-1" />
-            <span className="text-gray-600">Performance Score</span>
+            <span className="text-muted-foreground">Performance Score</span>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Active Companies</p>
-              <p className="text-2xl font-bold text-gray-900">{portfolio_overview.total_companies}</p>
+              <p className="text-sm font-medium text-muted-foreground">Active Companies</p>
+              <p className="text-2xl font-bold text-foreground">{portfolio_overview.total_companies}</p>
             </div>
             <div className="bg-purple-100 p-3 rounded-lg">
-              <Building2 className="h-6 w-6 text-purple-600" />
+              <Building2 className="h-6 w-6 text-primary" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <Activity className="h-4 w-4 text-blue-500 mr-1" />
-            <span className="text-gray-600">Across {Object.keys(portfolio_overview.industry_performance).length} industries</span>
+            <span className="text-muted-foreground">Across {Object.keys(portfolio_overview.industry_performance).length} industries</span>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Value Pipeline</p>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-sm font-medium text-muted-foreground">Value Pipeline</p>
+              <p className="text-2xl font-bold text-foreground">
                 {formatCurrency(portfolio_overview.value_creation_summary.total_estimated_value)}
               </p>
             </div>
-            <div className="bg-yellow-100 p-3 rounded-lg">
-              <Lightbulb className="h-6 w-6 text-yellow-600" />
+            <div className="bg-warning/10 p-3 rounded-lg">
+              <Lightbulb className="h-6 w-6 text-warning" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <Target className="h-4 w-4 text-green-500 mr-1" />
-            <span className="text-gray-600">{portfolio_overview.value_creation_summary.total_opportunities} opportunities</span>
+            <span className="text-muted-foreground">{portfolio_overview.value_creation_summary.total_opportunities} opportunities</span>
           </div>
         </div>
       </div>
 
       {/* Performance Distribution and Stage Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Performance Distribution</h3>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Performance Distribution</h3>
           <div className="space-y-3">
             {Object.entries(portfolio_overview.performance_distribution).map(([level, count]) => (
               <div key={level} className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className={`w-3 h-3 rounded-full ${
-                    level === 'excellent' ? 'bg-green-500' :
-                    level === 'good' ? 'bg-blue-500' :
-                    level === 'average' ? 'bg-yellow-500' : 'bg-red-500'
+                    level === 'excellent' ? 'bg-success/50' :
+                    level === 'good' ? 'bg-primary/50' :
+                    level === 'average' ? 'bg-warning/50' : 'bg-destructive/50'
                   }`}></div>
-                  <span className="text-sm font-medium text-gray-700 capitalize">{level}</span>
+                  <span className="text-sm font-medium text-foreground capitalize">{level}</span>
                 </div>
-                <span className="text-sm text-gray-900 font-semibold">{count} companies</span>
+                <span className="text-sm text-foreground font-semibold">{count} companies</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Portfolio Stage Distribution</h3>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Portfolio Stage Distribution</h3>
           <div className="space-y-3">
             {Object.entries(portfolio_overview.stage_distribution).map(([stage, count]) => {
               const stageConfig = PORTFOLIO_STAGE_CONFIG[stage];
@@ -1278,9 +1284,9 @@ const PortfolioOverview = ({ dashboardData, companies, initiatives, opportunitie
                       className="w-3 h-3 rounded-full"
                       style={{ backgroundColor: stageConfig?.color }}
                     ></div>
-                    <span className="text-sm font-medium text-gray-700">{stageConfig?.name}</span>
+                    <span className="text-sm font-medium text-foreground">{stageConfig?.name}</span>
                   </div>
-                  <span className="text-sm text-gray-900 font-semibold">{count} companies</span>
+                  <span className="text-sm text-foreground font-semibold">{count} companies</span>
                 </div>
               );
             })}
@@ -1290,18 +1296,18 @@ const PortfolioOverview = ({ dashboardData, companies, initiatives, opportunitie
 
       {/* Recent Activities and Key Alerts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activities</h3>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Recent Activities</h3>
           <div className="space-y-4">
             {recent_activities?.slice(0, 5).map((activity, index) => (
               <div key={activity.id || index} className="flex items-start space-x-3">
                 <div className={`w-2 h-2 rounded-full mt-2 ${
-                  activity.priority === 'high' ? 'bg-red-500' :
-                  activity.priority === 'medium' ? 'bg-yellow-500' : 'bg-green-500'
+                  activity.priority === 'high' ? 'bg-destructive/50' :
+                  activity.priority === 'medium' ? 'bg-warning/50' : 'bg-success/50'
                 }`}></div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900">{activity.description}</p>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-sm text-foreground">{activity.description}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
                     {new Date(activity.timestamp).toLocaleString()}
                   </p>
                 </div>
@@ -1310,8 +1316,8 @@ const PortfolioOverview = ({ dashboardData, companies, initiatives, opportunitie
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Key Alerts</h3>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Key Alerts</h3>
           <div className="space-y-4">
             {key_alerts?.slice(0, 5).map((alert, index) => (
               <div key={alert.id || index} className="flex items-start space-x-3">
@@ -1320,8 +1326,8 @@ const PortfolioOverview = ({ dashboardData, companies, initiatives, opportunitie
                   alert.severity === 'medium' ? 'text-yellow-500' : 'text-blue-500'
                 }`} />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-900">{alert.title}</p>
-                  <p className="text-sm text-gray-600">{alert.description}</p>
+                  <p className="text-sm font-medium text-foreground">{alert.title}</p>
+                  <p className="text-sm text-muted-foreground">{alert.description}</p>
                 </div>
               </div>
             ))}
@@ -1353,7 +1359,7 @@ const PortfolioCompaniesView = ({
   return (
     <div className="space-y-6">
       {/* Search and Filters */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
           <div className="flex-1 max-w-md">
             <div className="relative">
@@ -1363,7 +1369,7 @@ const PortfolioCompaniesView = ({
                 placeholder="Search companies..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
           </div>
@@ -1374,7 +1380,7 @@ const PortfolioCompaniesView = ({
             <select
               value={selectedFilters.stage}
               onChange={(e) => setSelectedFilters(prev => ({ ...prev, stage: e.target.value }))}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="border border-border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Stages</option>
               {Object.entries(PORTFOLIO_STAGE_CONFIG).map(([key, config]) => (
@@ -1384,7 +1390,7 @@ const PortfolioCompaniesView = ({
             <select
               value={selectedFilters.performance}
               onChange={(e) => setSelectedFilters(prev => ({ ...prev, performance: e.target.value }))}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="border border-border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Performance</option>
               <option value="excellent">Excellent (90+)</option>
@@ -1399,15 +1405,15 @@ const PortfolioCompaniesView = ({
       {/* Companies Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {companies.map(company => (
-          <div key={company.id} className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+          <div key={company.id} className="bg-white rounded-lg shadow-sm border border-border hover:shadow-md transition-shadow">
             <div className="p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-gray-900">{company.company_name}</h3>
-                  <p className="text-sm text-gray-600">{company.sector} • {company.industry}</p>
+                  <h3 className="text-lg font-semibold text-foreground">{company.company_name}</h3>
+                  <p className="text-sm text-muted-foreground">{company.sector} • {company.industry}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <label className="text-xs text-gray-500 flex items-center gap-2">
+                  <label className="text-xs text-muted-foreground flex items-center gap-2">
                     <input type="checkbox" checked={selection.has(company.id)} onChange={()=> onToggleSelect(company.id)} />
                     Select
                   </label>
@@ -1424,15 +1430,15 @@ const PortfolioCompaniesView = ({
                     className="w-3 h-3 rounded-full"
                     style={{ backgroundColor: PORTFOLIO_STAGE_CONFIG[company.current_stage]?.color }}
                   ></div>
-                  <span className="text-sm font-medium text-gray-700">
+                  <span className="text-sm font-medium text-foreground">
                     {PORTFOLIO_STAGE_CONFIG[company.current_stage]?.name}
                   </span>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-muted-foreground">
                     ({company.getDaysInStage()} days)
                   </span>
                 </div>
                 {company.isStageOverdue() && (
-                  <div className="flex items-center space-x-1 text-red-600">
+                  <div className="flex items-center space-x-1 text-destructive">
                     <Clock className="h-3 w-3" />
                     <span className="text-xs">Stage overdue</span>
                   </div>
@@ -1442,26 +1448,26 @@ const PortfolioCompaniesView = ({
               {/* Financial Metrics */}
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <p className="text-xs text-gray-500">Investment</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Investment</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatCurrency(company.investment_amount)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Current Value</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Current Value</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatCurrency(company.current_valuation)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Ownership</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Ownership</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatPercentage(company.ownership_percentage)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Multiple</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Multiple</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {company.getCurrentMultiple().toFixed(1)}x
                   </p>
                 </div>
@@ -1469,14 +1475,14 @@ const PortfolioCompaniesView = ({
 
               {/* Actions */}
               <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                <button onClick={()=> onViewDetails(company)} className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                <button onClick={()=> onViewDetails(company)} className="text-primary hover:text-primary text-sm font-medium">
                   View Details
                 </button>
                 <div className="flex items-center space-x-2">
-                  <button onClick={()=> onOpenConfig(company)} className="p-1 text-gray-400 hover:text-gray-600">
+                  <button onClick={()=> onOpenConfig(company)} className="p-1 text-gray-400 hover:text-muted-foreground">
                     <Settings className="h-4 w-4" />
                   </button>
-                  <button onClick={()=> onOpenAnalytics(company)} className="p-1 text-gray-400 hover:text-gray-600">
+                  <button onClick={()=> onOpenAnalytics(company)} className="p-1 text-gray-400 hover:text-muted-foreground">
                     <BarChart3 className="h-4 w-4" />
                   </button>
                 </div>
@@ -1489,8 +1495,8 @@ const PortfolioCompaniesView = ({
       {companies.length === 0 && (
         <div className="text-center py-12">
           <Building2 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No companies found</h3>
-          <p className="text-gray-600">Try adjusting your search or filter criteria.</p>
+          <h3 className="text-lg font-medium text-foreground mb-2">No companies found</h3>
+          <p className="text-muted-foreground">Try adjusting your search or filter criteria.</p>
         </div>
       )}
     </div>
@@ -1502,11 +1508,11 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
   return (
     <div className="space-y-6">
       {/* Initiatives Header */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Strategic Initiatives</h2>
-            <p className="text-gray-600">Cross-portfolio strategic initiatives and progress tracking</p>
+            <h2 className="text-xl font-semibold text-foreground">Strategic Initiatives</h2>
+            <p className="text-muted-foreground">Cross-portfolio strategic initiatives and progress tracking</p>
           </div>
           <button onClick={onNewInitiative} className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2">
             <Plus className="h-4 w-4" />
@@ -1518,38 +1524,38 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
       {/* Initiatives List */}
       <div className="space-y-4">
         {initiatives.map(initiative => (
-          <div key={initiative.id} className="bg-white rounded-lg shadow-sm border border-gray-200">
+          <div key={initiative.id} className="bg-white rounded-lg shadow-sm border border-border">
             <div className="p-6">
               {/* Initiative Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-2">
-                    <h3 className="text-lg font-semibold text-gray-900">{initiative.title}</h3>
+                    <h3 className="text-lg font-semibold text-foreground">{initiative.title}</h3>
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      initiative.priority === 'high' ? 'bg-red-100 text-red-800' :
-                      initiative.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                      'bg-green-100 text-green-800'
+                      initiative.priority === 'high' ? 'bg-destructive/10 text-red-800' :
+                      initiative.priority === 'medium' ? 'bg-warning/10 text-yellow-800' :
+                      'bg-success/10 text-green-800'
                     }`}>
                       {initiative.priority} priority
                     </span>
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      initiative.status === 'completed' ? 'bg-green-100 text-green-800' :
-                      initiative.status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
-                      'bg-gray-100 text-gray-800'
+                      initiative.status === 'completed' ? 'bg-success/10 text-green-800' :
+                      initiative.status === 'in_progress' ? 'bg-primary/10 text-blue-800' :
+                      'bg-muted text-foreground'
                     }`}>
                       {initiative.status.replace('_', ' ')}
                     </span>
                   </div>
-                  <p className="text-gray-600 mb-3">{initiative.description}</p>
+                  <p className="text-muted-foreground mb-3">{initiative.description}</p>
                   
                   {/* Portfolio Companies */}
                   <div className="flex items-center space-x-2 mb-3">
-                    <span className="text-sm font-medium text-gray-700">Portfolio Companies:</span>
+                    <span className="text-sm font-medium text-foreground">Portfolio Companies:</span>
                     <div className="flex space-x-2">
                       {initiative.portfolio_companies.map(companyId => {
                         const company = companies.find(c => c.id === companyId);
                         return company ? (
-                          <span key={companyId} className="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded">
+                          <span key={companyId} className="px-2 py-1 bg-primary/5 text-primary text-xs rounded">
                             {company.company_name}
                           </span>
                         ) : null;
@@ -1562,8 +1568,8 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
               {/* Progress Bar */}
               <div className="mb-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-gray-700">Progress</span>
-                  <span className="text-sm text-gray-900">{initiative.progress_percentage}%</span>
+                  <span className="text-sm font-medium text-foreground">Progress</span>
+                  <span className="text-sm text-foreground">{initiative.progress_percentage}%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div 
@@ -1576,26 +1582,26 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
               {/* Financial Metrics */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
                 <div>
-                  <p className="text-xs text-gray-500">Expected Value</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Expected Value</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatCurrency(initiative.expected_value)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Budget Allocated</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Budget Allocated</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatCurrency(initiative.budget_allocated)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Budget Spent</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Budget Spent</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatCurrency(initiative.budget_spent)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Budget Utilization</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Budget Utilization</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatPercentage(initiative.getBudgetUtilization())}
                   </p>
                 </div>
@@ -1603,7 +1609,7 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
 
               {/* Timeline and Actions */}
               <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                <div className="flex items-center space-x-4 text-sm text-gray-600">
+                <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                   <div className="flex items-center space-x-1">
                     <Calendar className="h-4 w-4" />
                     <span>
@@ -1614,17 +1620,17 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
                     </span>
                   </div>
                   {initiative.isOverdue() && (
-                    <div className="flex items-center space-x-1 text-red-600">
+                    <div className="flex items-center space-x-1 text-destructive">
                       <AlertCircle className="h-4 w-4" />
                       <span>Overdue</span>
                     </div>
                   )}
                 </div>
                 <div className="flex items-center space-x-2">
-                  <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                  <button className="text-primary hover:text-primary text-sm font-medium">
                     Update Progress
                   </button>
-                  <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                  <button className="text-primary hover:text-primary text-sm font-medium">
                     View Details
                   </button>
                 </div>
@@ -1637,8 +1643,8 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
       {initiatives.length === 0 && (
         <div className="text-center py-12">
           <Target className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No initiatives found</h3>
-          <p className="text-gray-600">Create your first strategic initiative to get started.</p>
+          <h3 className="text-lg font-medium text-foreground mb-2">No initiatives found</h3>
+          <p className="text-muted-foreground">Create your first strategic initiative to get started.</p>
         </div>
       )}
     </div>
@@ -1650,11 +1656,11 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
   return (
     <div className="space-y-6">
       {/* Value Creation Header */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Value Creation Opportunities</h2>
-            <p className="text-gray-600">Identify and track value creation initiatives across the portfolio</p>
+            <h2 className="text-xl font-semibold text-foreground">Value Creation Opportunities</h2>
+            <p className="text-muted-foreground">Identify and track value creation initiatives across the portfolio</p>
           </div>
           <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2">
             <Plus className="h-4 w-4" />
@@ -1666,42 +1672,42 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
       {/* Value Creation Summary */}
       {/* Value Creation Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center space-x-3">
-            <div className="bg-green-100 p-2 rounded-lg">
-              <DollarSign className="h-6 w-6 text-green-600" />
+            <div className="bg-success/10 p-2 rounded-lg">
+              <DollarSign className="h-6 w-6 text-success" />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Total Pipeline Value</p>
-              <p className="text-xl font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Total Pipeline Value</p>
+              <p className="text-xl font-bold text-foreground">
                 {formatCurrency(opportunities.reduce((sum, o) => sum + o.estimated_value, 0))}
               </p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center space-x-3">
-            <div className="bg-blue-100 p-2 rounded-lg">
-              <Zap className="h-6 w-6 text-blue-600" />
+            <div className="bg-primary/10 p-2 rounded-lg">
+              <Zap className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Active Opportunities</p>
-              <p className="text-xl font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Active Opportunities</p>
+              <p className="text-xl font-bold text-foreground">
                 {opportunities.filter(o => o.status === 'in_progress').length}
               </p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center space-x-3">
             <div className="bg-purple-100 p-2 rounded-lg">
-              <Award className="h-6 w-6 text-purple-600" />
+              <Award className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Realized Value</p>
-              <p className="text-xl font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Realized Value</p>
+              <p className="text-xl font-bold text-foreground">
                 {formatCurrency(opportunities.reduce((sum, o) => sum + o.realized_value, 0))}
               </p>
             </div>
@@ -1715,34 +1721,34 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
           const company = companies.find(c => c.id === opportunity.portfolio_company_id);
           
           return (
-            <div key={opportunity.id} className="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div key={opportunity.id} className="bg-white rounded-lg shadow-sm border border-border">
               <div className="p-6">
                 {/* Opportunity Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
                     <div className="flex items-center space-x-3 mb-2">
-                      <h3 className="text-lg font-semibold text-gray-900">{opportunity.title}</h3>
+                      <h3 className="text-lg font-semibold text-foreground">{opportunity.title}</h3>
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        opportunity.priority === 'high' ? 'bg-red-100 text-red-800' :
-                        opportunity.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-green-100 text-green-800'
+                        opportunity.priority === 'high' ? 'bg-destructive/10 text-red-800' :
+                        opportunity.priority === 'medium' ? 'bg-warning/10 text-yellow-800' :
+                        'bg-success/10 text-green-800'
                       }`}>
                         {opportunity.priority} priority
                       </span>
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        opportunity.status === 'completed' ? 'bg-green-100 text-green-800' :
-                        opportunity.status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
-                        'bg-gray-100 text-gray-800'
+                        opportunity.status === 'completed' ? 'bg-success/10 text-green-800' :
+                        opportunity.status === 'in_progress' ? 'bg-primary/10 text-blue-800' :
+                        'bg-muted text-foreground'
                       }`}>
                         {opportunity.status.replace('_', ' ')}
                       </span>
                     </div>
-                    <p className="text-gray-600 mb-2">{opportunity.description}</p>
+                    <p className="text-muted-foreground mb-2">{opportunity.description}</p>
                     
                     {company && (
                       <div className="flex items-center space-x-2">
                         <Building2 className="h-4 w-4 text-gray-400" />
-                        <span className="text-sm text-gray-600">{company.company_name}</span>
+                        <span className="text-sm text-muted-foreground">{company.company_name}</span>
                       </div>
                     )}
                   </div>
@@ -1752,8 +1758,8 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
                 {opportunity.status === 'in_progress' && (
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">Implementation Progress</span>
-                      <span className="text-sm text-gray-900">{opportunity.getImplementationProgress()}%</span>
+                      <span className="text-sm font-medium text-foreground">Implementation Progress</span>
+                      <span className="text-sm text-foreground">{opportunity.getImplementationProgress()}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div 
@@ -1767,26 +1773,26 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
                 {/* Financial Metrics */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
                   <div>
-                    <p className="text-xs text-gray-500">Estimated Value</p>
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-xs text-muted-foreground">Estimated Value</p>
+                    <p className="text-sm font-semibold text-foreground">
                       {formatCurrency(opportunity.estimated_value)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Realized Value</p>
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-xs text-muted-foreground">Realized Value</p>
+                    <p className="text-sm font-semibold text-foreground">
                       {formatCurrency(opportunity.realized_value)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Payback Period</p>
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-xs text-muted-foreground">Payback Period</p>
+                    <p className="text-sm font-semibold text-foreground">
                       {opportunity.payback_period} months
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Confidence Level</p>
-                    <p className="text-sm font-semibold text-gray-900 capitalize">
+                    <p className="text-xs text-muted-foreground">Confidence Level</p>
+                    <p className="text-sm font-semibold text-foreground capitalize">
                       {opportunity.confidence_level}
                     </p>
                   </div>
@@ -1794,13 +1800,13 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
 
                 {/* Timeline and Actions */}
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                  <div className="flex items-center space-x-4 text-sm text-gray-600">
+                  <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                     <div className="flex items-center space-x-1">
                       <Calendar className="h-4 w-4" />
                       <span>Timeline: {opportunity.implementation_timeline} days</span>
                     </div>
                     {opportunity.isOverdue() && (
-                      <div className="flex items-center space-x-1 text-red-600">
+                      <div className="flex items-center space-x-1 text-destructive">
                         <AlertCircle className="h-4 w-4" />
                         <span>Overdue</span>
                       </div>
@@ -1812,7 +1818,7 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
                         Start Implementation
                       </button>
                     )}
-                    <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                    <button className="text-primary hover:text-primary text-sm font-medium">
                       View Details
                     </button>
                   </div>
@@ -1826,8 +1832,8 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
       {opportunities.length === 0 && (
         <div className="text-center py-12">
           <Lightbulb className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No opportunities found</h3>
-          <p className="text-gray-600">Start identifying value creation opportunities across your portfolio.</p>
+          <h3 className="text-lg font-medium text-foreground mb-2">No opportunities found</h3>
+          <p className="text-muted-foreground">Start identifying value creation opportunities across your portfolio.</p>
         </div>
       )}
     </div>
@@ -1843,21 +1849,21 @@ const PerformanceAnalyticsView = ({ dashboardData, companies, formatCurrency, fo
   return (
     <div className="space-y-6">
       {/* Analytics Header */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center space-x-3">
           <div className="bg-blue-600 p-2 rounded-lg">
             <BarChart3 className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Performance Analytics</h2>
-            <p className="text-gray-600">Comprehensive performance analysis and insights</p>
+            <h2 className="text-xl font-semibold text-foreground">Performance Analytics</h2>
+            <p className="text-muted-foreground">Comprehensive performance analysis and insights</p>
           </div>
         </div>
       </div>
 
       {/* Performance Trends */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Portfolio Performance Trends</h3>
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Portfolio Performance Trends</h3>
         <PortfolioPerformanceTrendsChart 
           companies={companies}
           formatCurrency={formatCurrency}
@@ -1866,13 +1872,13 @@ const PerformanceAnalyticsView = ({ dashboardData, companies, formatCurrency, fo
       </div>
 
       {/* Industry Performance Breakdown */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Industry Performance Breakdown</h3>
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Industry Performance Breakdown</h3>
         <div className="space-y-4">
           {Object.entries(portfolio_overview.industry_performance).map(([industry, performance]) => (
-            <div key={industry} className="border border-gray-200 rounded-lg p-4">
+            <div key={industry} className="border border-border rounded-lg p-4">
               <div className="flex items-center justify-between mb-3">
-                <h4 className="font-medium text-gray-900">{industry}</h4>
+                <h4 className="font-medium text-foreground">{industry}</h4>
                 <span className={`text-sm font-semibold ${getPerformanceColor(performance.average_performance)}`}>
                   {performance.average_performance} avg score
                 </span>
@@ -1880,24 +1886,24 @@ const PerformanceAnalyticsView = ({ dashboardData, companies, formatCurrency, fo
               
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <p className="text-xs text-gray-500">Companies</p>
-                  <p className="text-sm font-semibold text-gray-900">{performance.company_count}</p>
+                  <p className="text-xs text-muted-foreground">Companies</p>
+                  <p className="text-sm font-semibold text-foreground">{performance.company_count}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Total Investment</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Total Investment</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatCurrency(performance.total_investment)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Total Valuation</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Total Valuation</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {formatCurrency(performance.total_valuation)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Avg Multiple</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Avg Multiple</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {performance.average_multiple.toFixed(1)}x
                   </p>
                 </div>
@@ -1908,13 +1914,13 @@ const PerformanceAnalyticsView = ({ dashboardData, companies, formatCurrency, fo
       </div>
 
       {/* Risk Analysis */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Risk Analysis</h3>
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Risk Analysis</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {Object.entries(portfolio_overview.risk_overview).map(([riskType, count]) => (
-            <div key={riskType} className="text-center p-4 border border-gray-200 rounded-lg">
-              <div className="text-2xl font-bold text-gray-900 mb-1">{count}</div>
-              <div className="text-sm text-gray-600 capitalize">
+            <div key={riskType} className="text-center p-4 border border-border rounded-lg">
+              <div className="text-2xl font-bold text-foreground mb-1">{count}</div>
+              <div className="text-sm text-muted-foreground capitalize">
                 {riskType.replace('_', ' ')}
               </div>
             </div>
@@ -1973,12 +1979,12 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="px-6 py-4 border-b border-gray-200">
+        <div className="px-6 py-4 border-b border-border">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-gray-900">Add Portfolio Company</h2>
+            <h2 className="text-xl font-semibold text-foreground">Add Portfolio Company</h2>
             <button 
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
+              className="text-gray-400 hover:text-muted-foreground transition-colors"
             >
               ×
             </button>
@@ -1989,7 +1995,7 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
           {/* Company Information */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Company Name *
               </label>
               <input
@@ -1997,20 +2003,20 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
                 required
                 value={formData.company_name}
                 onChange={(e) => handleChange('company_name', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="Enter company name"
               />
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Industry *
               </label>
               <select
                 required
                 value={formData.industry}
                 onChange={(e) => handleChange('industry', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="">Select industry</option>
                 <option value="Technology">Technology</option>
@@ -2025,27 +2031,27 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Sector
               </label>
               <input
                 type="text"
                 value={formData.sector}
                 onChange={(e) => handleChange('sector', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="e.g., Software, Fintech, etc."
               />
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Subsector
               </label>
               <input
                 type="text"
                 value={formData.subsector}
                 onChange={(e) => handleChange('subsector', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="e.g., Enterprise SaaS, B2B Payments, etc."
               />
             </div>
@@ -2054,14 +2060,14 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
           {/* Investment Details */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Investment Amount ($)
               </label>
               <input
                 type="number"
                 value={formData.investment_amount}
                 onChange={(e) => handleChange('investment_amount', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="25000000"
                 min="0"
                 step="1000"
@@ -2069,14 +2075,14 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Ownership (%)
               </label>
               <input
                 type="number"
                 value={formData.ownership_percentage}
                 onChange={(e) => handleChange('ownership_percentage', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="65"
                 min="0"
                 max="100"
@@ -2085,14 +2091,14 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Current Valuation ($)
               </label>
               <input
                 type="number"
                 value={formData.current_valuation}
                 onChange={(e) => handleChange('current_valuation', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="45000000"
                 min="0"
                 step="1000"
@@ -2102,13 +2108,13 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
 
           {/* Current Stage */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               Current Stage
             </label>
             <select
               value={formData.current_stage}
               onChange={(e) => handleChange('current_stage', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="integration">Integration</option>
               <option value="stabilization">Stabilization</option>
@@ -2119,11 +2125,11 @@ const AddCompanyModal = ({ isOpen, onClose, onSubmit }) => {
           </div>
 
           {/* Form Actions */}
-          <div className="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+          <div className="flex justify-end space-x-3 pt-4 border-t border-border">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
+              className="px-4 py-2 text-foreground bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors"
             >
               Cancel
             </button>
@@ -2145,27 +2151,27 @@ const CompanyDetail = ({ company, formatCurrency, formatPercentage }) => (
   <div className="p-6 space-y-6">
     <div className="grid grid-cols-2 gap-4">
       <div>
-        <p className="text-sm text-gray-600">Sector</p>
+        <p className="text-sm text-muted-foreground">Sector</p>
         <p className="font-medium">{company.sector}</p>
       </div>
       <div>
-        <p className="text-sm text-gray-600">Industry</p>
+        <p className="text-sm text-muted-foreground">Industry</p>
         <p className="font-medium">{company.industry}</p>
       </div>
       <div>
-        <p className="text-sm text-gray-600">Investment Amount</p>
+        <p className="text-sm text-muted-foreground">Investment Amount</p>
         <p className="font-medium">{formatCurrency(company.investment_amount)}</p>
       </div>
       <div>
-        <p className="text-sm text-gray-600">Current Valuation</p>
+        <p className="text-sm text-muted-foreground">Current Valuation</p>
         <p className="font-medium">{formatCurrency(company.current_valuation)}</p>
       </div>
       <div>
-        <p className="text-sm text-gray-600">Ownership</p>
+        <p className="text-sm text-muted-foreground">Ownership</p>
         <p className="font-medium">{formatPercentage(company.ownership_percentage)}</p>
       </div>
       <div>
-        <p className="text-sm text-gray-600">Multiple</p>
+        <p className="text-sm text-muted-foreground">Multiple</p>
         <p className="font-medium">{company.getCurrentMultiple()}x</p>
       </div>
     </div>
@@ -2180,11 +2186,11 @@ const CompanyConfig = ({ company, onSave }) => {
     <div className="p-6 space-y-4">
       <div>
         <label className="block text-sm">
-          <span className="text-gray-600">Performance Score</span>
+          <span className="text-muted-foreground">Performance Score</span>
           <input type="number" min={0} max={100} value={performance} onChange={e=>setPerformance(Number(e.target.value))} className="mt-1 w-full border rounded px-3 py-2" />
         </label>
         <label className="block text-sm">
-          <span className="text-gray-600">Stage</span>
+          <span className="text-muted-foreground">Stage</span>
           <select value={stage} onChange={e=>setStage(e.target.value)} className="mt-1 w-full border rounded px-3 py-2">
             {Object.keys(PORTFOLIO_STAGE_CONFIG).map(k=> (
               <option key={k} value={k}>{PORTFOLIO_STAGE_CONFIG[k].name}</option>
@@ -2203,29 +2209,29 @@ const CompanyConfig = ({ company, onSave }) => {
 const CompanyAnalytics = ({ company }) => {
   const daysInStage = company.getDaysInStage();
   const currentStage = PORTFOLIO_STAGE_CONFIG[company.current_stage];
-  const performanceColor = company.performance_score >= 90 ? 'text-green-600' : 
-                          company.performance_score >= 75 ? 'text-blue-600' : 
-                          company.performance_score >= 60 ? 'text-yellow-600' : 'text-red-600';
+  const performanceColor = company.performance_score >= 90 ? 'text-success' : 
+                          company.performance_score >= 75 ? 'text-primary' : 
+                          company.performance_score >= 60 ? 'text-warning' : 'text-destructive';
   const multiple = company.current_valuation / company.investment_amount;
   
   return (
     <div className="p-6 space-y-4">
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-gray-50 p-4 rounded">
-          <p className="text-sm text-gray-600">Days in Current Stage</p>
+        <div className="bg-muted/50 p-4 rounded">
+          <p className="text-sm text-muted-foreground">Days in Current Stage</p>
           <p className="text-xl font-bold">{daysInStage}</p>
-          <p className="text-sm text-gray-500">{currentStage?.name}</p>
+          <p className="text-sm text-muted-foreground">{currentStage?.name}</p>
         </div>
-        <div className="bg-gray-50 p-4 rounded">
-          <p className="text-sm text-gray-600">Performance Score</p>
+        <div className="bg-muted/50 p-4 rounded">
+          <p className="text-sm text-muted-foreground">Performance Score</p>
           <p className={`text-xl font-bold ${performanceColor}`}>{company.performance_score}</p>
         </div>
-        <div className="bg-gray-50 p-4 rounded">
-          <p className="text-sm text-gray-600">Current Multiple</p>
+        <div className="bg-muted/50 p-4 rounded">
+          <p className="text-sm text-muted-foreground">Current Multiple</p>
           <p className="text-xl font-bold">{multiple.toFixed(1)}x</p>
         </div>
-        <div className="bg-gray-50 p-4 rounded">
-          <p className="text-sm text-gray-600">Value Created</p>
+        <div className="bg-muted/50 p-4 rounded">
+          <p className="text-sm text-muted-foreground">Value Created</p>
           <p className="text-xl font-bold">${((company.current_valuation - company.investment_amount) / 1000000).toFixed(1)}M</p>
         </div>
       </div>
@@ -2297,29 +2303,29 @@ const AddInitiativeModal = ({ isOpen, onClose, onSubmit, companies }) => {
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-900">New Strategic Initiative</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">×</button>
+        <div className="px-6 py-4 border-b border-border flex items-center justify-between">
+          <h2 className="text-xl font-semibold text-foreground">New Strategic Initiative</h2>
+          <button onClick={onClose} className="text-gray-400 hover:text-muted-foreground">×</button>
         </div>
         <form onSubmit={submit} className="p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Title *</label>
               <input
                 type="text"
                 value={formData.title}
                 onChange={(e) => handleChange('title', e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="e.g., Digital Transformation Program"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Priority *</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Priority *</label>
               <select
                 value={formData.priority}
                 onChange={(e) => handleChange('priority', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="high">High</option>
                 <option value="medium">Medium</option>
@@ -2327,21 +2333,21 @@ const AddInitiativeModal = ({ isOpen, onClose, onSubmit, companies }) => {
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Description</label>
               <textarea
                 value={formData.description}
                 onChange={(e) => handleChange('description', e.target.value)}
                 rows="3"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="Brief description of the initiative"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Status *</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Status *</label>
               <select
                 value={formData.status}
                 onChange={(e) => handleChange('status', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="in_progress">In progress</option>
                 <option value="identified">Identified</option>
@@ -2349,46 +2355,46 @@ const AddInitiativeModal = ({ isOpen, onClose, onSubmit, companies }) => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Target Completion</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Target Completion</label>
               <input
                 type="date"
                 value={formData.target_completion}
                 onChange={(e) => handleChange('target_completion', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Expected Value ($)</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Expected Value ($)</label>
               <input
                 type="number"
                 value={formData.expected_value}
                 onChange={(e) => handleChange('expected_value', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 min="0"
                 step="1000"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Budget Allocated ($)</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Budget Allocated ($)</label>
               <input
                 type="number"
                 value={formData.budget_allocated}
                 onChange={(e) => handleChange('budget_allocated', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 min="0"
                 step="1000"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Budget Spent ($)</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Budget Spent ($)</label>
               <input
                 type="number"
                 value={formData.budget_spent}
                 onChange={(e) => handleChange('budget_spent', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 min="0"
                 step="1000"
               />
@@ -2396,20 +2402,20 @@ const AddInitiativeModal = ({ isOpen, onClose, onSubmit, companies }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Progress (%)</label>
+            <label className="block text-sm font-medium text-foreground mb-2">Progress (%)</label>
             <input
               type="number"
               value={formData.progress_percentage}
               onChange={(e) => handleChange('progress_percentage', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               min="0"
               max="100"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Portfolio Companies</label>
-            <div className="border border-gray-300 rounded-lg p-3 max-h-40 overflow-y-auto">
+            <label className="block text-sm font-medium text-foreground mb-2">Portfolio Companies</label>
+            <div className="border border-border rounded-lg p-3 max-h-40 overflow-y-auto">
               {companies.map((c) => (
                 <label key={c.id} className="flex items-center gap-2 text-sm py-1">
                   <input
@@ -2420,12 +2426,12 @@ const AddInitiativeModal = ({ isOpen, onClose, onSubmit, companies }) => {
                   <span>{c.company_name}</span>
                 </label>
               ))}
-              {companies.length === 0 && <div className="text-sm text-gray-500">No companies available</div>}
+              {companies.length === 0 && <div className="text-sm text-muted-foreground">No companies available</div>}
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
-            <button type="button" onClick={onClose} className="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300">
+          <div className="flex justify-end gap-3 pt-4 border-t border-border">
+            <button type="button" onClick={onClose} className="px-4 py-2 text-foreground bg-gray-200 rounded-lg hover:bg-gray-300">
               Cancel
             </button>
             <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">

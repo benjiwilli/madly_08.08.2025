@@ -221,55 +221,55 @@ const DealTeamCollaboration = () => {
 
   const getStatusColor = (status) => {
     const colors = {
-      active: 'bg-green-100 text-green-800',
+      active: 'bg-success/10 text-green-800',
       busy: 'bg-orange-100 text-orange-800',
-      away: 'bg-gray-100 text-gray-800'
+      away: 'bg-muted text-foreground'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800';
+    return colors[status] || 'bg-muted text-foreground';
   };
 
   const getTaskStatusColor = (status) => {
     const colors = {
-      completed: 'bg-green-100 text-green-800',
-      in_progress: 'bg-blue-100 text-blue-800',
+      completed: 'bg-success/10 text-green-800',
+      in_progress: 'bg-primary/10 text-blue-800',
       pending: 'bg-orange-100 text-orange-800',
-      overdue: 'bg-red-100 text-red-800'
+      overdue: 'bg-destructive/10 text-red-800'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800';
+    return colors[status] || 'bg-muted text-foreground';
   };
 
   const getPriorityColor = (priority) => {
     const colors = {
-      HIGH: 'bg-red-100 text-red-800',
+      HIGH: 'bg-destructive/10 text-red-800',
       MEDIUM: 'bg-orange-100 text-orange-800',
-      LOW: 'bg-green-100 text-green-800',
-      high: 'bg-red-100 text-red-800',
+      LOW: 'bg-success/10 text-green-800',
+      high: 'bg-destructive/10 text-red-800',
       medium: 'bg-orange-100 text-orange-800',
-      low: 'bg-green-100 text-green-800'
+      low: 'bg-success/10 text-green-800'
     };
-    return colors[priority] || 'bg-gray-100 text-gray-800';
+    return colors[priority] || 'bg-muted text-foreground';
   };
 
   const getActivityIcon = (type) => {
     switch (type) {
       case 'task_completed':
-        return <CheckSquare className="w-4 h-4 text-green-600" />;
+        return <CheckSquare className="w-4 h-4 text-success" />;
       case 'comment':
-        return <MessageSquare className="w-4 h-4 text-blue-600" />;
+        return <MessageSquare className="w-4 h-4 text-primary" />;
       case 'document_upload':
-        return <FileText className="w-4 h-4 text-purple-600" />;
+        return <FileText className="w-4 h-4 text-primary" />;
       case 'meeting_scheduled':
-        return <Calendar className="w-4 h-4 text-orange-600" />;
+        return <Calendar className="w-4 h-4 text-warning" />;
       default:
-        return <Activity className="w-4 h-4 text-gray-600" />;
+        return <Activity className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getWorkloadColor = (workload) => {
-    if (workload >= 90) return 'text-red-600';
-    if (workload >= 75) return 'text-orange-600';
-    if (workload >= 50) return 'text-blue-600';
-    return 'text-green-600';
+    if (workload >= 90) return 'text-destructive';
+    if (workload >= 75) return 'text-warning';
+    if (workload >= 50) return 'text-primary';
+    return 'text-success';
   };
 
   const filteredDeals = selectedDeal === 'all' 
@@ -284,16 +284,16 @@ const DealTeamCollaboration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Deals</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Active Deals</p>
+                <p className="text-2xl font-bold text-foreground">
                   {collaborationData.teamMetrics.activeDeals}
                 </p>
               </div>
-              <Briefcase className="h-8 w-8 text-blue-600" />
+              <Briefcase className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">All teams active</span>
+              <TrendingUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">All teams active</span>
             </div>
           </CardContent>
         </Card>
@@ -302,16 +302,16 @@ const DealTeamCollaboration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Tasks</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Total Tasks</p>
+                <p className="text-2xl font-bold text-foreground">
                   {collaborationData.teamMetrics.totalTasks}
                 </p>
               </div>
-              <CheckSquare className="h-8 w-8 text-green-600" />
+              <CheckSquare className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Target className="h-4 w-4 text-blue-600 mr-1" />
-              <span className="text-blue-600">
+              <Target className="h-4 w-4 text-primary mr-1" />
+              <span className="text-primary">
                 {collaborationData.teamMetrics.completedTasks} completed
               </span>
             </div>
@@ -322,16 +322,16 @@ const DealTeamCollaboration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Collaboration Score</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Collaboration Score</p>
+                <p className="text-2xl font-bold text-foreground">
                   {collaborationData.teamMetrics.collaborationScore}/10
                 </p>
               </div>
-              <Star className="h-8 w-8 text-yellow-600" />
+              <Star className="h-8 w-8 text-warning" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Star className="h-4 w-4 text-yellow-600 mr-1" />
-              <span className="text-yellow-600">Excellent teamwork</span>
+              <Star className="h-4 w-4 text-warning mr-1" />
+              <span className="text-warning">Excellent teamwork</span>
             </div>
           </CardContent>
         </Card>
@@ -340,16 +340,16 @@ const DealTeamCollaboration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Overdue Tasks</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Overdue Tasks</p>
+                <p className="text-2xl font-bold text-foreground">
                   {collaborationData.teamMetrics.overdueTasks}
                 </p>
               </div>
-              <Clock className="h-8 w-8 text-orange-600" />
+              <Clock className="h-8 w-8 text-warning" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <AlertTriangle className="h-4 w-4 text-orange-600 mr-1" />
-              <span className="text-orange-600">Needs attention</span>
+              <AlertTriangle className="h-4 w-4 text-warning mr-1" />
+              <span className="text-warning">Needs attention</span>
             </div>
           </CardContent>
         </Card>
@@ -400,13 +400,13 @@ const DealTeamCollaboration = () => {
         <CardContent>
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Deal Filter
               </label>
               <select
                 value={selectedDeal}
                 onChange={(e) => setSelectedDeal(e.target.value)}
-                className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="all">All Deals</option>
                 {collaborationData.dealTeams.map((deal) => (
@@ -418,13 +418,13 @@ const DealTeamCollaboration = () => {
             </div>
             {activeView === 'tasks' && (
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Task Status
                 </label>
                 <select
                   value={taskFilter}
                   onChange={(e) => setTaskFilter(e.target.value)}
-                  className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="all">All Tasks</option>
                   <option value="pending">Pending</option>
@@ -447,7 +447,7 @@ const DealTeamCollaboration = () => {
                 <CardTitle className="flex items-center justify-between">
                   <div>
                     <h3 className="text-lg font-semibold">{deal.dealName}</h3>
-                    <p className="text-sm text-gray-600">{deal.company}</p>
+                    <p className="text-sm text-muted-foreground">{deal.company}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-lg font-bold">
@@ -466,20 +466,20 @@ const DealTeamCollaboration = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Team Members */}
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                    <h4 className="font-medium text-foreground mb-3 flex items-center">
                       <Users className="w-4 h-4 mr-2" />
                       Team Members ({deal.members.length})
                     </h4>
                     <div className="space-y-3">
                       {deal.members.map((member) => (
-                        <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div key={member.id} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                           <div className="flex items-center space-x-3">
-                            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                              <User className="w-4 h-4 text-blue-600" />
+                            <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                              <User className="w-4 h-4 text-primary" />
                             </div>
                             <div>
-                              <div className="font-medium text-gray-900">{member.name}</div>
-                              <div className="text-sm text-gray-600">{member.role}</div>
+                              <div className="font-medium text-foreground">{member.name}</div>
+                              <div className="text-sm text-muted-foreground">{member.role}</div>
                             </div>
                           </div>
                           <div className="text-right">
@@ -497,7 +497,7 @@ const DealTeamCollaboration = () => {
 
                   {/* Recent Activity & Tasks */}
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                    <h4 className="font-medium text-foreground mb-3 flex items-center">
                       <Activity className="w-4 h-4 mr-2" />
                       Recent Activity
                     </h4>
@@ -506,8 +506,8 @@ const DealTeamCollaboration = () => {
                         <div key={activity.id} className="flex items-start space-x-3">
                           {getActivityIcon(activity.type)}
                           <div className="flex-1">
-                            <p className="text-sm text-gray-900">{activity.description}</p>
-                            <div className="text-xs text-gray-500 mt-1">
+                            <p className="text-sm text-foreground">{activity.description}</p>
+                            <div className="text-xs text-muted-foreground mt-1">
                               {activity.user} • {activity.timestamp.toLocaleTimeString()}
                             </div>
                           </div>
@@ -515,16 +515,16 @@ const DealTeamCollaboration = () => {
                       ))}
                     </div>
 
-                    <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                    <h4 className="font-medium text-foreground mb-3 flex items-center">
                       <CheckSquare className="w-4 h-4 mr-2" />
                       Active Tasks ({deal.tasks.length})
                     </h4>
                     <div className="space-y-2">
                       {deal.tasks.map((task) => (
-                        <div key={task.id} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                        <div key={task.id} className="flex items-center justify-between p-2 border border-border rounded">
                           <div className="flex-1">
-                            <div className="text-sm font-medium text-gray-900">{task.title}</div>
-                            <div className="text-xs text-gray-600">
+                            <div className="text-sm font-medium text-foreground">{task.title}</div>
+                            <div className="text-xs text-muted-foreground">
                               {task.assignee} • Due: {new Date(task.dueDate).toLocaleDateString()}
                             </div>
                           </div>
@@ -543,7 +543,7 @@ const DealTeamCollaboration = () => {
                 </div>
 
                 <div className="mt-6 flex items-center justify-between">
-                  <div className="flex items-center space-x-2 text-sm text-gray-600">
+                  <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                     <User className="w-4 h-4" />
                     <span>Team Lead: {deal.teamLead}</span>
                   </div>
@@ -580,10 +580,10 @@ const DealTeamCollaboration = () => {
                 .flatMap(deal => deal.tasks.map(task => ({ ...task, dealName: deal.dealName })))
                 .filter(task => taskFilter === 'all' || task.status === taskFilter)
                 .map((task) => (
-                  <div key={`${task.dealName}-${task.id}`} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                  <div key={`${task.dealName}-${task.id}`} className="flex items-center justify-between p-4 border border-border rounded-lg">
                     <div className="flex-1">
-                      <h4 className="font-medium text-gray-900">{task.title}</h4>
-                      <p className="text-sm text-gray-600">{task.dealName}</p>
+                      <h4 className="font-medium text-foreground">{task.title}</h4>
+                      <p className="text-sm text-muted-foreground">{task.dealName}</p>
                       <div className="flex items-center gap-2 mt-2">
                         <Badge className={getTaskStatusColor(task.status)}>
                           {task.status.replace('_', ' ')}
@@ -594,8 +594,8 @@ const DealTeamCollaboration = () => {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-medium text-gray-900">{task.assignee}</div>
-                      <div className="text-sm text-gray-600">
+                      <div className="font-medium text-foreground">{task.assignee}</div>
+                      <div className="text-sm text-muted-foreground">
                         Due: {new Date(task.dueDate).toLocaleDateString()}
                       </div>
                     </div>
@@ -624,11 +624,11 @@ const DealTeamCollaboration = () => {
                 })))
                 .sort((a, b) => b.timestamp - a.timestamp)
                 .map((activity, index) => (
-                  <div key={index} className="flex items-start space-x-3 p-3 border border-gray-200 rounded-lg">
+                  <div key={index} className="flex items-start space-x-3 p-3 border border-border rounded-lg">
                     {getActivityIcon(activity.type)}
                     <div className="flex-1">
-                      <p className="text-sm text-gray-900">{activity.description}</p>
-                      <div className="text-xs text-gray-500 mt-1">
+                      <p className="text-sm text-foreground">{activity.description}</p>
+                      <div className="text-xs text-muted-foreground mt-1">
                         {activity.user} • {activity.dealName} • {activity.timestamp.toLocaleString()}
                       </div>
                     </div>
@@ -653,19 +653,19 @@ const DealTeamCollaboration = () => {
               <div
                 key={notification.id}
                 className={`flex items-start space-x-3 p-3 rounded-lg ${
-                  notification.priority === 'high' ? 'bg-red-50 border border-red-200' :
+                  notification.priority === 'high' ? 'bg-destructive/5 border border-destructive/20' :
                   notification.priority === 'medium' ? 'bg-orange-50 border border-orange-200' :
-                  'bg-blue-50 border border-blue-200'
+                  'bg-primary/5 border border-primary/20'
                 }`}
               >
                 <Bell className={`w-4 h-4 mt-0.5 ${
-                  notification.priority === 'high' ? 'text-red-600' :
-                  notification.priority === 'medium' ? 'text-orange-600' :
-                  'text-blue-600'
+                  notification.priority === 'high' ? 'text-destructive' :
+                  notification.priority === 'medium' ? 'text-warning' :
+                  'text-primary'
                 }`} />
                 <div className="flex-1">
-                  <p className="text-sm text-gray-900">{notification.message}</p>
-                  <div className="text-xs text-gray-500 mt-1">
+                  <p className="text-sm text-foreground">{notification.message}</p>
+                  <div className="text-xs text-muted-foreground mt-1">
                     {notification.deal} • {notification.timestamp.toLocaleTimeString()}
                   </div>
                 </div>

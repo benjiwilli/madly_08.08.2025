@@ -253,33 +253,33 @@ const OperationalRiskMonitor = () => {
 
   const getSeverityColor = (severity) => {
     switch (severity) {
-      case 'Critical': return 'bg-red-100 text-red-800 border-red-200';
+      case 'Critical': return 'bg-destructive/10 text-red-800 border-destructive/20';
       case 'High': return 'bg-orange-100 text-orange-800 border-orange-200';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'Low': return 'bg-green-100 text-green-800 border-green-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'Medium': return 'bg-warning/10 text-yellow-800 border-warning/20';
+      case 'Low': return 'bg-success/10 text-green-800 border-success/20';
+      default: return 'bg-muted text-foreground border-border';
     }
   };
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'active': return 'bg-red-100 text-red-800';
-      case 'monitoring': return 'bg-blue-100 text-blue-800';
-      case 'mitigating': return 'bg-yellow-100 text-yellow-800';
-      case 'resolved': return 'bg-green-100 text-green-800';
-      case 'effective': return 'bg-green-100 text-green-800';
-      case 'needs_improvement': return 'bg-yellow-100 text-yellow-800';
-      case 'ineffective': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'active': return 'bg-destructive/10 text-red-800';
+      case 'monitoring': return 'bg-primary/10 text-blue-800';
+      case 'mitigating': return 'bg-warning/10 text-yellow-800';
+      case 'resolved': return 'bg-success/10 text-green-800';
+      case 'effective': return 'bg-success/10 text-green-800';
+      case 'needs_improvement': return 'bg-warning/10 text-yellow-800';
+      case 'ineffective': return 'bg-destructive/10 text-red-800';
+      default: return 'bg-muted text-foreground';
     }
   };
 
   const getTrendIcon = (trend) => {
     switch (trend) {
-      case 'improving': return <TrendingDown className="w-4 h-4 text-green-600" />;
-      case 'increasing': return <TrendingUp className="w-4 h-4 text-red-600" />;
-      case 'stable': return <Activity className="w-4 h-4 text-gray-600" />;
-      default: return <Activity className="w-4 h-4 text-gray-600" />;
+      case 'improving': return <TrendingDown className="w-4 h-4 text-success" />;
+      case 'increasing': return <TrendingUp className="w-4 h-4 text-destructive" />;
+      case 'stable': return <Activity className="w-4 h-4 text-muted-foreground" />;
+      default: return <Activity className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -302,23 +302,23 @@ const OperationalRiskMonitor = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6"
+            className="bg-white rounded-xl shadow-sm border border-border p-6"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{metric.name}</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">
+                <p className="text-sm font-medium text-muted-foreground">{metric.name}</p>
+                <p className="text-2xl font-bold text-foreground mt-1">
                   {formatValue(metric.value, metric.format)}
                 </p>
                 <div className="flex items-center mt-2 text-sm">
                   {getTrendIcon(metric.trend)}
-                  <span className={`ml-1 ${metric.change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <span className={`ml-1 ${metric.change >= 0 ? 'text-success' : 'text-destructive'}`}>
                     {metric.change >= 0 ? '+' : ''}{formatValue(Math.abs(metric.change), metric.format)}
                   </span>
-                  <span className="ml-2 text-gray-600">vs last month</span>
+                  <span className="ml-2 text-muted-foreground">vs last month</span>
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-blue-100 text-blue-600">
+              <div className="p-3 rounded-lg bg-primary/10 text-primary">
                 <Shield size={24} />
               </div>
             </div>
@@ -327,23 +327,23 @@ const OperationalRiskMonitor = () => {
       </div>
 
       {/* Risk Category Overview */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-6">Risk Categories</h3>
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-6">Risk Categories</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {riskCategories.map((category) => (
-            <div key={category.id} className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+            <div key={category.id} className="p-4 border border-border rounded-lg hover:shadow-md transition-shadow">
               <div className="flex items-center justify-between mb-3">
-                <h4 className="font-semibold text-gray-900">{category.name}</h4>
+                <h4 className="font-semibold text-foreground">{category.name}</h4>
                 {getTrendIcon(category.trend)}
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Active Risks:</span>
-                  <span className="font-medium text-gray-900">{category.count}</span>
+                  <span className="text-muted-foreground">Active Risks:</span>
+                  <span className="font-medium text-foreground">{category.count}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Avg Score:</span>
-                  <span className="font-medium text-gray-900">{category.avgScore.toFixed(1)}</span>
+                  <span className="text-muted-foreground">Avg Score:</span>
+                  <span className="font-medium text-foreground">{category.avgScore.toFixed(1)}</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2 mt-3">
                   <div
@@ -358,20 +358,20 @@ const OperationalRiskMonitor = () => {
       </div>
 
       {/* Top Risk Events */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-semibold text-gray-900">Top Risk Events</h3>
+          <h3 className="text-lg font-semibold text-foreground">Top Risk Events</h3>
           <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
             View All Risks
           </button>
         </div>
         <div className="space-y-4">
           {riskEvents.slice(0, 5).map((risk) => (
-            <div key={risk.id} className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+            <div key={risk.id} className="p-4 border border-border rounded-lg hover:shadow-md transition-shadow">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-2">
-                    <h4 className="font-semibold text-gray-900">{risk.title}</h4>
+                    <h4 className="font-semibold text-foreground">{risk.title}</h4>
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getSeverityColor(risk.severity)}`}>
                       {risk.severity}
                     </span>
@@ -379,16 +379,16 @@ const OperationalRiskMonitor = () => {
                       {risk.status}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-600 mb-2">{risk.mitigation}</p>
-                  <div className="flex items-center space-x-4 text-xs text-gray-500">
+                  <p className="text-sm text-muted-foreground mb-2">{risk.mitigation}</p>
+                  <div className="flex items-center space-x-4 text-xs text-muted-foreground">
                     <span>Owner: {risk.owner}</span>
                     <span>Risk Score: {risk.riskScore}/10</span>
                     <span>Last Review: {risk.lastReview}</span>
                   </div>
                 </div>
                 <div className="ml-4 text-right">
-                  <div className="text-lg font-bold text-gray-900">{risk.riskScore}</div>
-                  <div className="text-xs text-gray-600">Risk Score</div>
+                  <div className="text-lg font-bold text-foreground">{risk.riskScore}</div>
+                  <div className="text-xs text-muted-foreground">Risk Score</div>
                 </div>
               </div>
             </div>
@@ -398,25 +398,25 @@ const OperationalRiskMonitor = () => {
 
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <button className="p-6 bg-white border border-gray-200 rounded-xl hover:shadow-md transition-shadow text-left">
-          <AlertTriangle className="text-red-600 mb-3" size={24} />
-          <h4 className="font-semibold text-gray-900 mb-2">Report Incident</h4>
-          <p className="text-sm text-gray-600">Log new risk events and incidents</p>
+        <button className="p-6 bg-white border border-border rounded-xl hover:shadow-md transition-shadow text-left">
+          <AlertTriangle className="text-destructive mb-3" size={24} />
+          <h4 className="font-semibold text-foreground mb-2">Report Incident</h4>
+          <p className="text-sm text-muted-foreground">Log new risk events and incidents</p>
         </button>
-        <button className="p-6 bg-white border border-gray-200 rounded-xl hover:shadow-md transition-shadow text-left">
-          <Shield className="text-blue-600 mb-3" size={24} />
-          <h4 className="font-semibold text-gray-900 mb-2">Control Testing</h4>
-          <p className="text-sm text-gray-600">Execute control effectiveness tests</p>
+        <button className="p-6 bg-white border border-border rounded-xl hover:shadow-md transition-shadow text-left">
+          <Shield className="text-primary mb-3" size={24} />
+          <h4 className="font-semibold text-foreground mb-2">Control Testing</h4>
+          <p className="text-sm text-muted-foreground">Execute control effectiveness tests</p>
         </button>
-        <button className="p-6 bg-white border border-gray-200 rounded-xl hover:shadow-md transition-shadow text-left">
-          <BarChart3 className="text-green-600 mb-3" size={24} />
-          <h4 className="font-semibold text-gray-900 mb-2">Risk Assessment</h4>
-          <p className="text-sm text-gray-600">Conduct comprehensive risk evaluations</p>
+        <button className="p-6 bg-white border border-border rounded-xl hover:shadow-md transition-shadow text-left">
+          <BarChart3 className="text-success mb-3" size={24} />
+          <h4 className="font-semibold text-foreground mb-2">Risk Assessment</h4>
+          <p className="text-sm text-muted-foreground">Conduct comprehensive risk evaluations</p>
         </button>
-        <button className="p-6 bg-white border border-gray-200 rounded-xl hover:shadow-md transition-shadow text-left">
-          <FileText className="text-purple-600 mb-3" size={24} />
-          <h4 className="font-semibold text-gray-900 mb-2">Generate Report</h4>
-          <p className="text-sm text-gray-600">Create risk management reports</p>
+        <button className="p-6 bg-white border border-border rounded-xl hover:shadow-md transition-shadow text-left">
+          <FileText className="text-primary mb-3" size={24} />
+          <h4 className="font-semibold text-foreground mb-2">Generate Report</h4>
+          <p className="text-sm text-muted-foreground">Create risk management reports</p>
         </button>
       </div>
     </div>
@@ -424,15 +424,15 @@ const OperationalRiskMonitor = () => {
 
   const renderRegister = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
+      <div className="bg-white rounded-xl shadow-sm border border-border">
+        <div className="p-6 border-b border-border">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900">Risk Register</h3>
+            <h3 className="text-lg font-semibold text-foreground">Risk Register</h3>
             <div className="flex items-center space-x-3">
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
               >
                 <option value="all">All Categories</option>
                 <option value="operational">Operational</option>
@@ -450,41 +450,41 @@ const OperationalRiskMonitor = () => {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-muted/50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Risk Event</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Severity</th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Probability</th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Risk Score</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Owner</th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Risk Event</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Category</th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">Severity</th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">Probability</th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">Risk Score</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Owner</th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {riskEvents
                 .filter(risk => filterCategory === 'all' || risk.category === filterCategory)
                 .map((risk) => (
-                <tr key={risk.id} className="hover:bg-gray-50">
+                <tr key={risk.id} className="hover:bg-muted/50">
                   <td className="px-6 py-4">
                     <div>
-                      <div className="font-medium text-gray-900">{risk.title}</div>
-                      <div className="text-sm text-gray-500 mt-1">{risk.impact}</div>
+                      <div className="font-medium text-foreground">{risk.title}</div>
+                      <div className="text-sm text-muted-foreground mt-1">{risk.impact}</div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 capitalize">{risk.category}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground capitalize">{risk.category}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-center">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getSeverityColor(risk.severity)}`}>
                       {risk.severity}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-900">{risk.probability}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center text-sm text-foreground">{risk.probability}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-center">
-                    <div className="text-lg font-bold text-gray-900">{risk.riskScore}</div>
-                    <div className="text-xs text-gray-500">/ 10</div>
+                    <div className="text-lg font-bold text-foreground">{risk.riskScore}</div>
+                    <div className="text-xs text-muted-foreground">/ 10</div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{risk.owner}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">{risk.owner}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-center">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(risk.status)}`}>
                       {risk.status}
@@ -492,10 +492,10 @@ const OperationalRiskMonitor = () => {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
                     <div className="flex items-center justify-center space-x-2">
-                      <button className="text-blue-600 hover:text-blue-900">
+                      <button className="text-primary hover:text-blue-900">
                         <Eye size={16} />
                       </button>
-                      <button className="text-gray-600 hover:text-gray-900">
+                      <button className="text-muted-foreground hover:text-foreground">
                         <Edit size={16} />
                       </button>
                     </div>
@@ -511,9 +511,9 @@ const OperationalRiskMonitor = () => {
 
   const renderControls = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-semibold text-gray-900">Internal Controls Framework</h3>
+          <h3 className="text-lg font-semibold text-foreground">Internal Controls Framework</h3>
           <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
             <Plus size={16} className="mr-2" />
             Add Control
@@ -525,19 +525,19 @@ const OperationalRiskMonitor = () => {
               key={control.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-6 border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
+              className="p-6 border border-border rounded-lg hover:shadow-md transition-shadow"
             >
               <div className="flex items-center justify-between mb-4">
-                <h4 className="text-lg font-semibold text-gray-900">{control.domain}</h4>
+                <h4 className="text-lg font-semibold text-foreground">{control.domain}</h4>
                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(control.status)}`}>
                   {control.status.replace('_', ' ')}
                 </span>
               </div>
-              <p className="text-gray-600 mb-4">{control.description}</p>
+              <p className="text-muted-foreground mb-4">{control.description}</p>
               <div className="mb-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-gray-600">Effectiveness</span>
-                  <span className="text-sm font-medium text-gray-900">{control.effectiveness}%</span>
+                  <span className="text-sm text-muted-foreground">Effectiveness</span>
+                  <span className="text-sm font-medium text-foreground">{control.effectiveness}%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div
@@ -551,22 +551,22 @@ const OperationalRiskMonitor = () => {
               </div>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-gray-600">Controls:</p>
-                  <p className="font-medium text-gray-900">{control.controlCount}</p>
+                  <p className="text-muted-foreground">Controls:</p>
+                  <p className="font-medium text-foreground">{control.controlCount}</p>
                 </div>
                 <div>
-                  <p className="text-gray-600">Deficiencies:</p>
-                  <p className={`font-medium ${control.deficiencies === 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className="text-muted-foreground">Deficiencies:</p>
+                  <p className={`font-medium ${control.deficiencies === 0 ? 'text-success' : 'text-destructive'}`}>
                     {control.deficiencies}
                   </p>
                 </div>
                 <div>
-                  <p className="text-gray-600">Last Tested:</p>
-                  <p className="font-medium text-gray-900">{control.lastTested}</p>
+                  <p className="text-muted-foreground">Last Tested:</p>
+                  <p className="font-medium text-foreground">{control.lastTested}</p>
                 </div>
                 <div>
-                  <p className="text-gray-600">Next Review:</p>
-                  <p className="font-medium text-gray-900">{control.nextReview}</p>
+                  <p className="text-muted-foreground">Next Review:</p>
+                  <p className="font-medium text-foreground">{control.nextReview}</p>
                 </div>
               </div>
             </motion.div>
@@ -578,9 +578,9 @@ const OperationalRiskMonitor = () => {
 
   const renderIncidents = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-semibold text-gray-900">Recent Incidents & Issues</h3>
+          <h3 className="text-lg font-semibold text-foreground">Recent Incidents & Issues</h3>
           <button className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
             <AlertTriangle size={16} className="mr-2" />
             Report Incident
@@ -619,11 +619,11 @@ const OperationalRiskMonitor = () => {
               resolution: 'Vendor acknowledged issue and implementing fix'
             }
           ].map((incident) => (
-            <div key={incident.id} className="p-6 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+            <div key={incident.id} className="p-6 border border-border rounded-lg hover:shadow-md transition-shadow">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-3">
-                    <h4 className="font-semibold text-gray-900">{incident.title}</h4>
+                    <h4 className="font-semibold text-foreground">{incident.title}</h4>
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getSeverityColor(incident.severity)}`}>
                       {incident.severity}
                     </span>
@@ -633,28 +633,28 @@ const OperationalRiskMonitor = () => {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-sm">
                     <div>
-                      <p className="text-gray-600">Date:</p>
-                      <p className="font-medium text-gray-900">{incident.date}</p>
+                      <p className="text-muted-foreground">Date:</p>
+                      <p className="font-medium text-foreground">{incident.date}</p>
                     </div>
                     <div>
-                      <p className="text-gray-600">Duration:</p>
-                      <p className="font-medium text-gray-900">{incident.duration}</p>
+                      <p className="text-muted-foreground">Duration:</p>
+                      <p className="font-medium text-foreground">{incident.duration}</p>
                     </div>
                     <div>
-                      <p className="text-gray-600">Impact:</p>
-                      <p className="font-medium text-gray-900">{incident.impact}</p>
+                      <p className="text-muted-foreground">Impact:</p>
+                      <p className="font-medium text-foreground">{incident.impact}</p>
                     </div>
                     <div>
-                      <p className="text-gray-600">Resolution:</p>
-                      <p className="font-medium text-gray-900">{incident.resolution}</p>
+                      <p className="text-muted-foreground">Resolution:</p>
+                      <p className="font-medium text-foreground">{incident.resolution}</p>
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2 ml-4">
-                  <button className="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100">
+                  <button className="p-2 text-gray-400 hover:text-muted-foreground rounded-lg hover:bg-muted">
                     <Eye size={16} />
                   </button>
-                  <button className="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100">
+                  <button className="p-2 text-gray-400 hover:text-muted-foreground rounded-lg hover:bg-muted">
                     <Edit size={16} />
                   </button>
                 </div>
@@ -669,68 +669,68 @@ const OperationalRiskMonitor = () => {
   const renderAnalytics = () => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Risk Trend Analysis</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Risk Trend Analysis</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Risk Velocity</span>
-              <span className="text-sm font-medium text-red-600">+15% MoM</span>
+              <span className="text-sm text-muted-foreground">Risk Velocity</span>
+              <span className="text-sm font-medium text-destructive">+15% MoM</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Mitigation Rate</span>
-              <span className="text-sm font-medium text-green-600">85%</span>
+              <span className="text-sm text-muted-foreground">Mitigation Rate</span>
+              <span className="text-sm font-medium text-success">85%</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Response Time</span>
-              <span className="text-sm font-medium text-gray-900">2.3 days</span>
+              <span className="text-sm text-muted-foreground">Response Time</span>
+              <span className="text-sm font-medium text-foreground">2.3 days</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">False Positives</span>
-              <span className="text-sm font-medium text-yellow-600">12%</span>
+              <span className="text-sm text-muted-foreground">False Positives</span>
+              <span className="text-sm font-medium text-warning">12%</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Control Effectiveness</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Control Effectiveness</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Overall Score</span>
-              <span className="text-sm font-medium text-green-600">88.3%</span>
+              <span className="text-sm text-muted-foreground">Overall Score</span>
+              <span className="text-sm font-medium text-success">88.3%</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Testing Coverage</span>
-              <span className="text-sm font-medium text-blue-600">94%</span>
+              <span className="text-sm text-muted-foreground">Testing Coverage</span>
+              <span className="text-sm font-medium text-primary">94%</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Automation Rate</span>
-              <span className="text-sm font-medium text-purple-600">67%</span>
+              <span className="text-sm text-muted-foreground">Automation Rate</span>
+              <span className="text-sm font-medium text-primary">67%</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Control Gaps</span>
-              <span className="text-sm font-medium text-red-600">6</span>
+              <span className="text-sm text-muted-foreground">Control Gaps</span>
+              <span className="text-sm font-medium text-destructive">6</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Risk Appetite & Tolerance</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Risk Appetite & Tolerance</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Risk Appetite</span>
-              <span className="text-sm font-medium text-gray-900">Moderate</span>
+              <span className="text-sm text-muted-foreground">Risk Appetite</span>
+              <span className="text-sm font-medium text-foreground">Moderate</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Current Exposure</span>
-              <span className="text-sm font-medium text-yellow-600">78% of limit</span>
+              <span className="text-sm text-muted-foreground">Current Exposure</span>
+              <span className="text-sm font-medium text-warning">78% of limit</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Breach Incidents</span>
-              <span className="text-sm font-medium text-green-600">0</span>
+              <span className="text-sm text-muted-foreground">Breach Incidents</span>
+              <span className="text-sm font-medium text-success">0</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Early Warnings</span>
-              <span className="text-sm font-medium text-orange-600">3</span>
+              <span className="text-sm text-muted-foreground">Early Warnings</span>
+              <span className="text-sm font-medium text-warning">3</span>
             </div>
           </div>
         </div>
@@ -752,15 +752,15 @@ const OperationalRiskMonitor = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <div className="p-3 rounded-lg bg-red-100 text-red-600">
+            <div className="p-3 rounded-lg bg-destructive/10 text-destructive">
               <Shield size={32} />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">Operational Risk Monitor</h2>
-              <p className="text-gray-600">Comprehensive risk monitoring and mitigation system</p>
+              <h2 className="text-2xl font-bold text-foreground">Operational Risk Monitor</h2>
+              <p className="text-muted-foreground">Comprehensive risk monitoring and mitigation system</p>
             </div>
           </div>
           <div className="flex items-center space-x-3">
@@ -777,7 +777,7 @@ const OperationalRiskMonitor = () => {
       </div>
 
       {/* Navigation */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-2">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-2">
         <div className="flex space-x-1">
           {views.map((view) => (
             <button
@@ -785,8 +785,8 @@ const OperationalRiskMonitor = () => {
               onClick={() => setActiveView(view.id)}
               className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 activeView === view.id
-                  ? 'bg-red-100 text-red-700'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                  ? 'bg-destructive/10 text-destructive'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
               }`}
             >
               <view.icon size={16} className="mr-2" />

@@ -325,23 +325,23 @@ const WorkflowValidationPanel = ({ workflow, onFix, onValidate }) => {
   const getIssueColor = (type) => {
     switch (type) {
       case 'critical':
-        return 'text-red-600 bg-red-50 border-red-200';
+        return 'text-destructive bg-destructive/5 border-destructive/20';
       case 'error':
-        return 'text-red-600 bg-red-50 border-red-200';
+        return 'text-destructive bg-destructive/5 border-destructive/20';
       case 'warning':
-        return 'text-yellow-600 bg-yellow-50 border-yellow-200';
+        return 'text-warning bg-warning/5 border-warning/20';
       case 'suggestion':
-        return 'text-blue-600 bg-blue-50 border-blue-200';
+        return 'text-primary bg-primary/5 border-primary/20';
       default:
-        return 'text-gray-600 bg-gray-50 border-gray-200';
+        return 'text-muted-foreground bg-muted/50 border-border';
     }
   };
 
   // Get score color
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-green-600';
-    if (score >= 60) return 'text-yellow-600';
-    return 'text-red-600';
+    if (score >= 80) return 'text-success';
+    if (score >= 60) return 'text-warning';
+    return 'text-destructive';
   };
 
   // Handle fix action
@@ -380,33 +380,33 @@ const WorkflowValidationPanel = ({ workflow, onFix, onValidate }) => {
       <CardContent className="space-y-4">
         {/* Summary */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="text-center p-3 bg-gray-50 rounded">
-            <div className="text-lg font-bold text-gray-800">{validationResults.nodeCount}</div>
-            <div className="text-xs text-gray-600">Nodes</div>
+          <div className="text-center p-3 bg-muted/50 rounded">
+            <div className="text-lg font-bold text-foreground">{validationResults.nodeCount}</div>
+            <div className="text-xs text-muted-foreground">Nodes</div>
           </div>
-          <div className="text-center p-3 bg-gray-50 rounded">
-            <div className="text-lg font-bold text-gray-800">{validationResults.edgeCount}</div>
-            <div className="text-xs text-gray-600">Connections</div>
+          <div className="text-center p-3 bg-muted/50 rounded">
+            <div className="text-lg font-bold text-foreground">{validationResults.edgeCount}</div>
+            <div className="text-xs text-muted-foreground">Connections</div>
           </div>
-          <div className="text-center p-3 bg-red-50 rounded">
-            <div className="text-lg font-bold text-red-600">{validationResults.errors.length}</div>
-            <div className="text-xs text-red-600">Errors</div>
+          <div className="text-center p-3 bg-destructive/5 rounded">
+            <div className="text-lg font-bold text-destructive">{validationResults.errors.length}</div>
+            <div className="text-xs text-destructive">Errors</div>
           </div>
-          <div className="text-center p-3 bg-yellow-50 rounded">
-            <div className="text-lg font-bold text-yellow-600">{validationResults.warnings.length}</div>
-            <div className="text-xs text-yellow-600">Warnings</div>
+          <div className="text-center p-3 bg-warning/5 rounded">
+            <div className="text-lg font-bold text-warning">{validationResults.warnings.length}</div>
+            <div className="text-xs text-warning">Warnings</div>
           </div>
         </div>
 
         {/* Status */}
         {validationResults.isValid ? (
-          <div className="flex items-center gap-2 p-3 bg-green-50 border border-green-200 rounded">
-            <Icon name="CheckCircle" size={16} className="text-green-600" />
+          <div className="flex items-center gap-2 p-3 bg-success/5 border border-success/20 rounded">
+            <Icon name="CheckCircle" size={16} className="text-success" />
             <span className="text-green-800 font-medium">Workflow is valid and ready to use!</span>
           </div>
         ) : (
-          <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded">
-            <Icon name="XCircle" size={16} className="text-red-600" />
+          <div className="flex items-center gap-2 p-3 bg-destructive/5 border border-destructive/20 rounded">
+            <Icon name="XCircle" size={16} className="text-destructive" />
             <span className="text-red-800 font-medium">
               Workflow has {validationResults.errors.length} error(s) that must be fixed
             </span>
@@ -448,7 +448,7 @@ const WorkflowValidationPanel = ({ workflow, onFix, onValidate }) => {
         )}
 
         {allIssues.length === 0 && validationResults.isValid && (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-muted-foreground">
             <Icon name="CheckCircle2" size={32} className="mx-auto mb-2 text-green-500" />
             <p>Perfect! No issues found.</p>
             <p className="text-xs mt-1">Your workflow follows all best practices.</p>

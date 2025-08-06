@@ -192,18 +192,18 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-green-600';
-    if (score >= 60) return 'text-blue-600';
+    if (score >= 80) return 'text-success';
+    if (score >= 60) return 'text-primary';
     if (score >= 40) return 'text-orange-600';
-    return 'text-red-600';
+    return 'text-destructive';
   };
 
   const getInsightIcon = (type) => {
     switch (type) {
-      case 'positive': return <CheckCircle className="w-4 h-4 text-green-600" />;
+      case 'positive': return <CheckCircle className="w-4 h-4 text-success" />;
       case 'warning': return <AlertTriangle className="w-4 h-4 text-orange-600" />;
-      case 'negative': return <XCircle className="w-4 h-4 text-red-600" />;
-      default: return <Info className="w-4 h-4 text-blue-600" />;
+      case 'negative': return <XCircle className="w-4 h-4 text-destructive" />;
+      default: return <Info className="w-4 h-4 text-primary" />;
     }
   };
 
@@ -237,7 +237,7 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
                   {getConfidenceBadge(confidenceScore).label} Confidence
                 </Badge>
                 {realTimeMode && (
-                  <div className="flex items-center space-x-1 text-green-600">
+                  <div className="flex items-center space-x-1 text-success">
                     <Activity className="w-3 h-3" />
                     <span className="text-xs">Live</span>
                   </div>
@@ -334,7 +334,7 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
                       {Math.round(predictions.priceTarget.confidence * 100)}% confidence
                     </Badge>
                   </div>
-                  <div className="text-2xl font-bold text-blue-600">
+                  <div className="text-2xl font-bold text-primary">
                     ${predictions.priceTarget.value?.toLocaleString()}
                   </div>
                   <div className="text-sm text-gray-600 mt-1">
@@ -352,7 +352,7 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
                       {Math.round(predictions.probabilityOfSuccess.confidence * 100)}% confidence
                     </Badge>
                   </div>
-                  <div className="text-2xl font-bold text-green-600">
+                  <div className="text-2xl font-bold text-success">
                     {Math.round(predictions.probabilityOfSuccess.value * 100)}%
                   </div>
                   <div className="text-sm text-gray-600 mt-1">
@@ -414,12 +414,12 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div className="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-              <Gauge className="w-8 h-8 mx-auto mb-2 text-blue-600" />
+              <Gauge className="w-8 h-8 mx-auto mb-2 text-primary" />
               <div className="text-2xl font-bold">87%</div>
               <div className="text-sm text-gray-600">Model Accuracy</div>
             </div>
             <div className="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-              <Database className="w-8 h-8 mx-auto mb-2 text-green-600" />
+              <Database className="w-8 h-8 mx-auto mb-2 text-success" />
               <div className="text-2xl font-bold">147</div>
               <div className="text-sm text-gray-600">Features Used</div>
             </div>
@@ -633,7 +633,7 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
         </div>
         <div className="flex items-center space-x-2">
           {isAnalyzing && (
-            <div className="flex items-center space-x-2 text-blue-600">
+            <div className="flex items-center space-x-2 text-primary">
               <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600" />
               <span className="text-sm">Analyzing...</span>
             </div>

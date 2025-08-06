@@ -319,7 +319,7 @@ const SpreadsheetGrid = ({
     <div className="flex-1 overflow-auto bg-background" ref={gridRef}>
       {/* Collaboration Status Bar */}
       {collaborators?.length > 0 && (
-        <div className="sticky top-0 z-30 bg-blue-50 border-b border-blue-200 px-4 py-2">
+        <div className="sticky top-0 z-30 bg-primary/5 border-b border-primary/20 px-4 py-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <span className="text-sm font-medium text-blue-800">
@@ -329,11 +329,11 @@ const SpreadsheetGrid = ({
                 {collaborators.slice(0, 5).map((collaborator, index) => (
                   <div key={index} className="flex items-center space-x-1">
                     <Avatar className="w-6 h-6">
-                      <AvatarFallback className="text-xs bg-blue-500 text-white">
+                      <AvatarFallback className="text-xs bg-primary/50 text-white">
                         {collaborator.user_name?.charAt(0) || 'U'}
                       </AvatarFallback>
                     </Avatar>
-                    <span className="text-sm text-blue-700">
+                    <span className="text-sm text-primary">
                       {collaborator.user_name}
                     </span>
                     {collaborator.is_editing && (
@@ -345,7 +345,7 @@ const SpreadsheetGrid = ({
                   </div>
                 ))}
                 {collaborators.length > 5 && (
-                  <span className="text-sm text-blue-600">
+                  <span className="text-sm text-primary">
                     +{collaborators.length - 5} more
                   </span>
                 )}
@@ -353,7 +353,7 @@ const SpreadsheetGrid = ({
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-              <span className="text-xs text-blue-600">Live</span>
+              <span className="text-xs text-primary">Live</span>
             </div>
           </div>
         </div>
@@ -409,7 +409,7 @@ const SpreadsheetGrid = ({
                         className={`min-w-[100px] h-8 border border-border relative ${
                           isActive ? 'ring-2 ring-primary ring-inset' : ''
                         } ${hasRemoteCursor ? 'ring-2 ring-orange-400 ring-inset' : ''}
-                        ${isEditedByOther ? 'bg-green-50 border-green-300' : ''}`}
+                        ${isEditedByOther ? 'bg-success/5 border-green-300' : ''}`}
                         onClick={() => handleCellClick(row, col)}
                         onDoubleClick={() => handleCellDoubleClick(row, col)}
                       >
@@ -452,7 +452,7 @@ const SpreadsheetGrid = ({
                         {/* Recent edit indicator */}
                         {isEditedByOther && (
                           <div className="absolute -top-4 right-0 z-10">
-                            <Badge variant="outline" className="text-xs bg-green-100 border-green-300">
+                            <Badge variant="outline" className="text-xs bg-success/10 border-green-300">
                               {editingUsers[cellKey].userName}
                             </Badge>
                           </div>

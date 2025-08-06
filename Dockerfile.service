@@ -1,0 +1,75 @@
+# Multi-stage build for microservices
+FROM node:18-alpine AS base
+
+ARG SERVICE_NAME
+ENV SERVICE_NAME=${SERVICE_NAME}
+
+# Install system dependencies
+RUN apk add --no-cache \
+    dumb-init \
+    curl \
+    tini
+
+# Create app directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+FROM base AS dependencies
+RUN npm ci --only=production && npm cache clean --force
+
+FROM base AS development-dependencies
+RUN npm ci
+
+# Production stage
+FROM base AS production
+
+ARG SERVICE_NAME
+ENV SERVICE_NAME=${SERVICE_NAME}
+
+# Add non-root user
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S service -u 1001
+
+# Copy production dependencies
+COPY --from=dependencies --chown=service:nodejs /app/node_modules ./node_modules
+
+# Copy application code
+COPY --chown=service:nodejs . .
+
+# Create logs directory
+RUN mkdir -p /app/logs && chown service:nodejs /app/logs
+
+# Set environment
+ENV NODE_ENV=production
+
+# Set port based on service
+ENV PORT=3002
+# Override port for specific services
+RUN case "$SERVICE_NAME" in \
+    "deal-service") export PORT=3002 ;; \
+    "workflow-service") export PORT=3003 ;; \
+    "analytics-service") export PORT=3004 ;; \
+    "ai-service") export PORT=3005 ;; \
+    "medispa-service") export PORT=3006 ;; \
+    "notification-service") export PORT=3007 ;; \
+    *) export PORT=3002 ;; \
+    esac && echo "export PORT=$PORT" >> /etc/environment
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:$PORT/health || exit 1
+
+# Expose port
+EXPOSE $PORT
+
+# Switch to non-root user
+USER service
+
+# Use tini as entrypoint
+ENTRYPOINT ["tini", "--"]
+
+# Start the appropriate service
+CMD sh -c "node services/${SERVICE_NAME}/server.js"

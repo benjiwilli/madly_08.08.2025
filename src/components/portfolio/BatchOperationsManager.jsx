@@ -348,11 +348,11 @@ const BatchOperationsManager = ({
 
         <div className="grid grid-cols-3 gap-4 mb-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-green-600">{results.successful.length}</div>
+            <div className="text-2xl font-bold text-success">{results.successful.length}</div>
             <div className="text-sm text-gray-600">Successful</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-red-600">{results.failed.length}</div>
+            <div className="text-2xl font-bold text-destructive">{results.failed.length}</div>
             <div className="text-sm text-gray-600">Failed</div>
           </div>
           <div className="text-center">
@@ -466,7 +466,7 @@ const BatchOperationsManager = ({
                   className="text-gray-400 hover:text-gray-600"
                 >
                   {selectedDealIds.has(deal.id) ? 
-                    <CheckSquare className="h-5 w-5 text-blue-600" /> : 
+                    <CheckSquare className="h-5 w-5 text-primary" /> : 
                     <Square className="h-5 w-5" />
                   }
                 </button>
@@ -499,12 +499,12 @@ const BatchOperationsManager = ({
                 onClick={() => executeOperation(operation.id)}
               >
                 <div className="flex items-center space-x-3 mb-2">
-                  <operation.icon className="h-5 w-5 text-blue-600" />
+                  <operation.icon className="h-5 w-5 text-primary" />
                   <h4 className="font-medium text-gray-900">{operation.name}</h4>
                 </div>
                 <p className="text-sm text-gray-600 mb-3">{operation.description}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-green-600">
+                  <span className="text-xs text-success">
                     {operation.eligibleDeals} eligible deals
                   </span>
                   <Play className="h-4 w-4 text-gray-400" />
@@ -548,7 +548,7 @@ const BatchOperationsManager = ({
           )}
 
           {operationProgress.error && (
-            <div className="text-sm text-red-600 bg-red-50 p-3 rounded">
+            <div className="text-sm text-destructive bg-red-50 p-3 rounded">
               Error: {operationProgress.error}
             </div>
           )}

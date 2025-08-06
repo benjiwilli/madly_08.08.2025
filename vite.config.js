@@ -32,7 +32,20 @@ export default defineConfig({
               server.middlewares.use((req, res, next) => {
                 if (req.method !== 'POST') return next();
                 if (!req.url.startsWith(path)) return next();
-                res.setHeader('Content-Type', 'application/json');
+                // parse JSON body
+                let data = '';
+                req.on('data', chunk => (data += chunk));
+                req.on('end', () => {
+                  try { req.body = data ? JSON.parse(data) : {}; } catch { req.body = {}; }
+                  res.setHeader('Content-Type', 'application/json');
+                  return handler(req, res, next);
+                });
+              });
+            },
+            head: (path, handler) => {
+              server.middlewares.use((req, res, next) => {
+                if (req.method !== 'HEAD') return next();
+                if (!req.url.startsWith(path)) return next();
                 return handler(req, res, next);
               });
             },
@@ -54,10 +67,40 @@ export default defineConfig({
             },
           };
 
+          // Existing demo endpoints
           registerProspectsApi(app);
+
+          // New: DEV stub endpoints to satisfy app health checks and logging
+          const ok = (res, payload = { status: 'ok' }) => {
+            res.statusCode = 200;
+            res.end(JSON.stringify(payload));
+          };
+
+          // Health endpoints
+          app.get('/api/health', (_req, res) => ok(res, { status: 'ok', service: 'app', ts: Date.now() }));
+          app.get('/api/database/health', (_req, res) => ok(res, { status: 'ok', service: 'database', ts: Date.now() }));
+          app.get('/api/storage/health', (_req, res) => ok(res, { status: 'ok', service: 'storage', ts: Date.now() }));
+
+          // HEAD health checks used by apiFailureDegradation
+          const headOk = (res) => { res.statusCode = 200; res.end(); };
+          app.head('/api/auth/health', (_req, res) => headOk(res));
+          app.head('/api/deals/health', (_req, res) => headOk(res));
+          app.head('/api/portfolio/health', (_req, res) => headOk(res));
+          app.head('/api/analytics/health', (_req, res) => headOk(res));
+          app.head('/api/ai/health', (_req, res) => headOk(res));
+          app.head('/api/notifications/health', (_req, res) => headOk(res));
+          app.head('/api/uploads/health', (_req, res) => headOk(res));
+          app.head('/api/search/health', (_req, res) => headOk(res));
+
+          // Error logging endpoints
+          app.post('/api/logs', (req, res) => ok(res, { received: true, type: 'logs' }));
+          app.post('/api/errors', (req, res) => ok(res, { received: true, type: 'errors' }));
+          app.post('/health/error-log', (req, res) => ok(res, { received: true, type: 'health-error' }));
+
           // Log once
           server.httpServer?.once('listening', () => {
             console.log('[mock-api] /api/prospects mock endpoints active');
+            console.log('[dev-stubs] Health + logging endpoints active: /api/health, /api/database/health, /api/storage/health, /api/{logs,errors}, /health/error-log and HEAD /api/*/health');
           });
         } catch (err) {
           console.warn('[mock-api] Failed to register mock API:', err?.message);
@@ -143,17 +186,17 @@ export default defineConfig({
     ]
   },
   server: {
-    // Align dev server and HMR with the actual origin used by the app (4014)
-    port: 4014,
+    // Align dev server and HMR with the actual origin used by the app (4173)
+    port: 4173,
     host: 'localhost',
     open: true,
     // Ensure Vite does not pick a random free port, which can break HMR client resolution
     strictPort: true,
-    // Pin HMR to same origin and force ws (not wss) to avoid mismatched ports like 4013
+    // Pin HMR to same origin and force ws to avoid mismatched ports
     hmr: {
       protocol: 'ws',
       host: 'localhost',
-      port: 4014
+      port: 4173
     },
     watch: {
       usePolling: true,

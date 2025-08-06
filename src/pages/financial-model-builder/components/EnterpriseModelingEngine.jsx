@@ -105,15 +105,15 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="calculator" className="w-6 h-6 text-blue-600" />
+            <Icon name="calculator" className="w-6 h-6 text-primary" />
             <h2 className="text-xl font-semibold">Enterprise Modeling Engine</h2>
-            <div className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded font-medium">
+            <div className="px-2 py-1 bg-primary/10 text-primary text-xs rounded font-medium">
               INSTITUTIONAL
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-muted rounded-lg transition-colors"
           >
             <Icon name="x" className="w-5 h-5" />
           </button>
@@ -121,7 +121,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
 
         <div className="flex flex-1 overflow-hidden">
           {/* Method Selection Sidebar */}
-          <div className="w-80 border-r bg-gray-50 p-4">
+          <div className="w-80 border-r bg-muted/50 p-4">
             <h3 className="font-medium mb-4">Valuation Methods</h3>
             <div className="space-y-2">
               {Object.entries(valuationMethods).map(([key, method]) => (
@@ -131,7 +131,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                   className={`w-full p-3 rounded-lg text-left transition-colors ${
                     activeMethod === key
                       ? 'bg-blue-600 text-white'
-                      : 'bg-white hover:bg-gray-100 border'
+                      : 'bg-white hover:bg-muted border'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -150,18 +150,18 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span>Accuracy:</span>
-                    <span className="font-medium text-green-600">
+                    <span className="font-medium text-success">
                       {(validationResults[activeMethod].accuracy * 100).toFixed(1)}%
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Confidence:</span>
-                    <span className="font-medium text-blue-600">
+                    <span className="font-medium text-primary">
                       {(validationResults[activeMethod].confidence * 100).toFixed(1)}%
                     </span>
                   </div>
                   {validationResults[activeMethod].warnings.length > 0 && (
-                    <div className="mt-2 p-2 bg-yellow-50 rounded text-yellow-700">
+                    <div className="mt-2 p-2 bg-warning/5 rounded text-warning">
                       <Icon name="alert-triangle" className="w-4 h-4 inline mr-1" />
                       {validationResults[activeMethod].warnings[0]}
                     </div>
@@ -177,7 +177,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
               <div className="flex items-center justify-center h-full">
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                  <p className="text-gray-600">Running {valuationMethods[activeMethod]?.name} analysis...</p>
+                  <p className="text-muted-foreground">Running {valuationMethods[activeMethod]?.name} analysis...</p>
                 </div>
               </div>
             ) : (
@@ -193,7 +193,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                     </button>
                     <button 
                       onClick={() => runValuation(activeMethod)}
-                      className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                      className="px-4 py-2 border border-border rounded-lg hover:bg-muted/50 transition-colors"
                     >
                       Recalculate
                     </button>
@@ -207,19 +207,19 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                       <>
                         <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg">
                           <h4 className="font-medium text-blue-900 mb-2">Enterprise Value</h4>
-                          <p className="text-2xl font-bold text-blue-700">
+                          <p className="text-2xl font-bold text-primary">
                             ${(modelResults[activeMethod].enterprise_value / 1000000).toFixed(0)}M
                           </p>
-                          <p className="text-sm text-blue-600 mt-1">
+                          <p className="text-sm text-primary mt-1">
                             Range: ${(modelResults[activeMethod].sensitivity_range[0])}-${(modelResults[activeMethod].sensitivity_range[1])}
                           </p>
                         </div>
                         <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg">
                           <h4 className="font-medium text-green-900 mb-2">Equity Value</h4>
-                          <p className="text-2xl font-bold text-green-700">
+                          <p className="text-2xl font-bold text-success">
                             ${(modelResults[activeMethod].equity_value / 1000000).toFixed(0)}M
                           </p>
-                          <p className="text-sm text-green-600 mt-1">
+                          <p className="text-sm text-success mt-1">
                             IRR: {modelResults[activeMethod].irr}%
                           </p>
                         </div>
@@ -228,7 +228,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                           <p className="text-2xl font-bold text-purple-700">
                             ${modelResults[activeMethod].per_share_value}
                           </p>
-                          <p className="text-sm text-purple-600 mt-1">
+                          <p className="text-sm text-primary mt-1">
                             WACC: 9.2%
                           </p>
                         </div>
@@ -245,7 +245,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                         </div>
                         <div className="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg">
                           <h4 className="font-medium text-red-900 mb-2">Equity Multiple</h4>
-                          <p className="text-2xl font-bold text-red-700">
+                          <p className="text-2xl font-bold text-destructive">
                             {modelResults[activeMethod].equity_multiple}x
                           </p>
                         </div>
@@ -288,11 +288,11 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                 )}
 
                 {/* Sensitivity Analysis */}
-                <div className="bg-gray-50 p-6 rounded-lg">
+                <div className="bg-muted/50 p-6 rounded-lg">
                   <h4 className="font-medium mb-4">Sensitivity Analysis</h4>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                      <h5 className="text-sm font-medium text-gray-700 mb-2">Key Variables Impact</h5>
+                      <h5 className="text-sm font-medium text-foreground mb-2">Key Variables Impact</h5>
                       <div className="space-y-2">
                         {[
                           { name: 'Revenue Growth', impact: '+/- 15%', sensitivity: 'High' },
@@ -303,11 +303,11 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                           <div key={index} className="flex justify-between items-center text-sm">
                             <span>{item.name}</span>
                             <div className="flex items-center gap-2">
-                              <span className="text-gray-600">{item.impact}</span>
+                              <span className="text-muted-foreground">{item.impact}</span>
                               <span className={`px-2 py-1 rounded text-xs ${
-                                item.sensitivity === 'High' ? 'bg-red-100 text-red-700' :
-                                item.sensitivity === 'Medium' ? 'bg-yellow-100 text-yellow-700' :
-                                'bg-green-100 text-green-700'
+                                item.sensitivity === 'High' ? 'bg-destructive/10 text-destructive' :
+                                item.sensitivity === 'Medium' ? 'bg-warning/10 text-warning' :
+                                'bg-success/10 text-success'
                               }`}>
                                 {item.sensitivity}
                               </span>
@@ -317,8 +317,8 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                       </div>
                     </div>
                     <div>
-                      <h5 className="text-sm font-medium text-gray-700 mb-2">Model Assumptions</h5>
-                      <div className="text-sm text-gray-600 space-y-1">
+                      <h5 className="text-sm font-medium text-foreground mb-2">Model Assumptions</h5>
+                      <div className="text-sm text-muted-foreground space-y-1">
                         <div>• Base case scenario assumptions</div>
                         <div>• Market risk premium: 6.0%</div>
                         <div>• Beta: 1.2 (industry adjusted)</div>

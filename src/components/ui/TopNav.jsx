@@ -326,7 +326,7 @@ export function TopNav() {
                     <div className="border-t border-gray-100/50 dark:border-gray-700/50 mt-2">
                       <button
                         onClick={handleLogout}
-                        className="flex items-center w-full px-5 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-red-50/80 dark:hover:bg-red-900/20 transition-all duration-200 group mt-2 focus-visible:outline-none focus-visible:ring focus-visible:ring-red-300 focus-visible:ring-offset-2"
+                        className="flex items-center w-full px-5 py-3 text-sm text-destructive dark:text-red-400 hover:bg-red-50/80 dark:hover:bg-red-900/20 transition-all duration-200 group mt-2 focus-visible:outline-none focus-visible:ring focus-visible:ring-red-300 focus-visible:ring-offset-2"
                         role="menuitem"
                       >
                         <LogOut className="w-4 h-4 mr-4 group-hover:scale-105 transition-transform duration-200" />

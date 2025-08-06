@@ -206,10 +206,10 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'connected': return 'text-green-600 bg-green-100';
-      case 'beta': return 'text-blue-600 bg-blue-100';
-      case 'disconnected': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'connected': return 'text-success bg-success/10';
+      case 'beta': return 'text-primary bg-primary/10';
+      case 'disconnected': return 'text-destructive bg-destructive/10';
+      default: return 'text-muted-foreground bg-muted';
     }
   };
 
@@ -229,20 +229,20 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="wifi" className="w-6 h-6 text-green-600" />
+            <Icon name="wifi" className="w-6 h-6 text-success" />
             <h2 className="text-xl font-semibold">Market Intelligence Integrator</h2>
-            <div className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">
+            <div className="px-2 py-1 bg-success/10 text-success text-xs rounded font-medium">
               REAL-TIME DATA
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-sm text-gray-600">Live Data Streaming</span>
+              <div className="w-2 h-2 bg-success/50 rounded-full animate-pulse"></div>
+              <span className="text-sm text-muted-foreground">Live Data Streaming</span>
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
             >
               <Icon name="x" className="w-5 h-5" />
             </button>
@@ -251,7 +251,7 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
 
         <div className="flex flex-1 overflow-hidden">
           {/* Categories Sidebar */}
-          <div className="w-80 border-r bg-gray-50 p-4 overflow-auto">
+          <div className="w-80 border-r bg-muted/50 p-4 overflow-auto">
             <h3 className="font-medium mb-4">Data Categories</h3>
             <div className="space-y-2">
               {Object.entries(dataCategories).map(([key, category]) => (
@@ -261,7 +261,7 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
                   className={`w-full p-3 rounded-lg text-left transition-colors ${
                     activeCategory === key
                       ? 'bg-green-600 text-white'
-                      : 'bg-white hover:bg-gray-100 border'
+                      : 'bg-white hover:bg-muted border'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -292,7 +292,7 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
                            typeof data.rate === 'number' ? data.rate.toFixed(4) : 'N/A'}
                         </div>
                         <div className={`text-xs ${
-                          (data.change || 0) > 0 ? 'text-green-600' : 'text-red-600'
+                          (data.change || 0) > 0 ? 'text-success' : 'text-destructive'
                         }`}>
                           {(data.change || 0) > 0 ? '↗' : '↘'} {Math.abs(data.change || 0).toFixed(2)}
                         </div>
@@ -336,15 +336,15 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
                       
                       <div className="grid grid-cols-3 gap-4 text-sm">
                         <div>
-                          <span className="text-gray-600">Latency:</span>
+                          <span className="text-muted-foreground">Latency:</span>
                           <div className="font-medium">{formatLatency(dataLatency[feedKey] || feed.latency)}</div>
                         </div>
                         <div>
-                          <span className="text-gray-600">Cost:</span>
+                          <span className="text-muted-foreground">Cost:</span>
                           <div className="font-medium">${feed.cost}/mo</div>
                         </div>
                         <div>
-                          <span className="text-gray-600">Quota:</span>
+                          <span className="text-muted-foreground">Quota:</span>
                           <div className="font-medium">
                             {apiConnections[feedKey]?.quota_used?.toFixed(0) || 0}%
                           </div>
@@ -353,7 +353,7 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
 
                       {apiConnections[feedKey] && (
                         <div className="mt-3 pt-3 border-t">
-                          <div className="flex justify-between text-xs text-gray-600">
+                          <div className="flex justify-between text-xs text-muted-foreground">
                             <span>Rate Limit: {apiConnections[feedKey].rate_limit}/min</span>
                             <span>Last Ping: {apiConnections[feedKey].last_ping.toLocaleTimeString()}</span>
                           </div>
@@ -369,7 +369,7 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
                 <h3 className="text-lg font-semibold mb-4">Model Integration Settings</h3>
                 <div className="space-y-4">
                   {Object.entries(modelIntegrations).map(([modelKey, integration]) => (
-                    <div key={modelKey} className="p-4 bg-gray-50 rounded-lg">
+                    <div key={modelKey} className="p-4 bg-muted/50 rounded-lg">
                       <div className="flex items-center justify-between mb-3">
                         <h4 className="font-medium">{integration.name}</h4>
                         <label className="flex items-center">
@@ -386,10 +386,10 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <div>
                           <h5 className="text-sm font-medium mb-2">Data Feeds</h5>
-                          <div className="text-sm text-gray-600 space-y-1">
+                          <div className="text-sm text-muted-foreground space-y-1">
                             {integration.feeds.map((feed, index) => (
                               <div key={index} className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <div className="w-2 h-2 bg-success/50 rounded-full"></div>
                                 {feed}
                               </div>
                             ))}
@@ -399,7 +399,7 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
                           <h5 className="text-sm font-medium mb-2">Linked Cells</h5>
                           <div className="flex flex-wrap gap-2">
                             {integration.cells.map((cell, index) => (
-                              <span key={index} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                              <span key={index} className="px-2 py-1 bg-primary/10 text-primary text-xs rounded">
                                 {cell}
                               </span>
                             ))}
@@ -415,47 +415,47 @@ const MarketIntelligenceIntegrator = ({ isOpen, onClose, onDataFeedUpdate, model
               <div className="bg-white border rounded-lg p-6">
                 <h3 className="text-lg font-semibold mb-4">Data Quality Monitoring</h3>
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                  <div className="bg-green-50 p-4 rounded-lg">
+                  <div className="bg-success/5 p-4 rounded-lg">
                     <h4 className="font-medium text-green-900 mb-1">Data Freshness</h4>
-                    <p className="text-2xl font-bold text-green-700">98.5%</p>
-                    <p className="text-sm text-green-600">Within SLA</p>
+                    <p className="text-2xl font-bold text-success">98.5%</p>
+                    <p className="text-sm text-success">Within SLA</p>
                   </div>
-                  <div className="bg-blue-50 p-4 rounded-lg">
+                  <div className="bg-primary/5 p-4 rounded-lg">
                     <h4 className="font-medium text-blue-900 mb-1">Coverage Rate</h4>
-                    <p className="text-2xl font-bold text-blue-700">95.2%</p>
-                    <p className="text-sm text-blue-600">Data points filled</p>
+                    <p className="text-2xl font-bold text-primary">95.2%</p>
+                    <p className="text-sm text-primary">Data points filled</p>
                   </div>
                   <div className="bg-orange-50 p-4 rounded-lg">
                     <h4 className="font-medium text-orange-900 mb-1">Anomaly Score</h4>
                     <p className="text-2xl font-bold text-orange-700">2.1%</p>
-                    <p className="text-sm text-orange-600">Outliers detected</p>
+                    <p className="text-sm text-warning">Outliers detected</p>
                   </div>
                   <div className="bg-purple-50 p-4 rounded-lg">
                     <h4 className="font-medium text-purple-900 mb-1">Latency Score</h4>
                     <p className="text-2xl font-bold text-purple-700">A+</p>
-                    <p className="text-sm text-purple-600">Sub-second delivery</p>
+                    <p className="text-sm text-primary">Sub-second delivery</p>
                   </div>
                 </div>
               </div>
 
               {/* API Usage Analytics */}
-              <div className="bg-gray-50 p-4 rounded-lg">
+              <div className="bg-muted/50 p-4 rounded-lg">
                 <h4 className="font-medium mb-3">Daily Usage Summary</h4>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                   <div>
-                    <span className="text-gray-600">API Calls:</span>
+                    <span className="text-muted-foreground">API Calls:</span>
                     <div className="font-medium">247,583</div>
                   </div>
                   <div>
-                    <span className="text-gray-600">Data Points:</span>
+                    <span className="text-muted-foreground">Data Points:</span>
                     <div className="font-medium">1.2M</div>
                   </div>
                   <div>
-                    <span className="text-gray-600">Cost Today:</span>
+                    <span className="text-muted-foreground">Cost Today:</span>
                     <div className="font-medium">$127.50</div>
                   </div>
                   <div>
-                    <span className="text-gray-600">Monthly Budget:</span>
+                    <span className="text-muted-foreground">Monthly Budget:</span>
                     <div className="font-medium">78% used</div>
                   </div>
                 </div>

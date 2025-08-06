@@ -35,10 +35,10 @@ const JURISDICTIONS = {
 };
 
 const COMPLIANCE_STATUS = {
-  COMPLIANT: { color: 'text-green-600', bg: 'bg-green-50', label: 'Compliant' },
-  WARNING: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Warning' },
-  NON_COMPLIANT: { color: 'text-red-600', bg: 'bg-red-50', label: 'Non-Compliant' },
-  PENDING: { color: 'text-blue-600', bg: 'bg-blue-50', label: 'Pending Review' }
+  COMPLIANT: { color: 'text-success', bg: 'bg-success/5', label: 'Compliant' },
+  WARNING: { color: 'text-warning', bg: 'bg-warning/5', label: 'Warning' },
+  NON_COMPLIANT: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'Non-Compliant' },
+  PENDING: { color: 'text-primary', bg: 'bg-primary/5', label: 'Pending Review' }
 };
 
 const REGULATION_TYPES = {
@@ -184,9 +184,9 @@ export default function RegulatoryComplianceCenter() {
 
   const getDeadlineColor = (days) => {
     if (days < 0) return 'text-red-800';
-    if (days <= 5) return 'text-red-600';
-    if (days <= 14) return 'text-yellow-600';
-    return 'text-green-600';
+    if (days <= 5) return 'text-destructive';
+    if (days <= 14) return 'text-warning';
+    return 'text-success';
   };
 
   const getPriorityBadge = (priority) => {
@@ -201,11 +201,11 @@ export default function RegulatoryComplianceCenter() {
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'COMPLIANT': return <CheckCircle className="w-4 h-4 text-green-600" />;
-      case 'WARNING': return <AlertTriangle className="w-4 h-4 text-yellow-600" />;
-      case 'NON_COMPLIANT': return <XCircle className="w-4 h-4 text-red-600" />;
-      case 'PENDING': return <Clock className="w-4 h-4 text-blue-600" />;
-      default: return <Clock className="w-4 h-4 text-gray-600" />;
+      case 'COMPLIANT': return <CheckCircle className="w-4 h-4 text-success" />;
+      case 'WARNING': return <AlertTriangle className="w-4 h-4 text-warning" />;
+      case 'NON_COMPLIANT': return <XCircle className="w-4 h-4 text-destructive" />;
+      case 'PENDING': return <Clock className="w-4 h-4 text-primary" />;
+      default: return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -252,26 +252,26 @@ export default function RegulatoryComplianceCenter() {
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Overall Compliance</p>
-              <p className="text-2xl font-bold text-green-600">{complianceData.overallStatus.compliantPercentage}%</p>
+              <p className="text-2xl font-bold text-success">{complianceData.overallStatus.compliantPercentage}%</p>
               <p className="text-xs text-muted-foreground mt-1">
                 {complianceData.overallStatus.compliant}/{complianceData.overallStatus.totalRequirements} requirements
               </p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Compliant</p>
-              <p className="text-2xl font-bold text-green-600">{complianceData.overallStatus.compliant}</p>
+              <p className="text-2xl font-bold text-success">{complianceData.overallStatus.compliant}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Warnings</p>
-              <p className="text-2xl font-bold text-yellow-600">{complianceData.overallStatus.warnings}</p>
+              <p className="text-2xl font-bold text-warning">{complianceData.overallStatus.warnings}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Non-Compliant</p>
-              <p className="text-2xl font-bold text-red-600">{complianceData.overallStatus.nonCompliant}</p>
+              <p className="text-2xl font-bold text-destructive">{complianceData.overallStatus.nonCompliant}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Active Alerts</p>
-              <p className="text-2xl font-bold text-red-600">{complianceData.recentAlerts.length}</p>
+              <p className="text-2xl font-bold text-destructive">{complianceData.recentAlerts.length}</p>
             </div>
           </div>
         </CardContent>
@@ -295,8 +295,8 @@ export default function RegulatoryComplianceCenter() {
                     <h4 className="font-medium">{JURISDICTIONS[jurisdiction.jurisdiction].label}</h4>
                   </div>
                   <span className={`text-lg font-bold ${
-                    jurisdiction.percentage >= 95 ? 'text-green-600' :
-                    jurisdiction.percentage >= 90 ? 'text-yellow-600' : 'text-red-600'
+                    jurisdiction.percentage >= 95 ? 'text-success' :
+                    jurisdiction.percentage >= 90 ? 'text-warning' : 'text-destructive'
                   }`}>
                     {jurisdiction.percentage}%
                   </span>
@@ -379,8 +379,8 @@ export default function RegulatoryComplianceCenter() {
                 <div key={deadline.id} className="p-4 border border-border rounded-lg">
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3 flex-1">
-                      <div className="p-2 rounded-lg bg-gray-50">
-                        <TypeIcon className="w-4 h-4 text-gray-600" />
+                      <div className="p-2 rounded-lg bg-muted/50">
+                        <TypeIcon className="w-4 h-4 text-muted-foreground" />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
@@ -457,9 +457,9 @@ export default function RegulatoryComplianceCenter() {
           <div className="space-y-4">
             {complianceData.recentAlerts.map(alert => (
               <div key={alert.id} className={`p-4 border-l-4 rounded-lg ${
-                alert.severity === 'CRITICAL' ? 'border-l-red-800 bg-red-50' :
-                alert.severity === 'HIGH' ? 'border-l-red-600 bg-red-50' :
-                'border-l-yellow-600 bg-yellow-50'
+                alert.severity === 'CRITICAL' ? 'border-l-red-800 bg-destructive/5' :
+                alert.severity === 'HIGH' ? 'border-l-red-600 bg-destructive/5' :
+                'border-l-yellow-600 bg-warning/5'
               }`}>
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
@@ -517,8 +517,8 @@ export default function RegulatoryComplianceCenter() {
             {complianceData.auditTrail.map(entry => (
               <div key={entry.id} className="flex items-center justify-between p-3 border border-border rounded-lg">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-blue-50">
-                    <BookOpen className="w-4 h-4 text-blue-600" />
+                  <div className="p-2 rounded-lg bg-primary/5">
+                    <BookOpen className="w-4 h-4 text-primary" />
                   </div>
                   <div>
                     <h4 className="font-medium">{entry.action}</h4>

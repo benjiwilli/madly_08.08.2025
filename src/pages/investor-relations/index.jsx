@@ -202,130 +202,130 @@ const InvestorRelationsCenter = () => {
     <div className="space-y-6">
       {/* Key Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total LPs</p>
-              <p className="text-3xl font-bold text-gray-900">24</p>
+              <p className="text-sm font-medium text-muted-foreground">Total LPs</p>
+              <p className="text-3xl font-bold text-foreground">24</p>
             </div>
-            <div className="p-3 bg-blue-50 rounded-lg">
-              <Users className="text-blue-600" size={24} />
+            <div className="p-3 bg-primary/5 rounded-lg">
+              <Users className="text-primary" size={24} />
             </div>
           </div>
           <div className="mt-4">
-            <p className="text-sm text-green-600">+2 new this quarter</p>
+            <p className="text-sm text-success">+2 new this quarter</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Commitments</p>
-              <p className="text-3xl font-bold text-gray-900">$500M</p>
+              <p className="text-sm font-medium text-muted-foreground">Total Commitments</p>
+              <p className="text-3xl font-bold text-foreground">$500M</p>
             </div>
-            <div className="p-3 bg-green-50 rounded-lg">
-              <DollarSign className="text-green-600" size={24} />
+            <div className="p-3 bg-success/5 rounded-lg">
+              <DollarSign className="text-success" size={24} />
             </div>
           </div>
           <div className="mt-4">
-            <p className="text-sm text-green-600">98% of target reached</p>
+            <p className="text-sm text-success">98% of target reached</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Average IRR</p>
-              <p className="text-3xl font-bold text-gray-900">19.8%</p>
+              <p className="text-sm font-medium text-muted-foreground">Average IRR</p>
+              <p className="text-3xl font-bold text-foreground">19.8%</p>
             </div>
             <div className="p-3 bg-purple-50 rounded-lg">
-              <TrendingUp className="text-purple-600" size={24} />
+              <TrendingUp className="text-primary" size={24} />
             </div>
           </div>
           <div className="mt-4">
-            <p className="text-sm text-green-600">Top quartile performance</p>
+            <p className="text-sm text-success">Top quartile performance</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Pending Actions</p>
-              <p className="text-3xl font-bold text-gray-900">3</p>
+              <p className="text-sm font-medium text-muted-foreground">Pending Actions</p>
+              <p className="text-3xl font-bold text-foreground">3</p>
             </div>
             <div className="p-3 bg-orange-50 rounded-lg">
-              <AlertTriangle className="text-orange-600" size={24} />
+              <AlertTriangle className="text-warning" size={24} />
             </div>
           </div>
           <div className="mt-4">
-            <p className="text-sm text-orange-600">Capital call due Feb 15</p>
+            <p className="text-sm text-warning">Capital call due Feb 15</p>
           </div>
         </div>
       </div>
 
       {/* Recent Activity & Upcoming Events */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Recent Activity</h3>
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-green-50 rounded-lg">
-                <CheckCircle className="text-green-600" size={16} />
+              <div className="p-2 bg-success/5 rounded-lg">
+                <CheckCircle className="text-success" size={16} />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">Q4 2024 reports sent</p>
-                <p className="text-xs text-gray-500">January 15, 2025</p>
+                <p className="text-sm font-medium text-foreground">Q4 2024 reports sent</p>
+                <p className="text-xs text-muted-foreground">January 15, 2025</p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-blue-50 rounded-lg">
-                <Calendar className="text-blue-600" size={16} />
+              <div className="p-2 bg-primary/5 rounded-lg">
+                <Calendar className="text-primary" size={16} />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">Annual LP meeting scheduled</p>
-                <p className="text-xs text-gray-500">March 15, 2025</p>
+                <p className="text-sm font-medium text-foreground">Annual LP meeting scheduled</p>
+                <p className="text-xs text-muted-foreground">March 15, 2025</p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
               <div className="p-2 bg-purple-50 rounded-lg">
-                <DollarSign className="text-purple-600" size={16} />
+                <DollarSign className="text-primary" size={16} />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">Capital call CC-008 completed</p>
-                <p className="text-xs text-gray-500">December 30, 2024</p>
+                <p className="text-sm font-medium text-foreground">Capital call CC-008 completed</p>
+                <p className="text-xs text-muted-foreground">December 30, 2024</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Upcoming Events</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Upcoming Events</h3>
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
               <div className="p-2 bg-orange-50 rounded-lg">
-                <Clock className="text-orange-600" size={16} />
+                <Clock className="text-warning" size={16} />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">Capital Call CC-009 due</p>
-                <p className="text-xs text-gray-500">February 15, 2025</p>
+                <p className="text-sm font-medium text-foreground">Capital Call CC-009 due</p>
+                <p className="text-xs text-muted-foreground">February 15, 2025</p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-blue-50 rounded-lg">
-                <FileText className="text-blue-600" size={16} />
+              <div className="p-2 bg-primary/5 rounded-lg">
+                <FileText className="text-primary" size={16} />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">Q1 2025 reporting deadline</p>
-                <p className="text-xs text-gray-500">April 15, 2025</p>
+                <p className="text-sm font-medium text-foreground">Q1 2025 reporting deadline</p>
+                <p className="text-xs text-muted-foreground">April 15, 2025</p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-green-50 rounded-lg">
-                <Calendar className="text-green-600" size={16} />
+              <div className="p-2 bg-success/5 rounded-lg">
+                <Calendar className="text-success" size={16} />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">Annual LP Meeting</p>
-                <p className="text-xs text-gray-500">March 15, 2025</p>
+                <p className="text-sm font-medium text-foreground">Annual LP Meeting</p>
+                <p className="text-xs text-muted-foreground">March 15, 2025</p>
               </div>
             </div>
           </div>
@@ -333,15 +333,15 @@ const InvestorRelationsCenter = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Quick Actions</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Button
             variant="outline"
             className="p-4 h-auto flex-col space-y-2"
             onClick={() => setActiveTab('reporting')}
           >
-            <FileText size={24} className="text-blue-600" />
+            <FileText size={24} className="text-primary" />
             <span className="text-sm font-medium">Generate Report</span>
           </Button>
           <Button
@@ -349,7 +349,7 @@ const InvestorRelationsCenter = () => {
             className="p-4 h-auto flex-col space-y-2"
             onClick={() => setActiveTab('capital-calls')}
           >
-            <DollarSign size={24} className="text-green-600" />
+            <DollarSign size={24} className="text-success" />
             <span className="text-sm font-medium">Capital Call</span>
           </Button>
           <Button
@@ -357,7 +357,7 @@ const InvestorRelationsCenter = () => {
             className="p-4 h-auto flex-col space-y-2"
             onClick={() => setActiveTab('meetings')}
           >
-            <Calendar size={24} className="text-purple-600" />
+            <Calendar size={24} className="text-primary" />
             <span className="text-sm font-medium">Schedule Meeting</span>
           </Button>
           <Button
@@ -365,7 +365,7 @@ const InvestorRelationsCenter = () => {
             className="p-4 h-auto flex-col space-y-2"
             onClick={() => setActiveTab('communications')}
           >
-            <Mail size={24} className="text-orange-600" />
+            <Mail size={24} className="text-warning" />
             <span className="text-sm font-medium">Send Update</span>
           </Button>
         </div>
@@ -409,7 +409,7 @@ const InvestorRelationsCenter = () => {
                   placeholder="Search investors..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                 />
               </div>
               <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-card border border-border rounded">
@@ -459,8 +459,8 @@ const InvestorRelationsCenter = () => {
                   <p className="text-sm text-muted-foreground">Total LPs</p>
                   <p className="text-2xl font-semibold">24</p>
                 </div>
-                <div className="p-2 rounded-lg bg-blue-50">
-                  <Users className="text-blue-600" size={20} />
+                <div className="p-2 rounded-lg bg-primary/5">
+                  <Users className="text-primary" size={20} />
                 </div>
               </div>
             </div>
@@ -470,8 +470,8 @@ const InvestorRelationsCenter = () => {
                   <p className="text-sm text-muted-foreground">Total Commitments</p>
                   <p className="text-2xl font-semibold">$500M</p>
                 </div>
-                <div className="p-2 rounded-lg bg-green-50">
-                  <DollarSign className="text-green-600" size={20} />
+                <div className="p-2 rounded-lg bg-success/5">
+                  <DollarSign className="text-success" size={20} />
                 </div>
               </div>
             </div>
@@ -482,7 +482,7 @@ const InvestorRelationsCenter = () => {
                   <p className="text-2xl font-semibold">19.8%</p>
                 </div>
                 <div className="p-2 rounded-lg bg-purple-50">
-                  <TrendingUp className="text-purple-600" size={20} />
+                  <TrendingUp className="text-primary" size={20} />
                 </div>
               </div>
             </div>
@@ -493,7 +493,7 @@ const InvestorRelationsCenter = () => {
                   <p className="text-2xl font-semibold">3</p>
                 </div>
                 <div className="p-2 rounded-lg bg-orange-50">
-                  <AlertTriangle className="text-orange-600" size={20} />
+                  <AlertTriangle className="text-warning" size={20} />
                 </div>
               </div>
             </div>

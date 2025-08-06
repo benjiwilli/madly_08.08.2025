@@ -79,9 +79,9 @@ const TwoFactorAuth = ({ onSuccess, onCancel }) => {
       <Card className="w-full max-w-md mx-auto">
         <CardHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
-            <CheckCircle className="w-6 h-6 text-green-600" />
+            <CheckCircle className="w-6 h-6 text-success" />
           </div>
-          <CardTitle className="text-green-600">2FA Enabled!</CardTitle>
+          <CardTitle className="text-success">2FA Enabled!</CardTitle>
           <CardDescription>
             Your account is now protected with two-factor authentication.
           </CardDescription>
@@ -94,7 +94,7 @@ const TwoFactorAuth = ({ onSuccess, onCancel }) => {
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
         <div className="mx-auto w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-          <Shield className="w-6 h-6 text-blue-600" />
+          <Shield className="w-6 h-6 text-primary" />
         </div>
         <CardTitle>Enable Two-Factor Authentication</CardTitle>
         <CardDescription>

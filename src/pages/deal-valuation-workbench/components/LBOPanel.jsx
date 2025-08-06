@@ -60,50 +60,66 @@ function MiniStackedBars({ periods, segments, colors }) {
 function Section({ title, tooltip, children }) {
   return (
     <div className="mb-6">
-      <div className="flex items-center gap-2 mb-2">
-        <h3 className="text-lg font-semibold">{title}</h3>
-        {tooltip ? <span className="text-xs opacity-70">{tooltip}</span> : null}
+      <div className="flex items-center gap-2 mb-3">
+        <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+        {tooltip ? <span className="text-xs text-muted-foreground opacity-70">({tooltip})</span> : null}
       </div>
-      <div className="p-4 bg-white dark:bg-gray-900 rounded border border-gray-200 dark:border-gray-700">
+      <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg border border-border dark:border-gray-700 p-4">
         {children}
       </div>
     </div>
   );
 }
 
-function NumberInput({ label, value, onChange, step = 1, min, max, suffix, tooltip }) {
+function NumberInput({ label, value, onChange, step = 1, min, max, suffix, tooltip, ariaLabel }) {
+  const handleChange = (e) => {
+    const raw = e.target.value;
+    if (raw === '' || raw === '-' || raw === '.' || raw === '-.') {
+      onChange(NaN);
+      return;
+    }
+    let n = Number(raw);
+    if (!Number.isFinite(n)) n = 0;
+    if (typeof min === 'number') n = Math.max(min, n);
+    if (typeof max === 'number') n = Math.min(max, n);
+    onChange(n);
+  };
   return (
-    <label className="flex items-center gap-2 text-sm mb-2">
-      <span className="w-48">
-        {label}
-        {tooltip ? <span className="ml-1 text-[11px] opacity-60">({tooltip})</span> : null}
-      </span>
-      <input
-        type="number"
-        value={value}
-        step={step}
-        min={min}
-        max={max}
-        className="px-2 py-1 border rounded w-40 bg-white dark:bg-gray-800"
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-      {suffix ? <span className="opacity-70">{suffix}</span> : null}
+    <label className="flex flex-col gap-1">
+      <div className="flex items-center gap-2">
+        <span className="text-sm font-medium text-foreground">{label}</span>
+        {tooltip ? <span className="text-xs text-muted-foreground">({tooltip})</span> : null}
+      </div>
+      <div className="flex items-center gap-2">
+        <input
+          type="number"
+          aria-label={ariaLabel || label}
+          value={Number.isFinite(value) ? value : ''}
+          step={step}
+          min={min}
+          max={max}
+          className="flex-1 px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          onChange={handleChange}
+        />
+        {suffix ? <span className="text-sm text-muted-foreground whitespace-nowrap">{suffix}</span> : null}
+      </div>
     </label>
   );
 }
 
 function Checkbox({ label, checked, onChange, tooltip }) {
   return (
-    <label className="flex items-center gap-2 text-sm mb-2">
+    <label className="flex items-start gap-3 cursor-pointer">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
+        className="mt-1 w-4 h-4 text-primary bg-muted border-border rounded focus:ring-blue-500 focus:ring-2"
       />
-      <span>
-        {label}
-        {tooltip ? <span className="ml-1 text-[11px] opacity-60">({tooltip})</span> : null}
-      </span>
+      <div className="flex flex-col gap-1">
+        <span className="text-sm font-medium text-foreground">{label}</span>
+        {tooltip ? <span className="text-xs text-muted-foreground">{tooltip}</span> : null}
+      </div>
     </label>
   );
 }
@@ -111,16 +127,29 @@ function Checkbox({ label, checked, onChange, tooltip }) {
 function TrancheEditor({ tranche, onChange }) {
   const update = (patch) => onChange({ ...tranche, ...patch });
   return (
-    <div className="p-3 mb-3 rounded border border-gray-200 dark:border-gray-700">
+    <div className="p-3 mb-3 rounded border border-border dark:border-gray-700">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-        <NumberInput label="Name" value={tranche.name} onChange={(v) => update({ name: String(v) })} />
+        {/* Name should be a text input to avoid numeric parsing warnings */}
+        <label className="flex flex-col gap-1">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-medium text-foreground">Name</span>
+          </div>
+          <input
+            type="text"
+            aria-label="Tranche name"
+            value={tranche.name || ''}
+            className="flex-1 px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            onChange={(e) => update({ name: e.target.value })}
+          />
+        </label>
         <NumberInput label="Opening" value={tranche.opening} onChange={(v) => update({ opening: v })} step={10} tooltip="Principal at t0" />
         <NumberInput label="Rate (%)" value={tranche.ratePct} onChange={(v) => update({ ratePct: v })} step={0.1} suffix="%" tooltip="Annual cash or PIK rate" />
         <label className="flex items-center gap-2 text-sm">
           <span className="w-48">Amortization</span>
           <select
             className="px-2 py-1 border rounded bg-white dark:bg-gray-800"
-            value={tranche.amortSchedule}
+            aria-label="Amortization schedule"
+            value={tranche.amortSchedule || 'none'}
             onChange={(e) => update({ amortSchedule: e.target.value })}
           >
             <option value="none">None</option>
@@ -215,7 +244,7 @@ function CovenantsPanel({ outputs }) {
               const breach = cov.leverageBreach?.[i];
               const headroom = cov.leverageHeadroom?.[i];
               return (
-                <td key={i} className={`px-2 py-1 text-right ${breach ? "text-red-600 font-semibold" : ""}`}>
+                <td key={i} className={`px-2 py-1 text-right ${breach ? "text-destructive font-semibold" : ""}`}>
                   {v.toFixed(2)}x {headroom != null ? <span className="opacity-70">({headroom.toFixed(2)} headroom)</span> : null}
                 </td>
               );
@@ -227,7 +256,7 @@ function CovenantsPanel({ outputs }) {
               const breach = cov.interestCoverageBreach?.[i];
               const headroom = cov.interestCoverageHeadroom?.[i];
               return (
-                <td key={i} className={`px-2 py-1 text-right ${breach ? "text-red-600 font-semibold" : ""}`}>
+                <td key={i} className={`px-2 py-1 text-right ${breach ? "text-destructive font-semibold" : ""}`}>
                   {v.toFixed(2)}x {headroom != null ? <span className="opacity-70">({headroom.toFixed(2)} headroom)</span> : null}
                 </td>
               );
@@ -370,130 +399,169 @@ export default function LBOPanel() {
     setTranches(prev => prev.filter((_, i) => i !== idx));
   };
 
-  const periods = outputs?.schedules?.periods || [];
-  const wf = outputs?.cashflows?.waterfall;
+  // Defensive guards to avoid runtime errors while data is computing
+  const periods = Array.isArray(outputs?.schedules?.periods) ? outputs.schedules.periods : [];
+  const wf = outputs?.cashflows?.waterfall || {
+    Taxes: periods.map(() => 0),
+    CashInterest: periods.map(() => 0),
+    Capex: periods.map(() => 0),
+    DeltaNWC: periods.map(() => 0),
+    MandatoryDebt: periods.map(() => 0),
+    OptionalDebt: periods.map(() => 0),
+    EquityDist: periods.map(() => 0),
+  };
 
   return (
     <div className="space-y-6">
+      {/* Core LBO Parameters - Most important inputs first */}
       <Section
-        title="LBO Parameters"
-        tooltip="Engine uses decimals; UI inputs are in percentages where applicable. Exit proceeds computed as exitMultiple × EBITDA in exit year."
+        title="Core Parameters"
+        tooltip="Essential LBO model inputs"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <NumberInput label="Entry EV" value={entryEV} onChange={setEntryEV} step={25} />
-          <NumberInput label="Years" value={years} onChange={(v) => { setYears(v); setExitYear(Math.min(exitYear, v)); }} step={1} min={1} max={15} />
-          <NumberInput label="Exit multiple (EV/EBITDA)" value={exitMultiple} onChange={setExitMultiple} step={0.5} />
-          <NumberInput label="Exit year" value={exitYear} onChange={setExitYear} step={1} min={1} max={years} />
-          <NumberInput label="Minimum cash" value={minCash} onChange={setMinCash} step={5} tooltip="Floor cash retained each year" />
-          <Checkbox label="Enable cash sweep (debt)" checked={sweep} onChange={setSweep} tooltip="Use excess cash to repay debt" />
-          <Checkbox label="Interim equity distributions" checked={equityDistribution} onChange={setEquityDistribution} tooltip="Distribute residual excess cash to equity after debt service" />
-          <NumberInput label="Tax rate (%)" value={taxRatePct} onChange={setTaxRatePct} step={0.5} suffix="%" />
-          <NumberInput label="Capex (annual)" value={capex} onChange={setCapex} step={5} />
-          <NumberInput label="EBITDA Y1" value={ebitdaY1} onChange={setEbitdaY1} step={5} />
-          <NumberInput label="EBITDA step/yr" value={ebitdaStep} onChange={setEbitdaStep} step={1} />
+        <div className="grid grid-cols-2 gap-6">
+          <div className="space-y-4">
+            <NumberInput label="Entry EV" value={entryEV} onChange={setEntryEV} step={25} />
+            <NumberInput label="Exit multiple (EV/EBITDA)" value={exitMultiple} onChange={setExitMultiple} step={0.5} />
+            <NumberInput label="Years" value={years} onChange={(v) => { setYears(v); setExitYear(Math.min(exitYear, v)); }} step={1} min={1} max={15} />
+            <NumberInput label="Exit year" value={exitYear} onChange={setExitYear} step={1} min={1} max={years} />
+          </div>
+          <div className="space-y-4">
+            <NumberInput label="EBITDA Y1" value={ebitdaY1} onChange={setEbitdaY1} step={5} />
+            <NumberInput label="EBITDA step/yr" value={ebitdaStep} onChange={setEbitdaStep} step={1} />
+            <NumberInput label="Capex (annual)" value={capex} onChange={setCapex} step={5} />
+            <NumberInput label="Tax rate (%)" value={taxRatePct} onChange={setTaxRatePct} step={0.5} suffix="%" />
+          </div>
         </div>
       </Section>
 
+      {/* Cash Management */}
+      <Section title="Cash Management" tooltip="Cash flow and distribution settings">
+        <div className="grid grid-cols-2 gap-6">
+          <div className="space-y-4">
+            <NumberInput label="Minimum cash" value={minCash} onChange={setMinCash} step={5} tooltip="Floor cash retained each year" />
+            <Checkbox label="Enable cash sweep (debt)" checked={sweep} onChange={setSweep} tooltip="Use excess cash to repay debt" />
+          </div>
+          <div className="space-y-4">
+            <Checkbox label="Interim equity distributions" checked={equityDistribution} onChange={setEquityDistribution} tooltip="Distribute residual excess cash to equity after debt service" />
+          </div>
+        </div>
+      </Section>
+
+      {/* Debt Structure */}
+      <Section title="Debt Structure" tooltip="Configure term loans and optional revolver with commitment fees.">
+        <div className="space-y-4">
+          {tranches.map((t, idx) => (
+            <div key={idx} className="border border-border dark:border-gray-700 rounded-lg p-4">
+              <div className="flex justify-between items-center mb-3">
+                <h4 className="font-medium text-foreground">{t.name}</h4>
+                <button 
+                  className="text-xs text-destructive hover:text-destructive px-2 py-1 rounded hover:bg-destructive/5 dark:hover:bg-red-950/50" 
+                  onClick={() => removeTranche(idx)}
+                >
+                  Remove
+                </button>
+              </div>
+              <TrancheEditor tranche={t} onChange={(patch) => updateTranche(idx, patch)} />
+            </div>
+          ))}
+          <button 
+            className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors" 
+            onClick={addTranche}
+          >
+            Add Tranche
+          </button>
+        </div>
+      </Section>
+
+      {/* Covenant Limits */}
       <Section title="Covenant Limits" tooltip="Breach flags and headroom computed per period.">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-6">
           <NumberInput label="Max leverage (x)" value={covMaxLev} onChange={setCovMaxLev} step={0.25} />
           <NumberInput label="Min interest coverage (x)" value={covMinIC} onChange={setCovMinIC} step={0.1} />
         </div>
       </Section>
 
-      <Section title="Debt Tranches" tooltip="Configure term loans and optional revolver with commitment fees.">
-        <div className="mb-2">
-          {tranches.map((t, idx) => (
-            <div key={idx}>
-              <div className="flex justify-between items-center">
-                <h4 className="font-medium mb-1">{t.name}</h4>
-                <button className="text-xs text-red-600" onClick={() => removeTranche(idx)}>Remove</button>
-              </div>
-              <TrancheEditor tranche={t} onChange={(patch) => updateTranche(idx, patch)} />
+      {/* Results Sections - Only show if we have outputs */}
+      {outputs && (
+        <>
+          <Section title="Returns" tooltip="MOIC and IRR computed from equity contribution, interim distributions (if enabled), and exit proceeds.">
+            <ReturnsPanel outputs={outputs} />
+          </Section>
+
+          <Section title="Covenants">
+            <CovenantsPanel outputs={outputs} />
+          </Section>
+
+          <Section title="Cash Waterfall (Stacked)">
+            {wf ? (
+              <MiniStackedBars
+                periods={periods}
+                segments={[
+                  { key: "Taxes", values: Array.isArray(wf?.Taxes) ? wf.Taxes : periods.map(() => 0) },
+                  { key: "Cash Interest", values: Array.isArray(wf?.CashInterest) ? wf.CashInterest : periods.map(() => 0) },
+                  { key: "Capex", values: Array.isArray(wf?.Capex) ? wf.Capex : periods.map(() => 0) },
+                  { key: "ΔNWC", values: Array.isArray(wf?.DeltaNWC) ? wf.DeltaNWC : periods.map(() => 0) },
+                  { key: "Mandatory Debt", values: Array.isArray(wf?.MandatoryDebt) ? wf.MandatoryDebt : periods.map(() => 0) },
+                  { key: "Optional Debt", values: Array.isArray(wf?.OptionalDebt) ? wf.OptionalDebt : periods.map(() => 0) },
+                  { key: "Equity Dist", values: Array.isArray(wf?.EquityDist) ? wf.EquityDist : periods.map(() => 0) },
+                ]}
+                colors={["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#06b6d4", "#64748b"]}
+              />
+            ) : <div className="text-sm opacity-70">No waterfall data</div>}
+          </Section>
+
+          <Section title="Debt Balances (End of Period)">
+            <TrancheTable outputs={outputs} />
+          </Section>
+
+          <Section title="Cash Summary">
+            <div className="overflow-x-auto">
+              <table className="text-xs table-auto border-collapse w-full">
+                <thead>
+                  <tr className="border-b border-border dark:border-gray-700">
+                    <th className="px-2 py-1 text-left font-medium">Metric</th>
+                    {outputs.schedules.periods.map((p) => <th key={p} className="px-2 py-1 text-right font-medium">Y{p}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-semibold">EBITDA</td>
+                    {(outputs.cashflows?.ebitda || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
+                  </tr>
+                  <tr className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-semibold">Cash Interest</td>
+                    {(outputs.cashflows?.cashInterest || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
+                  </tr>
+                  <tr className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-semibold">Capex</td>
+                    {(outputs.cashflows?.capex || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
+                  </tr>
+                  <tr className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-semibold">ΔNWC</td>
+                    {(outputs.cashflows?.deltaNWC || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
+                  </tr>
+                  <tr className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-semibold">Mandatory Debt Service</td>
+                    {(outputs.cashflows?.mandatoryDebtService || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
+                  </tr>
+                  <tr className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-semibold">Optional Repay</td>
+                    {(outputs.cashflows?.optionalRepay || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
+                  </tr>
+                  <tr className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-semibold">Equity Distributions</td>
+                    {(outputs.cashflows?.equityDistributions || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
+                  </tr>
+                  <tr>
+                    <td className="px-2 py-1 font-bold">Ending Cash</td>
+                    {(outputs.cashflows?.endingCash || periods.map(() => 0)).map((v, i) => <td key={i} className="px-2 py-1 text-right font-bold">{fmt(v)}</td>)}
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          ))}
-        </div>
-        <button className="px-3 py-1 text-sm bg-blue-600 text-white rounded" onClick={addTranche}>Add Tranche</button>
-      </Section>
-
-      <Section title="Covenants">
-        <CovenantsPanel outputs={outputs} />
-      </Section>
-
-      <Section title="Returns" tooltip="MOIC and IRR computed from equity contribution, interim distributions (if enabled), and exit proceeds.">
-        <ReturnsPanel outputs={outputs} />
-      </Section>
-
-      <Section title="Cash Waterfall (Stacked)">
-        {outputs && wf ? (
-          <MiniStackedBars
-            periods={periods}
-            segments={[
-              { key: "Taxes", values: wf.Taxes },
-              { key: "Cash Interest", values: wf.CashInterest },
-              { key: "Capex", values: wf.Capex },
-              { key: "ΔNWC", values: wf.DeltaNWC },
-              { key: "Mandatory Debt", values: wf.MandatoryDebt },
-              { key: "Optional Debt", values: wf.OptionalDebt },
-              { key: "Equity Dist", values: wf.EquityDist || [] },
-            ]}
-            colors={["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#06b6d4", "#64748b"]}
-          />
-        ) : <div className="text-sm opacity-70">No waterfall data</div>}
-      </Section>
-
-      <Section title="Debt Balances (End of Period)">
-        <TrancheTable outputs={outputs} />
-      </Section>
-
-      <Section title="Cash Summary">
-        {outputs ? (
-          <div className="overflow-x-auto">
-            <table className="text-xs table-auto border-collapse">
-              <thead>
-                <tr>
-                  <th className="px-2 py-1 text-left">Metric</th>
-                  {outputs.schedules.periods.map((p) => <th key={p} className="px-2 py-1 text-right">Y{p}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">EBITDA</td>
-                  {outputs.cashflows.ebitda.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">Cash Interest</td>
-                  {outputs.cashflows.cashInterest.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">Capex</td>
-                  {outputs.cashflows.capex.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">ΔNWC</td>
-                  {outputs.cashflows.deltaNWC.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">Mandatory Debt Service</td>
-                  {outputs.cashflows.mandatoryDebtService.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">Optional Repay</td>
-                  {outputs.cashflows.optionalRepayTotal.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">Equity Distributions</td>
-                  {outputs.cashflows.equityDistributions.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-                <tr>
-                  <td className="px-2 py-1 font-semibold">Ending Cash</td>
-                  {outputs.cashflows.endingCash.map((v, i) => <td key={i} className="px-2 py-1 text-right">{fmt(v)}</td>)}
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        ) : <div className="text-sm opacity-70">No outputs</div>}
-      </Section>
+          </Section>
+        </>
+      )}
     </div>
   );
 }

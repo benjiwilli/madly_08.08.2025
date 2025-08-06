@@ -43,11 +43,11 @@ const PREDICTION_HORIZONS = {
 };
 
 const MODEL_TYPES = {
-  LSTM: { label: 'LSTM Neural Network', accuracy: 0.87, color: 'text-blue-600' },
-  ARIMA: { label: 'ARIMA', accuracy: 0.82, color: 'text-green-600' },
-  GARCH: { label: 'GARCH', accuracy: 0.85, color: 'text-purple-600' },
-  ENSEMBLE: { label: 'Ensemble Model', accuracy: 0.91, color: 'text-red-600' },
-  SVM: { label: 'Support Vector Machine', accuracy: 0.79, color: 'text-orange-600' },
+  LSTM: { label: 'LSTM Neural Network', accuracy: 0.87, color: 'text-primary' },
+  ARIMA: { label: 'ARIMA', accuracy: 0.82, color: 'text-success' },
+  GARCH: { label: 'GARCH', accuracy: 0.85, color: 'text-primary' },
+  ENSEMBLE: { label: 'Ensemble Model', accuracy: 0.91, color: 'text-destructive' },
+  SVM: { label: 'Support Vector Machine', accuracy: 0.79, color: 'text-warning' },
   RANDOM_FOREST: { label: 'Random Forest', accuracy: 0.84, color: 'text-cyan-600' }
 };
 
@@ -213,18 +213,18 @@ export default function PredictiveRiskModeler() {
 
   const getTrendIcon = (trend) => {
     switch (trend) {
-      case 'up': return <ArrowUp className="w-4 h-4 text-red-600" />;
-      case 'down': return <ArrowDown className="w-4 h-4 text-green-600" />;
-      case 'stable': return <Minus className="w-4 h-4 text-gray-600" />;
-      default: return <Minus className="w-4 h-4 text-gray-600" />;
+      case 'up': return <ArrowUp className="w-4 h-4 text-destructive" />;
+      case 'down': return <ArrowDown className="w-4 h-4 text-success" />;
+      case 'stable': return <Minus className="w-4 h-4 text-muted-foreground" />;
+      default: return <Minus className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getConfidenceColor = (confidence) => {
-    if (confidence >= 0.9) return 'text-green-600';
-    if (confidence >= 0.8) return 'text-blue-600';
-    if (confidence >= 0.7) return 'text-yellow-600';
-    return 'text-red-600';
+    if (confidence >= 0.9) return 'text-success';
+    if (confidence >= 0.8) return 'text-primary';
+    if (confidence >= 0.7) return 'text-warning';
+    return 'text-destructive';
   };
 
   const getSeverityBadge = (severity) => {
@@ -288,7 +288,7 @@ export default function PredictiveRiskModeler() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Model Accuracy</p>
-              <p className="text-2xl font-bold text-green-600">{Math.round(modelData.modelPerformance.accuracy * 100)}%</p>
+              <p className="text-2xl font-bold text-success">{Math.round(modelData.modelPerformance.accuracy * 100)}%</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Prediction Horizon</p>
@@ -333,11 +333,11 @@ export default function PredictiveRiskModeler() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Predicted:</span>
-                  <span className="font-medium text-red-600">{modelData.currentPredictions.portfolioVar.predicted.toFixed(1)}%</span>
+                  <span className="font-medium text-destructive">{modelData.currentPredictions.portfolioVar.predicted.toFixed(1)}%</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Change:</span>
-                  <span className="font-medium text-red-600">+{modelData.currentPredictions.portfolioVar.change}%</span>
+                  <span className="font-medium text-destructive">+{modelData.currentPredictions.portfolioVar.change}%</span>
                 </div>
               </div>
             </div>
@@ -359,11 +359,11 @@ export default function PredictiveRiskModeler() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Predicted:</span>
-                  <span className="font-medium text-red-600">{modelData.currentPredictions.volatility.predicted.toFixed(1)}%</span>
+                  <span className="font-medium text-destructive">{modelData.currentPredictions.volatility.predicted.toFixed(1)}%</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Change:</span>
-                  <span className="font-medium text-red-600">+{modelData.currentPredictions.volatility.change}%</span>
+                  <span className="font-medium text-destructive">+{modelData.currentPredictions.volatility.change}%</span>
                 </div>
               </div>
             </div>
@@ -385,11 +385,11 @@ export default function PredictiveRiskModeler() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Predicted:</span>
-                  <span className="font-medium text-red-600">{modelData.currentPredictions.correlation.predicted.toFixed(2)}</span>
+                  <span className="font-medium text-destructive">{modelData.currentPredictions.correlation.predicted.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Change:</span>
-                  <span className="font-medium text-red-600">+{modelData.currentPredictions.correlation.change.toFixed(2)}</span>
+                  <span className="font-medium text-destructive">+{modelData.currentPredictions.correlation.change.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -411,11 +411,11 @@ export default function PredictiveRiskModeler() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Predicted:</span>
-                  <span className="font-medium text-red-600">{modelData.currentPredictions.riskScore.predicted}</span>
+                  <span className="font-medium text-destructive">{modelData.currentPredictions.riskScore.predicted}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Change:</span>
-                  <span className="font-medium text-red-600">+{modelData.currentPredictions.riskScore.change}</span>
+                  <span className="font-medium text-destructive">+{modelData.currentPredictions.riskScore.change}</span>
                 </div>
               </div>
             </div>
@@ -456,7 +456,7 @@ export default function PredictiveRiskModeler() {
                   </div>
                   <div>
                     <span className="text-muted-foreground">Expected Return:</span>
-                    <p className={`font-medium ${scenario.expectedReturn >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <p className={`font-medium ${scenario.expectedReturn >= 0 ? 'text-success' : 'text-destructive'}`}>
                       {scenario.expectedReturn >= 0 ? '+' : ''}{Math.round(scenario.expectedReturn * 100)}%
                     </p>
                   </div>
@@ -557,7 +557,7 @@ export default function PredictiveRiskModeler() {
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Overall Accuracy</span>
-                <span className="font-medium text-green-600">{Math.round(modelData.modelPerformance.accuracy * 100)}%</span>
+                <span className="font-medium text-success">{Math.round(modelData.modelPerformance.accuracy * 100)}%</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Precision</span>

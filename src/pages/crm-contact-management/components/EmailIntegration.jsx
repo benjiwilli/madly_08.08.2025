@@ -216,43 +216,43 @@ const EmailIntegration = () => {
 
   const getStatusColor = (status) => {
     const colors = {
-      active: 'bg-green-100 text-green-800',
-      completed: 'bg-blue-100 text-blue-800',
+      active: 'bg-success/10 text-green-800',
+      completed: 'bg-primary/10 text-blue-800',
       draft: 'bg-orange-100 text-orange-800',
-      paused: 'bg-gray-100 text-gray-800',
-      sent: 'bg-green-100 text-green-800',
-      delivered: 'bg-blue-100 text-blue-800',
-      failed: 'bg-red-100 text-red-800'
+      paused: 'bg-muted text-foreground',
+      sent: 'bg-success/10 text-green-800',
+      delivered: 'bg-primary/10 text-blue-800',
+      failed: 'bg-destructive/10 text-red-800'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800';
+    return colors[status] || 'bg-muted text-foreground';
   };
 
   const getPriorityColor = (priority) => {
     const colors = {
-      high: 'bg-red-100 text-red-800',
+      high: 'bg-destructive/10 text-red-800',
       medium: 'bg-orange-100 text-orange-800',
-      low: 'bg-green-100 text-green-800'
+      low: 'bg-success/10 text-green-800'
     };
-    return colors[priority] || 'bg-gray-100 text-gray-800';
+    return colors[priority] || 'bg-muted text-foreground';
   };
 
   const getPerformanceColor = (rate, type) => {
     if (type === 'open') {
-      if (rate >= 60) return 'text-green-600';
-      if (rate >= 40) return 'text-orange-600';
-      return 'text-red-600';
+      if (rate >= 60) return 'text-success';
+      if (rate >= 40) return 'text-warning';
+      return 'text-destructive';
     }
     if (type === 'click') {
-      if (rate >= 20) return 'text-green-600';
-      if (rate >= 10) return 'text-orange-600';
-      return 'text-red-600';
+      if (rate >= 20) return 'text-success';
+      if (rate >= 10) return 'text-warning';
+      return 'text-destructive';
     }
     if (type === 'reply') {
-      if (rate >= 10) return 'text-green-600';
-      if (rate >= 5) return 'text-orange-600';
-      return 'text-red-600';
+      if (rate >= 10) return 'text-success';
+      if (rate >= 5) return 'text-warning';
+      return 'text-destructive';
     }
-    return 'text-gray-600';
+    return 'text-muted-foreground';
   };
 
   const formatDate = (dateString) => {
@@ -271,16 +271,16 @@ const EmailIntegration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Campaigns</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Total Campaigns</p>
+                <p className="text-2xl font-bold text-foreground">
                   {emailData.metrics.totalCampaigns}
                 </p>
               </div>
-              <Mail className="h-8 w-8 text-blue-600" />
+              <Mail className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">
+              <TrendingUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">
                 {emailData.metrics.activeCampaigns} active
               </span>
             </div>
@@ -291,16 +291,16 @@ const EmailIntegration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Emails This Week</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Emails This Week</p>
+                <p className="text-2xl font-bold text-foreground">
                   {emailData.metrics.emailsSentThisWeek}
                 </p>
               </div>
-              <Send className="h-8 w-8 text-green-600" />
+              <Send className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Target className="h-4 w-4 text-blue-600 mr-1" />
-              <span className="text-blue-600">
+              <Target className="h-4 w-4 text-primary mr-1" />
+              <span className="text-primary">
                 {emailData.metrics.emailsSentToday} today
               </span>
             </div>
@@ -311,16 +311,16 @@ const EmailIntegration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Open Rate</p>
+                <p className="text-sm font-medium text-muted-foreground">Avg Open Rate</p>
                 <p className={`text-2xl font-bold ${getPerformanceColor(emailData.metrics.avgOpenRate, 'open')}`}>
                   {emailData.metrics.avgOpenRate}%
                 </p>
               </div>
-              <Eye className="h-8 w-8 text-purple-600" />
+              <Eye className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <BarChart3 className="h-4 w-4 text-purple-600 mr-1" />
-              <span className="text-purple-600">Industry: 55%</span>
+              <BarChart3 className="h-4 w-4 text-primary mr-1" />
+              <span className="text-primary">Industry: 55%</span>
             </div>
           </CardContent>
         </Card>
@@ -329,16 +329,16 @@ const EmailIntegration = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Click Rate</p>
+                <p className="text-sm font-medium text-muted-foreground">Avg Click Rate</p>
                 <p className={`text-2xl font-bold ${getPerformanceColor(emailData.metrics.avgClickRate, 'click')}`}>
                   {emailData.metrics.avgClickRate}%
                 </p>
               </div>
-              <Target className="h-8 w-8 text-orange-600" />
+              <Target className="h-8 w-8 text-warning" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <BarChart3 className="h-4 w-4 text-orange-600 mr-1" />
-              <span className="text-orange-600">Industry: 15%</span>
+              <BarChart3 className="h-4 w-4 text-warning mr-1" />
+              <span className="text-warning">Industry: 15%</span>
             </div>
           </CardContent>
         </Card>
@@ -356,7 +356,7 @@ const EmailIntegration = () => {
                   placeholder="Search campaigns, emails, or templates..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full pl-10 pr-3 py-2 border border-border rounded-md focus:ring-blue-500 focus:border-blue-500"
                 />
               </div>
             </div>
@@ -423,12 +423,12 @@ const EmailIntegration = () => {
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-start space-x-3">
-                      <Mail className="w-5 h-5 text-blue-600 mt-1" />
+                      <Mail className="w-5 h-5 text-primary mt-1" />
                       <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                        <h3 className="text-lg font-semibold text-foreground mb-1">
                           {campaign.name}
                         </h3>
-                        <div className="flex items-center space-x-4 text-sm text-gray-600 mb-2">
+                        <div className="flex items-center space-x-4 text-sm text-muted-foreground mb-2">
                           <span><strong>Deal:</strong> {campaign.dealName}</span>
                           <span><strong>Type:</strong> {campaign.type}</span>
                           <span><strong>Recipients:</strong> {campaign.recipients}</span>
@@ -453,19 +453,19 @@ const EmailIntegration = () => {
                         </div>
                         <div className="flex items-center space-x-6 text-sm">
                           <div className="flex items-center space-x-1">
-                            <Eye className="w-4 h-4 text-blue-600" />
+                            <Eye className="w-4 h-4 text-primary" />
                             <span className={getPerformanceColor(campaign.openRate, 'open')}>
                               {campaign.opens}/{campaign.emailsSent} ({campaign.openRate}% opens)
                             </span>
                           </div>
                           <div className="flex items-center space-x-1">
-                            <Target className="w-4 h-4 text-orange-600" />
+                            <Target className="w-4 h-4 text-warning" />
                             <span className={getPerformanceColor(campaign.clickRate, 'click')}>
                               {campaign.clicks} ({campaign.clickRate}% clicks)
                             </span>
                           </div>
                           <div className="flex items-center space-x-1">
-                            <MessageSquare className="w-4 h-4 text-green-600" />
+                            <MessageSquare className="w-4 h-4 text-success" />
                             <span className={getPerformanceColor(campaign.replyRate, 'reply')}>
                               {campaign.replies} ({campaign.replyRate}% replies)
                             </span>
@@ -488,7 +488,7 @@ const EmailIntegration = () => {
                 </div>
 
                 {campaign.nextSend && (
-                  <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+                  <div className="mt-4 p-3 bg-primary/5 rounded-lg">
                     <div className="flex items-center space-x-2 text-sm text-blue-800">
                       <Calendar className="w-4 h-4" />
                       <span>Next send scheduled for {formatDate(campaign.nextSend)}</span>
@@ -516,22 +516,22 @@ const EmailIntegration = () => {
                 <div
                   key={email.id}
                   className={`flex items-center justify-between p-4 border rounded-lg ${
-                    !email.isRead ? 'bg-blue-50 border-blue-200' : 'border-gray-200'
+                    !email.isRead ? 'bg-primary/5 border-primary/20' : 'border-border'
                   }`}
                 >
                   <div className="flex items-center space-x-3 flex-1">
                     <div className="flex items-center space-x-2">
                       {email.isStarred && <Star className="w-4 h-4 text-yellow-500" fill="currentColor" />}
-                      <Mail className={`w-4 h-4 ${!email.isRead ? 'text-blue-600' : 'text-gray-400'}`} />
+                      <Mail className={`w-4 h-4 ${!email.isRead ? 'text-primary' : 'text-gray-400'}`} />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-1">
-                        <span className={`text-sm ${!email.isRead ? 'font-semibold' : 'font-medium'} text-gray-900`}>
+                        <span className={`text-sm ${!email.isRead ? 'font-semibold' : 'font-medium'} text-foreground`}>
                           {email.subject}
                         </span>
                         {email.hasAttachment && <Link className="w-4 h-4 text-gray-400" />}
                       </div>
-                      <div className="text-xs text-gray-600">
+                      <div className="text-xs text-muted-foreground">
                         From: {email.from} • To: {email.to} • {email.dealName}
                       </div>
                       <div className="flex items-center space-x-2 mt-1">
@@ -550,7 +550,7 @@ const EmailIntegration = () => {
                     </div>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-muted-foreground">
                       {formatTimestamp(email.timestamp)}
                     </span>
                     <div className="flex items-center space-x-1">
@@ -590,11 +590,11 @@ const EmailIntegration = () => {
           <CardContent>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {emailData.templates.map((template) => (
-                <div key={template.id} className="border border-gray-200 rounded-lg p-4">
+                <div key={template.id} className="border border-border rounded-lg p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <h4 className="font-medium text-gray-900">{template.name}</h4>
-                      <p className="text-sm text-gray-600">{template.category}</p>
+                      <h4 className="font-medium text-foreground">{template.name}</h4>
+                      <p className="text-sm text-muted-foreground">{template.category}</p>
                     </div>
                     <div className="flex items-center space-x-1">
                       <Button variant="ghost" size="sm">
@@ -606,11 +606,11 @@ const EmailIntegration = () => {
                     </div>
                   </div>
                   <div className="mb-3">
-                    <p className="text-sm font-medium text-gray-700 mb-1">Subject:</p>
-                    <p className="text-sm text-gray-600">{template.subject}</p>
+                    <p className="text-sm font-medium text-foreground mb-1">Subject:</p>
+                    <p className="text-sm text-muted-foreground">{template.subject}</p>
                   </div>
                   <div className="mb-3">
-                    <p className="text-sm text-gray-600">{template.previewText}...</p>
+                    <p className="text-sm text-muted-foreground">{template.previewText}...</p>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex flex-wrap gap-1">
@@ -620,7 +620,7 @@ const EmailIntegration = () => {
                         </Badge>
                       ))}
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted-foreground">
                       Used {template.usage} times
                     </div>
                   </div>
@@ -649,20 +649,20 @@ const EmailIntegration = () => {
           <CardContent>
             <div className="space-y-4">
               {emailData.automation.map((automation) => (
-                <div key={automation.id} className="border border-gray-200 rounded-lg p-4">
+                <div key={automation.id} className="border border-border rounded-lg p-4">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-2">
-                        <Zap className="w-4 h-4 text-blue-600" />
-                        <h4 className="font-medium text-gray-900">{automation.name}</h4>
+                        <Zap className="w-4 h-4 text-primary" />
+                        <h4 className="font-medium text-foreground">{automation.name}</h4>
                         <Badge className={getStatusColor(automation.status)}>
                           {automation.status}
                         </Badge>
                       </div>
-                      <div className="text-sm text-gray-600 mb-2">
+                      <div className="text-sm text-muted-foreground mb-2">
                         <strong>Trigger:</strong> {automation.trigger}
                       </div>
-                      <div className="flex items-center space-x-4 text-sm text-gray-600">
+                      <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                         <span>{automation.emails} emails in sequence</span>
                         <span>{automation.recipients} recipients</span>
                         <span>Last triggered: {formatDate(automation.lastTriggered)}</span>

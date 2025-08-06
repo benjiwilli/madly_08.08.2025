@@ -70,7 +70,7 @@ export default function CompanyResearch({ sector = 'Technology' }) {
                   placeholder="Search companies..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full pl-10 pr-4 py-2 border border-border rounded-md focus:ring-blue-500 focus:border-blue-500"
                 />
               </div>
             </div>
@@ -92,11 +92,11 @@ export default function CompanyResearch({ sector = 'Technology' }) {
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
                 <div className="flex items-center">
-                  <Building className="h-5 w-5 mr-2 text-blue-600" />
+                  <Building className="h-5 w-5 mr-2 text-primary" />
                   {company.name}
                 </div>
                 <div className="flex space-x-2">
-                  <button className="text-blue-600 hover:text-blue-900">
+                  <button className="text-primary hover:text-blue-900">
                     <Eye className="h-4 w-4" />
                   </button>
                   <button className="text-gray-400 hover:text-yellow-500">
@@ -109,27 +109,27 @@ export default function CompanyResearch({ sector = 'Technology' }) {
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <Badge variant="outline">{company.subsector}</Badge>
-                  <span className="text-sm text-gray-500">Est. {company.founded}</span>
+                  <span className="text-sm text-muted-foreground">Est. {company.founded}</span>
                 </div>
 
-                <p className="text-sm text-gray-600">{company.description}</p>
+                <p className="text-sm text-muted-foreground">{company.description}</p>
 
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-gray-500">Revenue:</span>
+                    <span className="text-muted-foreground">Revenue:</span>
                     <div className="font-medium">${(company.revenue / 1000000).toFixed(0)}M</div>
                   </div>
                   <div>
-                    <span className="text-gray-500">EBITDA:</span>
+                    <span className="text-muted-foreground">EBITDA:</span>
                     <div className="font-medium">${(company.ebitda / 1000000).toFixed(0)}M</div>
                   </div>
                   <div>
-                    <span className="text-gray-500">Employees:</span>
+                    <span className="text-muted-foreground">Employees:</span>
                     <div className="font-medium">{company.employees.toLocaleString()}</div>
                   </div>
                   <div>
-                    <span className="text-gray-500">Growth Rate:</span>
-                    <div className="font-medium text-green-600">
+                    <span className="text-muted-foreground">Growth Rate:</span>
+                    <div className="font-medium text-success">
                       +{(company.keyMetrics.growthRate * 100).toFixed(0)}%
                     </div>
                   </div>

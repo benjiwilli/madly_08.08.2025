@@ -252,14 +252,14 @@ const DashboardPersonalization = ({
   return (
     <div className="dashboard-personalization">
       {/* Personalization Header */}
-      <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border">
+      <div className="flex items-center justify-between mb-6 p-4 bg-muted/50 dark:bg-gray-800 rounded-lg border">
         <div className="flex items-center gap-3">
-          <Layout className="w-5 h-5 text-blue-600" />
+          <Layout className="w-5 h-5 text-primary" />
           <div>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h2 className="text-lg font-semibold text-foreground dark:text-white">
               Dashboard Personalization
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground dark:text-gray-400">
               Customize your dashboard layout and widgets
             </p>
           </div>
@@ -277,7 +277,7 @@ const DashboardPersonalization = ({
             variant="outline"
             size="sm"
             onClick={resetToDefault}
-            className="text-gray-600 hover:text-gray-900"
+            className="text-muted-foreground hover:text-foreground"
           >
             <RotateCcw className="w-4 h-4 mr-1" />
             Reset
@@ -297,7 +297,7 @@ const DashboardPersonalization = ({
 
       {/* Layout Template Selector */}
       <div className="mb-6">
-        <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
+        <h3 className="text-sm font-medium text-foreground dark:text-white mb-3">
           Layout Template
         </h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -309,15 +309,15 @@ const DashboardPersonalization = ({
                 onClick={() => setLayoutTemplate(key)}
                 className={`p-3 rounded-lg border-2 transition-all ${
                   layoutTemplate === key
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                    ? 'border-blue-500 bg-primary/5 dark:bg-blue-900/20'
+                    : 'border-border dark:border-gray-700 hover:border-border'
                 }`}
               >
-                <IconComponent className="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400" />
-                <div className="text-sm font-medium text-gray-900 dark:text-white">
+                <IconComponent className="w-6 h-6 mx-auto mb-2 text-muted-foreground dark:text-gray-400" />
+                <div className="text-sm font-medium text-foreground dark:text-white">
                   {template.name}
                 </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
+                <div className="text-xs text-muted-foreground dark:text-gray-400">
                   {template.description}
                 </div>
               </button>
@@ -328,7 +328,7 @@ const DashboardPersonalization = ({
 
       {/* Widget Library */}
       <div className="mb-6">
-        <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
+        <h3 className="text-sm font-medium text-foreground dark:text-white mb-3">
           Available Widgets
         </h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -339,12 +339,12 @@ const DashboardPersonalization = ({
                 key={widget.id}
                 className={`p-3 rounded-lg border transition-all ${
                   isAdded 
-                    ? 'border-green-200 bg-green-50 dark:bg-green-900/20' 
-                    : 'border-gray-200 dark:border-gray-700 hover:border-blue-300'
+                    ? 'border-success/20 bg-success/5 dark:bg-green-900/20' 
+                    : 'border-border dark:border-gray-700 hover:border-blue-300'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <div className="text-sm font-medium text-gray-900 dark:text-white">
+                  <div className="text-sm font-medium text-foreground dark:text-white">
                     {widget.title}
                   </div>
                   {!isAdded && (
@@ -358,10 +358,10 @@ const DashboardPersonalization = ({
                     </Button>
                   )}
                 </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
+                <div className="text-xs text-muted-foreground dark:text-gray-400">
                   {widget.description}
                 </div>
-                <div className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                <div className="text-xs text-primary dark:text-blue-400 mt-1">
                   {widget.category}
                 </div>
               </div>
@@ -372,7 +372,7 @@ const DashboardPersonalization = ({
 
       {/* Current Layout */}
       <div>
-        <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
+        <h3 className="text-sm font-medium text-foreground dark:text-white mb-3">
           Current Layout ({localLayout.length} widgets)
         </h3>
         
@@ -389,8 +389,8 @@ const DashboardPersonalization = ({
                     ? 'grid-cols-2' 
                     : 'grid-cols-3'
                 } ${
-                  snapshot.isDraggingOver ? 'bg-blue-50 dark:bg-blue-900/10' : ''
-                } p-4 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 min-h-[400px]`}
+                  snapshot.isDraggingOver ? 'bg-primary/5 dark:bg-blue-900/10' : ''
+                } p-4 rounded-lg border-2 border-dashed border-border dark:border-gray-600 min-h-[400px]`}
               >
                 {localLayout.map((widget, index) => (
                   <Draggable 
@@ -408,12 +408,12 @@ const DashboardPersonalization = ({
                       >
                         <div className="h-full bg-white dark:bg-gray-800 rounded-lg border shadow-sm">
                           {/* Widget Header */}
-                          <div className="flex items-center justify-between p-3 border-b border-gray-200 dark:border-gray-700">
+                          <div className="flex items-center justify-between p-3 border-b border-border dark:border-gray-700">
                             <div className="flex items-center gap-2">
                               <div {...provided.dragHandleProps}>
                                 <Grip className="w-4 h-4 text-gray-400 cursor-grab hover:cursor-grabbing" />
                               </div>
-                              <span className="text-sm font-medium text-gray-900 dark:text-white">
+                              <span className="text-sm font-medium text-foreground dark:text-white">
                                 {widget.title}
                               </span>
                             </div>
@@ -423,7 +423,7 @@ const DashboardPersonalization = ({
                               <select
                                 value={widget.size}
                                 onChange={(e) => resizeWidget(widget.id, e.target.value)}
-                                className="text-xs border border-gray-200 dark:border-gray-600 rounded px-1 py-0.5 bg-white dark:bg-gray-700"
+                                className="text-xs border border-border dark:border-gray-600 rounded px-1 py-0.5 bg-white dark:bg-gray-700"
                               >
                                 {sizeOptions.map(size => (
                                   <option key={size.value} value={size.value}>
@@ -451,7 +451,7 @@ const DashboardPersonalization = ({
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => removeWidget(widget.id)}
-                                className="p-1 h-6 w-6 text-red-500 hover:text-red-700"
+                                className="p-1 h-6 w-6 text-red-500 hover:text-destructive"
                               >
                                 <X className="w-3 h-3" />
                               </Button>
@@ -460,8 +460,8 @@ const DashboardPersonalization = ({
                           
                           {/* Widget Content Preview */}
                           <div className="p-4">
-                            <div className="h-20 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center">
-                              <span className="text-sm text-gray-500 dark:text-gray-400">
+                            <div className="h-20 bg-muted dark:bg-gray-700 rounded flex items-center justify-center">
+                              <span className="text-sm text-muted-foreground dark:text-gray-400">
                                 {widget.title} Preview
                               </span>
                             </div>

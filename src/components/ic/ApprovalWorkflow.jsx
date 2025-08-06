@@ -226,7 +226,7 @@ export default function ApprovalWorkflow({
         {(wf.status === 'approved' || wf.status === 'rejected') && (
           <div className={`rounded-md border p-4 ${wf.status === 'approved' ? 'border-green-600/30 bg-green-50/50 dark:bg-green-950/20' : 'border-red-600/30 bg-red-50/50 dark:bg-red-950/20'}`}>
             <div className="flex items-center gap-3">
-              {wf.status === 'approved' ? <CheckCircle2 className="w-5 h-5 text-green-600" /> : <XCircle className="w-5 h-5 text-red-600" />}
+              {wf.status === 'approved' ? <CheckCircle2 className="w-5 h-5 text-success" /> : <XCircle className="w-5 h-5 text-destructive" />}
               <div className="text-sm">
                 Decision: <span className="font-semibold">{wf.status.toUpperCase()}</span>
               </div>

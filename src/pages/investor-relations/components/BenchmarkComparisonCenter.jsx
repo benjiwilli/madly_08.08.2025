@@ -2,12 +2,12 @@ import React from 'react';
 import { LineChart, BarChart3, PieChart, TrendingUp } from 'lucide-react';
 
 const Card = ({ title, icon: Icon, children }) => (
-  <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+  <div className="bg-white rounded-xl shadow-sm border border-border p-6">
     <div className="flex items-center gap-3 mb-4">
       <div className="p-2 rounded-lg bg-primary/10 text-primary">
         <Icon size={18} />
       </div>
-      <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+      <h3 className="text-lg font-semibold text-foreground">{title}</h3>
     </div>
     {children}
   </div>
@@ -26,9 +26,9 @@ const BenchmarkComparisonCenter = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h2 className="text-xl font-semibold text-gray-900">Benchmark Comparisons</h2>
-        <p className="text-gray-600 mt-1">Peer and market benchmark analysis</p>
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <h2 className="text-xl font-semibold text-foreground">Benchmark Comparisons</h2>
+        <p className="text-muted-foreground mt-1">Peer and market benchmark analysis</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -36,10 +36,10 @@ const BenchmarkComparisonCenter = () => {
           <div className="space-y-3">
             {benchmarks.map((b) => (
               <div key={b.label} className="flex items-center justify-between">
-                <div className="text-sm text-gray-700">{b.label}</div>
+                <div className="text-sm text-foreground">{b.label}</div>
                 <div className="text-sm">
-                  <span className="font-semibold text-gray-900">{b.irr}%</span>
-                  <span className={`ml-2 text-xs ${compare(our.irr, b.irr) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <span className="font-semibold text-foreground">{b.irr}%</span>
+                  <span className={`ml-2 text-xs ${compare(our.irr, b.irr) >= 0 ? 'text-success' : 'text-destructive'}`}>
                     {compare(our.irr, b.irr) >= 0 ? '+' : ''}{compare(our.irr, b.irr)}%
                   </span>
                 </div>
@@ -52,10 +52,10 @@ const BenchmarkComparisonCenter = () => {
           <div className="space-y-3">
             {benchmarks.map((b) => (
               <div key={b.label} className="flex items-center justify-between">
-                <div className="text-sm text-gray-700">{b.label}</div>
+                <div className="text-sm text-foreground">{b.label}</div>
                 <div className="text-sm">
-                  <span className="font-semibold text-gray-900">{b.tvpi}x</span>
-                  <span className={`ml-2 text-xs ${compare(our.tvpi, b.tvpi) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <span className="font-semibold text-foreground">{b.tvpi}x</span>
+                  <span className={`ml-2 text-xs ${compare(our.tvpi, b.tvpi) >= 0 ? 'text-success' : 'text-destructive'}`}>
                     {compare(our.tvpi, b.tvpi) >= 0 ? '+' : ''}{compare(our.tvpi, b.tvpi)}x
                   </span>
                 </div>
@@ -68,10 +68,10 @@ const BenchmarkComparisonCenter = () => {
           <div className="space-y-3">
             {benchmarks.map((b) => (
               <div key={b.label} className="flex items-center justify-between">
-                <div className="text-sm text-gray-700">{b.label}</div>
+                <div className="text-sm text-foreground">{b.label}</div>
                 <div className="text-sm">
-                  <span className="font-semibold text-gray-900">{b.dpi}x</span>
-                  <span className={`ml-2 text-xs ${compare(our.dpi, b.dpi) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <span className="font-semibold text-foreground">{b.dpi}x</span>
+                  <span className={`ml-2 text-xs ${compare(our.dpi, b.dpi) >= 0 ? 'text-success' : 'text-destructive'}`}>
                     {compare(our.dpi, b.dpi) >= 0 ? '+' : ''}{compare(our.dpi, b.dpi)}x
                   </span>
                 </div>
@@ -81,9 +81,9 @@ const BenchmarkComparisonCenter = () => {
         </Card>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-8 text-center">
         <LineChart size={48} className="mx-auto text-gray-400 mb-2" />
-        <p className="text-sm text-gray-600">Benchmark time-series chart placeholder. Connect to data service for rolling-window comparisons.</p>
+        <p className="text-sm text-muted-foreground">Benchmark time-series chart placeholder. Connect to data service for rolling-window comparisons.</p>
       </div>
     </div>
   );

@@ -184,17 +184,17 @@ const QualityAssessment = () => {
   ];
 
   const getScoreColor = (score) => {
-    if (score >= 4.5) return 'text-green-600';
-    if (score >= 4.0) return 'text-yellow-600';
-    if (score >= 3.5) return 'text-orange-600';
-    return 'text-red-600';
+    if (score >= 4.5) return 'text-success';
+    if (score >= 4.0) return 'text-warning';
+    if (score >= 3.5) return 'text-warning';
+    return 'text-destructive';
   };
 
   const getScoreBgColor = (score) => {
-    if (score >= 4.5) return 'bg-green-100';
-    if (score >= 4.0) return 'bg-yellow-100';
+    if (score >= 4.5) return 'bg-success/10';
+    if (score >= 4.0) return 'bg-warning/10';
     if (score >= 3.5) return 'bg-orange-100';
-    return 'bg-red-100';
+    return 'bg-destructive/10';
   };
 
   const StarRating = ({ rating, size = 'sm' }) => {
@@ -210,7 +210,7 @@ const QualityAssessment = () => {
             }`}
           />
         ))}
-        <span className={`ml-1 ${size === 'lg' ? 'text-lg' : 'text-sm'} font-medium text-gray-600`}>
+        <span className={`ml-1 ${size === 'lg' ? 'text-lg' : 'text-sm'} font-medium text-muted-foreground`}>
           {rating.toFixed(1)}
         </span>
       </div>
@@ -218,25 +218,25 @@ const QualityAssessment = () => {
   };
 
   const CategoryScoreCard = ({ category }) => (
-    <div className="bg-white p-4 rounded-lg border border-gray-200">
+    <div className="bg-white p-4 rounded-lg border border-border">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h4 className="font-medium text-gray-900">{category.name}</h4>
-          <p className="text-sm text-gray-600">{category.weight}% weight</p>
+          <h4 className="font-medium text-foreground">{category.name}</h4>
+          <p className="text-sm text-muted-foreground">{category.weight}% weight</p>
         </div>
         <div className="text-right">
           <StarRating rating={category.score} />
           <div className="flex items-center mt-1">
             {category.trend === 'up' ? (
-              <TrendingUp className="h-3 w-3 text-green-600 mr-1" />
+              <TrendingUp className="h-3 w-3 text-success mr-1" />
             ) : category.trend === 'down' ? (
-              <TrendingDown className="h-3 w-3 text-red-600 mr-1" />
+              <TrendingDown className="h-3 w-3 text-destructive mr-1" />
             ) : (
               <div className="w-3 h-3 bg-gray-400 rounded-full mr-1" />
             )}
             <span className={`text-xs ${
-              category.trend === 'up' ? 'text-green-600' :
-              category.trend === 'down' ? 'text-red-600' : 'text-gray-600'
+              category.trend === 'up' ? 'text-success' :
+              category.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
             }`}>
               {category.change > 0 ? '+' : ''}{category.change}
             </span>
@@ -253,16 +253,16 @@ const QualityAssessment = () => {
   );
 
   const AssessmentCard = ({ assessment }) => (
-    <div className="bg-white p-6 rounded-lg border border-gray-200 hover:shadow-sm transition-shadow">
+    <div className="bg-white p-6 rounded-lg border border-border hover:shadow-sm transition-shadow">
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h3 className="font-semibold text-gray-900">{assessment.project}</h3>
-          <p className="text-sm text-gray-600">{assessment.provider}</p>
-          <p className="text-xs text-gray-500">{assessment.category}</p>
+          <h3 className="font-semibold text-foreground">{assessment.project}</h3>
+          <p className="text-sm text-muted-foreground">{assessment.provider}</p>
+          <p className="text-xs text-muted-foreground">{assessment.category}</p>
         </div>
         <div className="text-right">
           <StarRating rating={assessment.overallScore} size="lg" />
-          <p className="text-xs text-gray-500 mt-1">Overall Score</p>
+          <p className="text-xs text-muted-foreground mt-1">Overall Score</p>
         </div>
       </div>
 
@@ -272,16 +272,16 @@ const QualityAssessment = () => {
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${getScoreBgColor(score)} ${getScoreColor(score)} mx-auto`}>
               {score}
             </div>
-            <p className="text-xs text-gray-600 mt-1 capitalize">{key}</p>
+            <p className="text-xs text-muted-foreground mt-1 capitalize">{key}</p>
           </div>
         ))}
       </div>
 
       <div className="mb-4">
-        <p className="text-sm text-gray-700">{assessment.comments}</p>
+        <p className="text-sm text-foreground">{assessment.comments}</p>
       </div>
 
-      <div className="flex items-center justify-between text-sm text-gray-500">
+      <div className="flex items-center justify-between text-sm text-muted-foreground">
         <div className="flex items-center">
           <User className="h-4 w-4 mr-1" />
           <span>{assessment.assessor}</span>
@@ -296,31 +296,31 @@ const QualityAssessment = () => {
 
   const PerformerCard = ({ performer, type = 'top' }) => (
     <div className={`p-4 rounded-lg border ${
-      type === 'top' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
+      type === 'top' ? 'bg-success/5 border-success/20' : 'bg-destructive/5 border-destructive/20'
     }`}>
       <div className="flex items-center justify-between mb-2">
         <div>
-          <h4 className="font-medium text-gray-900">{performer.name}</h4>
-          <p className="text-sm text-gray-600">{performer.category}</p>
+          <h4 className="font-medium text-foreground">{performer.name}</h4>
+          <p className="text-sm text-muted-foreground">{performer.category}</p>
         </div>
         <div className="text-right">
           <StarRating rating={performer.score} />
-          <p className="text-xs text-gray-500">{performer.assessments} assessments</p>
+          <p className="text-xs text-muted-foreground">{performer.assessments} assessments</p>
         </div>
       </div>
       
       <div className="flex items-center justify-between">
         <div className="flex items-center">
           {performer.trend === 'up' ? (
-            <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
+            <TrendingUp className="h-4 w-4 text-success mr-1" />
           ) : performer.trend === 'down' ? (
-            <TrendingDown className="h-4 w-4 text-red-600 mr-1" />
+            <TrendingDown className="h-4 w-4 text-destructive mr-1" />
           ) : (
             <div className="w-4 h-4 bg-gray-400 rounded-full mr-1" />
           )}
           <span className={`text-sm ${
-            performer.trend === 'up' ? 'text-green-600' :
-            performer.trend === 'down' ? 'text-red-600' : 'text-gray-600'
+            performer.trend === 'up' ? 'text-success' :
+            performer.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
           }`}>
             {performer.change > 0 ? '+' : ''}{performer.change} pts
           </span>
@@ -328,7 +328,7 @@ const QualityAssessment = () => {
         {type === 'improvement' && performer.issues && (
           <div className="flex flex-wrap gap-1">
             {performer.issues.slice(0, 2).map((issue, index) => (
-              <span key={index} className="px-1 py-0.5 bg-red-100 text-red-700 text-xs rounded">
+              <span key={index} className="px-1 py-0.5 bg-destructive/10 text-destructive text-xs rounded">
                 {issue}
               </span>
             ))}
@@ -346,7 +346,7 @@ const QualityAssessment = () => {
           <select
             value={selectedProvider}
             onChange={(e) => setSelectedProvider(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {providers.map(provider => (
               <option key={provider} value={provider}>
@@ -357,7 +357,7 @@ const QualityAssessment = () => {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {categories.map(category => (
               <option key={category} value={category}>
@@ -368,7 +368,7 @@ const QualityAssessment = () => {
           <select
             value={selectedTimeRange}
             onChange={(e) => setSelectedTimeRange(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {timeRanges.map(range => (
               <option key={range.value} value={range.value}>
@@ -378,7 +378,7 @@ const QualityAssessment = () => {
           </select>
         </div>
         <div className="flex items-center space-x-2">
-          <button className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+          <button className="inline-flex items-center px-3 py-2 border border-border rounded-lg text-sm font-medium text-foreground bg-white hover:bg-muted/50">
             <Download className="h-4 w-4 mr-2" />
             Export
           </button>
@@ -394,52 +394,52 @@ const QualityAssessment = () => {
 
       {/* Summary Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Overall Score</p>
+              <p className="text-sm font-medium text-muted-foreground">Overall Score</p>
               <StarRating rating={assessmentData.overallScore} size="lg" />
             </div>
-            <Award className="h-8 w-8 text-blue-600" />
+            <Award className="h-8 w-8 text-primary" />
           </div>
         </div>
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Assessments</p>
-              <p className="text-2xl font-bold text-gray-900">{assessmentData.totalAssessments}</p>
+              <p className="text-sm font-medium text-muted-foreground">Total Assessments</p>
+              <p className="text-2xl font-bold text-foreground">{assessmentData.totalAssessments}</p>
             </div>
-            <BarChart3 className="h-8 w-8 text-green-600" />
+            <BarChart3 className="h-8 w-8 text-success" />
           </div>
         </div>
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">This Month</p>
-              <p className="text-2xl font-bold text-gray-900">{assessmentData.completedThisMonth}</p>
+              <p className="text-sm font-medium text-muted-foreground">This Month</p>
+              <p className="text-2xl font-bold text-foreground">{assessmentData.completedThisMonth}</p>
             </div>
-            <CheckCircle className="h-8 w-8 text-purple-600" />
+            <CheckCircle className="h-8 w-8 text-primary" />
           </div>
         </div>
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Pending Reviews</p>
-              <p className="text-2xl font-bold text-gray-900">{assessmentData.pendingReviews}</p>
+              <p className="text-sm font-medium text-muted-foreground">Pending Reviews</p>
+              <p className="text-2xl font-bold text-foreground">{assessmentData.pendingReviews}</p>
             </div>
-            <Clock className="h-8 w-8 text-orange-600" />
+            <Clock className="h-8 w-8 text-warning" />
           </div>
         </div>
       </div>
 
       {/* Assessment Categories */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-            <Target className="h-5 w-5 text-blue-600 mr-2" />
+          <h3 className="text-lg font-semibold text-foreground flex items-center">
+            <Target className="h-5 w-5 text-primary mr-2" />
             Assessment Categories
           </h3>
-          <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+          <button className="text-primary hover:text-primary text-sm font-medium">
             Configure Weights
           </button>
         </div>
@@ -452,13 +452,13 @@ const QualityAssessment = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top Performers */}
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-              <Award className="h-5 w-5 text-green-600 mr-2" />
+            <h3 className="text-lg font-semibold text-foreground flex items-center">
+              <Award className="h-5 w-5 text-success mr-2" />
               Top Performers
             </h3>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+            <button className="text-primary hover:text-primary text-sm font-medium">
               View All
             </button>
           </div>
@@ -470,13 +470,13 @@ const QualityAssessment = () => {
         </div>
 
         {/* Needs Improvement */}
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-              <AlertTriangle className="h-5 w-5 text-red-600 mr-2" />
+            <h3 className="text-lg font-semibold text-foreground flex items-center">
+              <AlertTriangle className="h-5 w-5 text-destructive mr-2" />
               Needs Improvement
             </h3>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+            <button className="text-primary hover:text-primary text-sm font-medium">
               Create Action Plans
             </button>
           </div>
@@ -489,13 +489,13 @@ const QualityAssessment = () => {
       </div>
 
       {/* Recent Assessments */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-            <MessageSquare className="h-5 w-5 text-blue-600 mr-2" />
+          <h3 className="text-lg font-semibold text-foreground flex items-center">
+            <MessageSquare className="h-5 w-5 text-primary mr-2" />
             Recent Assessments
           </h3>
-          <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+          <button className="text-primary hover:text-primary text-sm font-medium">
             View All
           </button>
         </div>
@@ -524,10 +524,10 @@ const QualityAssessment = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">New Quality Assessment</h2>
+                <h2 className="text-xl font-semibold text-foreground">New Quality Assessment</h2>
                 <button
                   onClick={() => setShowAssessmentModal(false)}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-gray-400 hover:text-muted-foreground"
                 >
                   <Plus className="h-6 w-6 transform rotate-45" />
                 </button>
@@ -535,10 +535,10 @@ const QualityAssessment = () => {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-foreground mb-2">
                       Service Provider
                     </label>
-                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <select className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                       <option value="">Select provider</option>
                       {providers.filter(p => p !== 'all').map(provider => (
                         <option key={provider} value={provider}>{provider}</option>
@@ -546,19 +546,19 @@ const QualityAssessment = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-foreground mb-2">
                       Project/Service
                     </label>
                     <input
                       type="text"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       placeholder="Enter project name"
                     />
                   </div>
                 </div>
-                <div className="text-center py-8 border-2 border-dashed border-gray-300 rounded-lg">
+                <div className="text-center py-8 border-2 border-dashed border-border rounded-lg">
                   <Star className="mx-auto h-8 w-8 text-gray-400 mb-2" />
-                  <p className="text-gray-500">Assessment form would be implemented here</p>
+                  <p className="text-muted-foreground">Assessment form would be implemented here</p>
                   <p className="text-sm text-gray-400">Including rating scales for each category</p>
                 </div>
               </div>

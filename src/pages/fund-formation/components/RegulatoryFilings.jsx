@@ -27,13 +27,13 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
   const getFilingStatusIcon = (status) => {
     switch (status) {
       case 'submitted':
-        return <CheckCircle className="w-4 h-4 text-green-600" />;
+        return <CheckCircle className="w-4 h-4 text-success" />;
       case 'in_progress':
-        return <RefreshCw className="w-4 h-4 text-blue-600" />;
+        return <RefreshCw className="w-4 h-4 text-primary" />;
       case 'pending':
-        return <Clock className="w-4 h-4 text-orange-600" />;
+        return <Clock className="w-4 h-4 text-warning" />;
       default:
-        return <AlertTriangle className="w-4 h-4 text-red-600" />;
+        return <AlertTriangle className="w-4 h-4 text-destructive" />;
     }
   };
 
@@ -42,18 +42,18 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
     const due = new Date(dueDate);
     const daysUntilDue = Math.ceil((due - today) / (1000 * 60 * 60 * 24));
 
-    if (daysUntilDue < 7) return 'text-red-600';
-    if (daysUntilDue < 14) return 'text-orange-600';
-    return 'text-green-600';
+    if (daysUntilDue < 7) return 'text-destructive';
+    if (daysUntilDue < 14) return 'text-warning';
+    return 'text-success';
   };
 
   const getDeadlineTypeColor = (type) => {
     const colors = {
-      'regulatory': 'bg-red-100 text-red-800',
-      'internal': 'bg-blue-100 text-blue-800',
-      'operational': 'bg-green-100 text-green-800'
+      'regulatory': 'bg-destructive/10 text-red-800',
+      'internal': 'bg-primary/10 text-blue-800',
+      'operational': 'bg-success/10 text-green-800'
     };
-    return colors[type] || 'bg-gray-100 text-gray-800';
+    return colors[type] || 'bg-muted text-foreground';
   };
 
   return (
@@ -68,43 +68,43 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="text-center p-4 bg-green-50 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">
+            <div className="text-center p-4 bg-success/5 rounded-lg">
+              <div className="text-2xl font-bold text-success">
                 {regulatoryData.filings.filter(f => f.status === 'submitted').length}
               </div>
-              <div className="text-sm text-green-700">Submitted</div>
+              <div className="text-sm text-success">Submitted</div>
             </div>
-            <div className="text-center p-4 bg-blue-50 rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">
+            <div className="text-center p-4 bg-primary/5 rounded-lg">
+              <div className="text-2xl font-bold text-primary">
                 {regulatoryData.filings.filter(f => f.status === 'in_progress').length}
               </div>
-              <div className="text-sm text-blue-700">In Progress</div>
+              <div className="text-sm text-primary">In Progress</div>
             </div>
             <div className="text-center p-4 bg-orange-50 rounded-lg">
-              <div className="text-2xl font-bold text-orange-600">
+              <div className="text-2xl font-bold text-warning">
                 {regulatoryData.filings.filter(f => f.status === 'pending').length}
               </div>
               <div className="text-sm text-orange-700">Pending</div>
             </div>
-            <div className="text-center p-4 bg-gray-50 rounded-lg">
-              <div className="text-2xl font-bold text-gray-600">
+            <div className="text-center p-4 bg-muted/50 rounded-lg">
+              <div className="text-2xl font-bold text-muted-foreground">
                 {regulatoryData.deadlines.length}
               </div>
-              <div className="text-sm text-gray-700">Upcoming Deadlines</div>
+              <div className="text-sm text-foreground">Upcoming Deadlines</div>
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* View Selector */}
-      <div className="border-b border-gray-200">
+      <div className="border-b border-border">
         <nav className="-mb-px flex space-x-8">
           <button
             onClick={() => setActiveView('filings')}
             className={`py-2 px-1 border-b-2 font-medium text-sm ${
               activeView === 'filings'
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                ? 'border-blue-500 text-primary'
+                : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
             }`}
           >
             Regulatory Filings
@@ -113,8 +113,8 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
             onClick={() => setActiveView('deadlines')}
             className={`py-2 px-1 border-b-2 font-medium text-sm ${
               activeView === 'deadlines'
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                ? 'border-blue-500 text-primary'
+                : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
             }`}
           >
             Compliance Calendar
@@ -140,13 +140,13 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
           <CardContent>
             <div className="space-y-4">
               {regulatoryData.filings.map(filing => (
-                <div key={filing.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                <div key={filing.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
                   <div className="flex items-center gap-4">
                     {getFilingStatusIcon(filing.status)}
                     <div>
-                      <h4 className="font-medium text-gray-900">{filing.type}</h4>
-                      <p className="text-sm text-gray-600">{filing.description}</p>
-                      <div className="flex items-center gap-4 text-sm text-gray-500 mt-1">
+                      <h4 className="font-medium text-foreground">{filing.type}</h4>
+                      <p className="text-sm text-muted-foreground">{filing.description}</p>
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
                         <span>Jurisdiction: {filing.jurisdiction}</span>
                         <span>Assigned to: {filing.assignedTo}</span>
                       </div>
@@ -194,16 +194,16 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
                 .map((deadline, index) => {
                   const daysUntil = Math.ceil((new Date(deadline.date) - new Date()) / (1000 * 60 * 60 * 24));
                   return (
-                    <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div key={index} className="flex items-center justify-between p-4 border border-border rounded-lg">
                       <div className="flex items-center gap-4">
-                        <Calendar className="w-5 h-5 text-gray-600" />
+                        <Calendar className="w-5 h-5 text-muted-foreground" />
                         <div>
-                          <h4 className="font-medium text-gray-900">{deadline.task}</h4>
+                          <h4 className="font-medium text-foreground">{deadline.task}</h4>
                           <div className="flex items-center gap-2 mt-1">
                             <Badge className={getDeadlineTypeColor(deadline.type)}>
                               {deadline.type}
                             </Badge>
-                            <span className="text-sm text-gray-600">
+                            <span className="text-sm text-muted-foreground">
                               {new Date(deadline.date).toLocaleDateString()}
                             </span>
                           </div>
@@ -214,7 +214,7 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
                         <div className={`font-medium ${getPriorityColor(deadline.date)}`}>
                           {daysUntil > 0 ? `${daysUntil} days` : daysUntil === 0 ? 'Today' : 'Overdue'}
                         </div>
-                        <div className="text-sm text-gray-600">
+                        <div className="text-sm text-muted-foreground">
                           {daysUntil < 0 ? 'Overdue' : 'remaining'}
                         </div>
                       </div>
@@ -230,17 +230,17 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-red-600" />
+            <AlertTriangle className="w-5 h-5 text-destructive" />
             Critical Regulatory Actions
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-start gap-3 p-3 border border-red-200 bg-red-50 rounded-lg">
-              <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-destructive/20 bg-destructive/5 rounded-lg">
+              <AlertTriangle className="w-5 h-5 text-destructive mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-red-900">Form D Filing Due Soon</h4>
-                <p className="text-sm text-red-700">
+                <p className="text-sm text-destructive">
                   SEC Form D notice of exempt offering must be filed within 15 days of first sale.
                 </p>
                 <div className="mt-2">
@@ -255,7 +255,7 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
             </div>
 
             <div className="flex items-start gap-3 p-3 border border-orange-200 bg-orange-50 rounded-lg">
-              <Clock className="w-5 h-5 text-orange-600 mt-0.5" />
+              <Clock className="w-5 h-5 text-warning mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-orange-900">Blue Sky Filings in Progress</h4>
                 <p className="text-sm text-orange-700">
@@ -272,11 +272,11 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 border border-green-200 bg-green-50 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-green-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-success/20 bg-success/5 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-success mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-green-900">Form ADV Successfully Filed</h4>
-                <p className="text-sm text-green-700">
+                <p className="text-sm text-success">
                   Investment adviser registration was approved by the SEC. Certificate received.
                 </p>
                 <div className="mt-2">
@@ -300,35 +300,35 @@ const RegulatoryFilings = ({ regulatoryData, getStatusColor }) => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-green-600" />
+            <div className="flex items-center gap-3 p-3 bg-success/5 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-success" />
               <div className="flex-1">
                 <div className="font-medium text-green-900">Form ADV Filed</div>
-                <div className="text-sm text-green-700">Investment adviser registration complete</div>
+                <div className="text-sm text-success">Investment adviser registration complete</div>
               </div>
             </div>
 
             <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
-              <RefreshCw className="w-5 h-5 text-orange-600" />
+              <RefreshCw className="w-5 h-5 text-warning" />
               <div className="flex-1">
                 <div className="font-medium text-orange-900">Blue Sky Filings</div>
                 <div className="text-sm text-orange-700">In progress - 60% complete</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg">
-              <Clock className="w-5 h-5 text-yellow-600" />
+            <div className="flex items-center gap-3 p-3 bg-warning/5 rounded-lg">
+              <Clock className="w-5 h-5 text-warning" />
               <div className="flex-1">
                 <div className="font-medium text-yellow-900">Form D Notice</div>
-                <div className="text-sm text-yellow-700">Pending first sale to trigger filing requirement</div>
+                <div className="text-sm text-warning">Pending first sale to trigger filing requirement</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-              <Calendar className="w-5 h-5 text-gray-600" />
+            <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+              <Calendar className="w-5 h-5 text-muted-foreground" />
               <div className="flex-1">
-                <div className="font-medium text-gray-900">Annual Form PF</div>
-                <div className="text-sm text-gray-700">Not yet required - will be due after fund launch</div>
+                <div className="font-medium text-foreground">Annual Form PF</div>
+                <div className="text-sm text-foreground">Not yet required - will be due after fund launch</div>
               </div>
             </div>
           </div>

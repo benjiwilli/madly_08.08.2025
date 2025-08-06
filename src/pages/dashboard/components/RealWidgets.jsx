@@ -120,35 +120,35 @@ function ExecutiveSummaryWidget({ onInteract }) {
             <Award className="w-6 h-6 text-white" />
           </div>
           Executive Summary
-          <Badge variant="outline" className="ml-auto bg-green-50 text-green-700 border-green-200">
-            <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
+          <Badge variant="outline" className="ml-auto bg-success/5 text-success border-success/20">
+            <div className="w-2 h-2 bg-success/50 rounded-full mr-1"></div>
             Live
           </Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/30 dark:to-blue-900/20 rounded-xl border border-blue-200/50">
-            <div className="flex items-center gap-2 text-sm text-blue-600 mb-2">
+          <div className="p-4 bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/30 dark:to-blue-900/20 rounded-xl border border-primary/20/50">
+            <div className="flex items-center gap-2 text-sm text-primary mb-2">
               <Building className="w-4 h-4" />
               Portfolio Value
             </div>
             <div className="text-2xl font-bold text-blue-900 dark:text-blue-100">
               ${(kpiData.portfolioValue / 1e9).toFixed(1)}B
             </div>
-            <div className="text-xs text-blue-700 dark:text-blue-300">
+            <div className="text-xs text-primary dark:text-blue-300">
               {kpiData.portfolioCompanies} companies
             </div>
           </div>
-          <div className="p-4 bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950/30 dark:to-green-900/20 rounded-xl border border-green-200/50">
-            <div className="flex items-center gap-2 text-sm text-green-600 mb-2">
+          <div className="p-4 bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950/30 dark:to-green-900/20 rounded-xl border border-success/20/50">
+            <div className="flex items-center gap-2 text-sm text-success mb-2">
               <TrendingUp className="w-4 h-4" />
               Net IRR
             </div>
             <div className="text-2xl font-bold text-green-900 dark:text-green-100">
               {kpiData.irr}%
             </div>
-            <div className="text-xs text-green-700 dark:text-green-300">
+            <div className="text-xs text-success dark:text-green-300">
               {kpiData.moic}x MOIC
             </div>
           </div>
@@ -162,14 +162,31 @@ function ExecutiveSummaryWidget({ onInteract }) {
                 <div className="text-xs text-slate-600 dark:text-slate-400">{company.sector}</div>
               </div>
               <div className="text-right">
-                <div className="text-sm font-semibold text-green-600">{company.irr}% IRR</div>
+                <div className="text-sm font-semibold text-success">{company.irr}% IRR</div>
                 <div className="text-xs text-slate-600 dark:text-slate-400">{company.moic}x</div>
               </div>
             </div>
           ))}
         </div>
         <Button 
-          onClick={() => onInteract?.('executive-summary')} 
+          onClick={() => {
+            try {
+              // Prefer explicit navigation to the analytics endpoint
+              const nav = (path) => {
+                if (window.__reactRouterNavigate__) {
+                  window.__reactRouterNavigate__(path);
+                } else if (typeof onInteract === 'function') {
+                  // Preserve analytics tracking via onInteract
+                  onInteract('executive-summary');
+                }
+                // Fallback: hard navigate
+                window.location.href = '/portfolio-analytics';
+              };
+              nav('/portfolio-analytics');
+            } catch {
+              window.location.href = '/portfolio-analytics';
+            }
+          }} 
           className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
         >
           <BarChart3 className="w-4 h-4 mr-2" />
@@ -202,11 +219,11 @@ function PortfolioPerformanceWidget({ onInteract }) {
             <div className="text-xl font-bold text-emerald-900">{kpiData.irr}%</div>
           </div>
           <div className="text-center p-3 bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-lg">
-            <div className="text-sm text-blue-600 mb-1">MOIC</div>
+            <div className="text-sm text-primary mb-1">MOIC</div>
             <div className="text-xl font-bold text-blue-900">{kpiData.moic}x</div>
           </div>
           <div className="text-center p-3 bg-gradient-to-br from-purple-50 to-purple-100/50 rounded-lg">
-            <div className="text-sm text-purple-600 mb-1">DPI</div>
+            <div className="text-sm text-primary mb-1">DPI</div>
             <div className="text-xl font-bold text-purple-900">1.4x</div>
           </div>
         </div>
@@ -216,8 +233,8 @@ function PortfolioPerformanceWidget({ onInteract }) {
             <div key={index} className="flex items-center justify-between p-2 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors">
               <div className="flex items-center gap-3">
                 <div className={`w-2 h-2 rounded-full ${
-                  company.status === 'growth' ? 'bg-green-500' : 
-                  company.status === 'mature' ? 'bg-blue-500' : 'bg-yellow-500'
+                  company.status === 'growth' ? 'bg-success/50' : 
+                  company.status === 'mature' ? 'bg-primary/50' : 'bg-warning/50'
                 }`}></div>
                 <div>
                   <div className="text-sm font-medium">{company.company}</div>
@@ -257,16 +274,16 @@ function MarketIntelligenceWidgetNew({ onInteract }) {
       <CardContent className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
           <div className="p-3 bg-gradient-to-br from-green-50 to-green-100/50 rounded-lg">
-            <div className="text-sm text-green-600 mb-1">Market Sentiment</div>
+            <div className="text-sm text-success mb-1">Market Sentiment</div>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-green-600" />
+              <TrendingUp className="w-4 h-4 text-success" />
               <span className="font-semibold text-green-900 capitalize">{marketData.marketTrend}</span>
             </div>
           </div>
           <div className="p-3 bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-lg">
-            <div className="text-sm text-blue-600 mb-1">Deal Activity</div>
+            <div className="text-sm text-primary mb-1">Deal Activity</div>
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-blue-600" />
+              <Activity className="w-4 h-4 text-primary" />
               <span className="font-semibold text-blue-900 capitalize">{marketData.dealActivity}</span>
             </div>
           </div>
@@ -277,7 +294,7 @@ function MarketIntelligenceWidgetNew({ onInteract }) {
             {marketData.sectorHotspots.map((sector, index) => (
               <div key={index} className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700 rounded-lg">
                 <span className="text-sm font-medium">{sector}</span>
-                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                <Badge variant="outline" className="bg-success/5 text-success border-success/20">
                   <TrendingUp className="w-3 h-3 mr-1" />
                   Hot
                 </Badge>
@@ -286,7 +303,21 @@ function MarketIntelligenceWidgetNew({ onInteract }) {
           </div>
         </div>
         <Button 
-          onClick={() => onInteract?.('market-intelligence')} 
+          onClick={() => {
+            try {
+              const nav = (path) => {
+                if (window.__reactRouterNavigate__) {
+                  window.__reactRouterNavigate__(path);
+                } else if (typeof onInteract === 'function') {
+                  onInteract('market-intelligence');
+                }
+                window.location.href = '/market-intelligence';
+              };
+              nav('/market-intelligence');
+            } catch {
+              window.location.href = '/market-intelligence';
+            }
+          }} 
           className="w-full bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800"
         >
           <Globe className="w-4 h-4 mr-2" />
@@ -322,13 +353,13 @@ function DealPipelineWidget({ onInteract }) {
       <CardContent className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
           <div className="p-3 bg-gradient-to-br from-purple-50 to-purple-100/50 rounded-lg">
-            <div className="text-sm text-purple-600 mb-1">Total Pipeline</div>
+            <div className="text-sm text-primary mb-1">Total Pipeline</div>
             <div className="text-xl font-bold text-purple-900">
               ${(kpiData.activePipeline / 1e9).toFixed(1)}B
             </div>
           </div>
           <div className="p-3 bg-gradient-to-br from-orange-50 to-orange-100/50 rounded-lg">
-            <div className="text-sm text-orange-600 mb-1">Win Rate</div>
+            <div className="text-sm text-warning mb-1">Win Rate</div>
             <div className="text-xl font-bold text-orange-900">{kpiData.winRate}%</div>
           </div>
         </div>
@@ -353,7 +384,21 @@ function DealPipelineWidget({ onInteract }) {
           ))}
         </div>
         <Button 
-          onClick={() => onInteract?.('deal-pipeline')} 
+          onClick={() => {
+            try {
+              const nav = (path) => {
+                if (window.__reactRouterNavigate__) {
+                  window.__reactRouterNavigate__(path);
+                } else if (typeof onInteract === 'function') {
+                  onInteract('deal-pipeline');
+                }
+                window.location.href = '/pipeline-sourcing-hub';
+              };
+              nav('/pipeline-sourcing-hub');
+            } catch {
+              window.location.href = '/pipeline-sourcing-hub';
+            }
+          }} 
           className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
         >
           <Target className="w-4 h-4 mr-2" />
@@ -487,15 +532,15 @@ export function KPIOverviewWidget({ onInteract }) {
   };
 
   const getTrendIcon = (value) => {
-    if (value > 0) return <TrendingUp className="w-4 h-4 text-green-600" />;
-    if (value < 0) return <TrendingDown className="w-4 h-4 text-red-600" />;
-    return <Activity className="w-4 h-4 text-gray-600" />;
+    if (value > 0) return <TrendingUp className="w-4 h-4 text-success" />;
+    if (value < 0) return <TrendingDown className="w-4 h-4 text-destructive" />;
+    return <Activity className="w-4 h-4 text-muted-foreground" />;
   };
 
   const getTrendColor = (value) => {
-    if (value > 0) return 'text-green-600';
-    if (value < 0) return 'text-red-600';
-    return 'text-gray-600';
+    if (value > 0) return 'text-success';
+    if (value < 0) return 'text-destructive';
+    return 'text-muted-foreground';
   };
 
   if (loading) {
@@ -525,13 +570,13 @@ export function KPIOverviewWidget({ onInteract }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600" />
+            <AlertCircle className="w-5 h-5 text-destructive" />
             <span>KPI Overview</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-4">
-            <p className="text-sm text-red-600 mb-2">{error}</p>
+            <p className="text-sm text-destructive mb-2">{error}</p>
             <Button size="sm" onClick={loadKPIData}>Retry</Button>
           </div>
         </CardContent>
@@ -572,7 +617,7 @@ export function KPIOverviewWidget({ onInteract }) {
           <div className="p-3 rounded-lg border bg-card">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs text-muted-foreground">Pipeline Value</span>
-              <DollarSign className="w-4 h-4 text-green-600" />
+              <DollarSign className="w-4 h-4 text-success" />
             </div>
             <div className="text-lg font-semibold">{formatCurrency(kpis.activePipeline)}</div>
             <div className="text-xs text-muted-foreground">
@@ -583,7 +628,7 @@ export function KPIOverviewWidget({ onInteract }) {
           <div className="p-3 rounded-lg border bg-card">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs text-muted-foreground">Win Rate</span>
-              <CheckCircle className="w-4 h-4 text-green-600" />
+              <CheckCircle className="w-4 h-4 text-success" />
             </div>
             <div className="text-lg font-semibold">{formatPercentage(kpis.winRate)}</div>
             <div className="text-xs text-muted-foreground">
@@ -594,7 +639,7 @@ export function KPIOverviewWidget({ onInteract }) {
           <div className="p-3 rounded-lg border bg-card">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs text-muted-foreground">Avg Deal Size</span>
-              <DollarSign className="w-4 h-4 text-blue-600" />
+              <DollarSign className="w-4 h-4 text-primary" />
             </div>
             <div className="text-lg font-semibold">{formatCurrency(kpis.avgDealSize)}</div>
             <div className="text-xs text-muted-foreground">
@@ -651,11 +696,11 @@ export function RecentDealsWidget({ onInteract }) {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'completed': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
-      case 'active': return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
-      case 'pending': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
-      case 'cancelled': return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+      case 'completed': return 'bg-success/10 text-green-800 dark:bg-green-900 dark:text-green-300';
+      case 'active': return 'bg-primary/10 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
+      case 'pending': return 'bg-warning/10 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+      case 'cancelled': return 'bg-destructive/10 text-red-800 dark:bg-red-900 dark:text-red-300';
+      default: return 'bg-muted text-foreground dark:bg-gray-900 dark:text-gray-300';
     }
   };
 
@@ -684,13 +729,13 @@ export function RecentDealsWidget({ onInteract }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600" />
+            <AlertCircle className="w-5 h-5 text-destructive" />
             <span>Recent Deals</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-4">
-            <p className="text-sm text-red-600 mb-2">{error}</p>
+            <p className="text-sm text-destructive mb-2">{error}</p>
             <Button size="sm" onClick={loadRecentDeals}>Retry</Button>
           </div>
         </CardContent>
@@ -878,13 +923,13 @@ export function PipelineFunnelWidget({ onInteract }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600" />
+            <AlertCircle className="w-5 h-5 text-destructive" />
             <span>Pipeline Funnel</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-4">
-            <p className="text-sm text-red-600 mb-2">{error}</p>
+            <p className="text-sm text-destructive mb-2">{error}</p>
             <Button size="sm" onClick={loadPipelineData}>Retry</Button>
           </div>
         </CardContent>
@@ -938,7 +983,7 @@ export function PipelineFunnelWidget({ onInteract }) {
                     {formatCurrency(stage.value)}
                   </span>
                   {pipelineData.conversionRates[stage.name] !== undefined && (
-                    <span className="text-xs text-green-600">
+                    <span className="text-xs text-success">
                       {pipelineData.conversionRates[stage.name].toFixed(1)}% conversion
                     </span>
                   )}
@@ -1110,13 +1155,13 @@ export function RiskHeatmapWidget({ onInteract }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600" />
+            <AlertCircle className="w-5 h-5 text-destructive" />
             <span>Risk Heatmap</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-4">
-            <p className="text-sm text-red-600 mb-2">{error}</p>
+            <p className="text-sm text-destructive mb-2">{error}</p>
             <Button size="sm" onClick={loadRiskData}>Retry</Button>
           </div>
         </CardContent>
@@ -1145,17 +1190,17 @@ export function RiskHeatmapWidget({ onInteract }) {
         <div className="space-y-4">
           {/* Risk Summary */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="text-center p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800">
-              <div className="text-lg font-bold text-red-600">{riskData.highRisk}</div>
-              <div className="text-xs text-red-600">High Risk</div>
+            <div className="text-center p-3 rounded-lg bg-destructive/5 dark:bg-red-950/20 border border-destructive/20 dark:border-red-800">
+              <div className="text-lg font-bold text-destructive">{riskData.highRisk}</div>
+              <div className="text-xs text-destructive">High Risk</div>
             </div>
-            <div className="text-center p-3 rounded-lg bg-yellow-50 dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-800">
-              <div className="text-lg font-bold text-yellow-600">{riskData.mediumRisk}</div>
-              <div className="text-xs text-yellow-600">Medium Risk</div>
+            <div className="text-center p-3 rounded-lg bg-warning/5 dark:bg-yellow-950/20 border border-warning/20 dark:border-yellow-800">
+              <div className="text-lg font-bold text-warning">{riskData.mediumRisk}</div>
+              <div className="text-xs text-warning">Medium Risk</div>
             </div>
-            <div className="text-center p-3 rounded-lg bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800">
-              <div className="text-lg font-bold text-green-600">{riskData.lowRisk}</div>
-              <div className="text-xs text-green-600">Low Risk</div>
+            <div className="text-center p-3 rounded-lg bg-success/5 dark:bg-green-950/20 border border-success/20 dark:border-green-800">
+              <div className="text-lg font-bold text-success">{riskData.lowRisk}</div>
+              <div className="text-xs text-success">Low Risk</div>
             </div>
           </div>
 
@@ -1264,11 +1309,11 @@ export function TasksQuicklookWidget({ onInteract }) {
 
   const getPriorityColor = (priority) => {
     switch (priority) {
-      case 'urgent': return 'text-red-600';
-      case 'high': return 'text-orange-600';
-      case 'normal': return 'text-blue-600';
-      case 'low': return 'text-green-600';
-      default: return 'text-gray-600';
+      case 'urgent': return 'text-destructive';
+      case 'high': return 'text-warning';
+      case 'normal': return 'text-primary';
+      case 'low': return 'text-success';
+      default: return 'text-muted-foreground';
     }
   };
 
@@ -1307,13 +1352,13 @@ export function TasksQuicklookWidget({ onInteract }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-600" />
+            <AlertCircle className="w-5 h-5 text-destructive" />
             <span>Tasks Quicklook</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-4">
-            <p className="text-sm text-red-600 mb-2">{error}</p>
+            <p className="text-sm text-destructive mb-2">{error}</p>
             <Button size="sm" onClick={loadTasks}>Retry</Button>
           </div>
         </CardContent>

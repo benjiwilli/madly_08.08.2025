@@ -1,0 +1,243 @@
+{
+  "summary": {
+    "totalTests": 46,
+    "passed": 46,
+    "failed": 0,
+    "warnings": 0,
+    "duration": "0s",
+    "successRate": "100%"
+  },
+  "tests": [
+    {
+      "name": "Application Loads Successfully",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /dashboard Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /deal-intake-wizard Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /deal-valuation-workbench Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /deal-comparison-analysis Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /diligence-hub Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /ic-pack Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /financial-model-builder Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /integration-milestone-tracker Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /reporting-analytics-hub Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /pipeline-sourcing-hub Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /exit-readiness-pack Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /portfolio-operations-hub Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /fund-administration Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /investor-relations Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /market-intelligence Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /risk-management Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /fund-formation Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /data-room-automation Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /scenario-planning Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /service-provider-management Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /enhanced-features-hub Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /settings Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /profile Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /help Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /tasks Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /workflow-designer Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Route /audit-trail-version-control Loads",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Endpoint /api/health",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Endpoint /api/status",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Endpoint /api/deals",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Endpoint /api/portfolio",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Endpoint /api/analytics",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Endpoint /api/users",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "API Endpoint /api/auth",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Static Asset /favicon.ico",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Static Asset /manifest.json",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Static Asset /robots.txt",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Static Asset /sitemap.xml",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Security Headers",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Page Load Performance",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "404 Error Handling",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "JavaScript Bundle Analysis",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "React Component Structure",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Page Component Structure",
+      "status": "PASSED",
+      "error": null
+    },
+    {
+      "name": "Application Configuration",
+      "status": "PASSED",
+      "error": null
+    }
+  ],
+  "timestamp": "2025-08-06T15:58:43.930Z"
+}

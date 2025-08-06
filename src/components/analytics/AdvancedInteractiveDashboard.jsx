@@ -190,11 +190,11 @@ const AdvancedInteractiveDashboard = ({
       <CardContent>
         <div className="grid grid-cols-2 gap-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-blue-600">{scenarioData.totalDeals}</div>
+            <div className="text-2xl font-bold text-primary">{scenarioData.totalDeals}</div>
             <div className="text-xs text-gray-500">Total Deals</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-success">
               ${(scenarioData.totalValue / 1000000).toFixed(1)}M
             </div>
             <div className="text-xs text-gray-500">Portfolio Value</div>
@@ -265,13 +265,13 @@ const AdvancedInteractiveDashboard = ({
         <div className="space-y-3">
           <div className="p-3 bg-blue-50 rounded-lg">
             <div className="font-medium text-sm text-blue-800">Market Opportunity</div>
-            <div className="text-xs text-blue-600 mt-1">
+            <div className="text-xs text-primary mt-1">
               Technology sector shows 23% growth potential in Q4
             </div>
           </div>
           <div className="p-3 bg-green-50 rounded-lg">
             <div className="font-medium text-sm text-green-800">Performance Alert</div>
-            <div className="text-xs text-green-600 mt-1">
+            <div className="text-xs text-success mt-1">
               Your portfolio outperforming market average by 15%
             </div>
           </div>
@@ -439,10 +439,10 @@ const AdvancedInteractiveDashboard = ({
               className="p-4 bg-blue-50 rounded-lg mb-4 border-l-4 border-blue-400"
             >
               <div className="flex items-center gap-2 mb-2">
-                <Icon name="microphone" className="w-4 h-4 text-blue-600" />
+                <Icon name="microphone" className="w-4 h-4 text-primary" />
                 <span className="font-medium text-blue-800">Data Story</span>
                 {voiceEnabled && (
-                  <Icon name="volume" className="w-4 h-4 text-blue-600" />
+                  <Icon name="volume" className="w-4 h-4 text-primary" />
                 )}
               </div>
               <p className="text-sm text-blue-700">{generateNarrative}</p>
@@ -465,7 +465,7 @@ const AdvancedInteractiveDashboard = ({
           <div className="grid grid-cols-4 gap-4 text-center text-sm">
             <div>
               <div className="font-medium text-gray-700">Active Widgets</div>
-              <div className="text-2xl font-bold text-blue-600">{dashboardLayout.length}</div>
+              <div className="text-2xl font-bold text-primary">{dashboardLayout.length}</div>
             </div>
             <div>
               <div className="font-medium text-gray-700">Current Scenario</div>
@@ -473,7 +473,7 @@ const AdvancedInteractiveDashboard = ({
             </div>
             <div>
               <div className="font-medium text-gray-700">Confidence</div>
-              <div className="text-2xl font-bold text-green-600">
+              <div className="text-2xl font-bold text-success">
                 {(scenarioData.confidence * 100).toFixed(0)}%
               </div>
             </div>

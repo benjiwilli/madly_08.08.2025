@@ -18,10 +18,10 @@ import {
 
 const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment }) => {
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-green-600 bg-green-100';
-    if (score >= 60) return 'text-blue-600 bg-blue-100';
-    if (score >= 40) return 'text-yellow-600 bg-yellow-100';
-    return 'text-red-600 bg-red-100';
+    if (score >= 80) return 'text-success bg-success/10';
+    if (score >= 60) return 'text-primary bg-primary/10';
+    if (score >= 40) return 'text-warning bg-warning/10';
+    return 'text-destructive bg-destructive/10';
   };
 
   const getScoreLabel = (score) => {
@@ -64,34 +64,34 @@ const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment
                 <span className="text-2xl font-bold">{dealScore || 'N/A'}</span>
               </div>
               <h3 className="font-semibold text-lg mb-1">{getScoreLabel(dealScore)}</h3>
-              <p className="text-sm text-gray-600">Overall Deal Score</p>
+              <p className="text-sm text-muted-foreground">Overall Deal Score</p>
             </div>
 
             {/* Risk Assessment */}
             <div className="text-center">
               <div className={`w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 ${
-                riskAssessment?.overallRisk === 'low' ? 'text-green-600 bg-green-100' :
-                riskAssessment?.overallRisk === 'medium' ? 'text-yellow-600 bg-yellow-100' :
-                'text-red-600 bg-red-100'
+                riskAssessment?.overallRisk === 'low' ? 'text-success bg-success/10' :
+                riskAssessment?.overallRisk === 'medium' ? 'text-warning bg-warning/10' :
+                'text-destructive bg-destructive/10'
               }`}>
                 <AlertTriangle className="w-8 h-8" />
               </div>
               <h3 className="font-semibold text-lg mb-1 capitalize">
                 {riskAssessment?.overallRisk || 'Not Assessed'}
               </h3>
-              <p className="text-sm text-gray-600">Risk Level</p>
+              <p className="text-sm text-muted-foreground">Risk Level</p>
             </div>
 
             {/* Key Metrics */}
             <div className="text-center">
-              <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 bg-blue-100 text-blue-600">
+              <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 bg-primary/10 text-primary">
                 <BarChart3 className="w-8 h-8" />
               </div>
               <h3 className="font-semibold text-lg mb-1">
                 {extractedData?.financial_metrics?.ebitda_margin?.value ? 
                   formatPercentage(extractedData.financial_metrics.ebitda_margin.value) : 'N/A'}
               </h3>
-              <p className="text-sm text-gray-600">EBITDA Margin</p>
+              <p className="text-sm text-muted-foreground">EBITDA Margin</p>
             </div>
           </div>
         </CardContent>
@@ -110,17 +110,17 @@ const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {aiInsights.map((insight, index) => (
                 <div key={index} className={`p-4 rounded-lg border ${
-                  insight.impact === 'positive' ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'
+                  insight.impact === 'positive' ? 'border-success/20 bg-success/5' : 'border-destructive/20 bg-destructive/5'
                 }`}>
                   <div className="flex items-start gap-3">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                      insight.impact === 'positive' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
+                      insight.impact === 'positive' ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'
                     }`}>
                       {insight.impact === 'positive' ? <CheckCircle className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-medium text-gray-900 mb-1">{insight.title}</h4>
-                      <p className="text-sm text-gray-600 mb-2">{insight.description}</p>
+                      <h4 className="font-medium text-foreground mb-1">{insight.title}</h4>
+                      <p className="text-sm text-muted-foreground mb-2">{insight.description}</p>
                       <div className="flex items-center gap-2">
                         <Badge variant="outline" className="text-xs">
                           {Math.round(insight.confidence * 100)}% confidence
@@ -151,31 +151,31 @@ const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Financial Metrics */}
               <div>
-                <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                <h4 className="font-medium text-foreground mb-3 flex items-center gap-2">
                   <DollarSign className="w-4 h-4" />
                   Financial Metrics
                 </h4>
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Revenue:</span>
+                    <span className="text-sm text-muted-foreground">Revenue:</span>
                     <span className="text-sm font-medium">
                       {formatCurrency(extractedData.financial_metrics?.revenue?.value)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">EBITDA:</span>
+                    <span className="text-sm text-muted-foreground">EBITDA:</span>
                     <span className="text-sm font-medium">
                       {formatCurrency(extractedData.financial_metrics?.ebitda?.value)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">EBITDA Margin:</span>
+                    <span className="text-sm text-muted-foreground">EBITDA Margin:</span>
                     <span className="text-sm font-medium">
                       {formatPercentage(extractedData.financial_metrics?.ebitda_margin?.value)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Growth Rate:</span>
+                    <span className="text-sm text-muted-foreground">Growth Rate:</span>
                     <span className="text-sm font-medium">
                       {formatPercentage(extractedData.financial_metrics?.growth_rate?.value)}
                     </span>
@@ -185,25 +185,25 @@ const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment
 
               {/* Operational Metrics */}
               <div>
-                <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                <h4 className="font-medium text-foreground mb-3 flex items-center gap-2">
                   <Users className="w-4 h-4" />
                   Operational Metrics
                 </h4>
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Employees:</span>
+                    <span className="text-sm text-muted-foreground">Employees:</span>
                     <span className="text-sm font-medium">
                       {extractedData.operational_metrics?.employee_count?.value?.toLocaleString() || 'N/A'}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Locations:</span>
+                    <span className="text-sm text-muted-foreground">Locations:</span>
                     <span className="text-sm font-medium">
                       {extractedData.operational_metrics?.locations?.value || 'N/A'}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Customers:</span>
+                    <span className="text-sm text-muted-foreground">Customers:</span>
                     <span className="text-sm font-medium">
                       {extractedData.operational_metrics?.customer_count?.value?.toLocaleString() || 'N/A'}
                     </span>
@@ -213,25 +213,25 @@ const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment
 
               {/* Market Data */}
               <div>
-                <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                <h4 className="font-medium text-foreground mb-3 flex items-center gap-2">
                   <MapPin className="w-4 h-4" />
                   Market Data
                 </h4>
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Industry Multiple:</span>
+                    <span className="text-sm text-muted-foreground">Industry Multiple:</span>
                     <span className="text-sm font-medium">
                       {extractedData.market_data?.industry_multiple?.value?.toFixed(1) || 'N/A'}x
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Market Size:</span>
+                    <span className="text-sm text-muted-foreground">Market Size:</span>
                     <span className="text-sm font-medium">
                       {formatCurrency(extractedData.market_data?.market_size?.value)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600">Comparables:</span>
+                    <span className="text-sm text-muted-foreground">Comparables:</span>
                     <span className="text-sm font-medium">
                       {extractedData.market_data?.comparable_companies?.length || 0}
                     </span>
@@ -256,21 +256,21 @@ const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment
             <div className="space-y-4">
               {riskAssessment.risks.map((risk, index) => (
                 <div key={index} className={`p-4 rounded-lg border ${
-                  risk.severity === 'high' ? 'border-red-200 bg-red-50' :
-                  risk.severity === 'medium' ? 'border-yellow-200 bg-yellow-50' :
-                  'border-blue-200 bg-blue-50'
+                  risk.severity === 'high' ? 'border-destructive/20 bg-destructive/5' :
+                  risk.severity === 'medium' ? 'border-warning/20 bg-warning/5' :
+                  'border-primary/20 bg-primary/5'
                 }`}>
                   <div className="flex items-start gap-3">
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                      risk.severity === 'high' ? 'bg-red-100 text-red-600' :
-                      risk.severity === 'medium' ? 'bg-yellow-100 text-yellow-600' :
-                      'bg-blue-100 text-blue-600'
+                      risk.severity === 'high' ? 'bg-destructive/10 text-destructive' :
+                      risk.severity === 'medium' ? 'bg-warning/10 text-warning' :
+                      'bg-primary/10 text-primary'
                     }`}>
                       <AlertTriangle className="w-3 h-3" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-medium text-gray-900">{risk.title}</h4>
+                        <h4 className="font-medium text-foreground">{risk.title}</h4>
                         <Badge variant={
                           risk.severity === 'high' ? 'destructive' :
                           risk.severity === 'medium' ? 'secondary' : 'default'
@@ -278,8 +278,8 @@ const DealScoringPanel = ({ dealScore, aiInsights, extractedData, riskAssessment
                           {risk.severity.toUpperCase()}
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-600 mb-2">{risk.description}</p>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted-foreground mb-2">{risk.description}</p>
+                      <p className="text-sm text-muted-foreground">
                         <span className="font-medium">Mitigation:</span> {risk.mitigation}
                       </p>
                     </div>

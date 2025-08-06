@@ -27,28 +27,28 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
   const [filterCategory, setFilterCategory] = useState('all');
 
   const categories = [
-    { id: 'all', label: 'All Categories', color: 'bg-gray-100 text-gray-800' },
-    { id: 'regulatory', label: 'Regulatory', color: 'bg-red-100 text-red-800' },
-    { id: 'tax', label: 'Tax & Reporting', color: 'bg-blue-100 text-blue-800' },
-    { id: 'compliance', label: 'Compliance', color: 'bg-green-100 text-green-800' },
+    { id: 'all', label: 'All Categories', color: 'bg-muted text-foreground' },
+    { id: 'regulatory', label: 'Regulatory', color: 'bg-destructive/10 text-red-800' },
+    { id: 'tax', label: 'Tax & Reporting', color: 'bg-primary/10 text-blue-800' },
+    { id: 'compliance', label: 'Compliance', color: 'bg-success/10 text-green-800' },
     { id: 'investor', label: 'Investor Relations', color: 'bg-purple-100 text-purple-800' },
     { id: 'legal', label: 'Legal', color: 'bg-orange-100 text-orange-800' }
   ];
 
   const priorities = {
-    high: { label: 'High', color: 'bg-red-100 text-red-800', icon: AlertTriangle },
+    high: { label: 'High', color: 'bg-destructive/10 text-red-800', icon: AlertTriangle },
     medium: { label: 'Medium', color: 'bg-orange-100 text-orange-800', icon: Clock },
-    low: { label: 'Low', color: 'bg-green-100 text-green-800', icon: CheckCircle }
+    low: { label: 'Low', color: 'bg-success/10 text-green-800', icon: CheckCircle }
   };
 
   const getStatusColor = (status) => {
     const colors = {
-      'completed': 'bg-green-100 text-green-800',
+      'completed': 'bg-success/10 text-green-800',
       'in-progress': 'bg-orange-100 text-orange-800',
-      'pending': 'bg-blue-100 text-blue-800',
-      'overdue': 'bg-red-100 text-red-800'
+      'pending': 'bg-primary/10 text-blue-800',
+      'overdue': 'bg-destructive/10 text-red-800'
     };
-    return colors[status] || 'bg-gray-100 text-gray-800';
+    return colors[status] || 'bg-muted text-foreground';
   };
 
   const getCategoryIcon = (category) => {
@@ -91,29 +91,29 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="text-center p-4 bg-red-50 rounded-lg">
-              <div className="text-2xl font-bold text-red-600">
+            <div className="text-center p-4 bg-destructive/5 rounded-lg">
+              <div className="text-2xl font-bold text-destructive">
                 {upcomingDeadlines.filter(d => d.priority === 'high').length}
               </div>
-              <div className="text-sm text-red-700">Critical Deadlines</div>
+              <div className="text-sm text-destructive">Critical Deadlines</div>
             </div>
             <div className="text-center p-4 bg-orange-50 rounded-lg">
-              <div className="text-2xl font-bold text-orange-600">
+              <div className="text-2xl font-bold text-warning">
                 {upcomingDeadlines.filter(d => getDaysUntilDue(d.dueDate) <= 30).length}
               </div>
               <div className="text-sm text-orange-700">Due This Month</div>
             </div>
-            <div className="text-center p-4 bg-green-50 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">
+            <div className="text-center p-4 bg-success/5 rounded-lg">
+              <div className="text-2xl font-bold text-success">
                 {complianceEvents.filter(e => e.status === 'completed').length}
               </div>
-              <div className="text-sm text-green-700">Completed</div>
+              <div className="text-sm text-success">Completed</div>
             </div>
-            <div className="text-center p-4 bg-blue-50 rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">
+            <div className="text-center p-4 bg-primary/5 rounded-lg">
+              <div className="text-2xl font-bold text-primary">
                 {complianceEvents.length}
               </div>
-              <div className="text-sm text-blue-700">Total Items</div>
+              <div className="text-sm text-primary">Total Items</div>
             </div>
           </div>
         </CardContent>
@@ -150,7 +150,7 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
               <select 
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="px-3 py-1 border border-gray-300 rounded-md text-sm"
+                className="px-3 py-1 border border-border rounded-md text-sm"
               >
                 {categories.map(cat => (
                   <option key={cat.id} value={cat.id}>{cat.label}</option>
@@ -169,7 +169,7 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-red-600" />
+            <AlertTriangle className="w-5 h-5 text-destructive" />
             Critical Deadlines - Next 30 Days
           </CardTitle>
         </CardHeader>
@@ -182,18 +182,18 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
               
               return (
                 <div key={deadline.id} className={`flex items-center gap-4 p-4 rounded-lg border ${
-                  daysUntil < 0 ? 'border-red-200 bg-red-50' :
+                  daysUntil < 0 ? 'border-destructive/20 bg-destructive/5' :
                   daysUntil <= 7 ? 'border-orange-200 bg-orange-50' :
-                  'border-blue-200 bg-blue-50'
+                  'border-primary/20 bg-primary/5'
                 }`}>
                   <PriorityIcon className={`w-5 h-5 ${
-                    daysUntil < 0 ? 'text-red-600' :
-                    daysUntil <= 7 ? 'text-orange-600' :
-                    'text-blue-600'
+                    daysUntil < 0 ? 'text-destructive' :
+                    daysUntil <= 7 ? 'text-warning' :
+                    'text-primary'
                   }`} />
                   <div className="flex-1">
                     <h4 className="font-medium">{deadline.title}</h4>
-                    <p className="text-sm text-gray-600">{deadline.description}</p>
+                    <p className="text-sm text-muted-foreground">{deadline.description}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <Badge className={categories.find(c => c.id === deadline.category)?.color}>
                         {getCategoryIcon(deadline.category)}
@@ -209,9 +209,9 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
                       {new Date(deadline.dueDate).toLocaleDateString()}
                     </div>
                     <div className={`text-sm ${
-                      daysUntil < 0 ? 'text-red-600' :
-                      daysUntil <= 7 ? 'text-orange-600' :
-                      'text-blue-600'
+                      daysUntil < 0 ? 'text-destructive' :
+                      daysUntil <= 7 ? 'text-warning' :
+                      'text-primary'
                     }`}>
                       {daysUntil < 0 ? `${Math.abs(daysUntil)} days overdue` :
                        daysUntil === 0 ? 'Due today' :
@@ -244,13 +244,13 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
         <CardContent>
           <div className="space-y-4">
             {filteredEvents.map(event => (
-              <div key={event.id} className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+              <div key={event.id} className="p-4 border border-border rounded-lg hover:bg-muted/50">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
                     {getCategoryIcon(event.category)}
                     <div>
-                      <h4 className="font-medium text-gray-900">{event.title}</h4>
-                      <p className="text-sm text-gray-600">{event.description}</p>
+                      <h4 className="font-medium text-foreground">{event.title}</h4>
+                      <p className="text-sm text-muted-foreground">{event.description}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -265,32 +265,32 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
                   <div>
-                    <div className="text-gray-600">Due Date</div>
+                    <div className="text-muted-foreground">Due Date</div>
                     <div className="font-medium">
                       {event.dueDate ? new Date(event.dueDate).toLocaleDateString() : 'TBD'}
                     </div>
                   </div>
                   <div>
-                    <div className="text-gray-600">Frequency</div>
+                    <div className="text-muted-foreground">Frequency</div>
                     <div className="font-medium">{event.frequency || 'One-time'}</div>
                   </div>
                   <div>
-                    <div className="text-gray-600">Owner</div>
+                    <div className="text-muted-foreground">Owner</div>
                     <div className="font-medium">{event.owner || 'Unassigned'}</div>
                   </div>
                   <div>
-                    <div className="text-gray-600">Entity</div>
+                    <div className="text-muted-foreground">Entity</div>
                     <div className="font-medium">{event.entity || 'All Entities'}</div>
                   </div>
                 </div>
 
                 {event.requirements && event.requirements.length > 0 && (
                   <div className="mt-3">
-                    <div className="text-sm text-gray-600 mb-2">Requirements:</div>
+                    <div className="text-sm text-muted-foreground mb-2">Requirements:</div>
                     <div className="space-y-1">
                       {event.requirements.map((req, index) => (
                         <div key={index} className="flex items-center gap-2 text-sm">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
+                          <CheckCircle className="w-4 h-4 text-success" />
                           <span>{req}</span>
                         </div>
                       ))}
@@ -338,122 +338,122 @@ const ComplianceCalendar = ({ complianceEvents, upcomingDeadlines }) => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="p-4 border border-gray-200 rounded-lg">
+            <div className="p-4 border border-border rounded-lg">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-blue-600" />
+                <FileText className="w-5 h-5 text-primary" />
                 <div>
                   <div className="font-medium">Form D Filing</div>
-                  <div className="text-sm text-gray-600">SEC Registration</div>
+                  <div className="text-sm text-muted-foreground">SEC Registration</div>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Due:</span>
-                  <span className="font-medium text-red-600">Mar 15, 2024</span>
+                  <span className="text-muted-foreground">Due:</span>
+                  <span className="font-medium text-destructive">Mar 15, 2024</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Status:</span>
-                  <Badge className="bg-red-100 text-red-800">Overdue</Badge>
+                  <span className="text-muted-foreground">Status:</span>
+                  <Badge className="bg-destructive/10 text-red-800">Overdue</Badge>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg">
+            <div className="p-4 border border-border rounded-lg">
               <div className="flex items-center gap-3 mb-3">
-                <DollarSign className="w-5 h-5 text-green-600" />
+                <DollarSign className="w-5 h-5 text-success" />
                 <div>
                   <div className="font-medium">Annual Tax Returns</div>
-                  <div className="text-sm text-gray-600">All Fund Entities</div>
+                  <div className="text-sm text-muted-foreground">All Fund Entities</div>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Due:</span>
+                  <span className="text-muted-foreground">Due:</span>
                   <span className="font-medium">Apr 15, 2024</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Status:</span>
+                  <span className="text-muted-foreground">Status:</span>
                   <Badge className="bg-orange-100 text-orange-800">Preparing</Badge>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg">
+            <div className="p-4 border border-border rounded-lg">
               <div className="flex items-center gap-3 mb-3">
-                <Users className="w-5 h-5 text-purple-600" />
+                <Users className="w-5 h-5 text-primary" />
                 <div>
                   <div className="font-medium">LP Annual Report</div>
-                  <div className="text-sm text-gray-600">Investor Communications</div>
+                  <div className="text-sm text-muted-foreground">Investor Communications</div>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Due:</span>
+                  <span className="text-muted-foreground">Due:</span>
                   <span className="font-medium">May 31, 2024</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Status:</span>
-                  <Badge className="bg-blue-100 text-blue-800">Scheduled</Badge>
+                  <span className="text-muted-foreground">Status:</span>
+                  <Badge className="bg-primary/10 text-blue-800">Scheduled</Badge>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg">
+            <div className="p-4 border border-border rounded-lg">
               <div className="flex items-center gap-3 mb-3">
-                <Building className="w-5 h-5 text-orange-600" />
+                <Building className="w-5 h-5 text-warning" />
                 <div>
                   <div className="font-medium">Delaware Franchise Tax</div>
-                  <div className="text-sm text-gray-600">State Registration</div>
+                  <div className="text-sm text-muted-foreground">State Registration</div>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Due:</span>
+                  <span className="text-muted-foreground">Due:</span>
                   <span className="font-medium">Jun 1, 2024</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Status:</span>
-                  <Badge className="bg-green-100 text-green-800">On Track</Badge>
+                  <span className="text-muted-foreground">Status:</span>
+                  <Badge className="bg-success/10 text-green-800">On Track</Badge>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg">
+            <div className="p-4 border border-border rounded-lg">
               <div className="flex items-center gap-3 mb-3">
-                <CheckCircle className="w-5 h-5 text-gray-600" />
+                <CheckCircle className="w-5 h-5 text-muted-foreground" />
                 <div>
                   <div className="font-medium">Compliance Review</div>
-                  <div className="text-sm text-gray-600">Internal Audit</div>
+                  <div className="text-sm text-muted-foreground">Internal Audit</div>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Due:</span>
+                  <span className="text-muted-foreground">Due:</span>
                   <span className="font-medium">Quarterly</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Status:</span>
-                  <Badge className="bg-blue-100 text-blue-800">Ongoing</Badge>
+                  <span className="text-muted-foreground">Status:</span>
+                  <Badge className="bg-primary/10 text-blue-800">Ongoing</Badge>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg">
+            <div className="p-4 border border-border rounded-lg">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-gray-600" />
+                <FileText className="w-5 h-5 text-muted-foreground" />
                 <div>
                   <div className="font-medium">Board Resolutions</div>
-                  <div className="text-sm text-gray-600">Corporate Actions</div>
+                  <div className="text-sm text-muted-foreground">Corporate Actions</div>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Due:</span>
+                  <span className="text-muted-foreground">Due:</span>
                   <span className="font-medium">As Needed</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Status:</span>
-                  <Badge className="bg-gray-100 text-gray-800">Current</Badge>
+                  <span className="text-muted-foreground">Status:</span>
+                  <Badge className="bg-muted text-foreground">Current</Badge>
                 </div>
               </div>
             </div>

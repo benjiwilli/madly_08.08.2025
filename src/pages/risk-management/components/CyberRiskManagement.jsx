@@ -39,19 +39,19 @@ import {
 } from 'lucide-react';
 
 const THREAT_LEVELS = {
-  CRITICAL: { color: 'text-red-800', bg: 'bg-red-100', icon: AlertTriangle },
-  HIGH: { color: 'text-red-600', bg: 'bg-red-50', icon: ShieldAlert },
-  MEDIUM: { color: 'text-yellow-600', bg: 'bg-yellow-50', icon: AlertCircle },
-  LOW: { color: 'text-green-600', bg: 'bg-green-50', icon: ShieldCheck },
-  MINIMAL: { color: 'text-blue-600', bg: 'bg-blue-50', icon: Shield }
+  CRITICAL: { color: 'text-red-800', bg: 'bg-destructive/10', icon: AlertTriangle },
+  HIGH: { color: 'text-destructive', bg: 'bg-destructive/5', icon: ShieldAlert },
+  MEDIUM: { color: 'text-warning', bg: 'bg-warning/5', icon: AlertCircle },
+  LOW: { color: 'text-success', bg: 'bg-success/5', icon: ShieldCheck },
+  MINIMAL: { color: 'text-primary', bg: 'bg-primary/5', icon: Shield }
 };
 
 const INCIDENT_STATUS = {
-  ACTIVE: { color: 'text-red-600', bg: 'bg-red-50', label: 'Active' },
-  INVESTIGATING: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Investigating' },
-  CONTAINED: { color: 'text-blue-600', bg: 'bg-blue-50', label: 'Contained' },
-  RESOLVED: { color: 'text-green-600', bg: 'bg-green-50', label: 'Resolved' },
-  CLOSED: { color: 'text-gray-600', bg: 'bg-gray-50', label: 'Closed' }
+  ACTIVE: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'Active' },
+  INVESTIGATING: { color: 'text-warning', bg: 'bg-warning/5', label: 'Investigating' },
+  CONTAINED: { color: 'text-primary', bg: 'bg-primary/5', label: 'Contained' },
+  RESOLVED: { color: 'text-success', bg: 'bg-success/5', label: 'Resolved' },
+  CLOSED: { color: 'text-muted-foreground', bg: 'bg-muted/50', label: 'Closed' }
 };
 
 export default function CyberRiskManagement() {
@@ -272,13 +272,13 @@ export default function CyberRiskManagement() {
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-2xl font-bold">{cyberRiskData.overallScore.score}</span>
                   <div className="flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3 text-green-600" />
-                    <span className="text-xs text-green-600">+{cyberRiskData.overallScore.change}</span>
+                    <TrendingUp className="w-3 h-3 text-success" />
+                    <span className="text-xs text-success">+{cyberRiskData.overallScore.change}</span>
                   </div>
                 </div>
               </div>
-              <div className="p-3 rounded-full bg-blue-50">
-                <Shield className="w-6 h-6 text-blue-600" />
+              <div className="p-3 rounded-full bg-primary/5">
+                <Shield className="w-6 h-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -289,12 +289,12 @@ export default function CyberRiskManagement() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Active Incidents</p>
-                <p className="text-2xl font-bold text-red-600">
+                <p className="text-2xl font-bold text-destructive">
                   {cyberRiskData.securityIncidents.filter(i => i.status === 'ACTIVE' || i.status === 'INVESTIGATING').length}
                 </p>
               </div>
-              <div className="p-3 rounded-full bg-red-50">
-                <AlertTriangle className="w-6 h-6 text-red-600" />
+              <div className="p-3 rounded-full bg-destructive/5">
+                <AlertTriangle className="w-6 h-6 text-destructive" />
               </div>
             </div>
           </CardContent>
@@ -305,12 +305,12 @@ export default function CyberRiskManagement() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Open Vulnerabilities</p>
-                <p className="text-2xl font-bold text-yellow-600">
+                <p className="text-2xl font-bold text-warning">
                   {cyberRiskData.vulnerabilities.filter(v => v.status === 'OPEN').length}
                 </p>
               </div>
-              <div className="p-3 rounded-full bg-yellow-50">
-                <Bug className="w-6 h-6 text-yellow-600" />
+              <div className="p-3 rounded-full bg-warning/5">
+                <Bug className="w-6 h-6 text-warning" />
               </div>
             </div>
           </CardContent>
@@ -329,7 +329,7 @@ export default function CyberRiskManagement() {
                 </div>
               </div>
               <div className="p-3 rounded-full bg-orange-50">
-                <ShieldAlert className="w-6 h-6 text-orange-600" />
+                <ShieldAlert className="w-6 h-6 text-warning" />
               </div>
             </div>
           </CardContent>
@@ -340,7 +340,7 @@ export default function CyberRiskManagement() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Bell className="w-5 h-5 text-red-600" />
+            <Bell className="w-5 h-5 text-destructive" />
             Active Security Incidents
             <Badge variant="destructive">
               {cyberRiskData.securityIncidents.filter(i => i.status !== 'RESOLVED' && i.status !== 'CLOSED').length}
@@ -404,7 +404,7 @@ export default function CyberRiskManagement() {
               return (
                 <div key={index} className="flex items-center justify-between p-3 border border-border rounded-lg">
                   <div className="flex items-center gap-3">
-                    <Building className="w-5 h-5 text-gray-600" />
+                    <Building className="w-5 h-5 text-muted-foreground" />
                     <div>
                       <h4 className="font-medium">{company.name}</h4>
                       <p className="text-sm text-muted-foreground">
@@ -424,18 +424,18 @@ export default function CyberRiskManagement() {
                     </div>
                     <div className="text-center">
                       <p className="text-sm text-muted-foreground">Incidents</p>
-                      <p className="text-xl font-bold text-red-600">{company.incidents}</p>
+                      <p className="text-xl font-bold text-destructive">{company.incidents}</p>
                     </div>
                     <div className="text-center">
                       <p className="text-sm text-muted-foreground">Vulnerabilities</p>
-                      <p className="text-xl font-bold text-yellow-600">{company.vulnerabilities}</p>
+                      <p className="text-xl font-bold text-warning">{company.vulnerabilities}</p>
                     </div>
                     <div className="text-center">
                       <p className="text-sm text-muted-foreground">Trend</p>
                       <div className="flex items-center justify-center">
-                        {company.trend === 'improving' && <TrendingUp className="w-4 h-4 text-green-600" />}
-                        {company.trend === 'declining' && <TrendingDown className="w-4 h-4 text-red-600" />}
-                        {company.trend === 'stable' && <span className="w-4 h-4 text-gray-600">—</span>}
+                        {company.trend === 'improving' && <TrendingUp className="w-4 h-4 text-success" />}
+                        {company.trend === 'declining' && <TrendingDown className="w-4 h-4 text-destructive" />}
+                        {company.trend === 'stable' && <span className="w-4 h-4 text-muted-foreground">—</span>}
                       </div>
                     </div>
                     <Button size="sm" variant="outline">
@@ -460,22 +460,22 @@ export default function CyberRiskManagement() {
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center p-4 border border-border rounded-lg">
-              <Clock className="w-6 h-6 text-blue-600 mx-auto mb-2" />
+              <Clock className="w-6 h-6 text-primary mx-auto mb-2" />
               <p className="text-sm text-muted-foreground">Mean Time to Detection</p>
               <p className="text-xl font-bold">{cyberRiskData.metrics.meanTimeToDetection}h</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
-              <Zap className="w-6 h-6 text-green-600 mx-auto mb-2" />
+              <Zap className="w-6 h-6 text-success mx-auto mb-2" />
               <p className="text-sm text-muted-foreground">Mean Time to Response</p>
               <p className="text-xl font-bold">{cyberRiskData.metrics.meanTimeToResponse}h</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
-              <Target className="w-6 h-6 text-orange-600 mx-auto mb-2" />
+              <Target className="w-6 h-6 text-warning mx-auto mb-2" />
               <p className="text-sm text-muted-foreground">Mean Time to Resolve</p>
               <p className="text-xl font-bold">{cyberRiskData.metrics.meanTimeToResolve}h</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
-              <CheckCircle className="w-6 h-6 text-green-600 mx-auto mb-2" />
+              <CheckCircle className="w-6 h-6 text-success mx-auto mb-2" />
               <p className="text-sm text-muted-foreground">Patching Compliance</p>
               <p className="text-xl font-bold">{cyberRiskData.metrics.patchingCompliance}%</p>
             </div>
@@ -544,7 +544,7 @@ export default function CyberRiskManagement() {
                       </div>
                       <div>
                         <span className="text-muted-foreground">Due:</span>
-                        <span className={`ml-1 ${isOverdue ? 'text-red-600 font-semibold' : ''}`}>
+                        <span className={`ml-1 ${isOverdue ? 'text-destructive font-semibold' : ''}`}>
                           {vulnerability.dueDate}
                         </span>
                       </div>
@@ -635,7 +635,7 @@ export default function CyberRiskManagement() {
                 py-2 px-1 border-b-2 font-medium text-sm
                 ${activeTab === tab.id
                   ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-gray-300'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                 }
               `}
             >

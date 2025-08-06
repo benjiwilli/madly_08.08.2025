@@ -144,48 +144,48 @@ export default function NegotiationSupport({
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'agreed': return 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400';
-      case 'negotiating': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
-      case 'discussing': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
-      case 'pending': return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
-      case 'disputed': return 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400';
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
+      case 'agreed': return 'bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400';
+      case 'negotiating': return 'bg-primary/10 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
+      case 'discussing': return 'bg-warning/10 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
+      case 'pending': return 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400';
+      case 'disputed': return 'bg-destructive/10 text-red-800 dark:bg-red-900/20 dark:text-red-400';
+      default: return 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400';
     }
   };
 
   const getPriorityColor = (priority) => {
     switch (priority) {
-      case 'High': return 'text-red-600 dark:text-red-400';
-      case 'Medium': return 'text-yellow-600 dark:text-yellow-400';
-      case 'Low': return 'text-green-600 dark:text-green-400';
-      default: return 'text-gray-600 dark:text-gray-400';
+      case 'High': return 'text-destructive dark:text-red-400';
+      case 'Medium': return 'text-warning dark:text-yellow-400';
+      case 'Low': return 'text-success dark:text-green-400';
+      default: return 'text-muted-foreground dark:text-gray-400';
     }
   };
 
   const getStrengthColor = (strength) => {
     switch (strength) {
-      case 'High': return 'text-green-600 dark:text-green-400';
-      case 'Medium': return 'text-yellow-600 dark:text-yellow-400';
-      case 'Low': return 'text-red-600 dark:text-red-400';
-      default: return 'text-gray-600 dark:text-gray-400';
+      case 'High': return 'text-success dark:text-green-400';
+      case 'Medium': return 'text-warning dark:text-yellow-400';
+      case 'Low': return 'text-destructive dark:text-red-400';
+      default: return 'text-muted-foreground dark:text-gray-400';
     }
   };
 
   const getCertaintyColor = (certainty) => {
-    if (certainty >= 80) return 'text-green-600 dark:text-green-400';
-    if (certainty >= 70) return 'text-yellow-600 dark:text-yellow-400';
-    return 'text-red-600 dark:text-red-400';
+    if (certainty >= 80) return 'text-success dark:text-green-400';
+    if (certainty >= 70) return 'text-warning dark:text-yellow-400';
+    return 'text-destructive dark:text-red-400';
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Gavel className="w-6 h-6 text-purple-600" />
+          <h2 className="text-xl font-semibold text-foreground dark:text-white flex items-center gap-2">
+            <Gavel className="w-6 h-6 text-primary" />
             Negotiation Support
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground dark:text-gray-400 mt-1">
             Deal structure optimization and negotiation analytics
           </p>
         </div>
@@ -198,7 +198,7 @@ export default function NegotiationSupport({
 
       {/* Scenario Comparison */}
       <div className="mb-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Deal Structure Scenarios</h3>
+        <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">Deal Structure Scenarios</h3>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {Object.entries(negotiationScenarios).map(([key, scenario]) => (
             <div 
@@ -206,33 +206,33 @@ export default function NegotiationSupport({
               className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
                 activeScenario === key 
                   ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20' 
-                  : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                  : 'border-border dark:border-gray-700 hover:border-border dark:hover:border-gray-600'
               }`}
               onClick={() => setActiveScenario(key)}
             >
               <div className="flex items-center justify-between mb-3">
-                <h4 className="font-semibold text-gray-900 dark:text-white">{scenario.name}</h4>
-                <div className={`px-2 py-1 rounded text-xs font-medium ${getCertaintyColor(scenario.closing_certainty)} bg-gray-100 dark:bg-gray-700`}>
+                <h4 className="font-semibold text-foreground dark:text-white">{scenario.name}</h4>
+                <div className={`px-2 py-1 rounded text-xs font-medium ${getCertaintyColor(scenario.closing_certainty)} bg-muted dark:bg-gray-700`}>
                   {scenario.closing_certainty}% certainty
                 </div>
               </div>
               
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Buyer</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{scenario.buyer}</span>
+                  <span className="text-muted-foreground dark:text-gray-400">Buyer</span>
+                  <span className="font-medium text-foreground dark:text-white">{scenario.buyer}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Enterprise Value</span>
-                  <span className="font-medium text-green-600 dark:text-green-400">{scenario.enterprise_value}</span>
+                  <span className="text-muted-foreground dark:text-gray-400">Enterprise Value</span>
+                  <span className="font-medium text-success dark:text-green-400">{scenario.enterprise_value}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Equity Value</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{scenario.equity_value}</span>
+                  <span className="text-muted-foreground dark:text-gray-400">Equity Value</span>
+                  <span className="font-medium text-foreground dark:text-white">{scenario.equity_value}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">Structure</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{scenario.structure}</span>
+                  <span className="text-muted-foreground dark:text-gray-400">Structure</span>
+                  <span className="font-medium text-foreground dark:text-white">{scenario.structure}</span>
                 </div>
               </div>
             </div>
@@ -242,10 +242,10 @@ export default function NegotiationSupport({
 
       {/* Active Scenario Details */}
       {activeScenario && (
-        <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 mb-6">
+        <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
-            <DollarSign className="w-6 h-6 text-green-600" />
-            <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+            <DollarSign className="w-6 h-6 text-success" />
+            <h3 className="text-xl font-semibold text-foreground dark:text-white">
               {negotiationScenarios[activeScenario].name} - {negotiationScenarios[activeScenario].buyer}
             </h3>
           </div>
@@ -253,14 +253,14 @@ export default function NegotiationSupport({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Key Terms */}
             <div>
-              <h4 className="font-medium text-gray-900 dark:text-white mb-3">Key Terms</h4>
+              <h4 className="font-medium text-foreground dark:text-white mb-3">Key Terms</h4>
               <div className="space-y-2">
                 {Object.entries(negotiationScenarios[activeScenario].terms).map(([key, value]) => (
                   <div key={key} className="flex justify-between text-sm">
-                    <span className="text-gray-600 dark:text-gray-400 capitalize">
+                    <span className="text-muted-foreground dark:text-gray-400 capitalize">
                       {key.replace('_', ' ')}:
                     </span>
-                    <span className="font-medium text-gray-900 dark:text-white">{value}</span>
+                    <span className="font-medium text-foreground dark:text-white">{value}</span>
                   </div>
                 ))}
               </div>
@@ -268,13 +268,13 @@ export default function NegotiationSupport({
 
             {/* Advantages */}
             <div>
-              <h4 className="font-medium text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-600" />
+              <h4 className="font-medium text-foreground dark:text-white mb-3 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-success" />
                 Advantages
               </h4>
               <ul className="space-y-1">
                 {negotiationScenarios[activeScenario].pros.map((pro, idx) => (
-                  <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                  <li key={idx} className="text-sm text-foreground dark:text-gray-300 flex items-center gap-2">
                     <CheckCircle2 className="w-3 h-3 text-green-500 flex-shrink-0" />
                     {pro}
                   </li>
@@ -284,13 +284,13 @@ export default function NegotiationSupport({
 
             {/* Considerations */}
             <div>
-              <h4 className="font-medium text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-orange-600" />
+              <h4 className="font-medium text-foreground dark:text-white mb-3 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-warning" />
                 Considerations
               </h4>
               <ul className="space-y-1">
                 {negotiationScenarios[activeScenario].cons.map((con, idx) => (
-                  <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                  <li key={idx} className="text-sm text-foreground dark:text-gray-300 flex items-center gap-2">
                     <AlertTriangle className="w-3 h-3 text-orange-500 flex-shrink-0" />
                     {con}
                   </li>
@@ -305,18 +305,18 @@ export default function NegotiationSupport({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         {/* Valuation Benchmarks */}
         <div>
-          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-600" />
+          <h3 className="text-lg font-medium text-foreground dark:text-white mb-4 flex items-center gap-2">
+            <BarChart3 className="w-5 h-5 text-primary" />
             Valuation Benchmarks
           </h3>
           <div className="space-y-3">
             {Object.entries(negotiationMetrics.valuation_benchmarks).map(([key, value]) => (
               <div key={key} className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded border">
-                <span className="font-medium text-gray-900 dark:text-white capitalize">
+                <span className="font-medium text-foreground dark:text-white capitalize">
                   {key.replace('_', ' ')}
                 </span>
                 <span className={`font-semibold ${
-                  key === 'current_offer' ? 'text-green-600 dark:text-green-400' : 'text-gray-600 dark:text-gray-400'
+                  key === 'current_offer' ? 'text-success dark:text-green-400' : 'text-muted-foreground dark:text-gray-400'
                 }`}>
                   {value}
                 </span>
@@ -327,20 +327,20 @@ export default function NegotiationSupport({
 
         {/* Leverage Points */}
         <div>
-          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-            <Award className="w-5 h-5 text-orange-600" />
+          <h3 className="text-lg font-medium text-foreground dark:text-white mb-4 flex items-center gap-2">
+            <Award className="w-5 h-5 text-warning" />
             Negotiation Leverage
           </h3>
           <div className="space-y-3">
             {negotiationMetrics.leverage_points.map((point, idx) => (
               <div key={idx} className="p-3 bg-white dark:bg-gray-800 rounded border">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="font-medium text-gray-900 dark:text-white">{point.point}</span>
+                  <span className="font-medium text-foreground dark:text-white">{point.point}</span>
                   <span className={`text-sm font-medium ${getStrengthColor(point.strength)}`}>
                     {point.strength}
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{point.description}</p>
+                <p className="text-sm text-muted-foreground dark:text-gray-400">{point.description}</p>
               </div>
             ))}
           </div>
@@ -349,20 +349,20 @@ export default function NegotiationSupport({
 
       {/* Key Terms Tracking */}
       <div className="mb-6">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Key Terms Status</h3>
+        <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">Key Terms Status</h3>
         <div className="space-y-4">
           {keyTerms.map((category, categoryIdx) => (
-            <div key={categoryIdx} className="border border-gray-200 dark:border-gray-700 rounded-lg">
-              <div className="bg-gray-50 dark:bg-gray-900/50 px-4 py-3 rounded-t-lg">
-                <h4 className="font-medium text-gray-900 dark:text-white">{category.category}</h4>
+            <div key={categoryIdx} className="border border-border dark:border-gray-700 rounded-lg">
+              <div className="bg-muted/50 dark:bg-gray-900/50 px-4 py-3 rounded-t-lg">
+                <h4 className="font-medium text-foreground dark:text-white">{category.category}</h4>
               </div>
               <div className="p-4">
                 <div className="space-y-3">
                   {category.terms.map((term, termIdx) => (
-                    <div key={termIdx} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900/50 rounded">
+                    <div key={termIdx} className="flex items-center justify-between p-3 bg-muted/50 dark:bg-gray-900/50 rounded">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-1">
-                          <span className="font-medium text-gray-900 dark:text-white">{term.name}</span>
+                          <span className="font-medium text-foreground dark:text-white">{term.name}</span>
                           <div className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(term.status)}`}>
                             {term.status}
                           </div>
@@ -370,16 +370,16 @@ export default function NegotiationSupport({
                             {term.priority} Priority
                           </span>
                         </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
-                          Current: <span className="font-medium text-gray-900 dark:text-white">{term.current}</span>
+                        <div className="text-sm text-muted-foreground dark:text-gray-400">
+                          Current: <span className="font-medium text-foreground dark:text-white">{term.current}</span>
                           {term.target && (
                             <>
-                              {' • '}Target: <span className="font-medium text-gray-900 dark:text-white">{term.target}</span>
+                              {' • '}Target: <span className="font-medium text-foreground dark:text-white">{term.target}</span>
                             </>
                           )}
                         </div>
                       </div>
-                      <button className="p-2 text-gray-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors">
+                      <button className="p-2 text-gray-400 hover:text-primary hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors">
                         <MessageSquare className="w-4 h-4" />
                       </button>
                     </div>
@@ -394,7 +394,7 @@ export default function NegotiationSupport({
       {intelligenceEnabled && (
         <div className="mb-6 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-800">
           <div className="flex items-center gap-2 mb-2">
-            <Star className="w-5 h-5 text-purple-600" />
+            <Star className="w-5 h-5 text-primary" />
             <h4 className="font-medium text-purple-900 dark:text-purple-100">Negotiation Intelligence</h4>
           </div>
           <p className="text-sm text-purple-800 dark:text-purple-200">
@@ -411,11 +411,11 @@ export default function NegotiationSupport({
           <Calculator className="w-4 h-4" />
           Run Scenario Analysis
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <TrendingUp className="w-4 h-4" />
           Market Comps
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <Users className="w-4 h-4" />
           Stakeholder Brief
         </button>

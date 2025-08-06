@@ -271,7 +271,7 @@ const OrganizationManagement = () => {
       <Card>
         <CardContent className="p-6">
           <div className="flex items-center">
-            <Users className="w-8 h-8 text-blue-600" />
+            <Users className="w-8 h-8 text-primary" />
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Total Users</p>
               <p className="text-2xl font-bold">{users.length}</p>
@@ -283,7 +283,7 @@ const OrganizationManagement = () => {
       <Card>
         <CardContent className="p-6">
           <div className="flex items-center">
-            <Shield className="w-8 h-8 text-green-600" />
+            <Shield className="w-8 h-8 text-success" />
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Active Teams</p>
               <p className="text-2xl font-bold">{teams.length}</p>
@@ -355,7 +355,7 @@ const OrganizationManagement = () => {
               onClick={() => setActiveTab(tab)}
               className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
                 activeTab === tab
-                  ? 'border-blue-500 text-blue-600'
+                  ? 'border-blue-500 text-primary'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >

@@ -167,26 +167,26 @@ const CostAnalytics = () => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white p-6 rounded-lg shadow-sm border border-gray-200"
+      className="bg-white p-6 rounded-lg shadow-sm border border-border"
     >
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600">{title}</p>
-          <p className="text-2xl font-bold text-gray-900">{prefix}{value}{suffix}</p>
+          <p className="text-sm font-medium text-muted-foreground">{title}</p>
+          <p className="text-2xl font-bold text-foreground">{prefix}{value}{suffix}</p>
         </div>
-        <Icon className="h-8 w-8 text-blue-600" />
+        <Icon className="h-8 w-8 text-primary" />
       </div>
       <div className="mt-2 flex items-center">
         {trend === 'up' ? (
-          <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
+          <TrendingUp className="h-4 w-4 text-success mr-1" />
         ) : trend === 'down' ? (
-          <TrendingDown className="h-4 w-4 text-red-600 mr-1" />
+          <TrendingDown className="h-4 w-4 text-destructive mr-1" />
         ) : (
-          <RefreshCw className="h-4 w-4 text-gray-600 mr-1" />
+          <RefreshCw className="h-4 w-4 text-muted-foreground mr-1" />
         )}
         <span className={`text-sm ${
-          trend === 'up' ? 'text-green-600' : 
-          trend === 'down' ? 'text-red-600' : 'text-gray-600'
+          trend === 'up' ? 'text-success' : 
+          trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
         }`}>
           {change > 0 ? '+' : ''}{change}% from last period
         </span>
@@ -195,21 +195,21 @@ const CostAnalytics = () => {
   );
 
   const CategoryCard = ({ category }) => (
-    <div className="bg-white p-4 rounded-lg border border-gray-200 hover:shadow-sm transition-shadow">
+    <div className="bg-white p-4 rounded-lg border border-border hover:shadow-sm transition-shadow">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h4 className="font-medium text-gray-900">{category.name}</h4>
-          <p className="text-sm text-gray-600">{category.providers} providers</p>
+          <h4 className="font-medium text-foreground">{category.name}</h4>
+          <p className="text-sm text-muted-foreground">{category.providers} providers</p>
         </div>
         <div className="text-right">
-          <p className="text-lg font-bold text-gray-900">${(category.spent / 1000000).toFixed(1)}M</p>
+          <p className="text-lg font-bold text-foreground">${(category.spent / 1000000).toFixed(1)}M</p>
           <div className="flex items-center">
             {category.variance > 0 ? (
-              <ArrowUpRight className="h-4 w-4 text-red-600 mr-1" />
+              <ArrowUpRight className="h-4 w-4 text-destructive mr-1" />
             ) : (
-              <ArrowDownRight className="h-4 w-4 text-green-600 mr-1" />
+              <ArrowDownRight className="h-4 w-4 text-success mr-1" />
             )}
-            <span className={`text-sm ${category.variance > 0 ? 'text-red-600' : 'text-green-600'}`}>
+            <span className={`text-sm ${category.variance > 0 ? 'text-destructive' : 'text-success'}`}>
               {Math.abs(category.variance)}%
             </span>
           </div>
@@ -218,22 +218,22 @@ const CostAnalytics = () => {
       
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Budget</span>
+          <span className="text-muted-foreground">Budget</span>
           <span className="font-medium">${(category.budget / 1000000).toFixed(1)}M</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Avg per Provider</span>
+          <span className="text-muted-foreground">Avg per Provider</span>
           <span className="font-medium">${(category.avgCost / 1000).toFixed(0)}K</span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2">
           <div
             className={`h-2 rounded-full ${
-              category.variance > 0 ? 'bg-red-500' : 'bg-green-500'
+              category.variance > 0 ? 'bg-destructive/50' : 'bg-success/50'
             }`}
             style={{ width: `${Math.min((category.spent / category.budget) * 100, 100)}%` }}
           />
         </div>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-muted-foreground">
           {((category.spent / category.budget) * 100).toFixed(1)}% of budget used
         </p>
       </div>
@@ -241,21 +241,21 @@ const CostAnalytics = () => {
   );
 
   const ProviderCard = ({ provider }) => (
-    <div className="bg-white p-4 rounded-lg border border-gray-200">
+    <div className="bg-white p-4 rounded-lg border border-border">
       <div className="flex items-start justify-between mb-3">
         <div>
-          <h4 className="font-medium text-gray-900">{provider.name}</h4>
-          <p className="text-sm text-gray-600">{provider.category}</p>
+          <h4 className="font-medium text-foreground">{provider.name}</h4>
+          <p className="text-sm text-muted-foreground">{provider.category}</p>
         </div>
         <div className="text-right">
-          <p className="text-lg font-bold text-gray-900">${(provider.spend / 1000000).toFixed(1)}M</p>
+          <p className="text-lg font-bold text-foreground">${(provider.spend / 1000000).toFixed(1)}M</p>
           <div className="flex items-center">
             {provider.variance > 0 ? (
-              <ArrowUpRight className="h-4 w-4 text-red-600 mr-1" />
+              <ArrowUpRight className="h-4 w-4 text-destructive mr-1" />
             ) : (
-              <ArrowDownRight className="h-4 w-4 text-green-600 mr-1" />
+              <ArrowDownRight className="h-4 w-4 text-success mr-1" />
             )}
-            <span className={`text-sm ${provider.variance > 0 ? 'text-red-600' : 'text-green-600'}`}>
+            <span className={`text-sm ${provider.variance > 0 ? 'text-destructive' : 'text-success'}`}>
               {Math.abs(provider.variance)}%
             </span>
           </div>
@@ -264,15 +264,15 @@ const CostAnalytics = () => {
       
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Budget</span>
+          <span className="text-muted-foreground">Budget</span>
           <span className="font-medium">${(provider.budget / 1000000).toFixed(1)}M</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Contracts</span>
+          <span className="text-muted-foreground">Contracts</span>
           <span className="font-medium">{provider.contracts}</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-600">Efficiency Score</span>
+          <span className="text-muted-foreground">Efficiency Score</span>
           <span className="font-medium">{provider.efficiency}%</span>
         </div>
       </div>
@@ -280,13 +280,13 @@ const CostAnalytics = () => {
   );
 
   const BenchmarkCard = ({ benchmark }) => (
-    <div className="bg-white p-4 rounded-lg border border-gray-200">
+    <div className="bg-white p-4 rounded-lg border border-border">
       <div className="flex items-center justify-between mb-3">
-        <h4 className="font-medium text-gray-900">{benchmark.category}</h4>
+        <h4 className="font-medium text-foreground">{benchmark.category}</h4>
         <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-          benchmark.percentile >= 80 ? 'bg-green-100 text-green-800' :
-          benchmark.percentile >= 60 ? 'bg-yellow-100 text-yellow-800' :
-          'bg-red-100 text-red-800'
+          benchmark.percentile >= 80 ? 'bg-success/10 text-green-800' :
+          benchmark.percentile >= 60 ? 'bg-warning/10 text-yellow-800' :
+          'bg-destructive/10 text-red-800'
         }`}>
           {benchmark.percentile}th percentile
         </span>
@@ -294,20 +294,20 @@ const CostAnalytics = () => {
       
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-600">Our Average Cost</span>
+          <span className="text-sm text-muted-foreground">Our Average Cost</span>
           <span className="font-medium">${(benchmark.ourCost / 1000).toFixed(0)}K</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-600">Industry Average</span>
+          <span className="text-sm text-muted-foreground">Industry Average</span>
           <span className="font-medium">${(benchmark.industryAvg / 1000).toFixed(0)}K</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-sm text-green-600">Annual Savings</span>
-          <span className="font-medium text-green-600">${(benchmark.savings / 1000).toFixed(0)}K</span>
+          <span className="text-sm text-success">Annual Savings</span>
+          <span className="font-medium text-success">${(benchmark.savings / 1000).toFixed(0)}K</span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2">
           <div
-            className="bg-green-500 h-2 rounded-full"
+            className="bg-success/50 h-2 rounded-full"
             style={{ width: `${(benchmark.ourCost / benchmark.industryAvg) * 100}%` }}
           />
         </div>
@@ -323,7 +323,7 @@ const CostAnalytics = () => {
           <select
             value={selectedTimeRange}
             onChange={(e) => setSelectedTimeRange(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {timeRanges.map(range => (
               <option key={range.value} value={range.value}>
@@ -334,7 +334,7 @@ const CostAnalytics = () => {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {categories.map(category => (
               <option key={category} value={category}>
@@ -342,13 +342,13 @@ const CostAnalytics = () => {
               </option>
             ))}
           </select>
-          <div className="flex border border-gray-300 rounded-lg">
+          <div className="flex border border-border rounded-lg">
             <button
               onClick={() => setSelectedView('overview')}
               className={`px-3 py-2 text-sm font-medium ${
                 selectedView === 'overview'
                   ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:text-gray-900'
+                  : 'text-foreground hover:text-foreground'
               }`}
             >
               Overview
@@ -358,7 +358,7 @@ const CostAnalytics = () => {
               className={`px-3 py-2 text-sm font-medium ${
                 selectedView === 'benchmark'
                   ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:text-gray-900'
+                  : 'text-foreground hover:text-foreground'
               }`}
             >
               Benchmarks
@@ -366,11 +366,11 @@ const CostAnalytics = () => {
           </div>
         </div>
         <div className="flex items-center space-x-2">
-          <button className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+          <button className="inline-flex items-center px-3 py-2 border border-border rounded-lg text-sm font-medium text-foreground bg-white hover:bg-muted/50">
             <RefreshCw className="h-4 w-4 mr-2" />
             Refresh
           </button>
-          <button className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+          <button className="inline-flex items-center px-3 py-2 border border-border rounded-lg text-sm font-medium text-foreground bg-white hover:bg-muted/50">
             <Download className="h-4 w-4 mr-2" />
             Export
           </button>
@@ -420,13 +420,13 @@ const CostAnalytics = () => {
       {selectedView === 'overview' ? (
         <>
           {/* Category Breakdown */}
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-                <PieChart className="h-5 w-5 text-blue-600 mr-2" />
+              <h3 className="text-lg font-semibold text-foreground flex items-center">
+                <PieChart className="h-5 w-5 text-primary mr-2" />
                 Spend by Category
               </h3>
-              <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+              <button className="text-primary hover:text-primary text-sm font-medium">
                 View Details
               </button>
             </div>
@@ -438,13 +438,13 @@ const CostAnalytics = () => {
           </div>
 
           {/* Top Providers by Spend */}
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-                <BarChart3 className="h-5 w-5 text-blue-600 mr-2" />
+              <h3 className="text-lg font-semibold text-foreground flex items-center">
+                <BarChart3 className="h-5 w-5 text-primary mr-2" />
                 Top Providers by Spend
               </h3>
-              <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+              <button className="text-primary hover:text-primary text-sm font-medium">
                 View All
               </button>
             </div>
@@ -456,15 +456,15 @@ const CostAnalytics = () => {
           </div>
 
           {/* Monthly Trend Chart Placeholder */}
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-              <TrendingUp className="h-5 w-5 text-blue-600 mr-2" />
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+            <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center">
+              <TrendingUp className="h-5 w-5 text-primary mr-2" />
               Monthly Spend Trend
             </h3>
-            <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+            <div className="h-64 bg-muted/50 rounded-lg flex items-center justify-center">
               <div className="text-center">
                 <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-2" />
-                <p className="text-gray-500">Monthly trend chart would be rendered here</p>
+                <p className="text-muted-foreground">Monthly trend chart would be rendered here</p>
                 <p className="text-sm text-gray-400">Integration with charting library needed</p>
               </div>
             </div>
@@ -473,14 +473,14 @@ const CostAnalytics = () => {
       ) : (
         <>
           {/* Benchmark Analysis */}
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-                <Target className="h-5 w-5 text-blue-600 mr-2" />
+              <h3 className="text-lg font-semibold text-foreground flex items-center">
+                <Target className="h-5 w-5 text-primary mr-2" />
                 Industry Benchmarks
               </h3>
               <div className="flex items-center space-x-2">
-                <span className="text-sm text-gray-600">Last updated:</span>
+                <span className="text-sm text-muted-foreground">Last updated:</span>
                 <span className="text-sm font-medium">Jan 2024</span>
               </div>
             </div>
@@ -492,9 +492,9 @@ const CostAnalytics = () => {
           </div>
 
           {/* Savings Opportunities */}
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-              <AlertTriangle className="h-5 w-5 text-orange-600 mr-2" />
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+            <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center">
+              <AlertTriangle className="h-5 w-5 text-warning mr-2" />
               Cost Optimization Opportunities
             </h3>
             <div className="space-y-4">
@@ -524,18 +524,18 @@ const CostAnalytics = () => {
                 <div key={index} className="bg-orange-50 p-4 rounded-lg border border-orange-200">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="font-medium text-gray-900">{opp.category}</h4>
-                      <p className="text-sm text-gray-600">{opp.opportunity}</p>
+                      <h4 className="font-medium text-foreground">{opp.category}</h4>
+                      <p className="text-sm text-muted-foreground">{opp.opportunity}</p>
                     </div>
                     <div className="text-right">
                       <p className="text-lg font-bold text-orange-700">${(opp.potential / 1000).toFixed(0)}K</p>
-                      <p className="text-sm text-gray-600">potential savings</p>
+                      <p className="text-sm text-muted-foreground">potential savings</p>
                     </div>
                   </div>
                   <div className="mt-3 flex items-center justify-between text-sm">
-                    <span className="text-gray-600">Effort: {opp.effort}</span>
-                    <span className="text-gray-600">Timeline: {opp.timeline}</span>
-                    <button className="text-orange-600 hover:text-orange-700 font-medium">
+                    <span className="text-muted-foreground">Effort: {opp.effort}</span>
+                    <span className="text-muted-foreground">Timeline: {opp.timeline}</span>
+                    <button className="text-warning hover:text-orange-700 font-medium">
                       Explore
                     </button>
                   </div>

@@ -248,7 +248,7 @@ const MobileDealDashboard = ({ deals, currentUser, onDealSelect }) => {
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div className="bg-gray-50 rounded-lg p-3">
               <div className="flex items-center space-x-2 mb-1">
-                <DollarSign className="h-4 w-4 text-green-600" />
+                <DollarSign className="h-4 w-4 text-success" />
                 <span className="text-xs font-medium text-gray-600">Deal Size</span>
               </div>
               <p className="text-lg font-bold text-gray-900">
@@ -258,7 +258,7 @@ const MobileDealDashboard = ({ deals, currentUser, onDealSelect }) => {
             
             <div className="bg-gray-50 rounded-lg p-3">
               <div className="flex items-center space-x-2 mb-1">
-                <TrendingUp className="h-4 w-4 text-blue-600" />
+                <TrendingUp className="h-4 w-4 text-primary" />
                 <span className="text-xs font-medium text-gray-600">Expected IRR</span>
               </div>
               <p className="text-lg font-bold text-gray-900">
@@ -279,8 +279,8 @@ const MobileDealDashboard = ({ deals, currentUser, onDealSelect }) => {
             <div className="bg-gray-50 rounded-lg p-3">
               <div className="flex items-center space-x-2 mb-1">
                 <AlertTriangle className={`h-4 w-4 ${
-                  selectedDeal.risk_level === 'high' ? 'text-red-600' : 
-                  selectedDeal.risk_level === 'medium' ? 'text-yellow-600' : 'text-green-600'
+                  selectedDeal.risk_level === 'high' ? 'text-destructive' : 
+                  selectedDeal.risk_level === 'medium' ? 'text-yellow-600' : 'text-success'
                 }`} />
                 <span className="text-xs font-medium text-gray-600">Risk Level</span>
               </div>
@@ -421,7 +421,7 @@ const MobileDealDashboard = ({ deals, currentUser, onDealSelect }) => {
               onClick={() => setViewMode(mode)}
               className={`flex-1 py-2 text-sm font-medium ${
                 viewMode === mode 
-                  ? 'text-blue-600 border-b-2 border-blue-600 bg-white' 
+                  ? 'text-primary border-b-2 border-blue-600 bg-white' 
                   : 'text-gray-600'
               }`}
             >

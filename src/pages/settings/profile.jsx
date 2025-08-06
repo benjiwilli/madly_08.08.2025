@@ -215,7 +215,7 @@ export default function ProfileSettings() {
             <div className="flex items-center gap-2">
               {saveStatus && (
                 <div className={`flex items-center gap-2 text-sm ${
-                  saveStatus.type === 'success' ? 'text-green-600' : 'text-red-600'
+                  saveStatus.type === 'success' ? 'text-success' : 'text-destructive'
                 }`}>
                   {saveStatus.type === 'success' ? <CheckCircle className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
                   {saveStatus.message}
@@ -630,7 +630,7 @@ export default function ProfileSettings() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                     <div className="flex items-center gap-3">
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <div className="w-2 h-2 bg-success/50 rounded-full"></div>
                       <div>
                         <div className="text-sm font-medium">Last password change</div>
                         <div className="text-xs text-muted-foreground">{formatDate(security.passwordLastChanged)}</div>
@@ -639,7 +639,7 @@ export default function ProfileSettings() {
                   </div>
                   <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                     <div className="flex items-center gap-3">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <div className="w-2 h-2 bg-primary/50 rounded-full"></div>
                       <div>
                         <div className="text-sm font-medium">Last login</div>
                         <div className="text-xs text-muted-foreground">{formatDate(security.lastLogin)}</div>
@@ -664,19 +664,19 @@ export default function ProfileSettings() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm">Two-factor auth</span>
-                    <div className={`w-3 h-3 rounded-full ${security.twoFactor ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                    <div className={`w-3 h-3 rounded-full ${security.twoFactor ? 'bg-success/50' : 'bg-destructive/50'}`}></div>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm">Strong password</span>
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-success/50"></div>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm">Recent activity</span>
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-success/50"></div>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm">Email verified</span>
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-success/50"></div>
                   </div>
                 </div>
               </CardContent>

@@ -6,7 +6,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import Button from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -559,7 +559,7 @@ const EnhancedTenantDashboard = ({
                             variant="ghost"
                             size="sm"
                             onClick={() => deleteTenant(tenant.id)}
-                            className="text-red-600 hover:text-red-800"
+                            className="text-destructive hover:text-red-800"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>

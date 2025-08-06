@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, FileText, Calculator, BarChart3, GitBranch, TrendingUp, CheckSquare, Settings, HelpCircle, Users, Target, Award, Building2, FolderOpen, DollarSign, Shield, Wrench, ChevronDown, ChevronRight, PieChart, Briefcase, Activity, Database, Brain, PanelLeftOpen, PanelLeftClose } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { LayoutDashboard, FileText, Calculator, BarChart3, GitBranch, TrendingUp, CheckSquare, Settings, HelpCircle, Users, Target, Award, Building2, FolderOpen, DollarSign, Shield, Wrench, ChevronDown, ChevronRight, PieChart, Briefcase, Activity, Database, Brain, PanelLeftOpen, PanelLeftClose, MoreHorizontal } from "lucide-react";
 import { cn } from "../../utils/cn";
 
 const navigationStructure = [
@@ -185,11 +185,15 @@ const navigationStructure = [
 
 function CollapsibleSection({ section, location, collapsed }) {
   const [isExpanded, setIsExpanded] = useState(true);
+  const [showDropdown, setShowDropdown] = useState(false);
   const Icon = section.icon;
-  
+
+  // compute defaultHref for section navigation (first child by default)
+  const defaultHref = section.defaultHref || section.items?.[0]?.href;
+
   // Check if any item in this section is active
-  const hasActiveItem = section.items?.some(item => location.pathname === item.href);
-  
+  const hasActiveItem = section.items?.some((item) => location.pathname === item.href);
+
   // Auto-expand if section contains active item
   React.useEffect(() => {
     if (hasActiveItem) {
@@ -197,41 +201,138 @@ function CollapsibleSection({ section, location, collapsed }) {
     }
   }, [hasActiveItem]);
 
+  // Handle section header click
+  const handleSectionClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (collapsed) {
+      // When collapsed, show dropdown menu
+      setShowDropdown((s) => !s);
+    } else if (defaultHref) {
+      // Navigate to section's default page when clicking header icon/label
+      window.dispatchEvent(new CustomEvent("sidebar:navigate", { detail: { href: defaultHref } }));
+    } else {
+      // Fallback: toggle if no default route available
+      setIsExpanded((s) => !s);
+    }
+  };
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    if (showDropdown) {
+      const handleClickOutside = () => setShowDropdown(false);
+      document.addEventListener('click', handleClickOutside);
+      return () => document.removeEventListener('click', handleClickOutside);
+    }
+  }, [showDropdown]);
+
   return (
-    <div className="space-y-1">
-      <button
-        onClick={() => setIsExpanded(!isExpanded)}
+    <div className="space-y-1 relative">
+      <div
         className={cn(
-          "w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 group",
-          hasActiveItem 
-            ? "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400" 
+          "w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 group cursor-pointer",
+          hasActiveItem
+            ? "bg-primary/10 text-primary"
             : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50"
         )}
+        title={
+          collapsed
+            ? `${section.name} - Click for menu`
+            : defaultHref
+            ? `Open ${section.name} (click chevron to ${isExpanded ? "collapse" : "expand"})`
+            : `${isExpanded ? "Collapse" : "Expand"} ${section.name}`
+        }
       >
-        <div className="flex items-center min-w-0 flex-1">
-          <Icon className={cn(
-            "w-5 h-5 mr-3 flex-shrink-0 transition-colors",
-            hasActiveItem ? "text-indigo-600 dark:text-indigo-400" : "text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200"
-          )} />
+        {/* Header clickable area to navigate */}
+        <button
+          onClick={handleSectionClick}
+          className="flex items-center min-w-0 flex-1 text-left"
+        >
+          <Icon
+            className={cn(
+              "w-5 h-5 mr-3 flex-shrink-0 transition-colors",
+              hasActiveItem
+                ? "text-primary"
+                : "text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200"
+            )}
+          />
           {!collapsed && (
             <div className="flex-1 min-w-0">
               <div className="font-semibold truncate">{section.name}</div>
-              <div className={cn(
-                "text-xs mt-1 transition-colors leading-tight",
-                hasActiveItem ? "text-indigo-700 dark:text-indigo-300" : "text-gray-600 dark:text-gray-500"
-              )}>
+              <div
+                className={cn(
+                  "text-xs mt-1 transition-colors leading-tight",
+                  hasActiveItem
+                    ? "text-primary/90"
+                    : "text-gray-600 dark:text-gray-500"
+                )}
+              >
                 {section.description}
               </div>
             </div>
           )}
-        </div>
-        {!collapsed && (isExpanded ? (
-          <ChevronDown className="w-4 h-4 text-gray-400" />
-        ) : (
-          <ChevronRight className="w-4 h-4 text-gray-400" />
-        ))}
-      </button>
+        </button>
+
+        {/* Separate chevron to toggle expand/collapse when not collapsed */}
+        {!collapsed && (
+          <button
+            aria-label={isExpanded ? "Collapse section" : "Expand section"}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setIsExpanded((s) => !s);
+            }}
+          >
+            {isExpanded ? (
+              <ChevronDown className="w-4 h-4 text-gray-400" />
+            ) : (
+              <ChevronRight className="w-4 h-4 text-gray-400" />
+            )}
+          </button>
+        )}
+        {collapsed && <MoreHorizontal className="w-4 h-4 text-gray-400" />}
+      </div>
       
+      {/* Dropdown menu for collapsed state */}
+      {collapsed && showDropdown && (
+        <div className="absolute left-full top-0 ml-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50 min-w-48">
+          <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-700">
+            <div className="text-sm font-semibold text-gray-900 dark:text-gray-100">{section.name}</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">{section.description}</div>
+          </div>
+          <div className="py-1">
+            {section.items?.map((item) => {
+              const ItemIcon = item.icon;
+              const isActive = location.pathname === item.href;
+
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  onClick={() => setShowDropdown(false)}
+                  className={cn(
+                    "flex items-center px-3 py-2 text-sm transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50",
+                    isActive
+                      ? "bg-primary/10 text-primary" 
+                      : "text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
+                  )}
+                >
+                  <ItemIcon className={cn(
+                    "w-4 h-4 mr-3 flex-shrink-0",
+                    isActive ? "text-primary" : "text-gray-400 dark:text-gray-500"
+                  )} />
+                  <div>
+                    <div className="font-medium">{item.name}</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400">{item.description}</div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      
+      {/* Show section items when expanded (not collapsed) */}
       {!collapsed && isExpanded && (
         <div className="ml-4 space-y-1">
           {section.items?.map((item) => {
@@ -245,25 +346,23 @@ function CollapsibleSection({ section, location, collapsed }) {
                 className={cn(
                   "flex items-center px-4 py-2 text-sm rounded-lg transition-all duration-200 group",
                   isActive
-                    ? "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 shadow-sm" 
+                    ? "bg-primary/15 text-primary shadow-sm" 
                     : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100"
                 )}
               >
                 <ItemIcon className={cn(
                   "w-4 h-4 mr-3 flex-shrink-0 transition-colors",
-                  isActive ? "text-indigo-700 dark:text-indigo-300" : "text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300"
+                  isActive ? "text-primary" : "text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300"
                 )} />
-                {!collapsed && (
-                  <div className="flex-1 min-w-0">
-                    <div className="font-medium truncate">{item.name}</div>
-                    <div className={cn(
-                      "text-xs mt-0.5 transition-colors leading-tight",
-                      isActive ? "text-indigo-700 dark:text-indigo-300" : "text-gray-600 dark:text-gray-500"
-                    )}>
-                      {item.description}
-                    </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-medium truncate">{item.name}</div>
+                  <div className={cn(
+                    "text-xs mt-0.5 transition-colors leading-tight",
+                    isActive ? "text-primary/90" : "text-gray-600 dark:text-gray-500"
+                  )}>
+                    {item.description}
                   </div>
-                )}
+                </div>
               </Link>
             );
           })}
@@ -275,6 +374,7 @@ function CollapsibleSection({ section, location, collapsed }) {
 
 export function Sidebar() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("sidebar_collapsed") || "false");
@@ -299,9 +399,22 @@ export function Sidebar() {
         setCollapsed((c) => !c);
       }
     };
+
+    // Listen for programmatic navigation requests from CollapsibleSection
+    const onNavigate = (e) => {
+      const { href } = e.detail || {};
+      if (href) {
+        navigate(href);
+      }
+    };
+
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [collapsed]);
+    window.addEventListener("sidebar:navigate", onNavigate);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("sidebar:navigate", onNavigate);
+    };
+  }, [collapsed, navigate]);
 
   return (
     <div className={cn(
@@ -335,13 +448,14 @@ export function Sidebar() {
                 className={cn(
                   "flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 group",
                   isActive
-                    ? "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 shadow-sm" 
+                    ? "bg-primary/10 text-primary shadow-sm" 
                     : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100"
                 )}
+                title={collapsed ? section.name : undefined}
               >
                 <Icon className={cn(
                   "w-5 h-5 mr-3 flex-shrink-0 transition-colors",
-                  isActive ? "text-indigo-600 dark:text-indigo-400" : "text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200"
+                  isActive ? "text-primary" : "text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200"
                 )} />
                 {!collapsed && (
                   <div className="flex-1 min-w-0">
@@ -355,11 +469,16 @@ export function Sidebar() {
                     </div>
                     <div className={cn(
                       "text-xs mt-1 transition-colors leading-tight",
-                      isActive ? "text-indigo-700 dark:text-indigo-300" : "text-gray-600 dark:text-gray-500"
+                      isActive ? "text-primary/90" : "text-gray-600 dark:text-gray-500"
                     )}>
                       {section.description}
                     </div>
                   </div>
+                )}
+                {collapsed && section.badge && (
+                  <span className="absolute -top-1 -right-1 px-1.5 py-0.5 text-xs font-medium bg-orange-100 text-orange-800 rounded-full">
+                    {section.badge}
+                  </span>
                 )}
               </Link>
             );
@@ -381,14 +500,16 @@ export function Sidebar() {
       <div className={cn("border-t border-gray-200 dark:border-gray-700 space-y-1", collapsed ? "px-2 py-4" : "px-6 py-6")}>
         <Link
           to="/settings"
-          className="flex items-center px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100 transition-colors group"
+          className="flex items-center px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100 transition-colors group relative"
+          title={collapsed ? "Settings" : undefined}
         >
           <Settings className="w-5 h-5 mr-3 group-hover:text-gray-700 dark:group-hover:text-gray-200 transition-colors" />
           {!collapsed && "Settings"}
         </Link>
         <Link
           to="/help"
-          className="flex items-center px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100 transition-colors group"
+          className="flex items-center px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-gray-100 transition-colors group relative"
+          title={collapsed ? "Help & Support" : undefined}
         >
           <HelpCircle className="w-5 h-5 mr-3 group-hover:text-gray-700 dark:group-hover:text-gray-200 transition-colors" />
           {!collapsed && "Help & Support"}

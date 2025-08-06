@@ -122,15 +122,15 @@ const BenchmarkAnalysisCenter = ({ isOpen, onClose, companyData, industryContext
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="bar-chart-2" className="w-6 h-6 text-blue-600" />
+            <Icon name="bar-chart-2" className="w-6 h-6 text-primary" />
             <h2 className="text-xl font-semibold">Benchmark Analysis Center</h2>
-            <div className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded font-medium">
+            <div className="px-2 py-1 bg-primary/10 text-primary text-xs rounded font-medium">
               PEER COMPARISON
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-muted rounded-lg transition-colors"
           >
             <Icon name="x" className="w-5 h-5" />
           </button>
@@ -142,8 +142,8 @@ const BenchmarkAnalysisCenter = ({ isOpen, onClose, companyData, industryContext
             onClick={() => setActiveView('peer-analysis')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeView === 'peer-analysis'
-                ? 'border-b-2 border-blue-600 text-blue-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-blue-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Peer Analysis
@@ -152,8 +152,8 @@ const BenchmarkAnalysisCenter = ({ isOpen, onClose, companyData, industryContext
             onClick={() => setActiveView('recommendations')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeView === 'recommendations'
-                ? 'border-b-2 border-blue-600 text-blue-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-blue-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Recommendations
@@ -165,7 +165,7 @@ const BenchmarkAnalysisCenter = ({ isOpen, onClose, companyData, industryContext
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
                 <div className="animate-spin w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                <p className="text-gray-600">Analyzing peer companies and industry benchmarks...</p>
+                <p className="text-muted-foreground">Analyzing peer companies and industry benchmarks...</p>
               </div>
             </div>
           ) : (
@@ -178,7 +178,7 @@ const BenchmarkAnalysisCenter = ({ isOpen, onClose, companyData, industryContext
                   {benchmarkData.benchmark_stats && (
                     <div className="bg-white border rounded-lg overflow-auto">
                       <table className="w-full text-sm">
-                        <thead className="bg-gray-50">
+                        <thead className="bg-muted/50">
                           <tr>
                             <th className="p-3 text-left font-medium">Metric</th>
                             <th className="p-3 text-center font-medium">Min</th>
@@ -194,7 +194,7 @@ const BenchmarkAnalysisCenter = ({ isOpen, onClose, companyData, industryContext
                               <tr key={metric.key} className="border-t">
                                 <td className="p-3 font-medium">{metric.name}</td>
                                 <td className="p-3 text-center">{formatMetricValue(stats.min, metric.format)}</td>
-                                <td className="p-3 text-center font-medium bg-blue-50">{formatMetricValue(stats.median, metric.format)}</td>
+                                <td className="p-3 text-center font-medium bg-primary/5">{formatMetricValue(stats.median, metric.format)}</td>
                                 <td className="p-3 text-center">{formatMetricValue(stats.mean, metric.format)}</td>
                                 <td className="p-3 text-center">{formatMetricValue(stats.max, metric.format)}</td>
                               </tr>
@@ -216,7 +216,7 @@ const BenchmarkAnalysisCenter = ({ isOpen, onClose, companyData, industryContext
                       <div key={index} className="bg-white border rounded-lg p-6">
                         <div className="flex items-center gap-3 mb-4">
                           <div className={`w-3 h-3 rounded-full ${
-                            rec.impact === 'high' ? 'bg-red-500' : 'bg-yellow-500'
+                            rec.impact === 'high' ? 'bg-destructive/50' : 'bg-warning/50'
                           }`}></div>
                           <h4 className="font-semibold">{rec.category}</h4>
                         </div>

@@ -330,43 +330,43 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl w-full max-w-7xl h-[90vh] shadow-xl flex">
+      <div className="absolute inset-0 bg-background/80" onClick={onClose} />
+      <div className="relative surface-elevated border border-border rounded-xl w-full max-w-7xl h-[90vh] shadow-xl flex">
         
         {/* Sidebar - Filters */}
-        <div className="w-80 border-r border-gray-200 dark:border-gray-700 p-6 overflow-y-auto">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
+        <div className="w-80 border-r border-border padding-rhythm-lg overflow-y-auto">
+          <h3 className="text-lg font-semibold text-foreground margin-rhythm-md">
             Template Library
           </h3>
           
           {/* Search */}
-          <div className="mb-6">
+          <div className="margin-rhythm-md">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
               <input
                 type="text"
                 placeholder="Search templates..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800"
+                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg bg-background"
               />
             </div>
           </div>
 
           {/* Categories */}
-          <div className="mb-6">
-            <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Category</h4>
-            <div className="space-y-2">
+          <div className="margin-rhythm-md">
+            <h4 className="text-sm font-medium text-foreground margin-rhythm-xs">Category</h4>
+            <div className="space-rhythm-xs">
               {categories.map(category => {
                 const Icon = category.icon;
                 return (
                   <button
                     key={category.id}
                     onClick={() => setSelectedCategory(category.id)}
-                    className={`w-full flex items-center px-3 py-2 text-sm rounded-lg transition-colors ${
+                    className={`w-full flex items-center padding-rhythm-xs text-sm rounded-lg transition-colors ${
                       selectedCategory === category.id
-                        ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                        ? 'bg-primary/10 text-primary'
+                        : 'text-foreground hover:bg-accent'
                     }`}
                   >
                     <Icon className="w-4 h-4 mr-2" />
@@ -378,12 +378,12 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
           </div>
 
           {/* Industry Filter */}
-          <div className="mb-6">
-            <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Industry</h4>
+          <div className="margin-rhythm-md">
+            <h4 className="text-sm font-medium text-foreground margin-rhythm-xs">Industry</h4>
             <select
               value={selectedIndustry}
               onChange={(e) => setSelectedIndustry(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800"
+              className="w-full padding-rhythm-xs border border-border rounded-lg bg-background"
             >
               {industries.map(industry => (
                 <option key={industry.id} value={industry.id}>
@@ -394,12 +394,12 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
           </div>
 
           {/* Complexity Filter */}
-          <div className="mb-6">
-            <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Complexity</h4>
+          <div className="margin-rhythm-md">
+            <h4 className="text-sm font-medium text-foreground margin-rhythm-xs">Complexity</h4>
             <select
               value={selectedComplexity}
               onChange={(e) => setSelectedComplexity(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800"
+              className="w-full padding-rhythm-xs border border-border rounded-lg bg-background"
             >
               {complexityLevels.map(level => (
                 <option key={level.id} value={level.id}>
@@ -411,11 +411,11 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
 
           {/* Sort Options */}
           <div>
-            <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">Sort By</h4>
+            <h4 className="text-sm font-medium text-foreground margin-rhythm-xs">Sort By</h4>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800"
+              className="w-full padding-rhythm-xs border border-border rounded-lg bg-background"
             >
               <option value="popular">Most Popular</option>
               <option value="recent">Most Recent</option>
@@ -429,53 +429,53 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
         {/* Main Content */}
         <div className="flex-1 flex">
           {/* Template Grid */}
-          <div className="flex-1 p-6 overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
+          <div className="flex-1 padding-rhythm-lg overflow-y-auto">
+            <div className="flex items-center justify-between margin-rhythm-lg">
               <div>
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                <h2 className="text-xl font-semibold text-foreground">
                   Financial Model Templates
                 </h2>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-muted-foreground">
                   {sortedTemplates.length} template{sortedTemplates.length !== 1 ? 's' : ''} found
                 </p>
               </div>
               <button
                 onClick={onClose}
-                className="px-4 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                className="padding-rhythm-sm text-sm text-muted-foreground hover:text-foreground"
               >
                 Cancel
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 grid-rhythm-lg">
               {sortedTemplates.map(template => (
                 <div
                   key={template.id}
-                  className="border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:shadow-lg transition-shadow"
+                  className="border border-border rounded-lg padding-rhythm-lg hover:shadow-lg transition-shadow"
                 >
-                  <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-start justify-between margin-rhythm-md">
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                      <h3 className="text-lg font-semibold text-foreground margin-rhythm-xs">
                         {template.name}
                       </h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                      <p className="text-sm text-muted-foreground margin-rhythm-xs">
                         {template.description}
                       </p>
                     </div>
                     <div className="flex items-center ml-4">
-                      <Star className="w-4 h-4 text-yellow-400 mr-1" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                      <Star className="w-4 h-4 text-warning mr-1" />
+                      <span className="text-sm text-muted-foreground">
                         {template.rating}
                       </span>
                     </div>
                   </div>
 
                   {/* Tags */}
-                  <div className="flex flex-wrap gap-1 mb-4">
+                  <div className="flex flex-wrap space-rhythm-xs margin-rhythm-md">
                     {template.tags.slice(0, 4).map(tag => (
                       <span
                         key={tag}
-                        className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded"
+                        className="padding-rhythm-xs text-xs bg-muted text-muted-foreground rounded"
                       >
                         {tag}
                       </span>
@@ -483,7 +483,7 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
                   </div>
 
                   {/* Metadata */}
-                  <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-500 mb-4">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground margin-rhythm-md">
                     <span className="flex items-center">
                       <Calendar className="w-3 h-3 mr-1" />
                       {new Date(template.lastUpdated).toLocaleDateString()}
@@ -492,29 +492,29 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
                       <Download className="w-3 h-3 mr-1" />
                       {template.downloadCount.toLocaleString()}
                     </span>
-                    <span className={`px-2 py-1 rounded ${
+                    <span className={`padding-rhythm-xs rounded ${
                       template.complexity === 'basic' 
-                        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+                        ? 'bg-success/10 text-success'
                         : template.complexity === 'intermediate'
-                        ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-                        : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
+                        ? 'bg-warning/10 text-warning'
+                        : 'bg-destructive/10 text-destructive'
                     }`}>
                       {template.complexity}
                     </span>
                   </div>
 
                   {/* Actions */}
-                  <div className="flex space-x-2">
+                  <div className="flex space-rhythm-xs">
                     <button
                       onClick={() => handlePreview(template)}
-                      className="flex items-center px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-800"
+                      className="flex items-center padding-rhythm-xs text-sm border border-border rounded hover:bg-accent"
                     >
                       <Eye className="w-4 h-4 mr-1" />
                       Preview
                     </button>
                     <button
                       onClick={() => handleTemplateSelect(template)}
-                      className="flex items-center px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700"
+                      className="flex items-center padding-rhythm-xs text-sm bg-primary text-primary-foreground rounded hover:bg-primary/90"
                     >
                       <Download className="w-4 h-4 mr-1" />
                       Use Template
@@ -525,12 +525,12 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
             </div>
 
             {sortedTemplates.length === 0 && (
-              <div className="text-center py-12">
-                <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+              <div className="text-center padding-rhythm-xl">
+                <FileText className="w-12 h-12 text-muted-foreground mx-auto margin-rhythm-md" />
+                <h3 className="text-lg font-medium text-foreground margin-rhythm-xs">
                   No templates found
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400">
+                <p className="text-muted-foreground">
                   Try adjusting your search criteria or filters
                 </p>
               </div>
@@ -539,37 +539,37 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
 
           {/* Preview Panel */}
           {previewTemplate && (
-            <div className="w-96 border-l border-gray-200 dark:border-gray-700 p-6 overflow-y-auto">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="w-96 border-l border-border padding-rhythm-lg overflow-y-auto">
+              <div className="flex items-center justify-between margin-rhythm-md">
+                <h3 className="text-lg font-semibold text-foreground">
                   Preview
                 </h3>
                 <button
                   onClick={() => setPreviewTemplate(null)}
-                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                  className="text-muted-foreground hover:text-foreground"
                 >
                   ×
                 </button>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-rhythm-lg">
                 <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-2">
+                  <h4 className="font-medium text-foreground margin-rhythm-xs">
                     {previewTemplate.name}
                   </h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-muted-foreground">
                     {previewTemplate.description}
                   </p>
                 </div>
 
                 <div>
-                  <h5 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+                  <h5 className="text-sm font-medium text-foreground margin-rhythm-xs">
                     Key Features
                   </h5>
-                  <ul className="space-y-1">
+                  <ul className="space-rhythm-xs">
                     {previewTemplate.features.map((feature, index) => (
-                      <li key={index} className="text-sm text-gray-600 dark:text-gray-400 flex items-start">
-                        <span className="text-green-600 mr-2">•</span>
+                      <li key={index} className="text-sm text-muted-foreground flex items-start">
+                        <span className="text-success mr-2">•</span>
                         {feature}
                       </li>
                     ))}
@@ -577,12 +577,12 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
                 </div>
 
                 <div>
-                  <h5 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+                  <h5 className="text-sm font-medium text-foreground margin-rhythm-xs">
                     Worksheets ({previewTemplate.previewData.worksheets.length})
                   </h5>
-                  <div className="space-y-1">
+                  <div className="space-rhythm-xs">
                     {previewTemplate.previewData.worksheets.map((worksheet, index) => (
-                      <div key={index} className="text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 px-2 py-1 rounded">
+                      <div key={index} className="text-sm text-muted-foreground bg-muted padding-rhythm-xs rounded">
                         {worksheet}
                       </div>
                     ))}
@@ -590,12 +590,12 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
                 </div>
 
                 <div>
-                  <h5 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+                  <h5 className="text-sm font-medium text-foreground margin-rhythm-xs">
                     Key Metrics
                   </h5>
-                  <div className="space-y-1">
+                  <div className="space-rhythm-xs">
                     {previewTemplate.previewData.keyMetrics.map((metric, index) => (
-                      <div key={index} className="text-sm text-gray-600 dark:text-gray-400">
+                      <div key={index} className="text-sm text-muted-foreground">
                         {metric}
                       </div>
                     ))}
@@ -603,12 +603,12 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
                 </div>
 
                 <div>
-                  <h5 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+                  <h5 className="text-sm font-medium text-foreground margin-rhythm-xs">
                     Charts & Visuals
                   </h5>
-                  <div className="space-y-1">
+                  <div className="space-rhythm-xs">
                     {previewTemplate.previewData.charts.map((chart, index) => (
-                      <div key={index} className="text-sm text-gray-600 dark:text-gray-400 flex items-center">
+                      <div key={index} className="text-sm text-muted-foreground flex items-center">
                         <PieChart className="w-3 h-3 mr-2" />
                         {chart}
                       </div>
@@ -618,7 +618,7 @@ const EnhancedTemplateLibrary = ({ onSelectTemplate, isOpen, onClose }) => {
 
                 <button
                   onClick={() => handleTemplateSelect(previewTemplate)}
-                  className="w-full flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  className="w-full flex items-center justify-center padding-rhythm-md bg-primary text-primary-foreground rounded-lg hover:bg-primary/90"
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Use This Template

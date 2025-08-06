@@ -70,28 +70,28 @@ export default function StrategicExitPlanner({
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400';
-      case 'evaluation': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
-      case 'preparation': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
+      case 'active': return 'bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400';
+      case 'evaluation': return 'bg-warning/10 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
+      case 'preparation': return 'bg-primary/10 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
+      default: return 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400';
     }
   };
 
   const getProbabilityColor = (probability) => {
-    if (probability >= 80) return 'text-green-600 dark:text-green-400';
-    if (probability >= 60) return 'text-yellow-600 dark:text-yellow-400';
-    return 'text-red-600 dark:text-red-400';
+    if (probability >= 80) return 'text-success dark:text-green-400';
+    if (probability >= 60) return 'text-warning dark:text-yellow-400';
+    return 'text-destructive dark:text-red-400';
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Target className="w-6 h-6 text-indigo-600" />
+          <h2 className="text-xl font-semibold text-foreground dark:text-white flex items-center gap-2">
+            <Target className="w-6 h-6 text-primary" />
             Strategic Exit Planning
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground dark:text-gray-400 mt-1">
             Multi-route exit analysis and optimization
           </p>
         </div>
@@ -119,12 +119,12 @@ export default function StrategicExitPlanner({
             className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
               activeStrategy?.id === strategy.id 
                 ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' 
-                : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                : 'border-border dark:border-gray-700 hover:border-border dark:hover:border-gray-600'
             }`}
             onClick={() => setActiveStrategy(strategy)}
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+              <div className="flex items-center gap-2 text-foreground dark:text-gray-300">
                 {getStrategyIcon(strategy.type)}
                 <span className="font-medium text-sm">{strategy.type.replace('_', ' ').toUpperCase()}</span>
               </div>
@@ -133,28 +133,28 @@ export default function StrategicExitPlanner({
               </div>
             </div>
             
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-2 text-sm">
+            <h3 className="font-semibold text-foreground dark:text-white mb-2 text-sm">
               {strategy.name}
             </h3>
             
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="text-gray-600 dark:text-gray-400">Expected Multiple</span>
-                <span className="font-medium text-gray-900 dark:text-white">{strategy.expectedMultiple}</span>
+                <span className="text-muted-foreground dark:text-gray-400">Expected Multiple</span>
+                <span className="font-medium text-foreground dark:text-white">{strategy.expectedMultiple}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-gray-600 dark:text-gray-400">Timeline</span>
-                <span className="font-medium text-gray-900 dark:text-white">{strategy.timeline}</span>
+                <span className="text-muted-foreground dark:text-gray-400">Timeline</span>
+                <span className="font-medium text-foreground dark:text-white">{strategy.timeline}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-gray-600 dark:text-gray-400">Probability</span>
+                <span className="text-muted-foreground dark:text-gray-400">Probability</span>
                 <span className={`font-medium ${getProbabilityColor(strategy.probability)}`}>
                   {strategy.probability}%
                 </span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-gray-600 dark:text-gray-400">Value Max</span>
-                <span className="font-medium text-gray-900 dark:text-white">{strategy.valueMax}</span>
+                <span className="text-muted-foreground dark:text-gray-400">Value Max</span>
+                <span className="font-medium text-foreground dark:text-white">{strategy.valueMax}</span>
               </div>
             </div>
           </div>
@@ -163,10 +163,10 @@ export default function StrategicExitPlanner({
 
       {/* Detailed Strategy Analysis */}
       {activeStrategy && (
-        <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4">
+        <div className="bg-muted/50 dark:bg-gray-900/50 rounded-lg p-4">
           <div className="flex items-center gap-3 mb-4">
             {getStrategyIcon(activeStrategy.type)}
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-foreground dark:text-white">
               {activeStrategy.name}
             </h3>
             <ArrowRight className="w-4 h-4 text-gray-400" />
@@ -177,13 +177,13 @@ export default function StrategicExitPlanner({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <h4 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-600" />
+              <h4 className="font-medium text-foreground dark:text-white mb-2 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-success" />
                 Key Advantages
               </h4>
               <ul className="space-y-1">
                 {activeStrategy.keyAdvantages.map((advantage, idx) => (
-                  <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                  <li key={idx} className="text-sm text-foreground dark:text-gray-300 flex items-center gap-2">
                     <CheckCircle2 className="w-3 h-3 text-green-500 flex-shrink-0" />
                     {advantage}
                   </li>
@@ -192,13 +192,13 @@ export default function StrategicExitPlanner({
             </div>
 
             <div>
-              <h4 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-orange-600" />
+              <h4 className="font-medium text-foreground dark:text-white mb-2 flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-warning" />
                 Key Risks
               </h4>
               <ul className="space-y-1">
                 {activeStrategy.risks.map((risk, idx) => (
-                  <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                  <li key={idx} className="text-sm text-foreground dark:text-gray-300 flex items-center gap-2">
                     <AlertCircle className="w-3 h-3 text-orange-500 flex-shrink-0" />
                     {risk}
                   </li>
@@ -224,15 +224,15 @@ export default function StrategicExitPlanner({
 
       {/* Quick Action Buttons */}
       <div className="flex flex-wrap gap-2 mt-4">
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <Layers className="w-4 h-4" />
           Compare Strategies
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <TrendingUp className="w-4 h-4" />
           Run Optimization
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <Globe className="w-4 h-4" />
           Market Analysis
         </button>

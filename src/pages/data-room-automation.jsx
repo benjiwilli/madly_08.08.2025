@@ -83,18 +83,18 @@ const DataRoomAutomation = () => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'published': return 'text-green-600 bg-green-100';
-      case 'draft': return 'text-yellow-600 bg-yellow-100';
-      case 'archived': return 'text-gray-600 bg-gray-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'published': return 'text-success bg-success/10';
+      case 'draft': return 'text-warning bg-warning/10';
+      case 'archived': return 'text-muted-foreground bg-muted';
+      default: return 'text-muted-foreground bg-muted';
     }
   };
 
   const getCompletionColor = (percentage) => {
-    if (percentage >= 90) return 'text-green-600';
-    if (percentage >= 70) return 'text-blue-600';
-    if (percentage >= 50) return 'text-yellow-600';
-    return 'text-red-600';
+    if (percentage >= 90) return 'text-success';
+    if (percentage >= 70) return 'text-primary';
+    if (percentage >= 50) return 'text-warning';
+    return 'text-destructive';
   };
 
   const filteredDataRooms = dataRooms.filter(dataRoom => {
@@ -190,8 +190,8 @@ const DataRoomAutomation = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center space-x-2 py-4 px-2 border-b-2 font-medium text-sm ${
                     activeTab === tab.id
-                      ? 'border-blue-500 text-blue-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      ? 'border-blue-500 text-primary'
+                      : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                   }`}
                 >
                   <tab.icon className="h-5 w-5" />
@@ -275,106 +275,106 @@ const DataRoomOverview = ({ portfolioSummary, recentActivity, dataRooms, templat
     <div className="space-y-6">
       {/* Key Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Data Rooms</p>
-              <p className="text-2xl font-bold text-gray-900">{portfolioSummary.total_data_rooms}</p>
+              <p className="text-sm font-medium text-muted-foreground">Total Data Rooms</p>
+              <p className="text-2xl font-bold text-foreground">{portfolioSummary.total_data_rooms}</p>
             </div>
-            <div className="bg-blue-100 p-3 rounded-lg">
-              <FolderOpen className="h-6 w-6 text-blue-600" />
+            <div className="bg-primary/10 p-3 rounded-lg">
+              <FolderOpen className="h-6 w-6 text-primary" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <CheckCircle className="h-4 w-4 text-green-500 mr-1" />
-            <span className="text-green-600">{portfolioSummary.by_status.published} published</span>
+            <span className="text-success">{portfolioSummary.by_status.published} published</span>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Avg Completion</p>
-              <p className="text-2xl font-bold text-gray-900">{portfolioSummary.average_completion}%</p>
+              <p className="text-sm font-medium text-muted-foreground">Avg Completion</p>
+              <p className="text-2xl font-bold text-foreground">{portfolioSummary.average_completion}%</p>
             </div>
-            <div className="bg-green-100 p-3 rounded-lg">
-              <Target className="h-6 w-6 text-green-600" />
+            <div className="bg-success/10 p-3 rounded-lg">
+              <Target className="h-6 w-6 text-success" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <TrendingUp className="h-4 w-4 text-blue-500 mr-1" />
-            <span className="text-gray-600">Completion rate</span>
+            <span className="text-muted-foreground">Completion rate</span>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Documents</p>
-              <p className="text-2xl font-bold text-gray-900">{portfolioSummary.total_documents}</p>
+              <p className="text-sm font-medium text-muted-foreground">Total Documents</p>
+              <p className="text-2xl font-bold text-foreground">{portfolioSummary.total_documents}</p>
             </div>
             <div className="bg-purple-100 p-3 rounded-lg">
-              <FileText className="h-6 w-6 text-purple-600" />
+              <FileText className="h-6 w-6 text-primary" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <Upload className="h-4 w-4 text-purple-500 mr-1" />
-            <span className="text-gray-600">Across all rooms</span>
+            <span className="text-muted-foreground">Across all rooms</span>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Active Users</p>
-              <p className="text-2xl font-bold text-gray-900">{portfolioSummary.total_users}</p>
+              <p className="text-sm font-medium text-muted-foreground">Active Users</p>
+              <p className="text-2xl font-bold text-foreground">{portfolioSummary.total_users}</p>
             </div>
-            <div className="bg-yellow-100 p-3 rounded-lg">
-              <Users className="h-6 w-6 text-yellow-600" />
+            <div className="bg-warning/10 p-3 rounded-lg">
+              <Users className="h-6 w-6 text-warning" />
             </div>
           </div>
           <div className="mt-4 flex items-center text-sm">
             <Shield className="h-4 w-4 text-green-500 mr-1" />
-            <span className="text-gray-600">With access permissions</span>
+            <span className="text-muted-foreground">With access permissions</span>
           </div>
         </div>
       </div>
 
       {/* Status Distribution and Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Data Room Status</h3>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Data Room Status</h3>
           <div className="space-y-3">
             {Object.entries(portfolioSummary.by_status).map(([status, count]) => (
               <div key={status} className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className={`w-3 h-3 rounded-full ${
-                    status === 'published' ? 'bg-green-500' :
-                    status === 'draft' ? 'bg-yellow-500' : 'bg-gray-500'
+                    status === 'published' ? 'bg-success/50' :
+                    status === 'draft' ? 'bg-warning/50' : 'bg-muted/500'
                   }`}></div>
-                  <span className="text-sm font-medium text-gray-700 capitalize">{status}</span>
+                  <span className="text-sm font-medium text-foreground capitalize">{status}</span>
                 </div>
-                <span className="text-sm text-gray-900 font-semibold">{count} rooms</span>
+                <span className="text-sm text-foreground font-semibold">{count} rooms</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Recent Activity</h3>
           <div className="space-y-4">
             {recentActivity?.slice(0, 5).map((activity, index) => (
               <div key={activity.id || index} className="flex items-start space-x-3">
                 <div className={`w-2 h-2 rounded-full mt-2 ${
-                  activity.action === 'view' ? 'bg-blue-500' :
-                  activity.action === 'download' ? 'bg-green-500' : 'bg-purple-500'
+                  activity.action === 'view' ? 'bg-primary/50' :
+                  activity.action === 'download' ? 'bg-success/50' : 'bg-purple-500'
                 }`}></div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900">
+                  <p className="text-sm text-foreground">
                     {activity.user_email} {activity.action}ed {activity.document_name ? 
                     `"${activity.document_name}"` : 'data room'} in {activity.data_room_name}
                   </p>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     {new Date(activity.timestamp).toLocaleString()}
                   </p>
                 </div>
@@ -385,15 +385,15 @@ const DataRoomOverview = ({ portfolioSummary, recentActivity, dataRooms, templat
       </div>
 
       {/* Data Room Types Distribution */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Data Room Types</h3>
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Data Room Types</h3>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {Object.entries(portfolioSummary.by_type).map(([type, count]) => {
             const typeConfig = DATA_ROOM_TYPE_CONFIG[type];
             return (
-              <div key={type} className="text-center p-4 border border-gray-200 rounded-lg">
-                <div className="text-xl font-bold text-gray-900 mb-1">{count}</div>
-                <div className="text-sm text-gray-600">{typeConfig?.name || type}</div>
+              <div key={type} className="text-center p-4 border border-border rounded-lg">
+                <div className="text-xl font-bold text-foreground mb-1">{count}</div>
+                <div className="text-sm text-muted-foreground">{typeConfig?.name || type}</div>
               </div>
             );
           })}
@@ -417,7 +417,7 @@ const DataRoomsView = ({
   return (
     <div className="space-y-6">
       {/* Search and Filters */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
           <div className="flex-1 max-w-md">
             <div className="relative">
@@ -427,7 +427,7 @@ const DataRoomsView = ({
                 placeholder="Search data rooms..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
           </div>
@@ -436,7 +436,7 @@ const DataRoomsView = ({
             <select
               value={selectedFilters.type}
               onChange={(e) => setSelectedFilters(prev => ({ ...prev, type: e.target.value }))}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="border border-border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Types</option>
               {Object.entries(DATA_ROOM_TYPE_CONFIG).map(([key, config]) => (
@@ -447,7 +447,7 @@ const DataRoomsView = ({
             <select
               value={selectedFilters.status}
               onChange={(e) => setSelectedFilters(prev => ({ ...prev, status: e.target.value }))}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="border border-border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Status</option>
               <option value="draft">Draft</option>
@@ -458,7 +458,7 @@ const DataRoomsView = ({
             <select
               value={selectedFilters.completion}
               onChange={(e) => setSelectedFilters(prev => ({ ...prev, completion: e.target.value }))}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="border border-border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Completion</option>
               <option value="complete">Complete (100%)</option>
@@ -472,18 +472,18 @@ const DataRoomsView = ({
       {/* Data Rooms Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {dataRooms.map(dataRoom => (
-          <div key={dataRoom.id} className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+          <div key={dataRoom.id} className="bg-white rounded-lg shadow-sm border border-border hover:shadow-md transition-shadow">
             <div className="p-6">
               {/* Data Room Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-1">{dataRoom.name}</h3>
-                  <p className="text-sm text-gray-600 mb-2">{dataRoom.description}</p>
+                  <h3 className="text-lg font-semibold text-foreground mb-1">{dataRoom.name}</h3>
+                  <p className="text-sm text-muted-foreground mb-2">{dataRoom.description}</p>
                   <div className="flex items-center space-x-2">
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(dataRoom.status)}`}>
                       {dataRoom.status}
                     </span>
-                    <span className="px-2 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium">
+                    <span className="px-2 py-1 bg-muted text-foreground rounded-full text-xs font-medium">
                       {DATA_ROOM_TYPE_CONFIG[dataRoom.type]?.name || dataRoom.type}
                     </span>
                   </div>
@@ -493,7 +493,7 @@ const DataRoomsView = ({
               {/* Completion Progress */}
               <div className="mb-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-gray-700">Completion</span>
+                  <span className="text-sm font-medium text-foreground">Completion</span>
                   <span className={`text-sm font-semibold ${getCompletionColor(dataRoom.completion_percentage)}`}>
                     {dataRoom.completion_percentage}%
                   </span>
@@ -509,22 +509,22 @@ const DataRoomsView = ({
               {/* Metrics */}
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <p className="text-xs text-gray-500">Documents</p>
-                  <p className="text-sm font-semibold text-gray-900">{dataRoom.documents.length}</p>
+                  <p className="text-xs text-muted-foreground">Documents</p>
+                  <p className="text-sm font-semibold text-foreground">{dataRoom.documents.length}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Sections</p>
-                  <p className="text-sm font-semibold text-gray-900">{dataRoom.sections.length}</p>
+                  <p className="text-xs text-muted-foreground">Sections</p>
+                  <p className="text-sm font-semibold text-foreground">{dataRoom.sections.length}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Users</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Users</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {dataRoom.individual_access.filter(a => a.status === 'active').length}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Views</p>
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-xs text-muted-foreground">Views</p>
+                  <p className="text-sm font-semibold text-foreground">
                     {dataRoom.view_analytics.total_views}
                   </p>
                 </div>
@@ -532,7 +532,7 @@ const DataRoomsView = ({
 
               {/* Actions */}
               <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                <div className="flex items-center space-x-2 text-xs text-gray-500">
+                <div className="flex items-center space-x-2 text-xs text-muted-foreground">
                   <Calendar className="h-3 w-3" />
                   <span>
                     {dataRoom.published_at ? 
@@ -542,13 +542,13 @@ const DataRoomsView = ({
                   </span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <button className="p-1 text-gray-400 hover:text-gray-600">
+                  <button className="p-1 text-gray-400 hover:text-muted-foreground">
                     <Eye className="h-4 w-4" />
                   </button>
-                  <button className="p-1 text-gray-400 hover:text-gray-600">
+                  <button className="p-1 text-gray-400 hover:text-muted-foreground">
                     <Share className="h-4 w-4" />
                   </button>
-                  <button className="p-1 text-gray-400 hover:text-gray-600">
+                  <button className="p-1 text-gray-400 hover:text-muted-foreground">
                     <Settings className="h-4 w-4" />
                   </button>
                 </div>
@@ -561,8 +561,8 @@ const DataRoomsView = ({
       {dataRooms.length === 0 && (
         <div className="text-center py-12">
           <FolderOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No data rooms found</h3>
-          <p className="text-gray-600">Try adjusting your search or filter criteria.</p>
+          <h3 className="text-lg font-medium text-foreground mb-2">No data rooms found</h3>
+          <p className="text-muted-foreground">Try adjusting your search or filter criteria.</p>
         </div>
       )}
     </div>
@@ -574,11 +574,11 @@ const TemplatesView = ({ templates }) => {
   return (
     <div className="space-y-6">
       {/* Templates Header */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Data Room Templates</h2>
-            <p className="text-gray-600">Pre-configured templates for different types of data rooms</p>
+            <h2 className="text-xl font-semibold text-foreground">Data Room Templates</h2>
+            <p className="text-muted-foreground">Pre-configured templates for different types of data rooms</p>
           </div>
           <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2">
             <Plus className="h-4 w-4" />
@@ -590,19 +590,19 @@ const TemplatesView = ({ templates }) => {
       {/* Templates Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {templates.map(template => (
-          <div key={template.id} className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+          <div key={template.id} className="bg-white rounded-lg shadow-sm border border-border hover:shadow-md transition-shadow">
             <div className="p-6">
               {/* Template Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-1">{template.name}</h3>
-                  <p className="text-sm text-gray-600 mb-2">{template.description}</p>
+                  <h3 className="text-lg font-semibold text-foreground mb-1">{template.name}</h3>
+                  <p className="text-sm text-muted-foreground mb-2">{template.description}</p>
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">
+                    <span className="px-2 py-1 bg-primary/10 text-blue-800 rounded-full text-xs font-medium">
                       {DATA_ROOM_TYPE_CONFIG[template.type]?.name || template.type}
                     </span>
                     {template.is_public && (
-                      <span className="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">
+                      <span className="px-2 py-1 bg-success/10 text-green-800 rounded-full text-xs font-medium">
                         Public
                       </span>
                     )}
@@ -613,20 +613,20 @@ const TemplatesView = ({ templates }) => {
               {/* Template Stats */}
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <p className="text-xs text-gray-500">Usage Count</p>
-                  <p className="text-sm font-semibold text-gray-900">{template.usage_count}</p>
+                  <p className="text-xs text-muted-foreground">Usage Count</p>
+                  <p className="text-sm font-semibold text-foreground">{template.usage_count}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Rating</p>
-                  <p className="text-sm font-semibold text-gray-900">{template.rating}/5.0</p>
+                  <p className="text-xs text-muted-foreground">Rating</p>
+                  <p className="text-sm font-semibold text-foreground">{template.rating}/5.0</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Sections</p>
-                  <p className="text-sm font-semibold text-gray-900">{template.sections.length}</p>
+                  <p className="text-xs text-muted-foreground">Sections</p>
+                  <p className="text-sm font-semibold text-foreground">{template.sections.length}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Category</p>
-                  <p className="text-sm font-semibold text-gray-900 capitalize">{template.category}</p>
+                  <p className="text-xs text-muted-foreground">Category</p>
+                  <p className="text-sm font-semibold text-foreground capitalize">{template.category}</p>
                 </div>
               </div>
 
@@ -635,12 +635,12 @@ const TemplatesView = ({ templates }) => {
                 <div className="mb-4">
                   <div className="flex flex-wrap gap-1">
                     {template.tags.slice(0, 3).map(tag => (
-                      <span key={tag} className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">
+                      <span key={tag} className="px-2 py-1 bg-muted text-foreground rounded text-xs">
                         {tag}
                       </span>
                     ))}
                     {template.tags.length > 3 && (
-                      <span className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">
+                      <span className="px-2 py-1 bg-muted text-foreground rounded text-xs">
                         +{template.tags.length - 3}
                       </span>
                     )}
@@ -650,14 +650,14 @@ const TemplatesView = ({ templates }) => {
 
               {/* Actions */}
               <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-muted-foreground">
                   Created {new Date(template.created_at).toLocaleDateString()}
                 </div>
                 <div className="flex items-center space-x-2">
                   <button className="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
                     Use Template
                   </button>
-                  <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                  <button className="text-primary hover:text-primary text-sm font-medium">
                     Preview
                   </button>
                 </div>
@@ -675,56 +675,56 @@ const AccessControlView = ({ dataRooms }) => {
   return (
     <div className="space-y-6">
       {/* Access Control Header */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center space-x-3">
           <div className="bg-blue-600 p-2 rounded-lg">
             <Shield className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Access Control</h2>
-            <p className="text-gray-600">Manage user permissions and access logs across all data rooms</p>
+            <h2 className="text-xl font-semibold text-foreground">Access Control</h2>
+            <p className="text-muted-foreground">Manage user permissions and access logs across all data rooms</p>
           </div>
         </div>
       </div>
 
       {/* Access Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center space-x-3">
-            <div className="bg-green-100 p-2 rounded-lg">
-              <Users className="h-6 w-6 text-green-600" />
+            <div className="bg-success/10 p-2 rounded-lg">
+              <Users className="h-6 w-6 text-success" />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Total Active Users</p>
-              <p className="text-xl font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Total Active Users</p>
+              <p className="text-xl font-bold text-foreground">
                 {[...new Set(dataRooms.flatMap(dr => dr.individual_access.filter(a => a.status === 'active').map(a => a.user_id)))].length}
               </p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center space-x-3">
-            <div className="bg-blue-100 p-2 rounded-lg">
-              <Lock className="h-6 w-6 text-blue-600" />
+            <div className="bg-primary/10 p-2 rounded-lg">
+              <Lock className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Secure Rooms</p>
-              <p className="text-xl font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Secure Rooms</p>
+              <p className="text-xl font-bold text-foreground">
                 {dataRooms.filter(dr => dr.watermark_enabled).length}
               </p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center space-x-3">
             <div className="bg-purple-100 p-2 rounded-lg">
-              <Activity className="h-6 w-6 text-purple-600" />
+              <Activity className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Total Access Logs</p>
-              <p className="text-xl font-bold text-gray-900">
+              <p className="text-sm text-muted-foreground">Total Access Logs</p>
+              <p className="text-xl font-bold text-foreground">
                 {dataRooms.reduce((sum, dr) => sum + dr.access_logs.length, 0)}
               </p>
             </div>
@@ -733,72 +733,72 @@ const AccessControlView = ({ dataRooms }) => {
       </div>
 
       {/* Data Room Access List */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900">Data Room Access Management</h3>
-          <p className="text-sm text-gray-600">Monitor and manage access permissions for each data room</p>
+      <div className="bg-white rounded-lg shadow-sm border border-border">
+        <div className="p-6 border-b border-border">
+          <h3 className="text-lg font-semibold text-foreground">Data Room Access Management</h3>
+          <p className="text-sm text-muted-foreground">Monitor and manage access permissions for each data room</p>
         </div>
         
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+            <thead className="bg-muted/50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Data Room
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Active Users
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Security Level
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Recent Activity
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {dataRooms.slice(0, 10).map(dataRoom => (
-                <tr key={dataRoom.id} className="hover:bg-gray-50">
+                <tr key={dataRoom.id} className="hover:bg-muted/50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div>
-                      <div className="text-sm font-medium text-gray-900">{dataRoom.name}</div>
-                      <div className="text-sm text-gray-500">{dataRoom.type}</div>
+                      <div className="text-sm font-medium text-foreground">{dataRoom.name}</div>
+                      <div className="text-sm text-muted-foreground">{dataRoom.type}</div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">
+                    <div className="text-sm text-foreground">
                       {dataRoom.individual_access.filter(a => a.status === 'active').length} users
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center space-x-2">
                       {dataRoom.watermark_enabled && (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-success/10 text-green-800">
                           Watermark
                         </span>
                       )}
                       {!dataRoom.download_enabled && (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-primary/10 text-blue-800">
                           No Download
                         </span>
                       )}
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
                     {dataRoom.last_accessed ? 
                       new Date(dataRoom.last_accessed).toLocaleDateString() : 
                       'No activity'
                     }
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <button className="text-blue-600 hover:text-blue-900 mr-3">
+                    <button className="text-primary hover:text-blue-900 mr-3">
                       Manage Access
                     </button>
-                    <button className="text-gray-600 hover:text-gray-900">
+                    <button className="text-muted-foreground hover:text-foreground">
                       View Logs
                     </button>
                   </td>
@@ -817,38 +817,38 @@ const AnalyticsView = ({ dataRooms, portfolioSummary, getCompletionColor }) => {
   return (
     <div className="space-y-6">
       {/* Analytics Header */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center space-x-3">
           <div className="bg-blue-600 p-2 rounded-lg">
             <BarChart3 className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Data Room Analytics</h2>
-            <p className="text-gray-600">Comprehensive usage analytics and insights</p>
+            <h2 className="text-xl font-semibold text-foreground">Data Room Analytics</h2>
+            <p className="text-muted-foreground">Comprehensive usage analytics and insights</p>
           </div>
         </div>
       </div>
 
       {/* Analytics Charts Placeholder */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Usage Trends</h3>
-        <div className="h-64 flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Usage Trends</h3>
+        <div className="h-64 flex items-center justify-center border-2 border-dashed border-border rounded-lg">
           <div className="text-center">
             <BarChart3 className="h-8 w-8 text-gray-400 mx-auto mb-2" />
-            <p className="text-gray-500">Analytics chart would be displayed here</p>
+            <p className="text-muted-foreground">Analytics chart would be displayed here</p>
             <p className="text-sm text-gray-400">Integration with charting library required</p>
           </div>
         </div>
       </div>
 
       {/* Completion Analytics */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Completion Analytics</h3>
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Completion Analytics</h3>
         <div className="space-y-4">
           {dataRooms.slice(0, 8).map(dataRoom => (
-            <div key={dataRoom.id} className="border border-gray-200 rounded-lg p-4">
+            <div key={dataRoom.id} className="border border-border rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
-                <h4 className="font-medium text-gray-900">{dataRoom.name}</h4>
+                <h4 className="font-medium text-foreground">{dataRoom.name}</h4>
                 <span className={`text-sm font-semibold ${getCompletionColor(dataRoom.completion_percentage)}`}>
                   {dataRoom.completion_percentage}%
                 </span>
@@ -863,15 +863,15 @@ const AnalyticsView = ({ dataRooms, portfolioSummary, getCompletionColor }) => {
               
               <div className="grid grid-cols-3 gap-4 text-sm">
                 <div>
-                  <span className="text-gray-500">Documents:</span>
+                  <span className="text-muted-foreground">Documents:</span>
                   <span className="ml-1 font-medium">{dataRoom.documents.length}</span>
                 </div>
                 <div>
-                  <span className="text-gray-500">Views:</span>
+                  <span className="text-muted-foreground">Views:</span>
                   <span className="ml-1 font-medium">{dataRoom.view_analytics.total_views}</span>
                 </div>
                 <div>
-                  <span className="text-gray-500">Users:</span>
+                  <span className="text-muted-foreground">Users:</span>
                   <span className="ml-1 font-medium">
                     {dataRoom.individual_access.filter(a => a.status === 'active').length}
                   </span>

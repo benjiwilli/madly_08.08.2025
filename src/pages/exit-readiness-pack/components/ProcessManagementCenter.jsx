@@ -147,40 +147,40 @@ export default function ProcessManagementCenter({
 
   const getPhaseStatusColor = (status) => {
     switch (status) {
-      case 'completed': return 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400';
-      case 'in_progress': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
-      case 'pending': return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
-      case 'delayed': return 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400';
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
+      case 'completed': return 'bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400';
+      case 'in_progress': return 'bg-primary/10 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
+      case 'pending': return 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400';
+      case 'delayed': return 'bg-destructive/10 text-red-800 dark:bg-red-900/20 dark:text-red-400';
+      default: return 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400';
     }
   };
 
   const getTaskStatusColor = (status) => {
     switch (status) {
-      case 'completed': return 'text-green-600 dark:text-green-400';
-      case 'in_progress': return 'text-blue-600 dark:text-blue-400';
-      case 'pending': return 'text-gray-600 dark:text-gray-400';
-      case 'overdue': return 'text-red-600 dark:text-red-400';
-      default: return 'text-gray-600 dark:text-gray-400';
+      case 'completed': return 'text-success dark:text-green-400';
+      case 'in_progress': return 'text-primary dark:text-blue-400';
+      case 'pending': return 'text-muted-foreground dark:text-gray-400';
+      case 'overdue': return 'text-destructive dark:text-red-400';
+      default: return 'text-muted-foreground dark:text-gray-400';
     }
   };
 
   const getTaskStatusIcon = (status) => {
     switch (status) {
-      case 'completed': return <CheckCircle2 className="w-4 h-4 text-green-600" />;
-      case 'in_progress': return <Clock className="w-4 h-4 text-blue-600" />;
-      case 'pending': return <Target className="w-4 h-4 text-gray-600" />;
-      case 'overdue': return <AlertTriangle className="w-4 h-4 text-red-600" />;
-      default: return <Target className="w-4 h-4 text-gray-600" />;
+      case 'completed': return <CheckCircle2 className="w-4 h-4 text-success" />;
+      case 'in_progress': return <Clock className="w-4 h-4 text-primary" />;
+      case 'pending': return <Target className="w-4 h-4 text-muted-foreground" />;
+      case 'overdue': return <AlertTriangle className="w-4 h-4 text-destructive" />;
+      default: return <Target className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getCommStatusColor = (status) => {
     switch (status) {
-      case 'sent': return 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400';
-      case 'draft': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
-      case 'scheduled': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
+      case 'sent': return 'bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400';
+      case 'draft': return 'bg-warning/10 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
+      case 'scheduled': return 'bg-primary/10 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
+      default: return 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400';
     }
   };
 
@@ -189,14 +189,14 @@ export default function ProcessManagementCenter({
   );
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-            <Settings className="w-6 h-6 text-indigo-600" />
+          <h2 className="text-xl font-semibold text-foreground dark:text-white flex items-center gap-2">
+            <Settings className="w-6 h-6 text-primary" />
             Process Management Center
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm text-muted-foreground dark:text-gray-400 mt-1">
             End-to-end exit process coordination and tracking
           </p>
         </div>
@@ -209,7 +209,7 @@ export default function ProcessManagementCenter({
 
       {/* Process Timeline Overview */}
       <div className="mb-8">
-        <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Process Timeline</h3>
+        <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">Process Timeline</h3>
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
           {processPhases.map((phase, index) => (
             <div 
@@ -217,14 +217,14 @@ export default function ProcessManagementCenter({
               className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
                 activePhase === phase.id 
                   ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' 
-                  : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                  : 'border-border dark:border-gray-700 hover:border-border dark:hover:border-gray-600'
               }`}
               onClick={() => setActivePhase(phase.id)}
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/20 flex items-center justify-center">
-                    <span className="text-sm font-medium text-indigo-600 dark:text-indigo-400">{index + 1}</span>
+                    <span className="text-sm font-medium text-primary dark:text-indigo-400">{index + 1}</span>
                   </div>
                   <div className={`px-2 py-1 rounded text-xs font-medium ${getPhaseStatusColor(phase.status)}`}>
                     {phase.status.replace('_', ' ')}
@@ -232,16 +232,16 @@ export default function ProcessManagementCenter({
                 </div>
               </div>
               
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">{phase.name}</h4>
+              <h4 className="font-semibold text-foreground dark:text-white mb-2">{phase.name}</h4>
               
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600 dark:text-gray-400">Duration</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{phase.duration}</span>
+                  <span className="text-muted-foreground dark:text-gray-400">Duration</span>
+                  <span className="font-medium text-foreground dark:text-white">{phase.duration}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600 dark:text-gray-400">Progress</span>
-                  <span className="font-medium text-gray-900 dark:text-white">{phase.completion}%</span>
+                  <span className="text-muted-foreground dark:text-gray-400">Progress</span>
+                  <span className="font-medium text-foreground dark:text-white">{phase.completion}%</span>
                 </div>
                 <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                   <div 
@@ -260,23 +260,23 @@ export default function ProcessManagementCenter({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Tasks */}
           <div>
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <FileCheck className="w-5 h-5 text-blue-600" />
+            <h3 className="text-lg font-medium text-foreground dark:text-white mb-4 flex items-center gap-2">
+              <FileCheck className="w-5 h-5 text-primary" />
               Phase Tasks
             </h3>
             <div className="space-y-3">
               {processPhases.find(p => p.id === activePhase)?.tasks.map((task) => (
                 <div 
                   key={task.id}
-                  className="p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900/50 cursor-pointer"
+                  className="p-3 rounded-lg border border-border dark:border-gray-700 hover:bg-muted/50 dark:hover:bg-gray-900/50 cursor-pointer"
                   onClick={() => setSelectedTask(task)}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       {getTaskStatusIcon(task.status)}
                       <div>
-                        <h4 className="font-medium text-gray-900 dark:text-white">{task.name}</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <h4 className="font-medium text-foreground dark:text-white">{task.name}</h4>
+                        <p className="text-sm text-muted-foreground dark:text-gray-400">
                           {task.assignee} • Due: {task.dueDate}
                         </p>
                       </div>
@@ -292,23 +292,23 @@ export default function ProcessManagementCenter({
 
           {/* Milestones */}
           <div>
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <Target className="w-5 h-5 text-green-600" />
+            <h3 className="text-lg font-medium text-foreground dark:text-white mb-4 flex items-center gap-2">
+              <Target className="w-5 h-5 text-success" />
               Phase Milestones
             </h3>
             <div className="space-y-3">
               {processPhases.find(p => p.id === activePhase)?.milestones.map((milestone, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-gray-200 dark:border-gray-700">
+                <div key={idx} className="p-3 rounded-lg border border-border dark:border-gray-700">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       {milestone.status === 'completed' ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600" />
+                        <CheckCircle2 className="w-5 h-5 text-success" />
                       ) : (
-                        <Clock className="w-5 h-5 text-gray-600" />
+                        <Clock className="w-5 h-5 text-muted-foreground" />
                       )}
                       <div>
-                        <h4 className="font-medium text-gray-900 dark:text-white">{milestone.name}</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Target: {milestone.date}</p>
+                        <h4 className="font-medium text-foreground dark:text-white">{milestone.name}</h4>
+                        <p className="text-sm text-muted-foreground dark:text-gray-400">Target: {milestone.date}</p>
                       </div>
                     </div>
                     <div className={`px-2 py-1 rounded text-xs font-medium ${getPhaseStatusColor(milestone.status)}`}>
@@ -325,8 +325,8 @@ export default function ProcessManagementCenter({
       {/* Stakeholder Communications */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-medium text-gray-900 dark:text-white flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-purple-600" />
+          <h3 className="text-lg font-medium text-foreground dark:text-white flex items-center gap-2">
+            <MessageSquare className="w-5 h-5 text-primary" />
             Stakeholder Communications
           </h3>
           <div className="flex gap-2">
@@ -337,7 +337,7 @@ export default function ProcessManagementCenter({
                 className={`px-3 py-1 rounded text-sm font-medium transition-colors capitalize ${
                   communicationFilter === filter
                     ? 'bg-purple-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    : 'bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                 }`}
               >
                 {filter}
@@ -348,26 +348,26 @@ export default function ProcessManagementCenter({
 
         <div className="space-y-3">
           {filteredComms.map((comm) => (
-            <div key={comm.id} className="p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+            <div key={comm.id} className="p-4 rounded-lg border border-border dark:border-gray-700">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h4 className="font-medium text-gray-900 dark:text-white">{comm.subject}</h4>
+                    <h4 className="font-medium text-foreground dark:text-white">{comm.subject}</h4>
                     <div className={`px-2 py-1 rounded text-xs font-medium ${getCommStatusColor(comm.status)}`}>
                       {comm.status}
                     </div>
                     {comm.priority === 'high' && (
-                      <div className="bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400 px-2 py-1 rounded text-xs font-medium">
+                      <div className="bg-destructive/10 text-red-800 dark:bg-red-900/20 dark:text-red-400 px-2 py-1 rounded text-xs font-medium">
                         High Priority
                       </div>
                     )}
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                  <p className="text-sm text-muted-foreground dark:text-gray-400 mb-2">
                     To: {comm.recipient} • {comm.date}
                   </p>
-                  <p className="text-sm text-gray-700 dark:text-gray-300">{comm.content}</p>
+                  <p className="text-sm text-foreground dark:text-gray-300">{comm.content}</p>
                 </div>
-                <button className="p-2 text-gray-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors">
+                <button className="p-2 text-gray-400 hover:text-primary hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors">
                   <MessageSquare className="w-4 h-4" />
                 </button>
               </div>
@@ -382,11 +382,11 @@ export default function ProcessManagementCenter({
           <Calendar className="w-4 h-4" />
           Update Timeline
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <Users className="w-4 h-4" />
           Notify Stakeholders
         </button>
-        <button className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
+        <button className="flex items-center gap-2 px-3 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">
           <Activity className="w-4 h-4" />
           Generate Report
         </button>

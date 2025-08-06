@@ -162,7 +162,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
           <div className="flex items-start justify-between">
             <div className="space-y-2">
               <div className="flex items-center space-x-3">
-                <Building2 className="h-6 w-6 text-blue-600" />
+                <Building2 className="h-6 w-6 text-primary" />
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
                   {dealData.companyName}
                 </h1>
@@ -201,7 +201,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <DollarSign className="h-5 w-5 text-green-600" />
+              <DollarSign className="h-5 w-5 text-success" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Revenue</p>
                 <p className="text-lg font-bold text-gray-900 dark:text-white">
@@ -215,7 +215,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <TrendingUp className="h-5 w-5 text-blue-600" />
+              <TrendingUp className="h-5 w-5 text-primary" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">EBITDA</p>
                 <p className="text-lg font-bold text-gray-900 dark:text-white">
@@ -257,10 +257,10 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <Briefcase className="h-5 w-5 text-red-600" />
+              <Briefcase className="h-5 w-5 text-destructive" />
               <div>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">EBITDA Margin</p>
-                <p className="text-lg font-bold text-red-600">
+                <p className="text-lg font-bold text-destructive">
                   {dealData.keyMetrics.ebitdaMargin}%
                 </p>
               </div>
@@ -300,7 +300,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
               <div className="flex items-center space-x-1">
                 <Globe className="h-4 w-4 text-gray-500" />
                 <a href={`https://${dealData.website}`} 
-                   className="text-blue-600 hover:underline" 
+                   className="text-primary hover:underline" 
                    target="_blank" 
                    rel="noopener noreferrer">
                   {dealData.website}
@@ -318,14 +318,14 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  <CheckCircle2 className="h-4 w-4 text-success" />
                   <span className="text-sm">LOI Signed</span>
                 </div>
                 <span className="text-sm text-gray-600">{formatDate(dealData.timeline.loi)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
+                  <CheckCircle2 className="h-4 w-4 text-success" />
                   <span className="text-sm">Due Diligence Start</span>
                 </div>
                 <span className="text-sm text-gray-600">{formatDate(dealData.timeline.ddStart)}</span>
@@ -339,7 +339,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <Calendar className="h-4 w-4 text-blue-600" />
+                  <Calendar className="h-4 w-4 text-primary" />
                   <span className="text-sm">Target Closing</span>
                 </div>
                 <span className="text-sm text-gray-600">{formatDate(dealData.timeline.closingTarget)}</span>
@@ -356,7 +356,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
             <CardTitle>Due Diligence Progress</CardTitle>
             <div className="text-right">
               <p className="text-sm text-gray-500 dark:text-gray-400">Overall Progress</p>
-              <p className="text-lg font-bold text-blue-600">{getOverallProgress()}%</p>
+              <p className="text-lg font-bold text-primary">{getOverallProgress()}%</p>
             </div>
           </div>
         </CardHeader>
@@ -390,7 +390,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-red-600">{dealData.risks.high}</p>
+                <p className="text-2xl font-bold text-destructive">{dealData.risks.high}</p>
                 <p className="text-xs text-gray-500">High Risk</p>
               </div>
               <div className="text-center">
@@ -398,7 +398,7 @@ export default function DealSummary({ dealId, onUpdate, readonly = false }) {
                 <p className="text-xs text-gray-500">Medium Risk</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-green-600">{dealData.risks.low}</p>
+                <p className="text-2xl font-bold text-success">{dealData.risks.low}</p>
                 <p className="text-xs text-gray-500">Low Risk</p>
               </div>
             </div>

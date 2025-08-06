@@ -344,7 +344,7 @@ const NodeInspector = ({ selectedNode, onNodeUpdate, onClose, validationErrors =
 
   if (!selectedNode) {
     return (
-      <Card className="w-80 h-96 flex items-center justify-center text-gray-500">
+      <Card className="w-80 h-96 flex items-center justify-center text-muted-foreground">
         <div className="text-center">
           <Icon name="MousePointer" size={48} className="mx-auto mb-2 text-gray-300" />
           <p>Select a node to configure</p>
@@ -381,13 +381,13 @@ const NodeInspector = ({ selectedNode, onNodeUpdate, onClose, validationErrors =
                 className={`flex items-center gap-1 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
                   activeTab === tab.id
                     ? 'border-primary text-primary bg-primary/5'
-                    : 'border-transparent text-gray-500 hover:text-gray-700'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <Icon name={tab.icon} size={12} />
                 {tab.label}
                 {tab.id === 'validation' && validationErrors.length > 0 && (
-                  <span className="bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+                  <span className="bg-destructive/50 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
                     {validationErrors.length}
                   </span>
                 )}
@@ -401,18 +401,18 @@ const NodeInspector = ({ selectedNode, onNodeUpdate, onClose, validationErrors =
           {activeTab === 'validation' ? (
             <div className="space-y-2">
               {validationErrors.length === 0 ? (
-                <div className="text-center text-green-600">
+                <div className="text-center text-success">
                   <Icon name="CheckCircle" size={24} className="mx-auto mb-2" />
                   <p className="text-sm">No validation errors</p>
                 </div>
               ) : (
                 validationErrors.map((error, index) => (
-                  <div key={index} className="flex items-start gap-2 p-2 bg-red-50 border border-red-200 rounded">
-                    <Icon name="AlertTriangle" size={16} className="text-red-600 mt-0.5" />
+                  <div key={index} className="flex items-start gap-2 p-2 bg-destructive/5 border border-destructive/20 rounded">
+                    <Icon name="AlertTriangle" size={16} className="text-destructive mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-red-800">{error.message}</p>
                       {error.field && (
-                        <p className="text-xs text-red-600">Field: {error.field}</p>
+                        <p className="text-xs text-destructive">Field: {error.field}</p>
                       )}
                     </div>
                   </div>

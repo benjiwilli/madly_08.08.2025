@@ -3,18 +3,18 @@ import { ShieldAlert, AlertTriangle, CheckCircle2, Activity, FileWarning, Trendi
 
 const RiskPill = ({ label, level }) => {
   const map = {
-    Low: 'bg-green-100 text-green-800',
-    Medium: 'bg-yellow-100 text-yellow-800',
-    High: 'bg-red-100 text-red-800',
+    Low: 'bg-success/10 text-green-800',
+    Medium: 'bg-warning/10 text-yellow-800',
+    High: 'bg-destructive/10 text-red-800',
   };
-  return <span className={`px-2 py-1 rounded-full text-xs font-medium ${map[level] || 'bg-gray-100 text-gray-800'}`}>{label}: {level}</span>;
+  return <span className={`px-2 py-1 rounded-full text-xs font-medium ${map[level] || 'bg-muted text-foreground'}`}>{label}: {level}</span>;
 };
 
 const Gauge = ({ label, score }) => (
-  <div className="p-4 bg-white rounded-lg border border-gray-200">
-    <p className="text-sm font-medium text-gray-700 mb-2">{label}</p>
-    <div className="h-28 bg-gray-50 rounded-lg border border-dashed border-gray-300 flex items-center justify-center">
-      <div className="text-center text-gray-500">
+  <div className="p-4 bg-white rounded-lg border border-border">
+    <p className="text-sm font-medium text-foreground mb-2">{label}</p>
+    <div className="h-28 bg-muted/50 rounded-lg border border-dashed border-border flex items-center justify-center">
+      <div className="text-center text-muted-foreground">
         <Activity className="h-8 w-8 mx-auto mb-1 text-gray-400" />
         Score {score}
       </div>
@@ -23,22 +23,22 @@ const Gauge = ({ label, score }) => (
 );
 
 const RiskRow = ({ item }) => (
-  <div className="p-3 rounded-lg border border-gray-100 hover:bg-gray-50">
+  <div className="p-3 rounded-lg border border-gray-100 hover:bg-muted/50">
     <div className="flex items-center justify-between">
       <div>
-        <p className="font-medium text-gray-900">{item.name}</p>
-        <p className="text-xs text-gray-500">{item.category}</p>
+        <p className="font-medium text-foreground">{item.name}</p>
+        <p className="text-xs text-muted-foreground">{item.category}</p>
       </div>
       <RiskPill label="Risk" level={item.level} />
     </div>
-    <div className="mt-2 text-xs text-gray-600 flex flex-wrap gap-2">
+    <div className="mt-2 text-xs text-muted-foreground flex flex-wrap gap-2">
       {item.flags.map((f, i) => (
-        <span key={i} className="px-2 py-0.5 rounded-md bg-gray-100">{f}</span>
+        <span key={i} className="px-2 py-0.5 rounded-md bg-muted">{f}</span>
       ))}
     </div>
     <div className="mt-2 text-xs flex items-center justify-between">
-      <span className="text-gray-500">Mitigation: <span className="text-gray-700">{item.mitigation}</span></span>
-      <span className={`inline-flex items-center ${item.trend === 'up' ? 'text-red-600' : 'text-green-600'}`}>
+      <span className="text-muted-foreground">Mitigation: <span className="text-foreground">{item.mitigation}</span></span>
+      <span className={`inline-flex items-center ${item.trend === 'up' ? 'text-destructive' : 'text-success'}`}>
         {item.trend === 'up' ? <TrendingUp className="h-3.5 w-3.5 mr-1" /> : <TrendingDown className="h-3.5 w-3.5 mr-1" />}
         {item.trend === 'up' ? 'Worsening' : 'Improving'}
       </span>
@@ -68,8 +68,8 @@ const VendorRiskAssessment = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-          <ShieldAlert className="h-5 w-5 text-blue-600 mr-2" />
+        <h3 className="text-lg font-semibold text-foreground flex items-center">
+          <ShieldAlert className="h-5 w-5 text-primary mr-2" />
           Vendor Risk Assessment
         </h3>
         <div className="text-xs flex items-center gap-2">
@@ -83,40 +83,40 @@ const VendorRiskAssessment = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-gray-200">
+        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h4 className="font-semibold text-gray-900 flex items-center">
-              <AlertTriangle className="h-5 w-5 text-orange-600 mr-2" />
+            <h4 className="font-semibold text-foreground flex items-center">
+              <AlertTriangle className="h-5 w-5 text-warning mr-2" />
               Risk Watchlist
             </h4>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">View All</button>
+            <button className="text-primary hover:text-primary text-sm font-medium">View All</button>
           </div>
           <div className="space-y-3">
             {watchlist.map((w) => <RiskRow key={w.name} item={w} />)}
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg border border-gray-200">
-          <h4 className="font-semibold text-gray-900 mb-4 flex items-center">
-            <FileWarning className="h-5 w-5 text-blue-600 mr-2" /> Compliance Overview
+        <div className="bg-white p-6 rounded-lg border border-border">
+          <h4 className="font-semibold text-foreground mb-4 flex items-center">
+            <FileWarning className="h-5 w-5 text-primary mr-2" /> Compliance Overview
           </h4>
           <div className="space-y-3">
             {compliance.map((c) => (
               <div key={c.title} className="p-3 rounded-lg border border-gray-100 flex items-center justify-between">
-                <div className="text-sm text-gray-700">{c.title}</div>
-                <div className="px-2 py-1 rounded-full text-xs bg-gray-100 font-medium">{c.count}</div>
+                <div className="text-sm text-foreground">{c.title}</div>
+                <div className="px-2 py-1 rounded-full text-xs bg-muted font-medium">{c.count}</div>
               </div>
             ))}
           </div>
-          <div className="mt-4 text-xs text-gray-600">
+          <div className="mt-4 text-xs text-muted-foreground">
             SLA breaches down 18% QoQ after remediation playbooks were introduced.
           </div>
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-lg border border-gray-200">
-        <h4 className="font-semibold text-gray-900 mb-2">Mitigation Roadmap</h4>
-        <ul className="list-disc pl-5 text-sm text-gray-700 space-y-1">
+      <div className="bg-white p-6 rounded-lg border border-border">
+        <h4 className="font-semibold text-foreground mb-2">Mitigation Roadmap</h4>
+        <ul className="list-disc pl-5 text-sm text-foreground space-y-1">
           <li>Implement dual-sourcing for high-impact IT services</li>
           <li>Standardize SLA templates with penalty clauses and credits</li>
           <li>Quarterly risk reviews and certification audits</li>

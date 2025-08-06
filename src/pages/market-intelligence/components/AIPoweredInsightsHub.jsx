@@ -34,7 +34,7 @@ export default function AIPoweredInsightsHub({ sector, timeframe }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center">
-          <Brain className="h-5 w-5 mr-2 text-purple-600" />
+          <Brain className="h-5 w-5 mr-2 text-primary" />
           AI-Powered Insights
         </CardTitle>
       </CardHeader>
@@ -43,27 +43,27 @@ export default function AIPoweredInsightsHub({ sector, timeframe }) {
           {insights.map((i) => (
             <div key={i.id} className="p-4 rounded-lg border">
               <div className="flex items-center justify-between">
-                <div className="font-medium text-gray-900">{i.title}</div>
+                <div className="font-medium text-foreground">{i.title}</div>
                 {i.type === 'risk' ? (
-                  <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                  <AlertTriangle className="h-4 w-4 text-warning" />
                 ) : (
-                  <Sparkles className="h-4 w-4 text-purple-600" />
+                  <Sparkles className="h-4 w-4 text-primary" />
                 )}
               </div>
-              <div className="text-sm text-gray-600 mt-1">{i.detail}</div>
+              <div className="text-sm text-muted-foreground mt-1">{i.detail}</div>
               <div className="mt-3 flex items-center justify-between text-xs">
-                <span className="text-gray-500">Confidence: {(i.confidence * 100).toFixed(0)}%</span>
+                <span className="text-muted-foreground">Confidence: {(i.confidence * 100).toFixed(0)}%</span>
                 <span className={`px-2 py-0.5 rounded ${
-                  i.impact === 'high' ? 'bg-red-100 text-red-800' :
-                  i.impact === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                  'bg-green-100 text-green-800'
+                  i.impact === 'high' ? 'bg-destructive/10 text-red-800' :
+                  i.impact === 'medium' ? 'bg-warning/10 text-yellow-800' :
+                  'bg-success/10 text-green-800'
                 }`}>{i.impact.toUpperCase()}</span>
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-4 text-sm text-gray-600 flex items-center">
-          <TrendingUp className="h-4 w-4 mr-2 text-purple-600" />
+        <div className="mt-4 text-sm text-muted-foreground flex items-center">
+          <TrendingUp className="h-4 w-4 mr-2 text-primary" />
           ML models analyze multi-source signals to surface explainable insights for {sector} ({timeframe} window).
         </div>
       </CardContent>

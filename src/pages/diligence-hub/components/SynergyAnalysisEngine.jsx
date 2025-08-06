@@ -52,47 +52,47 @@ export default function SynergyAnalysisEngine({ horizonMonths = 24, discountRate
   return (
     <section className={["space-y-4", className].join(" ")} aria-labelledby="synergy-analysis-engine-heading">
       <header>
-        <h3 id="synergy-analysis-engine-heading" className="text-lg font-semibold text-gray-900 dark:text-white">
+        <h3 id="synergy-analysis-engine-heading" className="text-lg font-semibold text-foreground dark:text-white">
           Synergy Analysis Engine
         </h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-muted-foreground dark:text-gray-400">
           Quantify revenue and cost synergies with phasing, realization and risk haircuts.
         </p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Summary</h4>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-gray-600 dark:text-gray-400">Cumulative Revenue Synergies</dt>
+              <dt className="text-muted-foreground dark:text-gray-400">Cumulative Revenue Synergies</dt>
               <dd className="font-semibold">${Math.round(monthly.reduce((a, m) => a + m.revenue, 0)).toLocaleString()}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-gray-600 dark:text-gray-400">Cumulative Cost Synergies</dt>
+              <dt className="text-muted-foreground dark:text-gray-400">Cumulative Cost Synergies</dt>
               <dd className="font-semibold">${Math.round(monthly.reduce((a, m) => a + m.cost, 0)).toLocaleString()}</dd>
             </div>
             <div className="flex justify-between border-t pt-2">
-              <dt className="text-gray-700 dark:text-gray-300">Cumulative Net Synergies</dt>
-              <dd className="font-bold text-green-700 dark:text-green-400">${Math.round(totals.cumulative.net).toLocaleString()}</dd>
+              <dt className="text-foreground dark:text-gray-300">Cumulative Net Synergies</dt>
+              <dd className="font-bold text-success dark:text-green-400">${Math.round(totals.cumulative.net).toLocaleString()}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-gray-700 dark:text-gray-300">NPV (monthly discounted)</dt>
+              <dt className="text-foreground dark:text-gray-300">NPV (monthly discounted)</dt>
               <dd className="font-bold">${Math.round(totals.cumulative.npv).toLocaleString()}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-gray-700 dark:text-gray-300">Run-rate (last 12m)</dt>
+              <dt className="text-foreground dark:text-gray-300">Run-rate (last 12m)</dt>
               <dd className="font-bold">${Math.round(totals.annualizedRunRate).toLocaleString()}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Revenue Synergies</h4>
           <div className="max-h-64 overflow-auto">
             <table className="min-w-full text-xs">
               <thead>
-                <tr className="text-left text-gray-600 dark:text-gray-400">
+                <tr className="text-left text-muted-foreground dark:text-gray-400">
                   <th className="px-2 py-1">Initiative</th>
                   <th className="px-2 py-1">Base</th>
                   <th className="px-2 py-1">Realization</th>
@@ -117,12 +117,12 @@ export default function SynergyAnalysisEngine({ horizonMonths = 24, discountRate
           </div>
         </div>
 
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Cost Synergies</h4>
           <div className="max-h-64 overflow-auto">
             <table className="min-w-full text-xs">
               <thead>
-                <tr className="text-left text-gray-600 dark:text-gray-400">
+                <tr className="text-left text-muted-foreground dark:text-gray-400">
                   <th className="px-2 py-1">Initiative</th>
                   <th className="px-2 py-1">Base</th>
                   <th className="px-2 py-1">Realization</th>
@@ -148,12 +148,12 @@ export default function SynergyAnalysisEngine({ horizonMonths = 24, discountRate
         </div>
       </div>
 
-      <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+      <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
         <h4 className="text-sm font-medium mb-3">Monthly Net Synergies (first 12 months)</h4>
         <div className="max-h-64 overflow-auto">
           <table className="min-w-full text-xs">
             <thead>
-              <tr className="text-left text-gray-600 dark:text-gray-400">
+              <tr className="text-left text-muted-foreground dark:text-gray-400">
                 <th className="px-2 py-1">Month</th>
                 <th className="px-2 py-1">Revenue</th>
                 <th className="px-2 py-1">Cost</th>

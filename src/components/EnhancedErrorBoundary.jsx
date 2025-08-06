@@ -136,7 +136,7 @@ Additional context:
         <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
           <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-6">
             <div className="flex items-center justify-center w-12 h-12 mx-auto bg-red-100 rounded-full mb-4">
-              <AlertTriangle className="w-6 h-6 text-red-600" />
+              <AlertTriangle className="w-6 h-6 text-destructive" />
             </div>
             
             <div className="text-center">
@@ -195,7 +195,7 @@ Additional context:
                   If this problem persists, please contact{' '}
                   <a
                     href="mailto:support@madlab.com"
-                    className="text-blue-600 hover:text-blue-700"
+                    className="text-primary hover:text-blue-700"
                   >
                     support@madlab.com
                   </a>

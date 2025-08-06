@@ -70,14 +70,14 @@ const AuditLogPanel = ({ auditEntries, onEntrySelect, selectedEntry, onFilterCha
 
   const getActionColor = (actionType) => {
     const colorMap = {
-      create: 'text-green-600',
-      update: 'text-blue-600',
-      delete: 'text-red-600',
-      export: 'text-purple-600',
-      share: 'text-orange-600',
+      create: 'text-success',
+      update: 'text-primary',
+      delete: 'text-destructive',
+      export: 'text-primary',
+      share: 'text-warning',
       approve: 'text-emerald-600'
     };
-    return colorMap?.[actionType] || 'text-gray-600';
+    return colorMap?.[actionType] || 'text-muted-foreground';
   };
 
   const formatTimestamp = (timestamp) => {

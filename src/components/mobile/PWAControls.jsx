@@ -345,8 +345,8 @@ const PWAControls = () => {
             
             <div className="flex items-center space-x-3">
               {pwaState.isOnline ? 
-                <Wifi className="w-5 h-5 text-green-600" /> : 
-                <WifiOff className="w-5 h-5 text-red-600" />
+                <Wifi className="w-5 h-5 text-success" /> : 
+                <WifiOff className="w-5 h-5 text-destructive" />
               }
               <div>
                 <p className="font-medium">Connection</p>
@@ -357,7 +357,7 @@ const PWAControls = () => {
             </div>
 
             <div className="flex items-center space-x-3">
-              <Globe className="w-5 h-5 text-blue-600" />
+              <Globe className="w-5 h-5 text-primary" />
               <div>
                 <p className="font-medium">App Version</p>
                 <p className="text-sm text-gray-600">v1.0.0</p>
@@ -377,7 +377,7 @@ const PWAControls = () => {
           {!pwaState.isInstalled && (
             <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
               <div className="flex items-center space-x-3">
-                <Download className="w-5 h-5 text-blue-600" />
+                <Download className="w-5 h-5 text-primary" />
                 <div>
                   <p className="font-medium">Install App</p>
                   <p className="text-sm text-gray-600">
@@ -398,10 +398,10 @@ const PWAControls = () => {
           {/* App Installed */}
           {pwaState.isInstalled && (
             <div className="flex items-center space-x-3 p-4 bg-green-50 rounded-lg">
-              <Download className="w-5 h-5 text-green-600" />
+              <Download className="w-5 h-5 text-success" />
               <div>
                 <p className="font-medium text-green-800">App Installed</p>
-                <p className="text-sm text-green-600">
+                <p className="text-sm text-success">
                   CPP DealLab is installed on your device
                 </p>
               </div>

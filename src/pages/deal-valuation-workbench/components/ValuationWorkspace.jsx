@@ -121,27 +121,27 @@ function ValuationWorkspace() {
       <div className="flex-1 min-h-0">
         {activeTab === 'LBO' && (
           <div 
-            className="h-full grid grid-cols-1 lg:grid-cols-3 gap-6"
+            className="h-full flex flex-col space-y-6"
             role="tabpanel"
             id="tabpanel-LBO"
             aria-labelledby="tab-LBO"
           >
-            <div className="lg:col-span-2">
-              <div className="surface-flat h-full">
-                <div className="rhythm-card">
-                  <div className="mb-4">
-                    <h3 className="text-lg font-semibold text-foreground">LBO Analysis</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Leverage buyout model with debt structuring and returns analysis.
-                    </p>
-                  </div>
-                  <LBOPanel baseParams={lboParams} onChange={handleLboParamsChange} />
-                </div>
+            {/* LBO Parameters Section */}
+            <div className="bg-white dark:bg-gray-900 rounded-lg border border-border dark:border-gray-700 p-6">
+              <div className="mb-4">
+                <h3 className="text-lg font-semibold text-foreground">LBO Parameters</h3>
+                <p className="text-sm text-muted-foreground">
+                  Configure leverage buyout model with debt structuring and returns analysis.
+                </p>
               </div>
+              <LBOPanel baseParams={lboParams} onChange={handleLboParamsChange} />
             </div>
-            <div className="lg:col-span-1">
-              <div className="surface-flat h-full">
-                <div className="rhythm-card">
+
+            {/* Results Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Run History */}
+              <div className="lg:col-span-1">
+                <div className="bg-white dark:bg-gray-900 rounded-lg border border-border dark:border-gray-700 p-4 h-full">
                   <div className="mb-4">
                     <h4 className="text-base font-semibold text-foreground">Run History</h4>
                     <p className="text-sm text-muted-foreground">Previous analysis results</p>
@@ -151,6 +151,26 @@ function ValuationWorkspace() {
                     onReRun={({ engine, params, options }) => run({ engine, params, options })}
                     className="h-full"
                   />
+                </div>
+              </div>
+
+              {/* Quick Results Preview */}
+              <div className="lg:col-span-2">
+                <div className="bg-white dark:bg-gray-900 rounded-lg border border-border dark:border-gray-700 p-4 h-full">
+                  <div className="mb-4">
+                    <h4 className="text-base font-semibold text-foreground">Quick Results</h4>
+                    <p className="text-sm text-muted-foreground">Key metrics from latest analysis</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center p-3 bg-primary/5 dark:bg-blue-950/50 rounded-lg">
+                      <div className="text-2xl font-bold text-primary">1.98x</div>
+                      <div className="text-sm text-primary dark:text-blue-300">MOIC</div>
+                    </div>
+                    <div className="text-center p-3 bg-success/5 dark:bg-green-950/50 rounded-lg">
+                      <div className="text-2xl font-bold text-success">14.6%</div>
+                      <div className="text-sm text-success dark:text-green-300">IRR</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

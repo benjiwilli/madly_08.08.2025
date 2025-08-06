@@ -190,7 +190,7 @@ function NotificationItem({ notification, onClose, onAcknowledge }) {
       case NOTIFICATION_TYPES.SUCCESS:
         return {
           icon: CheckCircle,
-          iconColor: 'text-green-600 dark:text-green-400',
+          iconColor: 'text-success dark:text-green-400',
           bgColor: 'bg-green-50 dark:bg-green-900/20',
           borderColor: 'border-green-200 dark:border-green-800',
           textColor: 'text-green-800 dark:text-green-200'
@@ -198,7 +198,7 @@ function NotificationItem({ notification, onClose, onAcknowledge }) {
       case NOTIFICATION_TYPES.ERROR:
         return {
           icon: AlertCircle,
-          iconColor: 'text-red-600 dark:text-red-400',
+          iconColor: 'text-destructive dark:text-red-400',
           bgColor: 'bg-red-50 dark:bg-red-900/20',
           borderColor: 'border-red-200 dark:border-red-800',
           textColor: 'text-red-800 dark:text-red-200'
@@ -214,7 +214,7 @@ function NotificationItem({ notification, onClose, onAcknowledge }) {
       case NOTIFICATION_TYPES.SECURITY:
         const securityColors = {
           [SECURITY_LEVELS.LOW]: {
-            iconColor: 'text-blue-600 dark:text-blue-400',
+            iconColor: 'text-primary dark:text-blue-400',
             bgColor: 'bg-blue-50 dark:bg-blue-900/20',
             borderColor: 'border-blue-200 dark:border-blue-800',
             textColor: 'text-blue-800 dark:text-blue-200'
@@ -232,7 +232,7 @@ function NotificationItem({ notification, onClose, onAcknowledge }) {
             textColor: 'text-orange-800 dark:text-orange-200'
           },
           [SECURITY_LEVELS.CRITICAL]: {
-            iconColor: 'text-red-600 dark:text-red-400',
+            iconColor: 'text-destructive dark:text-red-400',
             bgColor: 'bg-red-50 dark:bg-red-900/20',
             borderColor: 'border-red-200 dark:border-red-800',
             textColor: 'text-red-800 dark:text-red-200'

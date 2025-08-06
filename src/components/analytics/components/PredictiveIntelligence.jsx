@@ -177,7 +177,7 @@ const PredictiveIntelligence = ({
   const getTrendIcon = (trend) => {
     switch (trend) {
       case 'strong_positive':
-        return <TrendingUp className="h-5 w-5 text-green-600" />;
+        return <TrendingUp className="h-5 w-5 text-success" />;
       case 'positive':
         return <TrendingUp className="h-5 w-5 text-green-500" />;
       case 'moderate_positive':
@@ -321,7 +321,7 @@ const PredictiveIntelligence = ({
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Growth Rate</p>
-                    <p className="text-lg font-semibold text-green-600">
+                    <p className="text-lg font-semibold text-success">
                       +{trend.growthRate}%
                     </p>
                   </div>
@@ -340,7 +340,7 @@ const PredictiveIntelligence = ({
                     variant="ghost"
                     size="sm"
                     onClick={() => handleTrendAnalysis(trend.id)}
-                    className="text-blue-600 hover:text-blue-800"
+                    className="text-primary hover:text-blue-800"
                   >
                     Deep Analysis
                     <ChevronRight className="h-4 w-4 ml-1" />
@@ -382,7 +382,7 @@ const PredictiveIntelligence = ({
                     </div>
                     <div>
                       <p className="text-sm font-medium text-gray-700">Projected ROI</p>
-                      <p className="font-semibold text-green-600">{opportunity.projectedROI}</p>
+                      <p className="font-semibold text-success">{opportunity.projectedROI}</p>
                     </div>
                     <div>
                       <p className="text-sm font-medium text-gray-700">Time to Exit</p>

@@ -94,11 +94,11 @@ const TimelineVisualization = ({ selectedDeal, onMilestoneSelect }) => {
 
   const getColorClasses = (color) => {
     const colorMap = {
-      blue: 'bg-blue-100 text-blue-800 border-blue-200',
-      green: 'bg-green-100 text-green-800 border-green-200',
+      blue: 'bg-primary/10 text-blue-800 border-primary/20',
+      green: 'bg-success/10 text-green-800 border-success/20',
       orange: 'bg-orange-100 text-orange-800 border-orange-200',
       purple: 'bg-purple-100 text-purple-800 border-purple-200',
-      gray: 'bg-gray-100 text-gray-800 border-gray-200'
+      gray: 'bg-muted text-foreground border-border'
     };
     return colorMap?.[color] || colorMap?.gray;
   };

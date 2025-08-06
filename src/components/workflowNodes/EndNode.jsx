@@ -14,7 +14,7 @@ const EndNode = ({ data, selected }) => {
       <Handle type="target" position={Position.Top} />
       <Card className={`min-w-32 border-red-500 ${selected ? 'ring-2 ring-blue-500' : ''}`}>
         <CardContent className="p-3">
-          <div className="flex items-center justify-center gap-2 text-red-600">
+          <div className="flex items-center justify-center gap-2 text-destructive">
             <Square className="w-4 h-4" />
             <span className="text-sm font-medium">{data.label || 'End'}</span>
           </div>

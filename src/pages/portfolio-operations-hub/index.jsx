@@ -71,30 +71,30 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'green': return 'bg-green-500';
-      case 'yellow': return 'bg-yellow-500';
-      case 'red': return 'bg-red-500';
+      case 'green': return 'bg-success/50';
+      case 'yellow': return 'bg-warning/50';
+      case 'red': return 'bg-destructive/50';
       default: return 'bg-gray-400';
     }
   };
 
   const getStatusTextColor = (status) => {
     switch (status) {
-      case 'green': return 'text-green-700';
-      case 'yellow': return 'text-yellow-700'; 
-      case 'red': return 'text-red-700';
-      default: return 'text-gray-700';
+      case 'green': return 'text-success';
+      case 'yellow': return 'text-warning'; 
+      case 'red': return 'text-destructive';
+      default: return 'text-foreground';
     }
   };
 
   return (
     <div className="space-y-8">
       {/* Executive Overview */}
-      <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 border border-blue-200">
+      <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 border border-primary/20">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-blue-900">Portfolio Command Center</h2>
-            <p className="text-blue-700">Real-time oversight of institutional portfolio operations</p>
+            <p className="text-primary">Real-time oversight of institutional portfolio operations</p>
           </div>
           <div className="flex items-center space-x-4">
             <select 
@@ -118,11 +118,11 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
           <div className="bg-white rounded-xl p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-medium text-gray-600">Portfolio AUM</div>
-              <DollarSign className="h-5 w-5 text-blue-600" />
+              <div className="text-sm font-medium text-muted-foreground">Portfolio AUM</div>
+              <DollarSign className="h-5 w-5 text-primary" />
             </div>
-            <div className="text-3xl font-bold text-gray-900">$8.5B</div>
-            <div className="text-sm text-green-600 flex items-center mt-2">
+            <div className="text-3xl font-bold text-foreground">$8.5B</div>
+            <div className="text-sm text-success flex items-center mt-2">
               <ArrowUpRight className="h-4 w-4 mr-1" />
               +12.3% YTD
             </div>
@@ -130,20 +130,20 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
 
           <div className="bg-white rounded-xl p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-medium text-gray-600">Portfolio Companies</div>
-              <Building2 className="h-5 w-5 text-purple-600" />
+              <div className="text-sm font-medium text-muted-foreground">Portfolio Companies</div>
+              <Building2 className="h-5 w-5 text-primary" />
             </div>
-            <div className="text-3xl font-bold text-gray-900">47</div>
-            <div className="text-sm text-blue-600 mt-2">8 exits pending</div>
+            <div className="text-3xl font-bold text-foreground">47</div>
+            <div className="text-sm text-primary mt-2">8 exits pending</div>
           </div>
 
           <div className="bg-white rounded-xl p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-medium text-gray-600">Avg IRR</div>
-              <TrendingUp className="h-5 w-5 text-green-600" />
+              <div className="text-sm font-medium text-muted-foreground">Avg IRR</div>
+              <TrendingUp className="h-5 w-5 text-success" />
             </div>
-            <div className="text-3xl font-bold text-gray-900">24.7%</div>
-            <div className="text-sm text-green-600 flex items-center mt-2">
+            <div className="text-3xl font-bold text-foreground">24.7%</div>
+            <div className="text-sm text-success flex items-center mt-2">
               <ArrowUpRight className="h-4 w-4 mr-1" />
               +180bps vs benchmark
             </div>
@@ -151,33 +151,33 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
 
           <div className="bg-white rounded-xl p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-medium text-gray-600">Avg MOIC</div>
-              <Award className="h-5 w-5 text-orange-600" />
+              <div className="text-sm font-medium text-muted-foreground">Avg MOIC</div>
+              <Award className="h-5 w-5 text-warning" />
             </div>
-            <div className="text-3xl font-bold text-gray-900">2.8x</div>
-            <div className="text-sm text-orange-600 mt-2">Top quartile</div>
+            <div className="text-3xl font-bold text-foreground">2.8x</div>
+            <div className="text-sm text-warning mt-2">Top quartile</div>
           </div>
 
           <div className="bg-white rounded-xl p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-medium text-gray-600">Value Created</div>
-              <Zap className="h-5 w-5 text-yellow-600" />
+              <div className="text-sm font-medium text-muted-foreground">Value Created</div>
+              <Zap className="h-5 w-5 text-warning" />
             </div>
-            <div className="text-3xl font-bold text-gray-900">87%</div>
-            <div className="text-sm text-yellow-600 mt-2">$1.2B total value</div>
+            <div className="text-3xl font-bold text-foreground">87%</div>
+            <div className="text-sm text-warning mt-2">$1.2B total value</div>
           </div>
         </div>
       </div>
 
       {/* Health Indicators Dashboard */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-border p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Portfolio Health Indicators</h3>
+          <h3 className="text-xl font-semibold text-foreground">Portfolio Health Indicators</h3>
           <div className="flex items-center space-x-2">
             <select 
               value={healthView} 
               onChange={(e) => setHealthView(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="px-3 py-2 border border-border rounded-lg text-sm"
             >
               <option value="overview">Overview</option>
               <option value="detailed">Detailed Analysis</option>
@@ -188,15 +188,15 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {Object.entries(healthIndicators).map(([key, indicator]) => (
-            <div key={key} className="border border-gray-200 rounded-lg p-4">
+            <div key={key} className="border border-border rounded-lg p-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center space-x-2">
                   <div className={`w-3 h-3 rounded-full ${getStatusColor(indicator.status)}`}></div>
-                  <span className="font-medium text-gray-900 capitalize">{key}</span>
+                  <span className="font-medium text-foreground capitalize">{key}</span>
                 </div>
                 <button 
                   onClick={() => onDrillDown?.(key)}
-                  className="text-blue-600 hover:text-blue-800"
+                  className="text-primary hover:text-blue-800"
                 >
                   <Eye className="h-4 w-4" />
                 </button>
@@ -204,12 +204,12 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
               
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-gray-900">{indicator.score}</span>
+                  <span className="text-2xl font-bold text-foreground">{indicator.score}</span>
                   <span className={`text-sm font-medium ${getStatusTextColor(indicator.status)}`}>
                     {indicator.trend}
                   </span>
                 </div>
-                <p className="text-sm text-gray-600">{indicator.description}</p>
+                <p className="text-sm text-muted-foreground">{indicator.description}</p>
               </div>
             </div>
           ))}
@@ -217,47 +217,47 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
       </div>
 
       {/* Real-Time Alerts */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-border p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">Real-Time Alerts & Opportunities</h3>
+          <h3 className="text-lg font-semibold text-foreground">Real-Time Alerts & Opportunities</h3>
           <div className="flex items-center space-x-2">
-            <span className="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium">
+            <span className="bg-destructive/10 text-red-800 px-2 py-1 rounded text-sm font-medium">
               2 Critical
             </span>
-            <span className="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-medium">
+            <span className="bg-success/10 text-green-800 px-2 py-1 rounded text-sm font-medium">
               5 Opportunities
             </span>
           </div>
         </div>
 
         <div className="space-y-3">
-          <div className="flex items-center space-x-3 p-3 bg-red-50 border border-red-200 rounded-lg">
-            <AlertTriangle className="h-5 w-5 text-red-600" />
+          <div className="flex items-center space-x-3 p-3 bg-destructive/5 border border-destructive/20 rounded-lg">
+            <AlertTriangle className="h-5 w-5 text-destructive" />
             <div className="flex-1">
               <p className="font-medium text-red-900">HealthTech Analytics - Cash Flow Alert</p>
-              <p className="text-sm text-red-700">Working capital needs attention - 30-day projection shows potential shortfall</p>
+              <p className="text-sm text-destructive">Working capital needs attention - 30-day projection shows potential shortfall</p>
             </div>
             <button className="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700">
               Review
             </button>
           </div>
 
-          <div className="flex items-center space-x-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-            <Clock className="h-5 w-5 text-yellow-600" />
+          <div className="flex items-center space-x-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+            <Clock className="h-5 w-5 text-warning" />
             <div className="flex-1">
               <p className="font-medium text-yellow-900">TechFlow Solutions - Exit Readiness</p>
-              <p className="text-sm text-yellow-700">Company achieves exit criteria - market conditions favorable for strategic exit</p>
+              <p className="text-sm text-warning">Company achieves exit criteria - market conditions favorable for strategic exit</p>
             </div>
             <button className="px-3 py-1 bg-yellow-600 text-white text-sm rounded hover:bg-yellow-700">
               Evaluate
             </button>
           </div>
 
-          <div className="flex items-center space-x-3 p-3 bg-green-50 border border-green-200 rounded-lg">
-            <Lightbulb className="h-5 w-5 text-green-600" />
+          <div className="flex items-center space-x-3 p-3 bg-success/5 border border-success/20 rounded-lg">
+            <Lightbulb className="h-5 w-5 text-success" />
             <div className="flex-1">
               <p className="font-medium text-green-900">Cross-Portfolio Synergy Opportunity</p>
-              <p className="text-sm text-green-700">AI implementation success at TechFlow can be replicated across 3 other companies</p>
+              <p className="text-sm text-success">AI implementation success at TechFlow can be replicated across 3 other companies</p>
             </div>
             <button className="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700">
               Explore
@@ -276,14 +276,14 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
   const valueCreationCategories = {
     revenue: { 
       label: 'Revenue Growth', 
-      color: 'bg-blue-500', 
+      color: 'bg-primary/50', 
       total: 185000000,
       initiatives: 12,
       avgROI: '4.2x'
     },
     operational: { 
       label: 'Operational Excellence', 
-      color: 'bg-green-500', 
+      color: 'bg-success/50', 
       total: 89000000,
       initiatives: 8,
       avgROI: '3.8x'
@@ -348,26 +348,26 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'ahead_of_schedule': return 'text-green-600 bg-green-100';
-      case 'on_track': return 'text-blue-600 bg-blue-100';
-      case 'behind_schedule': return 'text-yellow-600 bg-yellow-100';
-      case 'at_risk': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'ahead_of_schedule': return 'text-success bg-success/10';
+      case 'on_track': return 'text-primary bg-primary/10';
+      case 'behind_schedule': return 'text-warning bg-warning/10';
+      case 'at_risk': return 'text-destructive bg-destructive/10';
+      default: return 'text-muted-foreground bg-muted';
     }
   };
 
   return (
     <div className="space-y-8">
       {/* Value Creation Summary */}
-      <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 border border-green-200">
+      <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 border border-success/20">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-green-900">Value Creation Engine</h2>
-            <p className="text-green-700">Systematic value creation across portfolio companies</p>
+            <p className="text-success">Systematic value creation across portfolio companies</p>
           </div>
           <div className="text-right">
             <div className="text-3xl font-bold text-green-900">$1.2B</div>
-            <div className="text-green-700">Total Value Created</div>
+            <div className="text-success">Total Value Created</div>
           </div>
         </div>
 
@@ -380,14 +380,14 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
             >
               <div className="flex items-center space-x-3 mb-3">
                 <div className={`w-4 h-4 rounded ${category.color}`}></div>
-                <span className="font-medium text-gray-900">{category.label}</span>
+                <span className="font-medium text-foreground">{category.label}</span>
               </div>
               
               <div className="space-y-2">
-                <div className="text-2xl font-bold text-gray-900">
+                <div className="text-2xl font-bold text-foreground">
                   {formatCurrency(category.total)}
                 </div>
-                <div className="flex items-center justify-between text-sm text-gray-600">
+                <div className="flex items-center justify-between text-sm text-muted-foreground">
                   <span>{category.initiatives} initiatives</span>
                   <span className="font-medium">{category.avgROI} avg ROI</span>
                 </div>
@@ -398,14 +398,14 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
       </div>
 
       {/* Active Initiatives */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-border p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Active Strategic Initiatives</h3>
+          <h3 className="text-xl font-semibold text-foreground">Active Strategic Initiatives</h3>
           <div className="flex items-center space-x-4">
             <select 
               value={selectedCategory} 
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              className="px-3 py-2 border border-border rounded-lg text-sm"
             >
               <option value="all">All Categories</option>
               <option value="revenue">Revenue Growth</option>
@@ -424,38 +424,38 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
           {activeInitiatives.map((initiative) => (
             <div 
               key={initiative.id} 
-              className="border border-gray-200 rounded-lg p-6 hover:border-blue-300 cursor-pointer transition-colors"
+              className="border border-border rounded-lg p-6 hover:border-blue-300 cursor-pointer transition-colors"
               onClick={() => onInitiativeClick?.(initiative)}
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-2">
-                    <h4 className="text-lg font-semibold text-gray-900">{initiative.name}</h4>
+                    <h4 className="text-lg font-semibold text-foreground">{initiative.name}</h4>
                     <span className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(initiative.status)}`}>
                       {initiative.status.replace('_', ' ').toUpperCase()}
                     </span>
                   </div>
-                  <p className="text-gray-600 text-sm mb-2">
+                  <p className="text-muted-foreground text-sm mb-2">
                     Companies: {Array.isArray(initiative.companies) ? initiative.companies.join(', ') : initiative.companies}
                   </p>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-muted-foreground text-sm">
                     Sponsor: {initiative.sponsor} • Timeline: {initiative.timeline}
                   </p>
                 </div>
                 
                 <div className="text-right">
-                  <div className="text-lg font-bold text-gray-900">{initiative.roi}</div>
-                  <div className="text-sm text-gray-600">ROI</div>
+                  <div className="text-lg font-bold text-foreground">{initiative.roi}</div>
+                  <div className="text-sm text-muted-foreground">ROI</div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div>
-                  <div className="text-sm text-gray-600">Progress</div>
+                  <div className="text-sm text-muted-foreground">Progress</div>
                   <div className="flex items-center space-x-2">
                     <div className="flex-1 bg-gray-200 rounded-full h-2">
                       <div 
-                        className="bg-blue-500 h-2 rounded-full" 
+                        className="bg-primary/50 h-2 rounded-full" 
                         style={{ width: `${initiative.progress}%` }}
                       ></div>
                     </div>
@@ -464,15 +464,15 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
                 </div>
 
                 <div>
-                  <div className="text-sm text-gray-600">Value Created</div>
-                  <div className="font-semibold text-green-600">
+                  <div className="text-sm text-muted-foreground">Value Created</div>
+                  <div className="font-semibold text-success">
                     {formatCurrency(initiative.valueCreated)}
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-sm text-gray-600">Expected Value</div>
-                  <div className="font-semibold text-gray-900">
+                  <div className="text-sm text-muted-foreground">Expected Value</div>
+                  <div className="font-semibold text-foreground">
                     {formatCurrency(initiative.expectedValue)}
                   </div>
                 </div>
@@ -483,8 +483,8 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
       </div>
 
       {/* Value Creation Playbooks */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-xl font-semibold text-gray-900 mb-4">Value Creation Playbooks</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-xl font-semibold text-foreground mb-4">Value Creation Playbooks</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
@@ -493,14 +493,14 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
             { name: 'Digital Transformation', icon: Zap, companies: 15, value: '67M', color: 'purple' },
             { name: 'ESG Value Creation', icon: Leaf, companies: 6, value: '18M', color: 'emerald' }
           ].map((playbook) => (
-            <div key={playbook.name} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 cursor-pointer">
+            <div key={playbook.name} className="border border-border rounded-lg p-4 hover:border-blue-300 cursor-pointer">
               <div className={`w-12 h-12 rounded-lg bg-${playbook.color}-100 flex items-center justify-center mb-3`}>
                 <playbook.icon className={`h-6 w-6 text-${playbook.color}-600`} />
               </div>
-              <h4 className="font-semibold text-gray-900 mb-2">{playbook.name}</h4>
-              <div className="space-y-1 text-sm text-gray-600">
+              <h4 className="font-semibold text-foreground mb-2">{playbook.name}</h4>
+              <div className="space-y-1 text-sm text-muted-foreground">
                 <div>{playbook.companies} companies</div>
-                <div className="font-medium text-gray-900">${playbook.value} value</div>
+                <div className="font-medium text-foreground">${playbook.value} value</div>
               </div>
             </div>
           ))}
@@ -532,9 +532,9 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
 
   const getTrendIcon = (trend) => {
     switch (trend) {
-      case 'up': return <ArrowUpRight className="h-4 w-4 text-green-600" />;
-      case 'down': return <TrendingDown className="h-4 w-4 text-red-600" />;
-      default: return <Activity className="h-4 w-4 text-gray-600" />;
+      case 'up': return <ArrowUpRight className="h-4 w-4 text-success" />;
+      case 'down': return <TrendingDown className="h-4 w-4 text-destructive" />;
+      default: return <Activity className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -565,22 +565,22 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {Object.entries(benchmarkData).map(([metric, data]) => (
             <div key={metric} className="bg-white rounded-xl p-6 shadow-sm">
-              <div className="text-sm font-medium text-gray-600 mb-2">
+              <div className="text-sm font-medium text-muted-foreground mb-2">
                 {metric.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
               </div>
-              <div className="text-2xl font-bold text-gray-900 mb-2">
+              <div className="text-2xl font-bold text-foreground mb-2">
                 {metric.includes('IRR') ? `${data.portfolio.toFixed(1)}%` : `${data.portfolio.toFixed(1)}x`}
               </div>
               <div className="space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-500">vs Peers:</span>
-                  <span className="text-green-600 font-medium">
+                  <span className="text-muted-foreground">vs Peers:</span>
+                  <span className="text-success font-medium">
                     +{(data.portfolio - data.peers).toFixed(1)}{metric.includes('IRR') ? 'bps' : 'x'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-500">vs Top Q:</span>
-                  <span className={`font-medium ${data.portfolio > data.topQuartile ? 'text-green-600' : 'text-yellow-600'}`}>
+                  <span className="text-muted-foreground">vs Top Q:</span>
+                  <span className={`font-medium ${data.portfolio > data.topQuartile ? 'text-success' : 'text-warning'}`}>
                     {data.portfolio > data.topQuartile ? '+' : ''}{(data.portfolio - data.topQuartile).toFixed(1)}{metric.includes('IRR') ? 'bps' : 'x'}
                   </span>
                 </div>
@@ -591,43 +591,43 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
       </div>
 
       {/* Sector Performance Analysis */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-xl font-semibold text-gray-900 mb-6">Sector Performance Analysis</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-xl font-semibold text-foreground mb-6">Sector Performance Analysis</h3>
         
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-3 px-4 font-medium text-gray-900">Sector</th>
-                <th className="text-center py-3 px-4 font-medium text-gray-900">Companies</th>
-                <th className="text-center py-3 px-4 font-medium text-gray-900">IRR</th>
-                <th className="text-center py-3 px-4 font-medium text-gray-900">MOIC</th>
-                <th className="text-center py-3 px-4 font-medium text-gray-900">Trend</th>
-                <th className="text-center py-3 px-4 font-medium text-gray-900">Action</th>
+              <tr className="border-b border-border">
+                <th className="text-left py-3 px-4 font-medium text-foreground">Sector</th>
+                <th className="text-center py-3 px-4 font-medium text-foreground">Companies</th>
+                <th className="text-center py-3 px-4 font-medium text-foreground">IRR</th>
+                <th className="text-center py-3 px-4 font-medium text-foreground">MOIC</th>
+                <th className="text-center py-3 px-4 font-medium text-foreground">Trend</th>
+                <th className="text-center py-3 px-4 font-medium text-foreground">Action</th>
               </tr>
             </thead>
             <tbody>
               {sectorPerformance.map((sector) => (
-                <tr key={sector.sector} className="border-b border-gray-100 hover:bg-gray-50">
+                <tr key={sector.sector} className="border-b border-gray-100 hover:bg-muted/50">
                   <td className="py-4 px-4">
-                    <div className="font-medium text-gray-900">{sector.sector}</div>
+                    <div className="font-medium text-foreground">{sector.sector}</div>
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">
+                    <span className="bg-primary/10 text-blue-800 px-2 py-1 rounded text-sm">
                       {sector.companies}
                     </span>
                   </td>
-                  <td className="py-4 px-4 text-center font-medium text-gray-900">
+                  <td className="py-4 px-4 text-center font-medium text-foreground">
                     {sector.irr.toFixed(1)}%
                   </td>
-                  <td className="py-4 px-4 text-center font-medium text-gray-900">
+                  <td className="py-4 px-4 text-center font-medium text-foreground">
                     {sector.moic.toFixed(1)}x
                   </td>
                   <td className="py-4 px-4 text-center">
                     {getTrendIcon(sector.trend)}
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <button className="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                    <button className="text-primary hover:text-blue-800 text-sm font-medium">
                       Analyze
                     </button>
                   </td>
@@ -640,8 +640,8 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
 
       {/* Predictive Analytics */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Exit Readiness Scoring</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Exit Readiness Scoring</h3>
           
           <div className="space-y-4">
             {[
@@ -650,15 +650,15 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
               { company: 'HealthTech Analytics', score: 76, readiness: 'Medium', timeline: '18-24 months' },
               { company: 'Manufacturing Corp', score: 65, readiness: 'Medium', timeline: '24+ months' }
             ].map((company) => (
-              <div key={company.company} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+              <div key={company.company} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                 <div className="flex-1">
-                  <div className="font-medium text-gray-900">{company.company}</div>
-                  <div className="text-sm text-gray-600">Est. timeline: {company.timeline}</div>
+                  <div className="font-medium text-foreground">{company.company}</div>
+                  <div className="text-sm text-muted-foreground">Est. timeline: {company.timeline}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-lg font-bold text-gray-900">{company.score}</div>
+                  <div className="text-lg font-bold text-foreground">{company.score}</div>
                   <div className={`text-sm font-medium ${
-                    company.readiness === 'High' ? 'text-green-600' : 'text-yellow-600'
+                    company.readiness === 'High' ? 'text-success' : 'text-warning'
                   }`}>
                     {company.readiness}
                   </div>
@@ -668,34 +668,34 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Risk-Adjusted Returns</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Risk-Adjusted Returns</h3>
           
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Portfolio Sharpe Ratio</span>
-              <span className="text-xl font-bold text-gray-900">1.87</span>
+              <span className="text-muted-foreground">Portfolio Sharpe Ratio</span>
+              <span className="text-xl font-bold text-foreground">1.87</span>
             </div>
             
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Alpha Generation</span>
-              <span className="text-xl font-bold text-green-600">+8.3%</span>
+              <span className="text-muted-foreground">Alpha Generation</span>
+              <span className="text-xl font-bold text-success">+8.3%</span>
             </div>
             
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Beta (vs Market)</span>
-              <span className="text-xl font-bold text-gray-900">0.94</span>
+              <span className="text-muted-foreground">Beta (vs Market)</span>
+              <span className="text-xl font-bold text-foreground">0.94</span>
             </div>
             
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Information Ratio</span>
-              <span className="text-xl font-bold text-blue-600">2.34</span>
+              <span className="text-muted-foreground">Information Ratio</span>
+              <span className="text-xl font-bold text-primary">2.34</span>
             </div>
 
-            <div className="pt-4 border-t border-gray-200">
-              <div className="text-sm text-gray-600 mb-2">Risk-Adjusted Performance</div>
-              <div className="text-2xl font-bold text-green-600">Excellent</div>
-              <div className="text-sm text-gray-500">Top 5% of peer universe</div>
+            <div className="pt-4 border-t border-border">
+              <div className="text-sm text-muted-foreground mb-2">Risk-Adjusted Performance</div>
+              <div className="text-2xl font-bold text-success">Excellent</div>
+              <div className="text-sm text-muted-foreground">Top 5% of peer universe</div>
             </div>
           </div>
         </div>
@@ -798,26 +798,26 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
                   {category === 'governance' && <Shield className={`h-6 w-6 text-${getESGColor(category)}-600`} />}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 capitalize">{category}</h3>
-                  <p className="text-sm text-gray-600">{metrics.initiatives} active initiatives</p>
+                  <h3 className="font-semibold text-foreground capitalize">{category}</h3>
+                  <p className="text-sm text-muted-foreground">{metrics.initiatives} active initiatives</p>
                 </div>
               </div>
 
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Overall Score</span>
-                  <span className="text-xl font-bold text-gray-900">{metrics.score}</span>
+                  <span className="text-sm text-muted-foreground">Overall Score</span>
+                  <span className="text-xl font-bold text-foreground">{metrics.score}</span>
                 </div>
                 
                 {category === 'environmental' && (
                   <>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Carbon Reduction</span>
-                      <span className="text-green-600 font-medium">{metrics.carbonReduction}%</span>
+                      <span className="text-sm text-muted-foreground">Carbon Reduction</span>
+                      <span className="text-success font-medium">{metrics.carbonReduction}%</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Energy Efficiency</span>
-                      <span className="text-green-600 font-medium">{metrics.energyEfficiency}%</span>
+                      <span className="text-sm text-muted-foreground">Energy Efficiency</span>
+                      <span className="text-success font-medium">{metrics.energyEfficiency}%</span>
                     </div>
                   </>
                 )}
@@ -825,12 +825,12 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
                 {category === 'social' && (
                   <>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Diversity Improvement</span>
-                      <span className="text-blue-600 font-medium">{metrics.diversityImprovement}%</span>
+                      <span className="text-sm text-muted-foreground">Diversity Improvement</span>
+                      <span className="text-primary font-medium">{metrics.diversityImprovement}%</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Employee Engagement</span>
-                      <span className="text-blue-600 font-medium">{metrics.employeeEngagement}%</span>
+                      <span className="text-sm text-muted-foreground">Employee Engagement</span>
+                      <span className="text-primary font-medium">{metrics.employeeEngagement}%</span>
                     </div>
                   </>
                 )}
@@ -838,12 +838,12 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
                 {category === 'governance' && (
                   <>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Board Diversity</span>
-                      <span className="text-purple-600 font-medium">{metrics.boardDiversity}%</span>
+                      <span className="text-sm text-muted-foreground">Board Diversity</span>
+                      <span className="text-primary font-medium">{metrics.boardDiversity}%</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Compliance</span>
-                      <span className="text-purple-600 font-medium">{metrics.ethicsCompliance}%</span>
+                      <span className="text-sm text-muted-foreground">Compliance</span>
+                      <span className="text-primary font-medium">{metrics.ethicsCompliance}%</span>
                     </div>
                   </>
                 )}
@@ -854,9 +854,9 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
       </div>
 
       {/* Sustainability Initiatives */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border border-border p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Portfolio-Wide Sustainability Initiatives</h3>
+          <h3 className="text-xl font-semibold text-foreground">Portfolio-Wide Sustainability Initiatives</h3>
           <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700">
             <Plus className="h-4 w-4 mr-2 inline" />
             New Initiative
@@ -865,33 +865,33 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
 
         <div className="space-y-4">
           {sustainabilityInitiatives.map((initiative) => (
-            <div key={initiative.id} className="border border-gray-200 rounded-lg p-6">
+            <div key={initiative.id} className="border border-border rounded-lg p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-2">
-                    <h4 className="text-lg font-semibold text-gray-900">{initiative.title}</h4>
+                    <h4 className="text-lg font-semibold text-foreground">{initiative.title}</h4>
                     <span className={`px-2 py-1 rounded text-xs font-medium ${
-                      initiative.status === 'completed' ? 'bg-green-100 text-green-800' :
-                      initiative.status === 'ahead_of_schedule' ? 'bg-blue-100 text-blue-800' :
-                      'bg-yellow-100 text-yellow-800'
+                      initiative.status === 'completed' ? 'bg-success/10 text-green-800' :
+                      initiative.status === 'ahead_of_schedule' ? 'bg-primary/10 text-blue-800' :
+                      'bg-warning/10 text-yellow-800'
                     }`}>
                       {initiative.status.replace('_', ' ').toUpperCase()}
                     </span>
                   </div>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-muted-foreground text-sm">
                     {initiative.companies} companies participating • {formatCurrency(initiative.investment)} invested
                   </p>
                 </div>
                 
                 <div className="text-right">
-                  <div className="text-lg font-bold text-gray-900">{initiative.progress}%</div>
-                  <div className="text-sm text-gray-600">Complete</div>
+                  <div className="text-lg font-bold text-foreground">{initiative.progress}%</div>
+                  <div className="text-sm text-muted-foreground">Complete</div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <div className="text-sm text-gray-600">Progress</div>
+                  <div className="text-sm text-muted-foreground">Progress</div>
                   <div className="flex items-center space-x-2 mt-1">
                     <div className="flex-1 bg-gray-200 rounded-full h-2">
                       <div 
@@ -903,8 +903,8 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
                 </div>
 
                 <div>
-                  <div className="text-sm text-gray-600">Impact Achieved</div>
-                  <div className="font-semibold text-gray-900 mt-1">{initiative.impact}</div>
+                  <div className="text-sm text-muted-foreground">Impact Achieved</div>
+                  <div className="font-semibold text-foreground mt-1">{initiative.impact}</div>
                 </div>
               </div>
             </div>
@@ -914,8 +914,8 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
 
       {/* ESG Reporting & Compliance */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Regulatory Compliance</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Regulatory Compliance</h3>
           
           <div className="space-y-4">
             {[
@@ -924,54 +924,54 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
               { regulation: 'TCFD Reporting', status: 'partial', score: 78 },
               { regulation: 'GRI Standards', status: 'compliant', score: 89 }
             ].map((item) => (
-              <div key={item.regulation} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+              <div key={item.regulation} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                 <div className="flex items-center space-x-3">
                   <div className={`w-3 h-3 rounded-full ${
-                    item.status === 'compliant' ? 'bg-green-500' : 'bg-yellow-500'
+                    item.status === 'compliant' ? 'bg-success/50' : 'bg-warning/50'
                   }`}></div>
-                  <span className="font-medium text-gray-900">{item.regulation}</span>
+                  <span className="font-medium text-foreground">{item.regulation}</span>
                 </div>
                 <div className="text-right">
-                  <div className="text-lg font-bold text-gray-900">{item.score}</div>
-                  <div className="text-sm text-gray-600 capitalize">{item.status}</div>
+                  <div className="text-lg font-bold text-foreground">{item.score}</div>
+                  <div className="text-sm text-muted-foreground capitalize">{item.status}</div>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Impact Measurement</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Impact Measurement</h3>
           
           <div className="space-y-6">
             <div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-gray-600">Carbon Footprint Reduction</span>
-                <span className="text-xl font-bold text-green-600">-34%</span>
+                <span className="text-muted-foreground">Carbon Footprint Reduction</span>
+                <span className="text-xl font-bold text-success">-34%</span>
               </div>
-              <div className="text-sm text-gray-500">vs 2019 baseline • 156,000 tCO2e avoided</div>
+              <div className="text-sm text-muted-foreground">vs 2019 baseline • 156,000 tCO2e avoided</div>
             </div>
             
             <div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-gray-600">Jobs Created/Retained</span>
-                <span className="text-xl font-bold text-blue-600">12,847</span>
+                <span className="text-muted-foreground">Jobs Created/Retained</span>
+                <span className="text-xl font-bold text-primary">12,847</span>
               </div>
-              <div className="text-sm text-gray-500">across portfolio companies • +23% vs acquisition</div>
+              <div className="text-sm text-muted-foreground">across portfolio companies • +23% vs acquisition</div>
             </div>
             
             <div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-gray-600">Community Investment</span>
-                <span className="text-xl font-bold text-purple-600">$18.2M</span>
+                <span className="text-muted-foreground">Community Investment</span>
+                <span className="text-xl font-bold text-primary">$18.2M</span>
               </div>
-              <div className="text-sm text-gray-500">education, healthcare, infrastructure projects</div>
+              <div className="text-sm text-muted-foreground">education, healthcare, infrastructure projects</div>
             </div>
 
-            <div className="pt-4 border-t border-gray-200">
-              <div className="text-sm text-gray-600 mb-2">ESG Value Creation</div>
+            <div className="pt-4 border-t border-border">
+              <div className="text-sm text-muted-foreground mb-2">ESG Value Creation</div>
               <div className="text-2xl font-bold text-emerald-600">$47M</div>
-              <div className="text-sm text-gray-500">Additional value from ESG improvements</div>
+              <div className="text-sm text-muted-foreground">Additional value from ESG improvements</div>
             </div>
           </div>
         </div>
@@ -1026,18 +1026,18 @@ const PortfolioOperationsHub = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-muted/50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-6 text-xl text-gray-600">Loading Portfolio Operations Hub...</p>
-          <p className="mt-2 text-sm text-gray-500">Preparing institutional-grade portfolio analytics</p>
+          <p className="mt-6 text-xl text-muted-foreground">Loading Portfolio Operations Hub...</p>
+          <p className="mt-2 text-sm text-muted-foreground">Preparing institutional-grade portfolio analytics</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-muted/50">
       {/* Enhanced Page Header */}
       <PageToolbar
         title="Portfolio Operations Hub"
@@ -1054,13 +1054,13 @@ const PortfolioOperationsHub = () => {
         ]}
         rightNode={
           <div className="flex items-center space-x-4">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-green-100 border border-green-300 rounded">
-              <CheckCircle className="h-4 w-4 text-green-600" />
-              <span className="text-sm text-green-700 font-medium">All Systems Operational</span>
+            <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-success/10 border border-green-300 rounded">
+              <CheckCircle className="h-4 w-4 text-success" />
+              <span className="text-sm text-success font-medium">All Systems Operational</span>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1 bg-blue-100 border border-blue-300 rounded">
-              <Brain className="h-4 w-4 text-blue-600" />
-              <span className="text-sm text-blue-700 font-medium">AI Insights Active</span>
+            <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 border border-blue-300 rounded">
+              <Brain className="h-4 w-4 text-primary" />
+              <span className="text-sm text-primary font-medium">AI Insights Active</span>
             </div>
           </div>
         }
@@ -1079,7 +1079,7 @@ const PortfolioOperationsHub = () => {
 
       {/* Enhanced Navigation Tabs */}
       <div className="px-4 md:px-6 mt-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-1">
+        <div className="bg-white rounded-xl border border-border p-1">
           <div className="flex space-x-1">
             {[
               { id: 'command', label: 'Command Center', icon: Activity, description: 'Real-time portfolio oversight' },
@@ -1095,13 +1095,13 @@ const PortfolioOperationsHub = () => {
                 className={`flex-1 flex flex-col items-center space-y-1 py-4 px-3 rounded-lg font-medium text-sm transition-all ${
                   activeTab === tab.id
                     ? 'bg-blue-600 text-white shadow-lg'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                 }`}
               >
                 <tab.icon className="h-5 w-5" />
                 <span className="font-semibold">{tab.label}</span>
                 <span className={`text-xs text-center leading-tight ${
-                  activeTab === tab.id ? 'text-blue-100' : 'text-gray-500'
+                  activeTab === tab.id ? 'text-blue-100' : 'text-muted-foreground'
                 }`}>
                   {tab.description}
                 </span>

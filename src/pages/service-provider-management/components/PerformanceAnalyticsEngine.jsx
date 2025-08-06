@@ -2,11 +2,11 @@ import React from 'react';
 import { Activity, BarChart3, LineChart, Gauge, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
 const KPI = ({ label, value, delta, positive = true }) => (
-  <div className="p-4 bg-white rounded-lg border border-gray-200">
-    <p className="text-xs text-gray-500">{label}</p>
+  <div className="p-4 bg-white rounded-lg border border-border">
+    <p className="text-xs text-muted-foreground">{label}</p>
     <div className="mt-1 flex items-end justify-between">
-      <p className="text-2xl font-semibold text-gray-900">{value}</p>
-      <span className={`inline-flex items-center text-xs ${positive ? 'text-green-600' : 'text-red-600'}`}>
+      <p className="text-2xl font-semibold text-foreground">{value}</p>
+      <span className={`inline-flex items-center text-xs ${positive ? 'text-success' : 'text-destructive'}`}>
         {positive ? <ArrowUpRight className="h-3.5 w-3.5 mr-1" /> : <ArrowDownRight className="h-3.5 w-3.5 mr-1" />}
         {delta}
       </span>
@@ -15,10 +15,10 @@ const KPI = ({ label, value, delta, positive = true }) => (
 );
 
 const GaugePlaceholder = ({ label, value }) => (
-  <div className="p-4 bg-white rounded-lg border border-gray-200">
-    <p className="text-sm font-medium text-gray-700 mb-2">{label}</p>
-    <div className="h-32 bg-gray-50 rounded-lg border border-dashed border-gray-300 flex items-center justify-center">
-      <div className="text-center text-gray-500">
+  <div className="p-4 bg-white rounded-lg border border-border">
+    <p className="text-sm font-medium text-foreground mb-2">{label}</p>
+    <div className="h-32 bg-muted/50 rounded-lg border border-dashed border-border flex items-center justify-center">
+      <div className="text-center text-muted-foreground">
         <Gauge className="h-10 w-10 mx-auto mb-1 text-gray-400" />
         Gauge {value}%
       </div>
@@ -52,11 +52,11 @@ const PerformanceAnalyticsEngine = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-          <Activity className="h-5 w-5 text-blue-600 mr-2" />
+        <h3 className="text-lg font-semibold text-foreground flex items-center">
+          <Activity className="h-5 w-5 text-primary mr-2" />
           Performance Analytics Engine
         </h3>
-        <span className="text-xs text-gray-500">Updated daily</span>
+        <span className="text-xs text-muted-foreground">Updated daily</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -68,23 +68,23 @@ const PerformanceAnalyticsEngine = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-gray-200">
+        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h4 className="font-semibold text-gray-900 flex items-center">
-              <LineChart className="h-5 w-5 text-blue-600 mr-2" />
+            <h4 className="font-semibold text-foreground flex items-center">
+              <LineChart className="h-5 w-5 text-primary mr-2" />
               Trend Analysis (12 months)
             </h4>
-            <span className="text-xs text-gray-500">Chart placeholder</span>
+            <span className="text-xs text-muted-foreground">Chart placeholder</span>
           </div>
-          <div className="h-56 bg-gray-50 rounded-lg border border-dashed border-gray-300 flex items-center justify-center">
-            <div className="text-center text-gray-500">
+          <div className="h-56 bg-muted/50 rounded-lg border border-dashed border-border flex items-center justify-center">
+            <div className="text-center text-muted-foreground">
               <BarChart3 className="h-10 w-10 mx-auto mb-1 text-gray-400" />
               Multi-metric trend chart placeholder
             </div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-sm">
             {drivers.map((d) => (
-              <div key={d.label} className="px-3 py-2 rounded-md bg-blue-50 text-blue-700">
+              <div key={d.label} className="px-3 py-2 rounded-md bg-primary/5 text-primary">
                 {d.label}: <span className="font-medium">{d.score}</span>
               </div>
             ))}
@@ -98,15 +98,15 @@ const PerformanceAnalyticsEngine = () => {
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-lg border border-gray-200">
-        <h4 className="font-semibold text-gray-900 mb-3">Peer Benchmarks</h4>
+      <div className="bg-white p-6 rounded-lg border border-border">
+        <h4 className="font-semibold text-foreground mb-3">Peer Benchmarks</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
           {benchmarks.map((b) => (
             <div key={b.metric} className="p-3 rounded-lg border border-gray-100">
-              <p className="text-gray-600">{b.metric}</p>
+              <p className="text-muted-foreground">{b.metric}</p>
               <div className="mt-1 flex items-center justify-between">
-                <span className="font-medium text-gray-900">Us: {b.ours}%</span>
-                <span className="text-gray-500">Peers: {b.peer}%</span>
+                <span className="font-medium text-foreground">Us: {b.ours}%</span>
+                <span className="text-muted-foreground">Peers: {b.peer}%</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                 <div

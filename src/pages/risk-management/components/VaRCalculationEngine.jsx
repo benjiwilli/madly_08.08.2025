@@ -125,9 +125,9 @@ export default function VaRCalculationEngine() {
 
   const getViolationColor = (rate, expected) => {
     const ratio = rate / expected;
-    if (ratio > 1.5) return 'text-red-600';
-    if (ratio > 1.2) return 'text-yellow-600';
-    return 'text-green-600';
+    if (ratio > 1.5) return 'text-destructive';
+    if (ratio > 1.2) return 'text-warning';
+    return 'text-success';
   };
 
   const runVaRCalculation = () => {
@@ -197,7 +197,7 @@ export default function VaRCalculationEngine() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Current VaR ({confidenceLevel}%)</p>
-              <p className="text-2xl font-bold text-red-600">{formatCurrency(varData.currentVaR.value)}</p>
+              <p className="text-2xl font-bold text-destructive">{formatCurrency(varData.currentVaR.value)}</p>
               <p className="text-xs text-muted-foreground mt-1">{varData.currentVaR.percentage.toFixed(2)}% of portfolio</p>
             </div>
             <div className="text-center">
@@ -207,7 +207,7 @@ export default function VaRCalculationEngine() {
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Method Accuracy</p>
-              <p className="text-2xl font-bold text-green-600">{Math.round(VAR_METHODS[selectedMethod].accuracy * 100)}%</p>
+              <p className="text-2xl font-bold text-success">{Math.round(VAR_METHODS[selectedMethod].accuracy * 100)}%</p>
               <p className="text-xs text-muted-foreground mt-1">{VAR_METHODS[selectedMethod].speed} computation</p>
             </div>
             <div className="text-center">
@@ -360,19 +360,19 @@ export default function VaRCalculationEngine() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Skewness</span>
-                <span className={`font-medium ${varData.portfolioMetrics.skewness < 0 ? 'text-red-600' : 'text-green-600'}`}>
+                <span className={`font-medium ${varData.portfolioMetrics.skewness < 0 ? 'text-destructive' : 'text-success'}`}>
                   {varData.portfolioMetrics.skewness.toFixed(2)}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Kurtosis</span>
-                <span className={`font-medium ${varData.portfolioMetrics.kurtosis > 3 ? 'text-orange-600' : 'text-green-600'}`}>
+                <span className={`font-medium ${varData.portfolioMetrics.kurtosis > 3 ? 'text-warning' : 'text-success'}`}>
                   {varData.portfolioMetrics.kurtosis.toFixed(1)}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Max Drawdown</span>
-                <span className="font-medium text-red-600">{(varData.portfolioMetrics.maxDrawdown * 100).toFixed(1)}%</span>
+                <span className="font-medium text-destructive">{(varData.portfolioMetrics.maxDrawdown * 100).toFixed(1)}%</span>
               </div>
             </div>
           </CardContent>
@@ -399,7 +399,7 @@ export default function VaRCalculationEngine() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-lg font-bold text-red-600">{formatCurrency(scenario.value)}</p>
+                    <p className="text-lg font-bold text-destructive">{formatCurrency(scenario.value)}</p>
                     <p className="text-sm text-muted-foreground">{scenario.percentage.toFixed(2)}% loss</p>
                   </div>
                 </div>

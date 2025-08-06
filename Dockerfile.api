@@ -1,0 +1,65 @@
+# Multi-stage build for production API server
+FROM node:18-alpine AS base
+
+# Install system dependencies
+RUN apk add --no-cache \
+    dumb-init \
+    curl \
+    tini
+
+# Create app directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+FROM base AS dependencies
+RUN npm ci --only=production && npm cache clean --force
+
+FROM base AS development-dependencies
+RUN npm ci
+
+# Build stage
+FROM development-dependencies AS build
+COPY . .
+RUN npm run build
+
+# Production stage
+FROM base AS production
+
+# Add non-root user
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S madlab -u 1001
+
+# Copy production dependencies
+COPY --from=dependencies --chown=madlab:nodejs /app/node_modules ./node_modules
+
+# Copy application code
+COPY --chown=madlab:nodejs . .
+
+# Copy built assets if they exist
+COPY --from=build --chown=madlab:nodejs /app/dist ./dist 2>/dev/null || true
+
+# Create logs directory
+RUN mkdir -p /app/logs && chown madlab:nodejs /app/logs
+
+# Set environment
+ENV NODE_ENV=production
+ENV PORT=3001
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:$PORT/health || exit 1
+
+# Expose port
+EXPOSE $PORT
+
+# Switch to non-root user
+USER madlab
+
+# Use tini as entrypoint for proper signal handling
+ENTRYPOINT ["tini", "--"]
+
+# Start the cluster manager
+CMD ["node", "scripts/start-cluster.js"]

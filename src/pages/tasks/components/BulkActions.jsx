@@ -35,7 +35,7 @@ export default function BulkActions({ selectedIds = [], onAfterApply }) {
     <Card>
       <div className="flex items-center justify-between">
         <div className="font-semibold">Bulk Actions</div>
-        <div className="text-xs text-gray-500">{selectedIds.length} selected</div>
+        <div className="text-xs text-muted-foreground">{selectedIds.length} selected</div>
       </div>
       <div className="mt-3 flex items-end gap-3">
         <div>

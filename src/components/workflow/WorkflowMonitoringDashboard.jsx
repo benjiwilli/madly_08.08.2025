@@ -6,7 +6,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import Button from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -261,7 +261,7 @@ const WorkflowMonitoringDashboard = ({ dealId = null, organizationId = null }) =
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-blue-600" />
+              <Activity className="w-4 h-4 text-primary" />
               <div>
                 <p className="text-sm text-gray-600">Total Workflows</p>
                 <p className="text-2xl font-bold">{statistics.total}</p>
@@ -273,10 +273,10 @@ const WorkflowMonitoringDashboard = ({ dealId = null, organizationId = null }) =
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Play className="w-4 h-4 text-blue-600" />
+              <Play className="w-4 h-4 text-primary" />
               <div>
                 <p className="text-sm text-gray-600">Running</p>
-                <p className="text-2xl font-bold text-blue-600">{statistics.running}</p>
+                <p className="text-2xl font-bold text-primary">{statistics.running}</p>
               </div>
             </div>
           </CardContent>
@@ -285,10 +285,10 @@ const WorkflowMonitoringDashboard = ({ dealId = null, organizationId = null }) =
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-green-600" />
+              <CheckCircle className="w-4 h-4 text-success" />
               <div>
                 <p className="text-sm text-gray-600">Completed</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.completed}</p>
+                <p className="text-2xl font-bold text-success">{statistics.completed}</p>
               </div>
             </div>
           </CardContent>
@@ -297,10 +297,10 @@ const WorkflowMonitoringDashboard = ({ dealId = null, organizationId = null }) =
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-red-600" />
+              <AlertTriangle className="w-4 h-4 text-destructive" />
               <div>
                 <p className="text-sm text-gray-600">Failed</p>
-                <p className="text-2xl font-bold text-red-600">{statistics.failed}</p>
+                <p className="text-2xl font-bold text-destructive">{statistics.failed}</p>
               </div>
             </div>
           </CardContent>
@@ -436,7 +436,7 @@ const WorkflowMonitoringDashboard = ({ dealId = null, organizationId = null }) =
                     
                     <TableCell>
                       {instance.context?.deal_id ? (
-                        <span className="text-blue-600">#{instance.context.deal_id}</span>
+                        <span className="text-primary">#{instance.context.deal_id}</span>
                       ) : (
                         <span className="text-gray-400">N/A</span>
                       )}

@@ -30,20 +30,20 @@ import {
 } from 'lucide-react';
 
 const ASSET_CLASSES = {
-  PRIVATE_EQUITY: { label: 'Private Equity', color: 'text-blue-600', bg: 'bg-blue-50' },
-  PUBLIC_EQUITY: { label: 'Public Equity', color: 'text-green-600', bg: 'bg-green-50' },
-  FIXED_INCOME: { label: 'Fixed Income', color: 'text-purple-600', bg: 'bg-purple-50' },
-  REAL_ESTATE: { label: 'Real Estate', color: 'text-orange-600', bg: 'bg-orange-50' },
+  PRIVATE_EQUITY: { label: 'Private Equity', color: 'text-primary', bg: 'bg-primary/5' },
+  PUBLIC_EQUITY: { label: 'Public Equity', color: 'text-success', bg: 'bg-success/5' },
+  FIXED_INCOME: { label: 'Fixed Income', color: 'text-primary', bg: 'bg-purple-50' },
+  REAL_ESTATE: { label: 'Real Estate', color: 'text-warning', bg: 'bg-orange-50' },
   INFRASTRUCTURE: { label: 'Infrastructure', color: 'text-cyan-600', bg: 'bg-cyan-50' },
-  COMMODITIES: { label: 'Commodities', color: 'text-yellow-600', bg: 'bg-yellow-50' }
+  COMMODITIES: { label: 'Commodities', color: 'text-warning', bg: 'bg-warning/5' }
 };
 
 const CORRELATION_LEVELS = {
-  STRONG_POSITIVE: { label: 'Strong Positive', range: [0.7, 1.0], color: 'text-red-600', bg: 'bg-red-50' },
-  MODERATE_POSITIVE: { label: 'Moderate Positive', range: [0.3, 0.7], color: 'text-orange-600', bg: 'bg-orange-50' },
-  WEAK: { label: 'Weak', range: [-0.3, 0.3], color: 'text-green-600', bg: 'bg-green-50' },
-  MODERATE_NEGATIVE: { label: 'Moderate Negative', range: [-0.7, -0.3], color: 'text-blue-600', bg: 'bg-blue-50' },
-  STRONG_NEGATIVE: { label: 'Strong Negative', range: [-1.0, -0.7], color: 'text-purple-600', bg: 'bg-purple-50' }
+  STRONG_POSITIVE: { label: 'Strong Positive', range: [0.7, 1.0], color: 'text-destructive', bg: 'bg-destructive/5' },
+  MODERATE_POSITIVE: { label: 'Moderate Positive', range: [0.3, 0.7], color: 'text-warning', bg: 'bg-orange-50' },
+  WEAK: { label: 'Weak', range: [-0.3, 0.3], color: 'text-success', bg: 'bg-success/5' },
+  MODERATE_NEGATIVE: { label: 'Moderate Negative', range: [-0.7, -0.3], color: 'text-primary', bg: 'bg-primary/5' },
+  STRONG_NEGATIVE: { label: 'Strong Negative', range: [-1.0, -0.7], color: 'text-primary', bg: 'bg-purple-50' }
 };
 
 const SECTORS = [
@@ -121,10 +121,10 @@ export default function CorrelationAnalyzer() {
 
   const getTrendIcon = (trend) => {
     switch (trend) {
-      case 'up': return <ArrowUp className="w-4 h-4 text-red-600" />;
-      case 'down': return <ArrowDown className="w-4 h-4 text-green-600" />;
-      case 'stable': return <Minus className="w-4 h-4 text-gray-600" />;
-      default: return <Minus className="w-4 h-4 text-gray-600" />;
+      case 'up': return <ArrowUp className="w-4 h-4 text-destructive" />;
+      case 'down': return <ArrowDown className="w-4 h-4 text-success" />;
+      case 'stable': return <Minus className="w-4 h-4 text-muted-foreground" />;
+      default: return <Minus className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -136,11 +136,11 @@ export default function CorrelationAnalyzer() {
   };
 
   const getCorrelationColor = (correlation) => {
-    if (correlation >= 0.7) return 'text-red-600 bg-red-50';
-    if (correlation >= 0.3) return 'text-orange-600 bg-orange-50';
-    if (correlation >= -0.3) return 'text-green-600 bg-green-50';
-    if (correlation >= -0.7) return 'text-blue-600 bg-blue-50';
-    return 'text-purple-600 bg-purple-50';
+    if (correlation >= 0.7) return 'text-destructive bg-destructive/5';
+    if (correlation >= 0.3) return 'text-warning bg-orange-50';
+    if (correlation >= -0.3) return 'text-success bg-success/5';
+    if (correlation >= -0.7) return 'text-primary bg-primary/5';
+    return 'text-primary bg-purple-50';
   };
 
   const renderCorrelationMatrix = () => {
@@ -261,7 +261,7 @@ export default function CorrelationAnalyzer() {
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Risk Alerts</p>
               <div className="flex items-center justify-center gap-2 mt-1">
-                <span className="text-2xl font-bold text-red-600">{correlationData.riskAlerts.length}</span>
+                <span className="text-2xl font-bold text-destructive">{correlationData.riskAlerts.length}</span>
               </div>
               <p className="text-xs text-muted-foreground mt-1">Active alerts</p>
             </div>
@@ -471,22 +471,22 @@ export default function CorrelationAnalyzer() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Effective Number of Assets</p>
-              <p className="text-2xl font-bold text-blue-600">{correlationData.diversificationMetrics.effectiveAssets.toFixed(1)}</p>
+              <p className="text-2xl font-bold text-primary">{correlationData.diversificationMetrics.effectiveAssets.toFixed(1)}</p>
               <p className="text-xs text-muted-foreground mt-1">Higher is better</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Diversification Ratio</p>
-              <p className="text-2xl font-bold text-green-600">{correlationData.diversificationMetrics.diversificationRatio.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-success">{correlationData.diversificationMetrics.diversificationRatio.toFixed(2)}</p>
               <p className="text-xs text-muted-foreground mt-1">Risk reduction benefit</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Concentration Ratio</p>
-              <p className="text-2xl font-bold text-orange-600">{Math.round(correlationData.diversificationMetrics.concentrationRatio * 100)}%</p>
+              <p className="text-2xl font-bold text-warning">{Math.round(correlationData.diversificationMetrics.concentrationRatio * 100)}%</p>
               <p className="text-xs text-muted-foreground mt-1">Top 5 holdings</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Herfindahl Index</p>
-              <p className="text-2xl font-bold text-purple-600">{correlationData.diversificationMetrics.herfindahlIndex.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-primary">{correlationData.diversificationMetrics.herfindahlIndex.toFixed(2)}</p>
               <p className="text-xs text-muted-foreground mt-1">Concentration measure</p>
             </div>
           </div>

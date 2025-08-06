@@ -427,16 +427,16 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
   }, [deals, runMatching]);
 
   const getScoreColor = (score) => {
-    if (score >= 85) return 'text-green-600 bg-green-100 dark:bg-green-900 dark:text-green-200';
-    if (score >= 70) return 'text-blue-600 bg-blue-100 dark:bg-blue-900 dark:text-blue-200';
-    if (score >= 50) return 'text-yellow-600 bg-yellow-100 dark:bg-yellow-900 dark:text-yellow-200';
-    return 'text-red-600 bg-red-100 dark:bg-red-900 dark:text-red-200';
+    if (score >= 85) return 'text-success bg-success/10 dark:bg-green-900 dark:text-green-200';
+    if (score >= 70) return 'text-primary bg-primary/10 dark:bg-blue-900 dark:text-blue-200';
+    if (score >= 50) return 'text-warning bg-warning/10 dark:bg-yellow-900 dark:text-yellow-200';
+    return 'text-destructive bg-destructive/10 dark:bg-red-900 dark:text-red-200';
   };
 
   const getRecommendationType = (type) => {
     const types = {
-      'priority': { color: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200', icon: Star },
-      'opportunity': { color: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200', icon: Target },
+      'priority': { color: 'bg-destructive/10 text-red-800 dark:bg-red-900 dark:text-red-200', icon: Star },
+      'opportunity': { color: 'bg-primary/10 text-blue-800 dark:bg-blue-900 dark:text-blue-200', icon: Target },
       'hot': { color: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200', icon: TrendingUp }
     };
     return types[type] || types.opportunity;
@@ -445,14 +445,14 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
   return (
     <div className="space-y-6">
       {/* Header and Controls */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700 p-6">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
-              <Brain className="w-6 h-6 mr-2 text-blue-600" />
+            <h2 className="text-xl font-semibold text-foreground dark:text-white flex items-center">
+              <Brain className="w-6 h-6 mr-2 text-primary" />
               AI-Powered Deal Matching
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            <p className="text-sm text-muted-foreground dark:text-gray-400 mt-1">
               Advanced machine learning algorithms for intelligent deal discovery and scoring
             </p>
           </div>
@@ -461,7 +461,7 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
             <select
               value={selectedAlgorithm}
               onChange={(e) => setSelectedAlgorithm(e.target.value)}
-              className="px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700"
+              className="px-3 py-2 text-sm border border-border dark:border-gray-600 rounded-lg dark:bg-gray-700"
             >
               {Object.entries(algorithms).map(([key, algo]) => (
                 <option key={key} value={key}>
@@ -482,16 +482,16 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
         </div>
 
         {/* Algorithm Info */}
-        <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 mb-6">
+        <div className="bg-muted/50 dark:bg-gray-900 rounded-lg p-4 mb-6">
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <h3 className="font-medium text-gray-900 dark:text-white mb-1">
+              <h3 className="font-medium text-foreground dark:text-white mb-1">
                 {algorithms[selectedAlgorithm]?.name}
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+              <p className="text-sm text-muted-foreground dark:text-gray-400 mb-2">
                 {algorithms[selectedAlgorithm]?.description}
               </p>
-              <div className="flex items-center space-x-4 text-xs text-gray-500">
+              <div className="flex items-center space-x-4 text-xs text-muted-foreground">
                 <span>Accuracy: {algorithms[selectedAlgorithm]?.accuracy}%</span>
                 <span>Complexity: {algorithms[selectedAlgorithm]?.complexity}</span>
                 <span>Features: {algorithms[selectedAlgorithm]?.features.join(', ')}</span>
@@ -500,7 +500,7 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
             
             <div className="flex items-center space-x-2 ml-4">
               <button
-                className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                className="p-2 text-gray-400 hover:text-muted-foreground dark:hover:text-gray-300"
                 title="Configure algorithm"
               >
                 <Settings className="w-4 h-4" />
@@ -513,11 +513,11 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Filter:</span>
+              <span className="text-sm font-medium text-foreground dark:text-gray-300">Filter:</span>
               <select
                 value={activeFilter}
                 onChange={(e) => setActiveFilter(e.target.value)}
-                className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                className="px-3 py-1 text-sm border border-border dark:border-gray-600 rounded dark:bg-gray-700"
               >
                 <option value="all">All Matches</option>
                 <option value="excellent">Excellent (85%+)</option>
@@ -527,11 +527,11 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
             </div>
             
             <div className="flex items-center space-x-2">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Sort:</span>
+              <span className="text-sm font-medium text-foreground dark:text-gray-300">Sort:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                className="px-3 py-1 text-sm border border-border dark:border-gray-600 rounded dark:bg-gray-700"
               >
                 <option value="score">Match Score</option>
                 <option value="company">Company Name</option>
@@ -541,7 +541,7 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
             </div>
           </div>
           
-          <div className="text-sm text-gray-600 dark:text-gray-400">
+          <div className="text-sm text-muted-foreground dark:text-gray-400">
             {filteredMatches.length} of {matchingResults.length} matches
           </div>
         </div>
@@ -552,8 +552,8 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* AI Insights */}
           {insights.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700 p-6">
+              <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4 flex items-center">
                 <Lightbulb className="w-5 h-5 mr-2 text-yellow-500" />
                 AI Insights
               </h3>
@@ -562,22 +562,22 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
                 {insights.map((insight, index) => {
                   const Icon = insight.icon;
                   const typeColors = {
-                    'success': 'text-green-600',
-                    'warning': 'text-yellow-600',
-                    'info': 'text-blue-600'
+                    'success': 'text-success',
+                    'warning': 'text-warning',
+                    'info': 'text-primary'
                   };
                   
                   return (
                     <div key={`insight-${index}`} className="flex items-start space-x-3">
                       <Icon className={`w-5 h-5 mt-0.5 ${typeColors[insight.type]}`} />
                       <div className="flex-1">
-                        <h4 className="font-medium text-gray-900 dark:text-white">
+                        <h4 className="font-medium text-foreground dark:text-white">
                           {insight.title}
                         </h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+                        <p className="text-sm text-muted-foreground dark:text-gray-400 mb-1">
                           {insight.description}
                         </p>
-                        <p className="text-xs text-blue-600 dark:text-blue-400">
+                        <p className="text-xs text-primary dark:text-blue-400">
                           {insight.action}
                         </p>
                       </div>
@@ -590,8 +590,8 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
 
           {/* Recommendations */}
           {recommendations.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700 p-6">
+              <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4 flex items-center">
                 <Target className="w-5 h-5 mr-2 text-green-500" />
                 Recommendations
               </h3>
@@ -602,9 +602,9 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
                   const Icon = typeInfo.icon;
                   
                   return (
-                    <div key={`rec-${index}`} className="border border-gray-200 dark:border-gray-600 rounded-lg p-4">
+                    <div key={`rec-${index}`} className="border border-border dark:border-gray-600 rounded-lg p-4">
                       <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium text-gray-900 dark:text-white flex items-center">
+                        <h4 className="font-medium text-foreground dark:text-white flex items-center">
                           <Icon className="w-4 h-4 mr-2" />
                           {rec.title}
                         </h4>
@@ -612,13 +612,13 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
                           {rec.type}
                         </span>
                       </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                      <p className="text-sm text-muted-foreground dark:text-gray-400 mb-2">
                         {rec.description}
                       </p>
-                      <div className="text-xs text-gray-500 mb-2">
+                      <div className="text-xs text-muted-foreground mb-2">
                         Companies: {rec.deals.join(', ')}
                       </div>
-                      <p className="text-xs text-blue-600 dark:text-blue-400">
+                      <p className="text-xs text-primary dark:text-blue-400">
                         {rec.action}
                       </p>
                     </div>
@@ -631,9 +631,9 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
       )}
 
       {/* Matching Results */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-        <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+      <div className="bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700">
+        <div className="px-6 py-4 border-b border-border dark:border-gray-700">
+          <h3 className="text-lg font-semibold text-foreground dark:text-white">
             Matching Results
           </h3>
         </div>
@@ -644,11 +644,11 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
               return (
                 <div className="flex items-center justify-center py-12">
                   <div className="text-center">
-                    <Brain className="w-12 h-12 text-blue-600 mx-auto mb-4 animate-pulse" />
-                    <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                    <Brain className="w-12 h-12 text-primary mx-auto mb-4 animate-pulse" />
+                    <h3 className="text-lg font-medium text-foreground dark:text-white mb-2">
                       AI Processing...
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400">
+                    <p className="text-muted-foreground dark:text-gray-400">
                       Analyzing {deals.length} deals with {algorithms[selectedAlgorithm]?.name}
                     </p>
                   </div>
@@ -660,10 +660,10 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
               return (
                 <div className="text-center py-12">
                   <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-lg font-medium text-foreground dark:text-white mb-2">
                     No matches found
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
+                  <p className="text-muted-foreground dark:text-gray-400">
                     Try adjusting your filters or matching criteria
                   </p>
                 </div>
@@ -675,18 +675,18 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
                 {filteredMatches.map((match, index) => (
                   <div
                     key={match.deal.id}
-                    className="border border-gray-200 dark:border-gray-600 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                    className="border border-border dark:border-gray-600 rounded-lg p-4 hover:bg-muted/50 dark:hover:bg-gray-700 transition-colors"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex-1">
                         <div className="flex items-center mb-2">
-                          <h4 className="font-semibold text-gray-900 dark:text-white mr-3">
+                          <h4 className="font-semibold text-foreground dark:text-white mr-3">
                             {match.deal.companyName}
                           </h4>
                           <span className={`px-2 py-1 text-xs font-medium rounded-full ${getScoreColor(match.score.overall)}`}>
                             {match.score.overall.toFixed(1)}% Match
                           </span>
-                          <span className="ml-2 text-xs text-gray-500">
+                          <span className="ml-2 text-xs text-muted-foreground">
                             #{index + 1}
                           </span>
                         </div>
@@ -710,7 +710,7 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
                         <div className="grid grid-cols-6 gap-2 text-xs">
                           {Object.entries(match.score.breakdown).map(([key, score]) => (
                             <div key={key} className="text-center">
-                              <div className="font-medium text-gray-700 dark:text-gray-300 capitalize">
+                              <div className="font-medium text-foreground dark:text-gray-300 capitalize">
                                 {key}
                               </div>
                               <div className={`text-xs px-1 py-0.5 rounded ${getScoreColor(score * 100)}`}>
@@ -722,7 +722,7 @@ const AiMatchingEngine = ({ deals = [], userPreferences = {}, onMatchSelect }) =
                       </div>
                       
                       <div className="flex items-center space-x-2 ml-4">
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-muted-foreground">
                           {match.score.confidence}% confidence
                         </span>
                         <button

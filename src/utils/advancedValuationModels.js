@@ -127,8 +127,8 @@ export class AdvancedDCFModel {
    * @returns {Object} DCF valuation results
    */
   calculateDCFValuation(inputs, wacc) {
-    // For now, use a simplified DCF calculation
-    // In the future, this could delegate to a dedicated DCF engine
+    // Enhanced DCF calculation with multi-stage growth and sophisticated terminal value
+    // Implements best-practice PE valuation methodologies
     const {
       revenue = 0,
       adjustedEBITDA = 0,

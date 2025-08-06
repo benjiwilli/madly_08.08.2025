@@ -1,0 +1,104 @@
+/**
+ * Standardized spacing utilities based on design system rhythm
+ * These classes use CSS custom properties for consistent spacing
+ */
+
+/* Gap utilities using design system spacing scale */
+.space-rhythm-xs { gap: var(--spacing-xs, 0.5rem); }
+.space-rhythm-sm { gap: var(--spacing-sm, 0.75rem); }
+.space-rhythm-md { gap: var(--spacing-md, 1rem); }
+.space-rhythm-lg { gap: var(--spacing-lg, 1.5rem); }
+.space-rhythm-xl { gap: var(--spacing-xl, 2rem); }
+.space-rhythm-2xl { gap: var(--spacing-2xl, 3rem); }
+.space-rhythm-3xl { gap: var(--spacing-3xl, 4rem); }
+
+/* Padding utilities using design system spacing scale */
+.padding-rhythm-xs { padding: var(--spacing-xs, 0.5rem); }
+.padding-rhythm-sm { padding: var(--spacing-sm, 0.75rem); }
+.padding-rhythm-md { padding: var(--spacing-md, 1rem); }
+.padding-rhythm-lg { padding: var(--spacing-lg, 1.5rem); }
+.padding-rhythm-xl { padding: var(--spacing-xl, 2rem); }
+.padding-rhythm-2xl { padding: var(--spacing-2xl, 3rem); }
+.padding-rhythm-3xl { padding: var(--spacing-3xl, 4rem); }
+
+/* Margin utilities using design system spacing scale */
+.margin-rhythm-xs { margin: var(--spacing-xs, 0.5rem); }
+.margin-rhythm-sm { margin: var(--spacing-sm, 0.75rem); }
+.margin-rhythm-md { margin: var(--spacing-md, 1rem); }
+.margin-rhythm-lg { margin: var(--spacing-lg, 1.5rem); }
+.margin-rhythm-xl { margin: var(--spacing-xl, 2rem); }
+.margin-rhythm-2xl { margin: var(--spacing-2xl, 3rem); }
+.margin-rhythm-3xl { margin: var(--spacing-3xl, 4rem); }
+
+/* Directional padding utilities */
+.padding-x-rhythm-sm { padding-left: var(--spacing-sm, 0.75rem); padding-right: var(--spacing-sm, 0.75rem); }
+.padding-x-rhythm-md { padding-left: var(--spacing-md, 1rem); padding-right: var(--spacing-md, 1rem); }
+.padding-x-rhythm-lg { padding-left: var(--spacing-lg, 1.5rem); padding-right: var(--spacing-lg, 1.5rem); }
+
+.padding-y-rhythm-sm { padding-top: var(--spacing-sm, 0.75rem); padding-bottom: var(--spacing-sm, 0.75rem); }
+.padding-y-rhythm-md { padding-top: var(--spacing-md, 1rem); padding-bottom: var(--spacing-md, 1rem); }
+.padding-y-rhythm-lg { padding-top: var(--spacing-lg, 1.5rem); padding-bottom: var(--spacing-lg, 1.5rem); }
+
+/* Surface elevation classes using design system shadows */
+.surface-base { background: var(--surface-base, white); }
+.surface-raised { 
+  background: var(--surface-raised, white); 
+  box-shadow: var(--shadow-subtle, 0 1px 3px rgba(0, 0, 0, 0.1));
+}
+.surface-elevated { 
+  background: var(--surface-elevated, white); 
+  box-shadow: var(--shadow-medium, 0 4px 6px rgba(0, 0, 0, 0.1));
+}
+.surface-floating { 
+  background: var(--surface-floating, white); 
+  box-shadow: var(--elevation-floating, 0 10px 25px rgba(0, 0, 0, 0.15));
+}
+.surface-modal { 
+  background: var(--surface-modal, white); 
+  box-shadow: var(--elevation-modal, 0 25px 50px rgba(0, 0, 0, 0.25));
+}
+
+/* Card container rhythm classes */
+.rhythm-card {
+  padding: var(--spacing-md, 1rem);
+  border-radius: var(--border-radius-lg, 0.75rem);
+  background: var(--surface-raised, white);
+  border: 1px solid var(--border-subtle, #e5e7eb);
+}
+
+.rhythm-section {
+  padding: var(--spacing-lg, 1.5rem);
+  margin-bottom: var(--spacing-lg, 1.5rem);
+}
+
+/* Layout grid using rhythm */
+.grid-rhythm {
+  display: grid;
+  gap: var(--spacing-md, 1rem);
+}
+
+.grid-rhythm-sm {
+  display: grid;
+  gap: var(--spacing-sm, 0.75rem);
+}
+
+.grid-rhythm-lg {
+  display: grid;
+  gap: var(--spacing-lg, 1.5rem);
+}
+
+/* Flex utilities with rhythm */
+.flex-rhythm {
+  display: flex;
+  gap: var(--spacing-md, 1rem);
+}
+
+.flex-rhythm-sm {
+  display: flex;
+  gap: var(--spacing-sm, 0.75rem);
+}
+
+.flex-rhythm-lg {
+  display: flex;
+  gap: var(--spacing-lg, 1.5rem);
+}

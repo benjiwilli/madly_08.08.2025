@@ -30,18 +30,18 @@ import {
 } from 'lucide-react';
 
 const MONITORING_STATUS = {
-  ACTIVE: { color: 'text-green-600', bg: 'bg-green-50', label: 'Active' },
-  PAUSED: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Paused' },
-  ERROR: { color: 'text-red-600', bg: 'bg-red-50', label: 'Error' },
-  OFFLINE: { color: 'text-gray-600', bg: 'bg-gray-50', label: 'Offline' }
+  ACTIVE: { color: 'text-success', bg: 'bg-success/5', label: 'Active' },
+  PAUSED: { color: 'text-warning', bg: 'bg-warning/5', label: 'Paused' },
+  ERROR: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'Error' },
+  OFFLINE: { color: 'text-muted-foreground', bg: 'bg-muted/50', label: 'Offline' }
 };
 
 const ALERT_TYPES = {
-  THRESHOLD: { icon: Gauge, color: 'text-orange-600', label: 'Threshold Breach' },
-  TREND: { icon: TrendingUp, color: 'text-blue-600', label: 'Trend Alert' },
-  ANOMALY: { icon: Zap, color: 'text-purple-600', label: 'Anomaly Detection' },
+  THRESHOLD: { icon: Gauge, color: 'text-warning', label: 'Threshold Breach' },
+  TREND: { icon: TrendingUp, color: 'text-primary', label: 'Trend Alert' },
+  ANOMALY: { icon: Zap, color: 'text-primary', label: 'Anomaly Detection' },
   CORRELATION: { icon: BarChart3, color: 'text-cyan-600', label: 'Correlation Change' },
-  REGULATORY: { icon: AlertTriangle, color: 'text-red-600', label: 'Regulatory Alert' }
+  REGULATORY: { icon: AlertTriangle, color: 'text-destructive', label: 'Regulatory Alert' }
 };
 
 export default function RealtimeRiskMonitor() {
@@ -174,11 +174,11 @@ export default function RealtimeRiskMonitor() {
 
   const getSeverityColor = (severity) => {
     switch (severity) {
-      case 'LOW': return 'text-green-600';
-      case 'MEDIUM': return 'text-yellow-600';
-      case 'HIGH': return 'text-red-600';
+      case 'LOW': return 'text-success';
+      case 'MEDIUM': return 'text-warning';
+      case 'HIGH': return 'text-destructive';
       case 'CRITICAL': return 'text-red-800';
-      default: return 'text-gray-600';
+      default: return 'text-muted-foreground';
     }
   };
 
@@ -213,9 +213,9 @@ export default function RealtimeRiskMonitor() {
               Real-time Risk Monitoring
               <div className="flex items-center gap-1 ml-2">
                 {connectionStatus === 'ACTIVE' ? (
-                  <Wifi className="w-4 h-4 text-green-600" />
+                  <Wifi className="w-4 h-4 text-success" />
                 ) : (
-                  <WifiOff className="w-4 h-4 text-red-600" />
+                  <WifiOff className="w-4 h-4 text-destructive" />
                 )}
                 <Badge variant={connectionStatus === 'ACTIVE' ? 'default' : 'destructive'}>
                   {MONITORING_STATUS[connectionStatus].label}
@@ -253,7 +253,7 @@ export default function RealtimeRiskMonitor() {
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
             <div className="text-center">
               <p className="text-sm text-muted-foreground">System Uptime</p>
-              <p className="text-lg font-bold text-green-600">{monitoringData.systemHealth.uptime}</p>
+              <p className="text-lg font-bold text-success">{monitoringData.systemHealth.uptime}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Active Monitors</p>
@@ -269,7 +269,7 @@ export default function RealtimeRiskMonitor() {
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Active Alerts</p>
-              <p className="text-lg font-bold text-red-600">{monitoringData.activeAlerts.length}</p>
+              <p className="text-lg font-bold text-destructive">{monitoringData.activeAlerts.length}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Last Update</p>
@@ -292,7 +292,7 @@ export default function RealtimeRiskMonitor() {
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center mb-2">
                 <div className="relative">
-                  <div className="w-16 h-16 rounded-full border-4 border-gray-200">
+                  <div className="w-16 h-16 rounded-full border-4 border-border">
                     <div 
                       className="w-16 h-16 rounded-full border-4 border-blue-600 border-t-transparent animate-pulse"
                       style={{ 
@@ -311,7 +311,7 @@ export default function RealtimeRiskMonitor() {
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center mb-2">
                 <div className="relative">
-                  <div className="w-16 h-16 rounded-full border-4 border-gray-200">
+                  <div className="w-16 h-16 rounded-full border-4 border-border">
                     <div 
                       className="w-16 h-16 rounded-full border-4 border-orange-600 border-t-transparent"
                       style={{ 
@@ -331,7 +331,7 @@ export default function RealtimeRiskMonitor() {
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center mb-2">
                 <div className="relative">
-                  <div className="w-16 h-16 rounded-full border-4 border-gray-200">
+                  <div className="w-16 h-16 rounded-full border-4 border-border">
                     <div 
                       className="w-16 h-16 rounded-full border-4 border-purple-600 border-t-transparent"
                       style={{ 
@@ -351,7 +351,7 @@ export default function RealtimeRiskMonitor() {
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center mb-2">
                 <div className="relative">
-                  <div className="w-16 h-16 rounded-full border-4 border-gray-200">
+                  <div className="w-16 h-16 rounded-full border-4 border-border">
                     <div 
                       className="w-16 h-16 rounded-full border-4 border-cyan-600 border-t-transparent"
                       style={{ 
@@ -371,7 +371,7 @@ export default function RealtimeRiskMonitor() {
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center mb-2">
                 <div className="relative">
-                  <div className="w-16 h-16 rounded-full border-4 border-gray-200">
+                  <div className="w-16 h-16 rounded-full border-4 border-border">
                     <div 
                       className="w-16 h-16 rounded-full border-4 border-green-600 border-t-transparent"
                       style={{ 
@@ -429,10 +429,10 @@ export default function RealtimeRiskMonitor() {
             {filteredAlerts.map(alert => {
               const AlertIcon = ALERT_TYPES[alert.type].icon;
               return (
-                <div key={alert.id} className="p-4 border border-border rounded-lg hover:bg-gray-50">
+                <div key={alert.id} className="p-4 border border-border rounded-lg hover:bg-muted/50">
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-gray-50">
+                      <div className="p-2 rounded-lg bg-muted/50">
                         <AlertIcon className={`w-4 h-4 ${ALERT_TYPES[alert.type].color}`} />
                       </div>
                       <div className="flex-1">

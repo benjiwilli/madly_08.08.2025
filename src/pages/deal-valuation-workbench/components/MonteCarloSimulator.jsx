@@ -274,9 +274,9 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
   return (
     <div className="space-y-6">
       {/* Configuration Panel */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700 p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
+          <h3 className="text-lg font-semibold text-foreground dark:text-white flex items-center">
             <Settings className="w-5 h-5 mr-2" />
             Monte Carlo Configuration
           </h3>
@@ -285,18 +285,18 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
               type="number"
               value={config.iterations}
               onChange={(e) => setConfig(prev => ({ ...prev, iterations: Math.max(1000, parseInt(e.target.value) || 1000) }))}
-              className="w-20 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+              className="w-20 px-2 py-1 text-sm border border-border dark:border-gray-600 rounded dark:bg-gray-700"
               min="1000"
               max="100000"
               step="1000"
             />
-            <span className="text-sm text-gray-600 dark:text-gray-400">iterations</span>
+            <span className="text-sm text-muted-foreground dark:text-gray-400">iterations</span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {Object.entries(config.variables).map(([key, variable]) => (
-            <div key={key} className="p-4 border border-gray-200 dark:border-gray-600 rounded-lg">
+            <div key={key} className="p-4 border border-border dark:border-gray-600 rounded-lg">
               <div className="flex items-center justify-between mb-2">
                 <label className="flex items-center">
                   <input
@@ -311,7 +311,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                     }))}
                     className="mr-2"
                   />
-                  <span className="font-medium text-sm text-gray-900 dark:text-white capitalize">
+                  <span className="font-medium text-sm text-foreground dark:text-white capitalize">
                     {key.replace(/([A-Z])/g, ' $1').trim()}
                   </span>
                 </label>
@@ -324,7 +324,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                       [key]: { ...prev.variables[key], distribution: e.target.value }
                     }
                   }))}
-                  className="text-xs px-2 py-1 border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                  className="text-xs px-2 py-1 border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                   disabled={!variable.enabled}
                 >
                   <option value="normal">Normal</option>
@@ -339,7 +339,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                   {variable.distribution === 'normal' && (
                     <>
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-12">Mean:</span>
+                        <span className="text-xs text-muted-foreground dark:text-gray-400 w-12">Mean:</span>
                         <input
                           type="number"
                           value={variable.mean}
@@ -350,12 +350,12 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                               [key]: { ...prev.variables[key], mean: parseFloat(e.target.value) || 0 }
                             }
                           }))}
-                          className="flex-1 px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                          className="flex-1 px-2 py-1 text-xs border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                           step="0.1"
                         />
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-12">Std Dev:</span>
+                        <span className="text-xs text-muted-foreground dark:text-gray-400 w-12">Std Dev:</span>
                         <input
                           type="number"
                           value={variable.stdDev}
@@ -366,7 +366,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                               [key]: { ...prev.variables[key], stdDev: parseFloat(e.target.value) || 0 }
                             }
                           }))}
-                          className="flex-1 px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                          className="flex-1 px-2 py-1 text-xs border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                           step="0.1"
                           min="0"
                         />
@@ -377,7 +377,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                   {variable.distribution === 'triangular' && (
                     <>
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-12">Min:</span>
+                        <span className="text-xs text-muted-foreground dark:text-gray-400 w-12">Min:</span>
                         <input
                           type="number"
                           value={variable.min}
@@ -388,12 +388,12 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                               [key]: { ...prev.variables[key], min: parseFloat(e.target.value) || 0 }
                             }
                           }))}
-                          className="flex-1 px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                          className="flex-1 px-2 py-1 text-xs border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                           step="0.1"
                         />
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-12">Mode:</span>
+                        <span className="text-xs text-muted-foreground dark:text-gray-400 w-12">Mode:</span>
                         <input
                           type="number"
                           value={variable.mode}
@@ -404,12 +404,12 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                               [key]: { ...prev.variables[key], mode: parseFloat(e.target.value) || 0 }
                             }
                           }))}
-                          className="flex-1 px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                          className="flex-1 px-2 py-1 text-xs border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                           step="0.1"
                         />
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-12">Max:</span>
+                        <span className="text-xs text-muted-foreground dark:text-gray-400 w-12">Max:</span>
                         <input
                           type="number"
                           value={variable.max}
@@ -420,7 +420,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                               [key]: { ...prev.variables[key], max: parseFloat(e.target.value) || 0 }
                             }
                           }))}
-                          className="flex-1 px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                          className="flex-1 px-2 py-1 text-xs border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                           step="0.1"
                         />
                       </div>
@@ -430,7 +430,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                   {variable.distribution === 'uniform' && (
                     <>
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-12">Min:</span>
+                        <span className="text-xs text-muted-foreground dark:text-gray-400 w-12">Min:</span>
                         <input
                           type="number"
                           value={variable.min}
@@ -441,12 +441,12 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                               [key]: { ...prev.variables[key], min: parseFloat(e.target.value) || 0 }
                             }
                           }))}
-                          className="flex-1 px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                          className="flex-1 px-2 py-1 text-xs border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                           step="0.1"
                         />
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-12">Max:</span>
+                        <span className="text-xs text-muted-foreground dark:text-gray-400 w-12">Max:</span>
                         <input
                           type="number"
                           value={variable.max}
@@ -457,7 +457,7 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
                               [key]: { ...prev.variables[key], max: parseFloat(e.target.value) || 0 }
                             }
                           }))}
-                          className="flex-1 px-2 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded dark:bg-gray-700"
+                          className="flex-1 px-2 py-1 text-xs border border-border dark:border-gray-600 rounded dark:bg-gray-700"
                           step="0.1"
                         />
                       </div>
@@ -504,36 +504,36 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
       {simulationResults && (
         <div className="space-y-6">
           {/* Statistics Summary */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700 p-6">
+            <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4 flex items-center">
               <BarChart3 className="w-5 h-5 mr-2" />
               Simulation Results
             </h3>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                <div className="text-2xl font-bold text-primary dark:text-blue-400">
                   {formatCurrency(simulationResults.statistics.mean)}
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Mean</div>
+                <div className="text-sm text-muted-foreground dark:text-gray-400">Mean</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+                <div className="text-2xl font-bold text-success dark:text-green-400">
                   {formatCurrency(simulationResults.statistics.median)}
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Median</div>
+                <div className="text-sm text-muted-foreground dark:text-gray-400">Median</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+                <div className="text-2xl font-bold text-warning dark:text-orange-400">
                   {formatCurrency(simulationResults.statistics.stdDev)}
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Std Dev</div>
+                <div className="text-sm text-muted-foreground dark:text-gray-400">Std Dev</div>
               </div>
               <div className="text-center">
-                <div className="text-sm text-gray-600 dark:text-gray-400">
+                <div className="text-sm text-muted-foreground dark:text-gray-400">
                   {config.iterations.toLocaleString()} iterations
                 </div>
-                <div className="text-xs text-gray-500 dark:text-gray-500">
+                <div className="text-xs text-muted-foreground dark:text-muted-foreground">
                   {(simulationResults.executionTime / 1000).toFixed(1)}s
                 </div>
               </div>
@@ -542,41 +542,41 @@ const MonteCarloSimulator = ({ baseAssumptions, onResultsUpdate }) => {
             {/* Percentiles */}
             <div className="grid grid-cols-5 gap-4 text-center">
               <div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="text-lg font-semibold text-foreground dark:text-white">
                   {formatCurrency(simulationResults.statistics.percentiles.p5)}
                 </div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">5th %ile</div>
+                <div className="text-xs text-muted-foreground dark:text-gray-400">5th %ile</div>
               </div>
               <div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="text-lg font-semibold text-foreground dark:text-white">
                   {formatCurrency(simulationResults.statistics.percentiles.p25)}
                 </div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">25th %ile</div>
+                <div className="text-xs text-muted-foreground dark:text-gray-400">25th %ile</div>
               </div>
               <div>
-                <div className="text-lg font-semibold text-blue-600 dark:text-blue-400">
+                <div className="text-lg font-semibold text-primary dark:text-blue-400">
                   {formatCurrency(simulationResults.statistics.median)}
                 </div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">50th %ile</div>
+                <div className="text-xs text-muted-foreground dark:text-gray-400">50th %ile</div>
               </div>
               <div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="text-lg font-semibold text-foreground dark:text-white">
                   {formatCurrency(simulationResults.statistics.percentiles.p75)}
                 </div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">75th %ile</div>
+                <div className="text-xs text-muted-foreground dark:text-gray-400">75th %ile</div>
               </div>
               <div>
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="text-lg font-semibold text-foreground dark:text-white">
                   {formatCurrency(simulationResults.statistics.percentiles.p95)}
                 </div>
-                <div className="text-xs text-gray-600 dark:text-gray-400">95th %ile</div>
+                <div className="text-xs text-muted-foreground dark:text-gray-400">95th %ile</div>
               </div>
             </div>
           </div>
 
           {/* Histogram */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-            <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-border dark:border-gray-700 p-6">
+            <h4 className="text-lg font-semibold text-foreground dark:text-white mb-4">
               Enterprise Value Distribution
             </h4>
             <div className="h-80">

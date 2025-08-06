@@ -230,7 +230,7 @@ const CellFormatPanel = ({
                                 : 'border-border hover:bg-muted/50'
                             }`}
                           >
-                            <span className={option.value === 'red' ? 'text-red-600' : ''}>
+                            <span className={option.value === 'red' ? 'text-destructive' : ''}>
                               {option.example}
                             </span>
                           </button>

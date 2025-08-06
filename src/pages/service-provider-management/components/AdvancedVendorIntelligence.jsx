@@ -2,24 +2,24 @@ import React from 'react';
 import { Brain, BarChart3, Users, Target, LineChart, Sparkles } from 'lucide-react';
 
 const Stat = ({ label, value, trend, positive = true }) => (
-  <div className="p-4 bg-white rounded-lg border border-gray-200">
-    <p className="text-xs text-gray-500">{label}</p>
+  <div className="p-4 bg-white rounded-lg border border-border">
+    <p className="text-xs text-muted-foreground">{label}</p>
     <div className="mt-1 flex items-end justify-between">
-      <p className="text-2xl font-semibold text-gray-900">{value}</p>
-      <span className={`text-xs ${positive ? 'text-green-600' : 'text-red-600'}`}>{trend}</span>
+      <p className="text-2xl font-semibold text-foreground">{value}</p>
+      <span className={`text-xs ${positive ? 'text-success' : 'text-destructive'}`}>{trend}</span>
     </div>
   </div>
 );
 
 const ScorePill = ({ label, score }) => (
-  <div className="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+  <div className="px-3 py-1 rounded-full text-xs font-medium bg-primary/5 text-primary">
     {label}: {score}
   </div>
 );
 
 const RadarPlaceholder = () => (
-  <div className="h-48 bg-gray-50 rounded-lg border border-dashed border-gray-300 flex items-center justify-center">
-    <div className="text-center text-gray-500">
+  <div className="h-48 bg-muted/50 rounded-lg border border-dashed border-border flex items-center justify-center">
+    <div className="text-center text-muted-foreground">
       <LineChart className="h-10 w-10 mx-auto mb-2 text-gray-400" />
       Radar chart placeholder (performance dimensions)
     </div>
@@ -43,8 +43,8 @@ const AdvancedVendorIntelligence = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-          <Brain className="h-5 w-5 text-blue-600 mr-2" />
+        <h3 className="text-lg font-semibold text-foreground flex items-center">
+          <Brain className="h-5 w-5 text-primary mr-2" />
           Advanced Vendor Intelligence
         </h3>
         <div className="flex items-center gap-2 text-xs">
@@ -61,13 +61,13 @@ const AdvancedVendorIntelligence = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-gray-200">
+        <div className="lg:col-span-2 bg-white p-6 rounded-lg border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h4 className="font-semibold text-gray-900 flex items-center">
-              <BarChart3 className="h-5 w-5 text-blue-600 mr-2" />
+            <h4 className="font-semibold text-foreground flex items-center">
+              <BarChart3 className="h-5 w-5 text-primary mr-2" />
               Performance Benchmarking
             </h4>
-            <div className="text-xs text-gray-500">Updated: This week</div>
+            <div className="text-xs text-muted-foreground">Updated: This week</div>
           </div>
           <RadarPlaceholder />
           <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
@@ -78,21 +78,21 @@ const AdvancedVendorIntelligence = () => {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg border border-gray-200">
-          <h4 className="font-semibold text-gray-900 mb-4 flex items-center">
-            <Users className="h-5 w-5 text-blue-600 mr-2" /> Top Vendors
+        <div className="bg-white p-6 rounded-lg border border-border">
+          <h4 className="font-semibold text-foreground mb-4 flex items-center">
+            <Users className="h-5 w-5 text-primary mr-2" /> Top Vendors
           </h4>
           <div className="space-y-3">
             {topVendors.map((v) => (
-              <div key={v.name} className="p-3 rounded-lg border border-gray-100 hover:bg-gray-50">
+              <div key={v.name} className="p-3 rounded-lg border border-gray-100 hover:bg-muted/50">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-gray-900">{v.name}</p>
-                    <p className="text-xs text-gray-500">{v.category}</p>
+                    <p className="font-medium text-foreground">{v.name}</p>
+                    <p className="text-xs text-muted-foreground">{v.category}</p>
                   </div>
                   <div className="text-right text-sm">
                     <div className="font-semibold">Score {v.score}</div>
-                    <div className="text-xs text-gray-500">{v.bench} • Risk {v.risk}</div>
+                    <div className="text-xs text-muted-foreground">{v.bench} • Risk {v.risk}</div>
                   </div>
                 </div>
               </div>
@@ -101,11 +101,11 @@ const AdvancedVendorIntelligence = () => {
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-lg border border-gray-200">
-        <h4 className="font-semibold text-gray-900 mb-2 flex items-center">
-          <Target className="h-5 w-5 text-blue-600 mr-2" /> Intelligence Highlights
+      <div className="bg-white p-6 rounded-lg border border-border">
+        <h4 className="font-semibold text-foreground mb-2 flex items-center">
+          <Target className="h-5 w-5 text-primary mr-2" /> Intelligence Highlights
         </h4>
-        <ul className="list-disc pl-5 text-sm text-gray-700 space-y-1">
+        <ul className="list-disc pl-5 text-sm text-foreground space-y-1">
           <li>3 vendors moved from Medium to Low risk in the last quarter</li>
           <li>IT Services category outperforms market by 5-10% on cost benchmarks</li>
           <li>Opportunity: consolidate 2 subscale providers in Consulting for 90K annual savings</li>

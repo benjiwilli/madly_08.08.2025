@@ -14,10 +14,17 @@ import memoryLeakDetector from "./utils/memoryLeakDetection";
 const container = document.getElementById("root");
 const root = createRoot(container);
 
-// Initialize error tracking, performance monitoring, and memory leak detection
+// Initialize error tracking and performance monitoring
 errorTracker.init();
 performanceMonitor.init();
-memoryLeakDetector.init();
+
+// Only enable memory leak detection in production or when explicitly enabled
+const shouldEnableMemoryDetection = import.meta.env.PROD || import.meta.env.VITE_ENABLE_MEMORY_DETECTION === 'true';
+
+if (shouldEnableMemoryDetection) {
+  // Initialize memory leak detection
+  memoryLeakDetector.init();
+}
 
 // Create a single QueryClient instance with sensible defaults
 const queryClient = new QueryClient({

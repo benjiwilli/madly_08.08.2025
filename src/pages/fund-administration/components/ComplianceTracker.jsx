@@ -32,20 +32,20 @@ import {
 // Extracted AlertCard component for better performance
 const AlertCard = React.memo(function AlertCard({ alert, onDismiss }) {
   return (
-    <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+    <div className="flex items-start gap-3 p-4 bg-muted/50 rounded-lg">
       <div className={`w-2 h-2 rounded-full mt-2 ${
-        alert.severity === 'high' ? 'bg-red-500' :
-        alert.severity === 'medium' ? 'bg-yellow-500' :
-        'bg-blue-500'
+        alert.severity === 'high' ? 'bg-destructive/50' :
+        alert.severity === 'medium' ? 'bg-warning/50' :
+        'bg-primary/50'
       }`} />
       <div className="flex-1">
-        <h4 className="font-medium text-gray-900">{alert.title}</h4>
-        <p className="text-sm text-gray-600 mt-1">{alert.description}</p>
-        <p className="text-xs text-gray-500 mt-2">Due: {alert.dueDate}</p>
+        <h4 className="font-medium text-foreground">{alert.title}</h4>
+        <p className="text-sm text-muted-foreground mt-1">{alert.description}</p>
+        <p className="text-xs text-muted-foreground mt-2">Due: {alert.dueDate}</p>
       </div>
       <button
         onClick={() => onDismiss(alert.id)}
-        className="p-1 text-gray-400 hover:text-gray-600"
+        className="p-1 text-gray-400 hover:text-muted-foreground"
         aria-label={`Dismiss alert: ${alert.title}`}
       >
         <X size={14} aria-hidden="true" />
@@ -68,17 +68,17 @@ AlertCard.propTypes = {
 // Extracted ReviewCard component
 const ReviewCard = React.memo(function ReviewCard({ review }) {
   const getReviewStatusBadge = (status) => {
-    if (status === 'completed') return 'bg-green-100 text-green-800';
-    if (status === 'in-progress') return 'bg-yellow-100 text-yellow-800';
-    return 'bg-gray-100 text-gray-800';
+    if (status === 'completed') return 'bg-success/10 text-green-800';
+    if (status === 'in-progress') return 'bg-warning/10 text-yellow-800';
+    return 'bg-muted text-foreground';
   };
 
   return (
-    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+    <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
       <div>
-        <h4 className="font-medium text-gray-900">{review.title}</h4>
-        <p className="text-sm text-gray-600">Reviewer: {review.reviewer}</p>
-        <p className="text-xs text-gray-500">Date: {review.date}</p>
+        <h4 className="font-medium text-foreground">{review.title}</h4>
+        <p className="text-sm text-muted-foreground">Reviewer: {review.reviewer}</p>
+        <p className="text-xs text-muted-foreground">Date: {review.date}</p>
       </div>
       <span className={`px-2 py-1 rounded-full text-xs font-medium ${getReviewStatusBadge(review.status)}`}>
         {review.status.replace('-', ' ')}
@@ -248,41 +248,41 @@ function ComplianceTracker() {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'compliant': return 'text-green-600 bg-green-100';
-      case 'at-risk': return 'text-yellow-600 bg-yellow-100';
-      case 'non-compliant': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'compliant': return 'text-success bg-success/10';
+      case 'at-risk': return 'text-warning bg-warning/10';
+      case 'non-compliant': return 'text-destructive bg-destructive/10';
+      default: return 'text-muted-foreground bg-muted';
     }
   };
 
   const getFrameworkComplianceBadge = (compliance) => {
-    if (compliance >= 90) return 'bg-green-100 text-green-800';
-    if (compliance >= 70) return 'bg-yellow-100 text-yellow-800';
-    return 'bg-red-100 text-red-800';
+    if (compliance >= 90) return 'bg-success/10 text-green-800';
+    if (compliance >= 70) return 'bg-warning/10 text-yellow-800';
+    return 'bg-destructive/10 text-red-800';
   };
 
   const getReviewStatusBadge = (status) => {
-    if (status === 'completed') return 'bg-green-100 text-green-800';
-    if (status === 'in-progress') return 'bg-yellow-100 text-yellow-800';
-    return 'bg-gray-100 text-gray-800';
+    if (status === 'completed') return 'bg-success/10 text-green-800';
+    if (status === 'in-progress') return 'bg-warning/10 text-yellow-800';
+    return 'bg-muted text-foreground';
   };
 
   const getSeverityTextColor = (severity) => {
-    if (severity === 'high') return 'text-red-600';
-    if (severity === 'medium') return 'text-yellow-600';
-    return 'text-blue-600';
+    if (severity === 'high') return 'text-destructive';
+    if (severity === 'medium') return 'text-warning';
+    return 'text-primary';
   };
 
   const getStatusDotColor = (status) => {
-    if (status === 'compliant') return 'bg-green-500';
-    if (status === 'at-risk') return 'bg-yellow-500';
-    return 'bg-red-500';
+    if (status === 'compliant') return 'bg-success/50';
+    if (status === 'at-risk') return 'bg-warning/50';
+    return 'bg-destructive/50';
   };
 
   const getReviewDotColor = (status) => {
-    if (status === 'completed') return 'bg-green-500';
-    if (status === 'in-progress') return 'bg-yellow-500';
-    return 'bg-gray-500';
+    if (status === 'completed') return 'bg-success/50';
+    if (status === 'in-progress') return 'bg-warning/50';
+    return 'bg-muted/500';
   };
 
   const OverviewDashboard = () => {
@@ -300,18 +300,18 @@ function ComplianceTracker() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6"
+            className="bg-white rounded-xl shadow-sm border border-border p-6"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Overall Compliance</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{avgCompliance}%</p>
-                <div className="flex items-center mt-2 text-sm text-green-600">
+                <p className="text-sm font-medium text-muted-foreground">Overall Compliance</p>
+                <p className="text-2xl font-bold text-foreground mt-1">{avgCompliance}%</p>
+                <div className="flex items-center mt-2 text-sm text-success">
                   <TrendingUp size={16} className="mr-1" />
                   <span>+2.3% from last month</span>
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-green-100 text-green-600">
+              <div className="p-3 rounded-lg bg-success/10 text-success">
                 <Shield size={24} />
               </div>
             </div>
@@ -321,18 +321,18 @@ function ComplianceTracker() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6"
+            className="bg-white rounded-xl shadow-sm border border-border p-6"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Frameworks</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{totalFrameworks}</p>
-                <div className="flex items-center mt-2 text-sm text-blue-600">
+                <p className="text-sm font-medium text-muted-foreground">Active Frameworks</p>
+                <p className="text-2xl font-bold text-foreground mt-1">{totalFrameworks}</p>
+                <div className="flex items-center mt-2 text-sm text-primary">
                   <CheckCircle size={16} className="mr-1" />
                   <span>All monitored</span>
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-blue-100 text-blue-600">
+              <div className="p-3 rounded-lg bg-primary/10 text-primary">
                 <FileText size={24} />
               </div>
             </div>
@@ -342,18 +342,18 @@ function ComplianceTracker() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6"
+            className="bg-white rounded-xl shadow-sm border border-border p-6"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Alerts</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{totalAlerts}</p>
-                <div className="flex items-center mt-2 text-sm text-orange-600">
+                <p className="text-sm font-medium text-muted-foreground">Active Alerts</p>
+                <p className="text-2xl font-bold text-foreground mt-1">{totalAlerts}</p>
+                <div className="flex items-center mt-2 text-sm text-warning">
                   <AlertTriangle size={16} className="mr-1" />
                   <span>{highRiskAlerts} high priority</span>
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-orange-100 text-orange-600">
+              <div className="p-3 rounded-lg bg-orange-100 text-warning">
                 <Bell size={24} />
               </div>
             </div>
@@ -363,18 +363,18 @@ function ComplianceTracker() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6"
+            className="bg-white rounded-xl shadow-sm border border-border p-6"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Next Review</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">12</p>
-                <div className="flex items-center mt-2 text-sm text-purple-600">
+                <p className="text-sm font-medium text-muted-foreground">Next Review</p>
+                <p className="text-2xl font-bold text-foreground mt-1">12</p>
+                <div className="flex items-center mt-2 text-sm text-primary">
                   <Calendar size={16} className="mr-1" />
                   <span>days remaining</span>
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-purple-100 text-purple-600">
+              <div className="p-3 rounded-lg bg-purple-100 text-primary">
                 <Clock size={24} />
               </div>
             </div>
@@ -382,9 +382,9 @@ function ComplianceTracker() {
         </div>
 
         {/* Framework Status Cards */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900">Framework Status</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border">
+          <div className="p-6 border-b border-border">
+            <h3 className="text-lg font-semibold text-foreground">Framework Status</h3>
           </div>
           <div className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -393,20 +393,20 @@ function ComplianceTracker() {
                   key={key}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="p-6 border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
+                  className="p-6 border border-border rounded-lg hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <h4 className="font-medium text-gray-900">{framework.name}</h4>
+                    <h4 className="font-medium text-foreground">{framework.name}</h4>
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      framework.compliance >= 90 ? 'bg-green-100 text-green-800' :
-                      framework.compliance >= 70 ? 'bg-yellow-100 text-yellow-800' :
-                      'bg-red-100 text-red-800'
+                      framework.compliance >= 90 ? 'bg-success/10 text-green-800' :
+                      framework.compliance >= 70 ? 'bg-warning/10 text-yellow-800' :
+                      'bg-destructive/10 text-red-800'
                     }`}>
                       {framework.compliance}%
                     </span>
                   </div>
                   
-                  <div className="space-y-2 text-sm text-gray-600">
+                  <div className="space-y-2 text-sm text-muted-foreground">
                     <div className="flex justify-between">
                       <span>Requirements:</span>
                       <span>{framework.completed}/{framework.requirements}</span>
@@ -425,9 +425,9 @@ function ComplianceTracker() {
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div 
                         className={`h-2 rounded-full ${
-                          framework.compliance >= 90 ? 'bg-green-500' :
-                          framework.compliance >= 70 ? 'bg-yellow-500' :
-                          'bg-red-500'
+                          framework.compliance >= 90 ? 'bg-success/50' :
+                          framework.compliance >= 70 ? 'bg-warning/50' :
+                          'bg-destructive/50'
                         }`}
                         style={{ width: `${framework.compliance}%` }}
                       />
@@ -441,13 +441,13 @@ function ComplianceTracker() {
 
         {/* Recent Alerts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-            <div className="p-6 border-b border-gray-200">
+          <div className="bg-white rounded-xl shadow-sm border border-border">
+            <div className="p-6 border-b border-border">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">Recent Alerts</h3>
+                <h3 className="text-lg font-semibold text-foreground">Recent Alerts</h3>
                 <button 
                   onClick={() => setActiveView('alerts')}
-                  className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+                  className="text-primary hover:text-primary text-sm font-medium"
                 >
                   View All
                 </button>
@@ -462,13 +462,13 @@ function ComplianceTracker() {
             </div>
           </div>
 
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-            <div className="p-6 border-b border-gray-200">
+          <div className="bg-white rounded-xl shadow-sm border border-border">
+            <div className="p-6 border-b border-border">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">Upcoming Reviews</h3>
+                <h3 className="text-lg font-semibold text-foreground">Upcoming Reviews</h3>
                 <button 
                   onClick={() => setActiveView('reviews')}
-                  className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+                  className="text-primary hover:text-primary text-sm font-medium"
                 >
                   View All
                 </button>
@@ -490,14 +490,14 @@ function ComplianceTracker() {
   const FrameworksView = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-gray-900">Compliance Frameworks</h2>
+        <h2 className="text-xl font-semibold text-foreground">Compliance Frameworks</h2>
         <div className="flex items-center gap-3">
           <label htmlFor="framework-select" className="sr-only">Select compliance framework</label>
           <select 
             id="framework-select"
             value={selectedFramework}
             onChange={(e) => setSelectedFramework(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-md text-sm"
+            className="px-3 py-2 border border-border rounded-md text-sm"
             aria-label="Filter by compliance framework"
           >
             <option value="all">All Frameworks</option>
@@ -518,24 +518,24 @@ function ComplianceTracker() {
       {Object.entries(complianceData.frameworks || {})
         .filter(([key]) => selectedFramework === 'all' || key === selectedFramework)
         .map(([key, framework]) => (
-        <div key={key} className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
+        <div key={key} className="bg-white rounded-xl shadow-sm border border-border">
+          <div className="p-6 border-b border-border">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">{framework.name}</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-lg font-semibold text-foreground">{framework.name}</h3>
+                <p className="text-sm text-muted-foreground">
                   {framework.completed} of {framework.requirements} requirements completed
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                  framework.compliance >= 90 ? 'bg-green-100 text-green-800' :
-                  framework.compliance >= 70 ? 'bg-yellow-100 text-yellow-800' :
-                  'bg-red-100 text-red-800'
+                  framework.compliance >= 90 ? 'bg-success/10 text-green-800' :
+                  framework.compliance >= 70 ? 'bg-warning/10 text-yellow-800' :
+                  'bg-destructive/10 text-red-800'
                 }`}>
                   {framework.compliance}% Compliant
                 </span>
-                <button className="p-2 text-gray-400 hover:text-gray-600">
+                <button className="p-2 text-gray-400 hover:text-muted-foreground">
                   <Edit3 size={16} />
                 </button>
               </div>
@@ -545,20 +545,20 @@ function ComplianceTracker() {
           <div className="p-6">
             <div className="space-y-4">
               {framework.items?.map((item) => (
-                <div key={item.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                <div key={item.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
                   <div className="flex items-center gap-3">
                     <div className={`w-3 h-3 rounded-full ${
-                      item.status === 'compliant' ? 'bg-green-500' :
-                      item.status === 'at-risk' ? 'bg-yellow-500' :
-                      'bg-red-500'
+                      item.status === 'compliant' ? 'bg-success/50' :
+                      item.status === 'at-risk' ? 'bg-warning/50' :
+                      'bg-destructive/50'
                     }`} />
                     <div>
-                      <h4 className="font-medium text-gray-900">{item.requirement}</h4>
-                      <p className="text-sm text-gray-600">Category: {item.category}</p>
+                      <h4 className="font-medium text-foreground">{item.requirement}</h4>
+                      <p className="text-sm text-muted-foreground">Category: {item.category}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-sm text-gray-600">Due: {item.dueDate}</span>
+                    <span className="text-sm text-muted-foreground">Due: {item.dueDate}</span>
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(item.status)}`}>
                       {item.status.replace('-', ' ')}
                     </span>
@@ -568,7 +568,7 @@ function ComplianceTracker() {
                                         item.status === 'at-risk' ? 'non-compliant' : 'compliant';
                         updateComplianceItem(key, item.id, { status: newStatus });
                       }}
-                      className="p-2 text-gray-400 hover:text-gray-600"
+                      className="p-2 text-gray-400 hover:text-muted-foreground"
                     >
                       <Edit3 size={14} />
                     </button>
@@ -585,9 +585,9 @@ function ComplianceTracker() {
   const AlertsView = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-gray-900">Compliance Alerts</h2>
+        <h2 className="text-xl font-semibold text-foreground">Compliance Alerts</h2>
         <div className="flex items-center gap-3">
-          <button className="px-4 py-2 border border-gray-300 rounded-md text-sm flex items-center gap-2">
+          <button className="px-4 py-2 border border-border rounded-md text-sm flex items-center gap-2">
             <Filter size={16} />
             Filter
           </button>
@@ -600,12 +600,12 @@ function ComplianceTracker() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {['high', 'medium', 'low'].map(severity => (
-          <div key={severity} className="bg-white rounded-xl shadow-sm border border-gray-200">
-            <div className="p-4 border-b border-gray-200">
+          <div key={severity} className="bg-white rounded-xl shadow-sm border border-border">
+            <div className="p-4 border-b border-border">
               <h3 className={`font-medium ${
-                severity === 'high' ? 'text-red-600' :
-                severity === 'medium' ? 'text-yellow-600' :
-                'text-blue-600'
+                severity === 'high' ? 'text-destructive' :
+                severity === 'medium' ? 'text-warning' :
+                'text-primary'
               }`}>
                 {severity.charAt(0).toUpperCase() + severity.slice(1)} Priority
               </h3>
@@ -615,19 +615,19 @@ function ComplianceTracker() {
                 {(complianceData.alerts || [])
                   .filter(alert => alert.severity === severity)
                   .map((alert) => (
-                  <div key={alert.id} className="p-3 border border-gray-200 rounded-lg">
+                  <div key={alert.id} className="p-3 border border-border rounded-lg">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <h4 className="font-medium text-gray-900 text-sm">{alert.title}</h4>
-                        <p className="text-xs text-gray-600 mt-1">{alert.description}</p>
+                        <h4 className="font-medium text-foreground text-sm">{alert.title}</h4>
+                        <p className="text-xs text-muted-foreground mt-1">{alert.description}</p>
                         <div className="flex items-center gap-2 mt-2">
-                          <span className="text-xs text-gray-500">Due: {alert.dueDate}</span>
-                          <span className="text-xs text-blue-600">#{alert.framework.toUpperCase()}</span>
+                          <span className="text-xs text-muted-foreground">Due: {alert.dueDate}</span>
+                          <span className="text-xs text-primary">#{alert.framework.toUpperCase()}</span>
                         </div>
                       </div>
                       <button
                         onClick={() => dismissAlert(alert.id)}
-                        className="p-1 text-gray-400 hover:text-gray-600"
+                        className="p-1 text-gray-400 hover:text-muted-foreground"
                       >
                         <X size={14} />
                       </button>
@@ -645,43 +645,43 @@ function ComplianceTracker() {
   const ReviewsView = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-gray-900">Compliance Reviews</h2>
+        <h2 className="text-xl font-semibold text-foreground">Compliance Reviews</h2>
         <button className="px-4 py-2 bg-blue-600 text-white rounded-md text-sm flex items-center gap-2">
           <Plus size={16} />
           Schedule Review
         </button>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+      <div className="bg-white rounded-xl shadow-sm border border-border">
         <div className="p-6">
           <div className="space-y-4">
             {(complianceData.reviews || []).map((review) => (
-              <div key={review.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+              <div key={review.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
                 <div className="flex items-center gap-4">
                   <div className={`w-3 h-3 rounded-full ${
-                    review.status === 'completed' ? 'bg-green-500' :
-                    review.status === 'in-progress' ? 'bg-yellow-500' :
-                    'bg-gray-500'
+                    review.status === 'completed' ? 'bg-success/50' :
+                    review.status === 'in-progress' ? 'bg-warning/50' :
+                    'bg-muted/500'
                   }`} />
                   <div>
-                    <h3 className="font-medium text-gray-900">{review.title}</h3>
-                    <p className="text-sm text-gray-600">Reviewer: {review.reviewer}</p>
-                    <p className="text-sm text-gray-600">Date: {review.date}</p>
+                    <h3 className="font-medium text-foreground">{review.title}</h3>
+                    <p className="text-sm text-muted-foreground">Reviewer: {review.reviewer}</p>
+                    <p className="text-sm text-muted-foreground">Date: {review.date}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="text-right text-sm">
-                    <p className="text-gray-900">{review.findings} findings</p>
-                    <p className="text-gray-600">{review.actions} actions</p>
+                    <p className="text-foreground">{review.findings} findings</p>
+                    <p className="text-muted-foreground">{review.actions} actions</p>
                   </div>
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    review.status === 'completed' ? 'bg-green-100 text-green-800' :
-                    review.status === 'in-progress' ? 'bg-yellow-100 text-yellow-800' :
-                    'bg-gray-100 text-gray-800'
+                    review.status === 'completed' ? 'bg-success/10 text-green-800' :
+                    review.status === 'in-progress' ? 'bg-warning/10 text-yellow-800' :
+                    'bg-muted text-foreground'
                   }`}>
                     {review.status.replace('-', ' ')}
                   </span>
-                  <button className="p-2 text-gray-400 hover:text-gray-600">
+                  <button className="p-2 text-gray-400 hover:text-muted-foreground">
                     <Eye size={16} />
                   </button>
                 </div>
@@ -712,30 +712,30 @@ function ComplianceTracker() {
     return (
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-900">Compliance Checklist</h2>
-          <div className="text-sm text-gray-600">
+          <h2 className="text-xl font-semibold text-foreground">Compliance Checklist</h2>
+          <div className="text-sm text-muted-foreground">
             {checkedItems.size} of {allItems.length} items reviewed
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+        <div className="bg-white rounded-xl shadow-sm border border-border">
           <div className="p-6">
             <div className="space-y-4">
               {allItems.map((item) => (
-                <div key={item.id} className="flex items-center gap-4 p-4 border border-gray-200 rounded-lg">
+                <div key={item.id} className="flex items-center gap-4 p-4 border border-border rounded-lg">
                   <button
                     onClick={() => toggleItem(item.id)}
                     className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
                       checkedItems.has(item.id) 
                         ? 'bg-blue-600 border-blue-600 text-white' 
-                        : 'border-gray-300'
+                        : 'border-border'
                     }`}
                   >
                     {checkedItems.has(item.id) && <CheckSquare size={14} />}
                   </button>
                   <div className="flex-1">
-                    <h4 className="font-medium text-gray-900">{item.requirement}</h4>
-                    <p className="text-sm text-gray-600">Category: {item.category} • Due: {item.dueDate}</p>
+                    <h4 className="font-medium text-foreground">{item.requirement}</h4>
+                    <p className="text-sm text-muted-foreground">Category: {item.category} • Due: {item.dueDate}</p>
                   </div>
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(item.status)}`}>
                     {item.status.replace('-', ' ')}
@@ -752,9 +752,9 @@ function ComplianceTracker() {
   const EvidenceView = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-gray-900">Evidence Repository</h2>
+        <h2 className="text-xl font-semibold text-foreground">Evidence Repository</h2>
         <div className="flex items-center gap-3">
-          <button className="px-4 py-2 border border-gray-300 rounded-md text-sm flex items-center gap-2">
+          <button className="px-4 py-2 border border-border rounded-md text-sm flex items-center gap-2">
             <Search size={16} />
             Search
           </button>
@@ -765,31 +765,31 @@ function ComplianceTracker() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+      <div className="bg-white rounded-xl shadow-sm border border-border">
         <div className="p-6">
           <div className="space-y-4">
             {(complianceData.evidence || []).map((evidence) => (
-              <div key={evidence.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+              <div key={evidence.id} className="flex items-center justify-between p-4 border border-border rounded-lg">
                 <div className="flex items-center gap-4">
-                  <div className="p-2 bg-blue-100 text-blue-600 rounded-lg">
+                  <div className="p-2 bg-primary/10 text-primary rounded-lg">
                     <FileText size={20} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-gray-900">{evidence.title}</h4>
-                    <p className="text-sm text-gray-600">
+                    <h4 className="font-medium text-foreground">{evidence.title}</h4>
+                    <p className="text-sm text-muted-foreground">
                       {evidence.type} • {evidence.framework.toUpperCase()} • {evidence.size}
                     </p>
-                    <p className="text-xs text-gray-500">Uploaded: {evidence.uploadDate}</p>
+                    <p className="text-xs text-muted-foreground">Uploaded: {evidence.uploadDate}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button className="p-2 text-gray-400 hover:text-gray-600">
+                  <button className="p-2 text-gray-400 hover:text-muted-foreground">
                     <Eye size={16} />
                   </button>
-                  <button className="p-2 text-gray-400 hover:text-gray-600">
+                  <button className="p-2 text-gray-400 hover:text-muted-foreground">
                     <Download size={16} />
                   </button>
-                  <button className="p-2 text-gray-400 hover:text-gray-600">
+                  <button className="p-2 text-gray-400 hover:text-muted-foreground">
                     <ExternalLink size={16} />
                   </button>
                 </div>
@@ -823,7 +823,7 @@ function ComplianceTracker() {
   return (
     <div className="space-y-6">
       {/* Navigation Tabs */}
-      <div className="border-b border-gray-200">
+      <div className="border-b border-border">
         <nav className="flex space-x-8" role="tablist" aria-label="Compliance tracker navigation">
           {views.map((view) => (
             <button
@@ -831,8 +831,8 @@ function ComplianceTracker() {
               onClick={() => setActiveView(view.id)}
               className={`py-2 px-1 border-b-2 font-medium text-sm flex items-center gap-2 ${
                 activeView === view.id
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-blue-500 text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
               }`}
               role="tab"
               aria-selected={activeView === view.id}

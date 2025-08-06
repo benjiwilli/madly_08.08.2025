@@ -24,9 +24,8 @@ import {
 } from 'lucide-react';
 import PropTypes from 'prop-types';
 
-import Breadcrumb from '../../components/ui/Breadcrumb';
+import { Breadcrumb, QuickActionToolbar } from '../../components/ui';
 import PageToolbar from '../../components/layout/PageToolbar';
-import QuickActionToolbar from '../../components/ui/QuickActionToolbar';
 // Layout Components
 import PageScaffold from '../../components/layout/PageScaffold';
 
@@ -234,7 +233,7 @@ function FundAdministrationHub() {
       <div className={`relative bg-white rounded-xl shadow-xl w-full ${width}`}>
         <div className="px-6 py-4 border-b flex items-center justify-between">
           <h3 className="text-lg font-semibold">{title}</h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600" aria-label="Close modal">×</button>
+          <button onClick={onClose} className="text-gray-400 hover:text-muted-foreground" aria-label="Close modal">×</button>
         </div>
         <div className="p-6">{children}</div>
       </div>
@@ -250,25 +249,25 @@ function FundAdministrationHub() {
   // Helper fns to avoid nested ternaries
   const statColorClass = (color) => {
     switch (color) {
-      case 'green': return 'bg-green-100 text-green-600';
-      case 'blue': return 'bg-blue-100 text-blue-600';
-      case 'purple': return 'bg-purple-100 text-purple-600';
-      default: return 'bg-gray-100 text-gray-600';
+      case 'green': return 'bg-success/10 text-success';
+      case 'blue': return 'bg-primary/10 text-primary';
+      case 'purple': return 'bg-purple-100 text-primary';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
   const activityColorClass = (type) => {
     switch (type) {
-      case 'capital_call': return 'bg-blue-100 text-blue-600';
-      case 'distribution': return 'bg-green-100 text-green-600';
-      case 'nav_calculation': return 'bg-purple-100 text-purple-600';
-      default: return 'bg-orange-100 text-orange-600';
+      case 'capital_call': return 'bg-primary/10 text-primary';
+      case 'distribution': return 'bg-success/10 text-success';
+      case 'nav_calculation': return 'bg-purple-100 text-primary';
+      default: return 'bg-orange-100 text-warning';
     }
   };
   const taskPriorityClass = (priority) => {
     switch (priority) {
-      case 'high': return 'bg-red-100 text-red-800';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-green-100 text-green-800';
+      case 'high': return 'bg-destructive/10 text-red-800';
+      case 'medium': return 'bg-warning/10 text-yellow-800';
+      default: return 'bg-success/10 text-green-800';
     }
   };
 
@@ -283,13 +282,13 @@ function FundAdministrationHub() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6"
+            className="bg-white rounded-xl shadow-sm border border-border p-6"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{stat.value}</p>
-                <div className={`flex items-center mt-2 text-sm ${stat.trend === 'up' ? 'text-green-600' : stat.trend === 'down' ? 'text-red-600' : 'text-gray-600'}`}>
+                <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
+                <p className="text-2xl font-bold text-foreground mt-1">{stat.value}</p>
+                <div className={`flex items-center mt-2 text-sm ${stat.trend === 'up' ? 'text-success' : stat.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'}`}>
                   {stat.trend === 'up' && <ArrowUpRight size={16} className="mr-1" />}
                   {stat.trend === 'down' && <ArrowDownRight size={16} className="mr-1" />}
                   <span>{stat.change}</span>
@@ -306,11 +305,11 @@ function FundAdministrationHub() {
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Activity */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
+        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-border">
+          <div className="p-6 border-b border-border">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900">Recent Activity</h3>
-              <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+              <h3 className="text-lg font-semibold text-foreground">Recent Activity</h3>
+              <button className="text-primary hover:text-primary text-sm font-medium">
                 View All
               </button>
             </div>
@@ -318,7 +317,7 @@ function FundAdministrationHub() {
           <div className="p-6">
             <div className="space-y-4">
               {recentActivity.map((activity) => (
-                <div key={activity.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div key={activity.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
                   <div className="flex items-center space-x-3">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center ${activityColorClass(activity.type)}`}>
                       {activity.type === 'capital_call' && <Upload size={20} />}
@@ -327,13 +326,13 @@ function FundAdministrationHub() {
                       {activity.type === 'lp_report' && <FileText size={20} />}
                     </div>
                     <div>
-                      <p className="font-medium text-gray-900">{activity.description}</p>
-                      <p className="text-sm text-gray-600">{activity.date}</p>
+                      <p className="font-medium text-foreground">{activity.description}</p>
+                      <p className="text-sm text-muted-foreground">{activity.date}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold text-gray-900">{activity.amount}</p>
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${activity.status === 'completed' ? 'bg-green-100 text-green-800' : activity.status === 'in_progress' ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800'}`}>
+                    <p className="font-semibold text-foreground">{activity.amount}</p>
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${activity.status === 'completed' ? 'bg-success/10 text-green-800' : activity.status === 'in_progress' ? 'bg-warning/10 text-yellow-800' : 'bg-muted text-foreground'}`}>
                       {activity.status === 'completed' && <CheckCircle size={12} className="mr-1" />}
                       {activity.status === 'in_progress' && <Clock size={12} className="mr-1" />}
                       {activity.status.replace('_', ' ')}
@@ -346,19 +345,19 @@ function FundAdministrationHub() {
         </div>
 
         {/* Upcoming Tasks */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900">Upcoming Tasks</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-border">
+          <div className="p-6 border-b border-border">
+            <h3 className="text-lg font-semibold text-foreground">Upcoming Tasks</h3>
           </div>
           <div className="p-6">
             <div className="space-y-4">
               {upcomingTasks.map((task) => (
-                <div key={task.id} className="p-3 border border-gray-200 rounded-lg">
+                <div key={task.id} className="p-3 border border-border rounded-lg">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
-                      <p className="font-medium text-gray-900 text-sm">{task.task}</p>
-                      <p className="text-xs text-gray-600 mt-1">Due: {task.dueDate}</p>
-                      <p className="text-xs text-gray-600">Assigned: {task.assignee}</p>
+                      <p className="font-medium text-foreground text-sm">{task.task}</p>
+                      <p className="text-xs text-muted-foreground mt-1">Due: {task.dueDate}</p>
+                      <p className="text-xs text-muted-foreground">Assigned: {task.assignee}</p>
                     </div>
                     <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${taskPriorityClass(task.priority)}`}>
                       {task.priority}
@@ -372,8 +371,8 @@ function FundAdministrationHub() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {[
             { label: 'New Capital Call', icon: Upload, color: 'blue', onClick: ()=> setShowCapitalCall(true) },
@@ -386,10 +385,10 @@ function FundAdministrationHub() {
             <button
               key={action.label}
               onClick={action.onClick}
-              className={`p-4 rounded-lg border-2 border-dashed border-gray-300 hover:border-${action.color}-400 hover:bg-${action.color}-50 transition-colors group`}
+              className={`p-4 rounded-lg border-2 border-dashed border-border hover:border-${action.color}-400 hover:bg-${action.color}-50 transition-colors group`}
             >
               <action.icon size={24} className={`mx-auto mb-2 text-gray-400 group-hover:text-${action.color}-600`} />
-              <p className="text-sm font-medium text-gray-600 group-hover:text-gray-900">{action.label}</p>
+              <p className="text-sm font-medium text-muted-foreground group-hover:text-foreground">{action.label}</p>
             </button>
           ))}
         </div>
@@ -468,7 +467,7 @@ function FundAdministrationHub() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-      <div className="max-w-7xl mx-auto p-6 lg:p-8">
+      <div className="max-w-7xl mx-auto padding-rhythm-lg">
         {/* Page Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
@@ -627,7 +626,7 @@ function FundAdministrationHub() {
             {[{name:'Position Limits',status:'Pass'},{name:'Sector Concentration',status:'Warn'},{name:'Leverage Ratio',status:'Pass'}].map((r)=> (
               <div key={r.name} className="flex items-center justify-between p-2 border rounded">
                 <span>{r.name}</span>
-                <span className={`text-xs px-2 py-1 rounded-full ${r.status==='Pass'?'bg-green-100 text-green-700': 'bg-yellow-100 text-yellow-700'}`}>{r.status}</span>
+                <span className={`text-xs px-2 py-1 rounded-full ${r.status==='Pass'?'bg-success/10 text-success': 'bg-warning/10 text-warning'}`}>{r.status}</span>
               </div>
             ))}
             <div className="flex justify-end">

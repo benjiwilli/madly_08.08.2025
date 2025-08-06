@@ -505,7 +505,7 @@ const ScenarioComparisonInterface = ({
                         {scenario.valuationResults.multiple.toFixed(1)}x
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <span className={`font-medium ${variance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        <span className={`font-medium ${variance >= 0 ? 'text-success' : 'text-destructive'}`}>
                           {variance >= 0 ? '+' : ''}{variance.toFixed(1)}%
                         </span>
                       </td>

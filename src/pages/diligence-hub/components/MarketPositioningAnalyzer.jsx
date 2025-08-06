@@ -64,72 +64,72 @@ export default function MarketPositioningAnalyzer({ target, peers = [], classNam
   return (
     <section className={["space-y-4", className].join(" ")} aria-labelledby="market-positioning-analyzer-heading">
       <header>
-        <h3 id="market-positioning-analyzer-heading" className="text-lg font-semibold text-gray-900 dark:text-white">
+        <h3 id="market-positioning-analyzer-heading" className="text-lg font-semibold text-foreground dark:text-white">
           Market Positioning Analyzer
         </h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-muted-foreground dark:text-gray-400">
           Sector: {target?.sector || "N/A"} • Peers considered: {metrics?.count || 0}
         </p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Peer Benchmarks</h4>
           {!metrics ? (
-            <p className="text-sm text-gray-600 dark:text-gray-400">Insufficient peer data.</p>
+            <p className="text-sm text-muted-foreground dark:text-gray-400">Insufficient peer data.</p>
           ) : (
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <dt className="text-gray-600 dark:text-gray-400">Median Revenue</dt>
+                <dt className="text-muted-foreground dark:text-gray-400">Median Revenue</dt>
                 <dd className="font-semibold">{metrics.medianRevenue.toLocaleString()}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-gray-600 dark:text-gray-400">Median EV</dt>
+                <dt className="text-muted-foreground dark:text-gray-400">Median EV</dt>
                 <dd className="font-semibold">{metrics.medianEV.toLocaleString()}</dd>
               </div>
               <div className="flex justify-between border-t pt-2">
-                <dt className="text-gray-700 dark:text-gray-300">Median EV/Rev</dt>
+                <dt className="text-foreground dark:text-gray-300">Median EV/Rev</dt>
                 <dd className="font-bold">{metrics.medianEVRev}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-gray-700 dark:text-gray-300">Median EV/EBITDA</dt>
+                <dt className="text-foreground dark:text-gray-300">Median EV/EBITDA</dt>
                 <dd className="font-bold">{metrics.medianEVEbitda}</dd>
               </div>
             </dl>
           )}
         </div>
 
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Target Position</h4>
           {!targetPosition ? (
-            <p className="text-sm text-gray-600 dark:text-gray-400">Provide target financials to assess position.</p>
+            <p className="text-sm text-muted-foreground dark:text-gray-400">Provide target financials to assess position.</p>
           ) : (
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <dt className="text-gray-600 dark:text-gray-400">EV/Revenue</dt>
+                <dt className="text-muted-foreground dark:text-gray-400">EV/Revenue</dt>
                 <dd className="font-semibold">{targetPosition.evRev.toFixed(2)}x</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-gray-600 dark:text-gray-400">EV/EBITDA</dt>
+                <dt className="text-muted-foreground dark:text-gray-400">EV/EBITDA</dt>
                 <dd className="font-semibold">{targetPosition.evEbitda.toFixed(2)}x</dd>
               </div>
               <div className="flex justify-between border-t pt-2">
-                <dt className="text-gray-700 dark:text-gray-300">Quadrant</dt>
+                <dt className="text-foreground dark:text-gray-300">Quadrant</dt>
                 <dd className="font-bold">{targetPosition.quadrant}</dd>
               </div>
             </dl>
           )}
         </div>
 
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Peer List</h4>
           <div className="max-h-56 overflow-auto">
             {!sectorPeers.length ? (
-              <p className="text-sm text-gray-600 dark:text-gray-400">No peers available.</p>
+              <p className="text-sm text-muted-foreground dark:text-gray-400">No peers available.</p>
             ) : (
               <table className="min-w-full text-xs">
                 <thead>
-                  <tr className="text-left text-gray-600 dark:text-gray-400">
+                  <tr className="text-left text-muted-foreground dark:text-gray-400">
                     <th className="px-2 py-1">ID</th>
                     <th className="px-2 py-1">EV</th>
                     <th className="px-2 py-1">Revenue</th>

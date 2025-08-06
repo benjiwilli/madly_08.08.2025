@@ -197,7 +197,7 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
 
         <button
           onClick={startDemo}
-          className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+          className="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary/5 transition-colors"
         >
           Start Interactive Demo
         </button>
@@ -210,17 +210,17 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
     const progress = ((currentStep + 1) / demoSteps.length) * 100;
 
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-8">
+      <div className="bg-white rounded-xl border border-border p-8">
         {/* Demo Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">{step.title}</h2>
-              <p className="text-gray-600">{step.description}</p>
+              <h2 className="text-2xl font-bold text-foreground">{step.title}</h2>
+              <p className="text-muted-foreground">{step.description}</p>
             </div>
             <button
               onClick={endDemo}
-              className="px-4 py-2 text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg"
+              className="px-4 py-2 text-muted-foreground hover:text-foreground border border-border rounded-lg"
             >
               End Demo
             </button>
@@ -233,7 +233,7 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
               style={{ width: `${progress}%` }}
             ></div>
           </div>
-          <div className="flex justify-between text-sm text-gray-500 mt-2">
+          <div className="flex justify-between text-sm text-muted-foreground mt-2">
             <span>Step {currentStep + 1} of {demoSteps.length}</span>
             <span>{Math.round(progress)}% Complete</span>
           </div>
@@ -243,12 +243,12 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
         <div className="space-y-6">
           {/* Key Highlights */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">Key Features</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-3">Key Features</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {step.highlights.map((highlight, index) => (
-                <div key={index} className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                  <span className="text-gray-700">{highlight}</span>
+                <div key={index} className="flex items-center space-x-3 p-3 bg-primary/5 rounded-lg">
+                  <div className="w-2 h-2 bg-primary/50 rounded-full"></div>
+                  <span className="text-foreground">{highlight}</span>
                 </div>
               ))}
             </div>
@@ -256,9 +256,9 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
 
           {/* Live Demo Data */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">Live Results</h3>
-            <div className="bg-gray-50 rounded-lg p-6">
-              <pre className="text-sm text-gray-800 overflow-x-auto">
+            <h3 className="text-lg font-semibold text-foreground mb-3">Live Results</h3>
+            <div className="bg-muted/50 rounded-lg p-6">
+              <pre className="text-sm text-foreground overflow-x-auto">
                 {JSON.stringify(demoData, null, 2)}
               </pre>
             </div>
@@ -269,7 +269,7 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
             <div className="animate-pulse">
               <div className="w-full h-40 bg-white rounded-lg shadow-sm flex items-center justify-center">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">
                       {step.component === 'dcf' && '📊'}
                       {step.component === 'risk' && '⚠️'}
@@ -277,7 +277,7 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
                       {step.component === 'lbo' && '🏦'}
                     </span>
                   </div>
-                  <p className="text-gray-600">
+                  <p className="text-muted-foreground">
                     {step.title} Component Active
                   </p>
                 </div>
@@ -290,12 +290,12 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
   }
 
   return (
-    <div className="bg-green-50 border border-green-200 rounded-xl p-8 text-center">
-      <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+    <div className="bg-success/5 border border-success/20 rounded-xl p-8 text-center">
+      <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
         <span className="text-2xl">✅</span>
       </div>
       <h2 className="text-2xl font-bold text-green-900 mb-2">Demo Complete!</h2>
-      <p className="text-green-700 mb-6">
+      <p className="text-success mb-6">
         You've experienced all four enterprise-grade components
       </p>
       <button

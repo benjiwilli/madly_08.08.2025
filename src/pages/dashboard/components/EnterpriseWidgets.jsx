@@ -41,24 +41,24 @@ export function RiskManagementWidget({ onInteract }) {
 
   const getRiskColor = (level) => {
     switch (level) {
-      case 'Very Low': return 'text-green-600 bg-green-50';
-      case 'Low': return 'text-green-700 bg-green-100';
-      case 'Medium': return 'text-yellow-700 bg-yellow-100';
-      case 'High': return 'text-red-700 bg-red-100';
+      case 'Very Low': return 'text-success bg-success/5';
+      case 'Low': return 'text-success bg-success/10';
+      case 'Medium': return 'text-warning bg-warning/10';
+      case 'High': return 'text-destructive bg-destructive/10';
       case 'Very High': return 'text-red-800 bg-red-200';
-      default: return 'text-gray-600 bg-gray-100';
+      default: return 'text-muted-foreground bg-muted';
     }
   };
 
   return (
-    <Card className="bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950 dark:to-orange-950 border-red-200 dark:border-red-800">
+    <Card className="bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950 dark:to-orange-950 border-destructive/20 dark:border-red-800">
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-red-600" />
+            <Shield className="w-5 h-5 text-destructive" />
             Risk Management
           </span>
-          <Badge className="bg-green-100 text-green-700 border-green-200">Monitored</Badge>
+          <Badge className="bg-success/10 text-success border-success/20">Monitored</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -68,18 +68,18 @@ export function RiskManagementWidget({ onInteract }) {
             <div className="text-3xl font-bold text-red-900 dark:text-red-100">
               {riskData.overallScore}/10
             </div>
-            <div className="text-sm text-red-600">Overall Risk Score</div>
-            <Badge className="mt-1 bg-green-100 text-green-700">{riskData.portfolioRisk} Risk</Badge>
+            <div className="text-sm text-destructive">Overall Risk Score</div>
+            <Badge className="mt-1 bg-success/10 text-success">{riskData.portfolioRisk} Risk</Badge>
           </div>
 
           {/* Risk Categories */}
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Risk Breakdown</h4>
+            <h4 className="text-sm font-medium text-foreground dark:text-gray-300">Risk Breakdown</h4>
             {riskData.riskFactors.map((risk, index) => (
               <div key={index} className="flex items-center justify-between p-2 rounded border bg-white/30 dark:bg-gray-900/30">
                 <span className="text-sm">{risk.category}</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-600">{risk.score}</span>
+                  <span className="text-xs text-muted-foreground">{risk.score}</span>
                   <Badge className={`text-xs ${getRiskColor(risk.level)}`}>
                     {risk.level}
                   </Badge>
@@ -91,12 +91,12 @@ export function RiskManagementWidget({ onInteract }) {
           {/* ESG & Compliance */}
           <div className="grid grid-cols-2 gap-3">
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-green-600">{riskData.esgScore}</div>
-              <div className="text-xs text-gray-600">ESG Score</div>
+              <div className="text-lg font-bold text-success">{riskData.esgScore}</div>
+              <div className="text-xs text-muted-foreground">ESG Score</div>
             </div>
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-green-600">{riskData.complianceScore}%</div>
-              <div className="text-xs text-gray-600">Compliance</div>
+              <div className="text-lg font-bold text-success">{riskData.complianceScore}%</div>
+              <div className="text-xs text-muted-foreground">Compliance</div>
             </div>
           </div>
         </div>
@@ -125,12 +125,12 @@ export function MarketIntelligenceWidget({ onInteract }) {
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <Brain className="w-5 h-5 text-purple-600" />
+            <Brain className="w-5 h-5 text-primary" />
             Market Intelligence
           </span>
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-            <span className="text-xs text-gray-600">AI-Powered</span>
+            <div className="w-2 h-2 bg-success/50 rounded-full animate-pulse"></div>
+            <span className="text-xs text-muted-foreground">AI-Powered</span>
           </div>
         </CardTitle>
       </CardHeader>
@@ -141,13 +141,13 @@ export function MarketIntelligenceWidget({ onInteract }) {
             <div className="text-2xl font-bold text-purple-900 dark:text-purple-100">
               {marketData.trend}
             </div>
-            <div className="text-sm text-purple-600">Market Sentiment</div>
-            <div className="text-xs text-gray-600 mt-1">{marketData.confidence}% confidence</div>
+            <div className="text-sm text-primary">Market Sentiment</div>
+            <div className="text-xs text-muted-foreground mt-1">{marketData.confidence}% confidence</div>
           </div>
 
           {/* Hot Sectors */}
           <div>
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Hot Sectors</h4>
+            <h4 className="text-sm font-medium text-foreground dark:text-gray-300 mb-2">Hot Sectors</h4>
             <div className="flex flex-wrap gap-2">
               {marketData.hotSectors.map((sector, index) => (
                 <Badge key={index} variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">
@@ -159,18 +159,18 @@ export function MarketIntelligenceWidget({ onInteract }) {
 
           {/* Market Insights */}
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Market Insights</h4>
+            <h4 className="text-sm font-medium text-foreground dark:text-gray-300">Market Insights</h4>
             {marketData.marketInsights.map((insight, index) => (
               <div key={index} className="flex items-center justify-between p-2 rounded border bg-white/30 dark:bg-gray-900/30">
                 <span className="text-sm">{insight.metric}</span>
                 <div className="flex items-center gap-2">
                   <span className={`text-sm font-medium ${
-                    insight.trend === 'up' ? 'text-green-600' : 
-                    insight.trend === 'down' ? 'text-red-600' : 'text-gray-600'
+                    insight.trend === 'up' ? 'text-success' : 
+                    insight.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
                   }`}>
                     {insight.value}
                   </span>
-                  {insight.trend === 'up' && <TrendingUp className="w-3 h-3 text-green-600" />}
+                  {insight.trend === 'up' && <TrendingUp className="w-3 h-3 text-success" />}
                 </div>
               </div>
             ))}
@@ -179,12 +179,12 @@ export function MarketIntelligenceWidget({ onInteract }) {
           {/* Competitive Position */}
           <div className="grid grid-cols-2 gap-3">
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-sm font-bold text-purple-600">{marketData.competitivePosition}</div>
-              <div className="text-xs text-gray-600">Position</div>
+              <div className="text-sm font-bold text-primary">{marketData.competitivePosition}</div>
+              <div className="text-xs text-muted-foreground">Position</div>
             </div>
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-sm font-bold text-green-600">{marketData.dealFlowHealth}</div>
-              <div className="text-xs text-gray-600">Deal Flow</div>
+              <div className="text-sm font-bold text-success">{marketData.dealFlowHealth}</div>
+              <div className="text-xs text-muted-foreground">Deal Flow</div>
             </div>
           </div>
         </div>
@@ -215,14 +215,14 @@ export function ComplianceCenterWidget({ onInteract }) {
   };
 
   return (
-    <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950 dark:to-emerald-950 border-green-200 dark:border-green-800">
+    <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950 dark:to-emerald-950 border-success/20 dark:border-green-800">
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <Lock className="w-5 h-5 text-green-600" />
+            <Lock className="w-5 h-5 text-success" />
             Compliance Center
           </span>
-          <Badge className="bg-green-100 text-green-700 border-green-200">
+          <Badge className="bg-success/10 text-success border-success/20">
             {complianceData.overallScore}% Compliant
           </Badge>
         </CardTitle>
@@ -234,17 +234,17 @@ export function ComplianceCenterWidget({ onInteract }) {
             <div className="text-3xl font-bold text-green-900 dark:text-green-100">
               {complianceData.overallScore}%
             </div>
-            <div className="text-sm text-green-600">Compliance Score</div>
-            <Badge className="mt-1 bg-green-100 text-green-700">Excellent</Badge>
+            <div className="text-sm text-success">Compliance Score</div>
+            <Badge className="mt-1 bg-success/10 text-success">Excellent</Badge>
           </div>
 
           {/* Certifications */}
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Certifications</h4>
+            <h4 className="text-sm font-medium text-foreground dark:text-gray-300">Certifications</h4>
             {complianceData.certifications.map((cert, index) => (
               <div key={index} className="flex items-center justify-between p-2 rounded border bg-white/30 dark:bg-gray-900/30">
                 <span className="text-sm">{cert.name}</span>
-                <Badge className="bg-green-100 text-green-700 text-xs">
+                <Badge className="bg-success/10 text-success text-xs">
                   {cert.status}
                 </Badge>
               </div>
@@ -254,12 +254,12 @@ export function ComplianceCenterWidget({ onInteract }) {
           {/* Audit Status */}
           <div className="grid grid-cols-2 gap-3">
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-green-600">{complianceData.audits.findings}</div>
-              <div className="text-xs text-gray-600">Open Findings</div>
+              <div className="text-lg font-bold text-success">{complianceData.audits.findings}</div>
+              <div className="text-xs text-muted-foreground">Open Findings</div>
             </div>
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-blue-600">{complianceData.policies.updated}/{complianceData.policies.total}</div>
-              <div className="text-xs text-gray-600">Policies Updated</div>
+              <div className="text-lg font-bold text-primary">{complianceData.policies.updated}/{complianceData.policies.total}</div>
+              <div className="text-xs text-muted-foreground">Policies Updated</div>
             </div>
           </div>
         </div>
@@ -289,22 +289,22 @@ export function IntegrationStatusWidget({ onInteract }) {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'healthy': return 'text-green-600 bg-green-100';
-      case 'warning': return 'text-yellow-600 bg-yellow-100';
-      case 'error': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'healthy': return 'text-success bg-success/10';
+      case 'warning': return 'text-warning bg-warning/10';
+      case 'error': return 'text-destructive bg-destructive/10';
+      default: return 'text-muted-foreground bg-muted';
     }
   };
 
   return (
-    <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950 dark:to-cyan-950 border-blue-200 dark:border-blue-800">
+    <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950 dark:to-cyan-950 border-primary/20 dark:border-blue-800">
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <Network className="w-5 h-5 text-blue-600" />
+            <Network className="w-5 h-5 text-primary" />
             Integration Hub
           </span>
-          <Badge className="bg-blue-100 text-blue-700 border-blue-200">
+          <Badge className="bg-primary/10 text-primary border-primary/20">
             {integrationData.active}/{integrationData.total} Active
           </Badge>
         </CardTitle>
@@ -316,18 +316,18 @@ export function IntegrationStatusWidget({ onInteract }) {
             <div className="text-3xl font-bold text-blue-900 dark:text-blue-100">
               {integrationData.healthScore}%
             </div>
-            <div className="text-sm text-blue-600">Health Score</div>
-            <Badge className="mt-1 bg-green-100 text-green-700">Excellent</Badge>
+            <div className="text-sm text-primary">Health Score</div>
+            <Badge className="mt-1 bg-success/10 text-success">Excellent</Badge>
           </div>
 
           {/* Critical Systems */}
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Critical Systems</h4>
+            <h4 className="text-sm font-medium text-foreground dark:text-gray-300">Critical Systems</h4>
             {integrationData.criticalSystems.map((system, index) => (
               <div key={index} className="flex items-center justify-between p-2 rounded border bg-white/30 dark:bg-gray-900/30">
                 <span className="text-sm">{system.name}</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-600">{system.latency}ms</span>
+                  <span className="text-xs text-muted-foreground">{system.latency}ms</span>
                   <Badge className={`text-xs ${getStatusColor(system.status)}`}>
                     {system.status}
                   </Badge>
@@ -339,16 +339,16 @@ export function IntegrationStatusWidget({ onInteract }) {
           {/* Data Flow */}
           <div className="grid grid-cols-3 gap-2">
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-blue-600">{integrationData.dataFlow.inbound}</div>
-              <div className="text-xs text-gray-600">Inbound</div>
+              <div className="text-lg font-bold text-primary">{integrationData.dataFlow.inbound}</div>
+              <div className="text-xs text-muted-foreground">Inbound</div>
             </div>
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-green-600">{integrationData.dataFlow.outbound}</div>
-              <div className="text-xs text-gray-600">Outbound</div>
+              <div className="text-lg font-bold text-success">{integrationData.dataFlow.outbound}</div>
+              <div className="text-xs text-muted-foreground">Outbound</div>
             </div>
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-orange-600">{integrationData.dataFlow.errors}</div>
-              <div className="text-xs text-gray-600">Errors</div>
+              <div className="text-lg font-bold text-warning">{integrationData.dataFlow.errors}</div>
+              <div className="text-xs text-muted-foreground">Errors</div>
             </div>
           </div>
         </div>
@@ -375,10 +375,10 @@ export function SystemPerformanceWidget({ onInteract }) {
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <Monitor className="w-5 h-5 text-indigo-600" />
+            <Monitor className="w-5 h-5 text-primary" />
             System Performance
           </span>
-          <Badge className="bg-green-100 text-green-700 border-green-200">Optimal</Badge>
+          <Badge className="bg-success/10 text-success border-success/20">Optimal</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -386,12 +386,12 @@ export function SystemPerformanceWidget({ onInteract }) {
           {/* Key Metrics */}
           <div className="grid grid-cols-2 gap-3">
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-green-600">{performanceData.uptime}%</div>
-              <div className="text-xs text-gray-600">Uptime</div>
+              <div className="text-lg font-bold text-success">{performanceData.uptime}%</div>
+              <div className="text-xs text-muted-foreground">Uptime</div>
             </div>
             <div className="text-center p-3 bg-white/50 dark:bg-gray-900/50 rounded border">
-              <div className="text-lg font-bold text-blue-600">{performanceData.apiLatency}ms</div>
-              <div className="text-xs text-gray-600">API Latency</div>
+              <div className="text-lg font-bold text-primary">{performanceData.apiLatency}ms</div>
+              <div className="text-xs text-muted-foreground">API Latency</div>
             </div>
           </div>
 
@@ -399,21 +399,21 @@ export function SystemPerformanceWidget({ onInteract }) {
           <div className="space-y-2">
             <div className="flex items-center justify-between p-2 rounded border bg-white/30 dark:bg-gray-900/30">
               <span className="text-sm">Cache Hit Rate</span>
-              <span className="text-sm font-medium text-green-600">{performanceData.cacheHitRate}%</span>
+              <span className="text-sm font-medium text-success">{performanceData.cacheHitRate}%</span>
             </div>
             <div className="flex items-center justify-between p-2 rounded border bg-white/30 dark:bg-gray-900/30">
               <span className="text-sm">Throughput</span>
-              <span className="text-sm font-medium text-blue-600">{performanceData.throughput}/hr</span>
+              <span className="text-sm font-medium text-primary">{performanceData.throughput}/hr</span>
             </div>
             <div className="flex items-center justify-between p-2 rounded border bg-white/30 dark:bg-gray-900/30">
               <span className="text-sm">Error Rate</span>
-              <span className="text-sm font-medium text-green-600">{performanceData.errorRate}%</span>
+              <span className="text-sm font-medium text-success">{performanceData.errorRate}%</span>
             </div>
           </div>
 
           {/* Resource Usage */}
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Resource Usage</h4>
+            <h4 className="text-sm font-medium text-foreground dark:text-gray-300">Resource Usage</h4>
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span>Memory</span>

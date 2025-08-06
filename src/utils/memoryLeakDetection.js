@@ -76,20 +76,22 @@ class MemoryLeakDetector {
 
   // Patch global functions to track usage
   patchGlobalFunctions() {
+    const detector = this; // Capture reference to the detector instance
+    
     // Patch addEventListener
     const originalAddEventListener = EventTarget.prototype.addEventListener;
-    EventTarget.prototype.addEventListener = (type, listener, options) => {
-      this.eventListeners.add({ target: this, type, listener, options });
+    EventTarget.prototype.addEventListener = function(type, listener, options) {
+      detector.eventListeners.add({ target: this, type, listener, options });
       return originalAddEventListener.call(this, type, listener, options);
     };
 
     // Patch removeEventListener
     const originalRemoveEventListener = EventTarget.prototype.removeEventListener;
-    EventTarget.prototype.removeEventListener = (type, listener, options) => {
+    EventTarget.prototype.removeEventListener = function(type, listener, options) {
       // Find and remove from tracking
-      for (const item of this.eventListeners) {
+      for (const item of detector.eventListeners) {
         if (item.target === this && item.type === type && item.listener === listener) {
-          this.eventListeners.delete(item);
+          detector.eventListeners.delete(item);
           break;
         }
       }

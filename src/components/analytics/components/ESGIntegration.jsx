@@ -151,7 +151,7 @@ const ESGIntegration = ({
   ], []);
 
   const getScoreColor = (score) => {
-    if (score >= 90) return 'text-green-600';
+    if (score >= 90) return 'text-success';
     if (score >= 80) return 'text-green-500';
     if (score >= 70) return 'text-yellow-500';
     return 'text-orange-500';
@@ -160,7 +160,7 @@ const ESGIntegration = ({
   const getStatusIcon = (status) => {
     switch (status) {
       case 'achieved':
-        return <CheckCircle2 className="h-4 w-4 text-green-600" />;
+        return <CheckCircle2 className="h-4 w-4 text-success" />;
       case 'ahead':
         return <TrendingUp className="h-4 w-4 text-green-500" />;
       case 'on_track':
@@ -180,21 +180,21 @@ const ESGIntegration = ({
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
           <div className="text-center">
             <p className="text-sm text-gray-600">Current Emissions</p>
-            <p className="text-2xl font-bold text-blue-600">
+            <p className="text-2xl font-bold text-primary">
               {environmentalMetrics.carbonFootprint.current}
             </p>
             <p className="text-xs text-gray-500">{environmentalMetrics.carbonFootprint.unit}</p>
           </div>
           <div className="text-center">
             <p className="text-sm text-gray-600">2030 Target</p>
-            <p className="text-lg font-semibold text-green-600">
+            <p className="text-lg font-semibold text-success">
               {environmentalMetrics.carbonFootprint.target}
             </p>
             <p className="text-xs text-gray-500">{environmentalMetrics.carbonFootprint.unit}</p>
           </div>
           <div className="text-center">
             <p className="text-sm text-gray-600">Reduction</p>
-            <p className="text-2xl font-bold text-green-600">
+            <p className="text-2xl font-bold text-success">
               -{environmentalMetrics.carbonFootprint.reduction}%
             </p>
           </div>
@@ -210,7 +210,7 @@ const ESGIntegration = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card className="p-4">
           <h5 className="font-semibold mb-3 flex items-center space-x-2">
-            <Recycle className="h-5 w-5 text-green-600" />
+            <Recycle className="h-5 w-5 text-success" />
             <span>Waste Management</span>
           </h5>
           <div className="space-y-2">
@@ -220,7 +220,7 @@ const ESGIntegration = ({
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-gray-600">Waste Reduction</span>
-              <span className="font-semibold text-green-600">
+              <span className="font-semibold text-success">
                 -{environmentalMetrics.wasteManagement.wasteReduction}%
               </span>
             </div>
@@ -236,7 +236,7 @@ const ESGIntegration = ({
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-gray-600">Portfolio %</span>
-              <span className="font-semibold text-green-600">
+              <span className="font-semibold text-success">
                 {environmentalMetrics.greenInvestments.percentage}%
               </span>
             </div>
@@ -250,19 +250,19 @@ const ESGIntegration = ({
     <div className="space-y-6">
       <Card className="p-4">
         <h5 className="font-semibold mb-3 flex items-center space-x-2">
-          <Users className="h-5 w-5 text-blue-600" />
+          <Users className="h-5 w-5 text-primary" />
           <span>Employment Impact</span>
         </h5>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="text-center">
             <p className="text-sm text-gray-600">Jobs Created</p>
-            <p className="text-2xl font-bold text-green-600">
+            <p className="text-2xl font-bold text-success">
               {socialMetrics.employment.jobsCreated.toLocaleString()}
             </p>
           </div>
           <div className="text-center">
             <p className="text-sm text-gray-600">Jobs Retained</p>
-            <p className="text-2xl font-bold text-blue-600">
+            <p className="text-2xl font-bold text-primary">
               {socialMetrics.employment.jobsRetained.toLocaleString()}
             </p>
           </div>
@@ -354,7 +354,7 @@ const ESGIntegration = ({
           </div>
           <div>
             <p className="text-sm text-gray-600">Mitigation Rate</p>
-            <p className="text-lg font-semibold text-green-600">{governanceMetrics.riskManagement.mitigationRate}%</p>
+            <p className="text-lg font-semibold text-success">{governanceMetrics.riskManagement.mitigationRate}%</p>
           </div>
         </div>
       </Card>
@@ -407,13 +407,13 @@ const ESGIntegration = ({
         <Card className="p-4 bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
           <div className="text-center">
             <h4 className="font-semibold text-green-900 mb-2">Overall ESG Score</h4>
-            <div className="text-4xl font-bold text-green-600 mb-2">
+            <div className="text-4xl font-bold text-success mb-2">
               {esgOverview.overallScore}
             </div>
             <Badge variant="success" className="mb-2">Rating: {esgOverview.rating}</Badge>
             <div className="flex items-center justify-center space-x-1 text-sm">
               <TrendingUp className="h-4 w-4 text-green-500" />
-              <span className="text-green-600">+{esgOverview.overallScore - esgOverview.previousScore} pts</span>
+              <span className="text-success">+{esgOverview.overallScore - esgOverview.previousScore} pts</span>
             </div>
           </div>
         </Card>
@@ -490,7 +490,7 @@ const ESGIntegration = ({
       {/* ESG Targets & Progress */}
       <Card className="p-6">
         <h4 className="font-semibold mb-4 flex items-center space-x-2">
-          <Target className="h-5 w-5 text-blue-600" />
+          <Target className="h-5 w-5 text-primary" />
           <span>ESG Targets & Progress</span>
         </h4>
 

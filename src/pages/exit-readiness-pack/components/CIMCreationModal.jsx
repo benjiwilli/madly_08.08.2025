@@ -89,28 +89,28 @@ export default function CIMCreationModal({ isOpen, onClose, onSuccess, assessmen
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40">
-      <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-xl">
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">New CIM</h3>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
-            <X className="w-5 h-5 text-gray-500" />
+      <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-gray-800 border border-border dark:border-gray-700 shadow-xl">
+        <div className="flex items-center justify-between p-4 border-b border-border dark:border-gray-700">
+          <h3 className="text-lg font-semibold text-foreground dark:text-white">New CIM</h3>
+          <button onClick={onClose} className="p-2 rounded-lg hover:bg-muted dark:hover:bg-gray-700">
+            <X className="w-5 h-5 text-muted-foreground" />
           </button>
         </div>
 
         <form onSubmit={handleCreate} className="p-4 space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-50 text-red-700 border border-red-200 text-sm">
+            <div className="p-3 rounded-lg bg-destructive/5 text-destructive border border-destructive/20 text-sm">
               {error}
             </div>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Link Assessment (optional)</label>
+              <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">Link Assessment (optional)</label>
               <select
                 value={form.assessment_id}
                 onChange={(e) => handleChange('assessment_id', e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg border border-border dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
               >
                 <option value="">No link</option>
                 {assessments.map(a => (
@@ -120,22 +120,22 @@ export default function CIMCreationModal({ isOpen, onClose, onSuccess, assessmen
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Company</label>
+              <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">Company</label>
               <input
                 type="text"
                 value={form.company_name}
                 onChange={(e) => handleChange('company_name', e.target.value)}
                 placeholder="e.g., GrowthSoft Inc"
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg border border-border dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Template</label>
+              <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">Template</label>
               <select
                 value={form.template_type}
                 onChange={(e) => handleChange('template_type', e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg border border-border dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
               >
                 <option value="standard">Standard</option>
                 <option value="technology_standard">Technology</option>
@@ -144,11 +144,11 @@ export default function CIMCreationModal({ isOpen, onClose, onSuccess, assessmen
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Industry Focus</label>
+              <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">Industry Focus</label>
               <select
                 value={form.industry_focus}
                 onChange={(e) => handleChange('industry_focus', e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
+                className="w-full px-3 py-2 rounded-lg border border-border dark:border-gray-600 focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
               >
                 <option value="technology">Technology</option>
                 <option value="saas">SaaS</option>
@@ -159,7 +159,7 @@ export default function CIMCreationModal({ isOpen, onClose, onSuccess, assessmen
           </div>
 
           <div className="flex items-center justify-between pt-2">
-            <div className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2">
+            <div className="text-sm text-muted-foreground dark:text-gray-400 flex items-center gap-2">
               <Sparkles className="w-4 h-4" /> Auto-generates all core sections
             </div>
             <div className="flex items-center gap-2">
@@ -167,7 +167,7 @@ export default function CIMCreationModal({ isOpen, onClose, onSuccess, assessmen
                 <button
                   type="button"
                   onClick={() => downloadJson(lastDoc, `CIM_${(form.company_name || 'Company').replace(/\s+/g,'_')}.json`)}
-                  className="inline-flex items-center px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-100"
+                  className="inline-flex items-center px-3 py-2 rounded-lg border border-border dark:border-gray-600 text-foreground dark:text-gray-100"
                 >
                   <Download className="w-4 h-4 mr-2" /> Download JSON
                 </button>

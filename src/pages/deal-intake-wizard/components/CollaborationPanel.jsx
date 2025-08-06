@@ -117,8 +117,8 @@ const CollaborationPanel = ({ collaborators, onCollaboratorsChange, dealData }) 
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'online': return <div className="w-2 h-2 bg-green-500 rounded-full" />;
-      case 'away': return <div className="w-2 h-2 bg-yellow-500 rounded-full" />;
+      case 'online': return <div className="w-2 h-2 bg-success/50 rounded-full" />;
+      case 'away': return <div className="w-2 h-2 bg-warning/50 rounded-full" />;
       case 'offline': return <div className="w-2 h-2 bg-gray-400 rounded-full" />;
       default: return <div className="w-2 h-2 bg-gray-400 rounded-full" />;
     }

@@ -146,7 +146,7 @@ const MobileDealCard = ({ deal, isSelected, onSelect, onAction }) => {
               type="checkbox"
               checked={isSelected}
               onChange={() => onSelect(deal.id)}
-              className="mt-1 h-4 w-4 text-blue-600 rounded"
+              className="mt-1 h-4 w-4 text-primary rounded"
             />
             <div className="flex-1 min-w-0">
               <h3 className="text-lg font-semibold text-gray-900 truncate">
@@ -260,7 +260,7 @@ const MobileListItem = ({ deal, isSelected, onSelect, onAction }) => {
         type="checkbox"
         checked={isSelected}
         onChange={() => onSelect(deal.id)}
-        className="h-4 w-4 text-blue-600 rounded"
+        className="h-4 w-4 text-primary rounded"
       />
       
       <div className="flex-1 min-w-0">
@@ -492,7 +492,7 @@ const MobileDataTable = ({
                           type="checkbox"
                           onChange={selectedItems.size === paginatedData.length ? clearSelection : selectAll}
                           checked={selectedItems.size === paginatedData.length && paginatedData.length > 0}
-                          className="h-4 w-4 text-blue-600 rounded"
+                          className="h-4 w-4 text-primary rounded"
                         />
                       </th>
                       {columns.map(column => (
@@ -522,7 +522,7 @@ const MobileDataTable = ({
                             type="checkbox"
                             checked={selectedItems.has(item.id)}
                             onChange={() => toggleSelection(item.id)}
-                            className="h-4 w-4 text-blue-600 rounded"
+                            className="h-4 w-4 text-primary rounded"
                           />
                         </td>
                         {columns.map(column => (

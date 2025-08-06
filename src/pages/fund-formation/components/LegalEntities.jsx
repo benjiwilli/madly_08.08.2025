@@ -25,34 +25,34 @@ const LegalEntities = ({ entities, getStatusColor }) => {
   const getEntityTypeIcon = (type) => {
     switch (type) {
       case 'Fund Entity':
-        return <Building className="w-5 h-5 text-blue-600" />;
+        return <Building className="w-5 h-5 text-primary" />;
       case 'General Partner':
-        return <Building className="w-5 h-5 text-green-600" />;
+        return <Building className="w-5 h-5 text-success" />;
       case 'Management Company':
-        return <Building className="w-5 h-5 text-purple-600" />;
+        return <Building className="w-5 h-5 text-primary" />;
       default:
-        return <Building className="w-5 h-5 text-gray-600" />;
+        return <Building className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
   const getStatusIcon = (status) => {
     switch (status) {
       case 'incorporated':
-        return <CheckCircle className="w-4 h-4 text-green-600" />;
+        return <CheckCircle className="w-4 h-4 text-success" />;
       case 'pending':
-        return <Clock className="w-4 h-4 text-orange-600" />;
+        return <Clock className="w-4 h-4 text-warning" />;
       default:
-        return <AlertTriangle className="w-4 h-4 text-red-600" />;
+        return <AlertTriangle className="w-4 h-4 text-destructive" />;
     }
   };
 
   const getEntityTypeColor = (type) => {
     const colors = {
-      'Fund Entity': 'bg-blue-100 text-blue-800',
-      'General Partner': 'bg-green-100 text-green-800',
+      'Fund Entity': 'bg-primary/10 text-blue-800',
+      'General Partner': 'bg-success/10 text-green-800',
       'Management Company': 'bg-purple-100 text-purple-800'
     };
-    return colors[type] || 'bg-gray-100 text-gray-800';
+    return colors[type] || 'bg-muted text-foreground';
   };
 
   const getDaysUntilDue = (dueDate) => {
@@ -74,23 +74,23 @@ const LegalEntities = ({ entities, getStatusColor }) => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center p-4 bg-green-50 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">
+            <div className="text-center p-4 bg-success/5 rounded-lg">
+              <div className="text-2xl font-bold text-success">
                 {entities.filter(e => e.status === 'incorporated').length}
               </div>
-              <div className="text-sm text-green-700">Incorporated</div>
+              <div className="text-sm text-success">Incorporated</div>
             </div>
             <div className="text-center p-4 bg-orange-50 rounded-lg">
-              <div className="text-2xl font-bold text-orange-600">
+              <div className="text-2xl font-bold text-warning">
                 {entities.filter(e => e.status === 'pending').length}
               </div>
               <div className="text-sm text-orange-700">Pending</div>
             </div>
-            <div className="text-center p-4 bg-blue-50 rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">
+            <div className="text-center p-4 bg-primary/5 rounded-lg">
+              <div className="text-2xl font-bold text-primary">
                 {entities.length}
               </div>
-              <div className="text-sm text-blue-700">Total Entities</div>
+              <div className="text-sm text-primary">Total Entities</div>
             </div>
           </div>
         </CardContent>
@@ -115,12 +115,12 @@ const LegalEntities = ({ entities, getStatusColor }) => {
             {entities.map(entity => {
               const daysUntilDue = getDaysUntilDue(entity.annualFilingDue);
               return (
-                <div key={entity.id} className="p-4 border border-gray-200 rounded-lg">
+                <div key={entity.id} className="p-4 border border-border rounded-lg">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-4">
                       {getEntityTypeIcon(entity.type)}
                       <div>
-                        <h4 className="font-medium text-gray-900">{entity.name}</h4>
+                        <h4 className="font-medium text-foreground">{entity.name}</h4>
                         <div className="flex items-center gap-2 mt-1">
                           <Badge className={getEntityTypeColor(entity.type)}>
                             {entity.type}
@@ -146,15 +146,15 @@ const LegalEntities = ({ entities, getStatusColor }) => {
 
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
                     <div>
-                      <div className="text-gray-600">Jurisdiction</div>
+                      <div className="text-muted-foreground">Jurisdiction</div>
                       <div className="font-medium">{entity.jurisdiction}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Entity ID</div>
+                      <div className="text-muted-foreground">Entity ID</div>
                       <div className="font-medium">{entity.entityId}</div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Registration Date</div>
+                      <div className="text-muted-foreground">Registration Date</div>
                       <div className="font-medium">
                         {entity.registrationDate 
                           ? new Date(entity.registrationDate).toLocaleDateString()
@@ -163,10 +163,10 @@ const LegalEntities = ({ entities, getStatusColor }) => {
                       </div>
                     </div>
                     <div>
-                      <div className="text-gray-600">Annual Filing Due</div>
+                      <div className="text-muted-foreground">Annual Filing Due</div>
                       <div className={`font-medium ${
-                        daysUntilDue && daysUntilDue < 30 ? 'text-red-600' : 
-                        daysUntilDue && daysUntilDue < 60 ? 'text-orange-600' : 'text-green-600'
+                        daysUntilDue && daysUntilDue < 30 ? 'text-destructive' : 
+                        daysUntilDue && daysUntilDue < 60 ? 'text-warning' : 'text-success'
                       }`}>
                         {entity.annualFilingDue 
                           ? new Date(entity.annualFilingDue).toLocaleDateString()
@@ -197,48 +197,48 @@ const LegalEntities = ({ entities, getStatusColor }) => {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            <div className="flex items-center gap-4 p-3 bg-green-50 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-green-600" />
+            <div className="flex items-center gap-4 p-3 bg-success/5 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-success" />
               <div className="flex-1">
                 <div className="font-medium text-green-900">Fund Entity Formation</div>
-                <div className="text-sm text-green-700">
+                <div className="text-sm text-success">
                   CPP Growth Fund IV, L.P. successfully incorporated in Delaware
                 </div>
               </div>
-              <div className="text-sm text-green-600">Completed</div>
+              <div className="text-sm text-success">Completed</div>
             </div>
 
-            <div className="flex items-center gap-4 p-3 bg-green-50 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-green-600" />
+            <div className="flex items-center gap-4 p-3 bg-success/5 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-success" />
               <div className="flex-1">
                 <div className="font-medium text-green-900">General Partner Formation</div>
-                <div className="text-sm text-green-700">
+                <div className="text-sm text-success">
                   CPP GP IV, LLC incorporated with proper governance structure
                 </div>
               </div>
-              <div className="text-sm text-green-600">Completed</div>
+              <div className="text-sm text-success">Completed</div>
             </div>
 
             <div className="flex items-center gap-4 p-3 bg-orange-50 rounded-lg">
-              <Clock className="w-5 h-5 text-orange-600" />
+              <Clock className="w-5 h-5 text-warning" />
               <div className="flex-1">
                 <div className="font-medium text-orange-900">Management Company Formation</div>
                 <div className="text-sm text-orange-700">
                   CPP Management IV, LLC pending final documentation review
                 </div>
               </div>
-              <div className="text-sm text-orange-600">In Progress</div>
+              <div className="text-sm text-warning">In Progress</div>
             </div>
 
-            <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
-              <Calendar className="w-5 h-5 text-gray-600" />
+            <div className="flex items-center gap-4 p-3 bg-muted/50 rounded-lg">
+              <Calendar className="w-5 h-5 text-muted-foreground" />
               <div className="flex-1">
-                <div className="font-medium text-gray-900">Parallel/Feeder Funds</div>
-                <div className="text-sm text-gray-700">
+                <div className="font-medium text-foreground">Parallel/Feeder Funds</div>
+                <div className="text-sm text-foreground">
                   Offshore feeder fund structure to be determined based on LP needs
                 </div>
               </div>
-              <div className="text-sm text-gray-600">Planned</div>
+              <div className="text-sm text-muted-foreground">Planned</div>
             </div>
           </div>
         </CardContent>
@@ -254,44 +254,44 @@ const LegalEntities = ({ entities, getStatusColor }) => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <div className="p-4 border border-border rounded-lg hover:bg-muted/50">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-blue-600" />
+                <FileText className="w-5 h-5 text-primary" />
                 <div>
                   <div className="font-medium">Certificate of Formation</div>
-                  <div className="text-sm text-gray-600">Fund Entity</div>
+                  <div className="text-sm text-muted-foreground">Fund Entity</div>
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <Badge className="bg-green-100 text-green-800">Filed</Badge>
+                <Badge className="bg-success/10 text-green-800">Filed</Badge>
                 <Button size="sm" variant="ghost">
                   <Download className="w-4 h-4" />
                 </Button>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <div className="p-4 border border-border rounded-lg hover:bg-muted/50">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-green-600" />
+                <FileText className="w-5 h-5 text-success" />
                 <div>
                   <div className="font-medium">Operating Agreement</div>
-                  <div className="text-sm text-gray-600">General Partner</div>
+                  <div className="text-sm text-muted-foreground">General Partner</div>
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <Badge className="bg-green-100 text-green-800">Executed</Badge>
+                <Badge className="bg-success/10 text-green-800">Executed</Badge>
                 <Button size="sm" variant="ghost">
                   <Download className="w-4 h-4" />
                 </Button>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <div className="p-4 border border-border rounded-lg hover:bg-muted/50">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-orange-600" />
+                <FileText className="w-5 h-5 text-warning" />
                 <div>
                   <div className="font-medium">Bylaws</div>
-                  <div className="text-sm text-gray-600">Management Company</div>
+                  <div className="text-sm text-muted-foreground">Management Company</div>
                 </div>
               </div>
               <div className="flex items-center justify-between">
@@ -302,28 +302,28 @@ const LegalEntities = ({ entities, getStatusColor }) => {
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <div className="p-4 border border-border rounded-lg hover:bg-muted/50">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-blue-600" />
+                <FileText className="w-5 h-5 text-primary" />
                 <div>
                   <div className="font-medium">EIN Applications</div>
-                  <div className="text-sm text-gray-600">All Entities</div>
+                  <div className="text-sm text-muted-foreground">All Entities</div>
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <Badge className="bg-green-100 text-green-800">Completed</Badge>
+                <Badge className="bg-success/10 text-green-800">Completed</Badge>
                 <Button size="sm" variant="ghost">
                   <Download className="w-4 h-4" />
                 </Button>
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <div className="p-4 border border-border rounded-lg hover:bg-muted/50">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-purple-600" />
+                <FileText className="w-5 h-5 text-primary" />
                 <div>
                   <div className="font-medium">Bank Account Opening</div>
-                  <div className="text-sm text-gray-600">Fund Operations</div>
+                  <div className="text-sm text-muted-foreground">Fund Operations</div>
                 </div>
               </div>
               <div className="flex items-center justify-between">
@@ -334,16 +334,16 @@ const LegalEntities = ({ entities, getStatusColor }) => {
               </div>
             </div>
 
-            <div className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+            <div className="p-4 border border-border rounded-lg hover:bg-muted/50">
               <div className="flex items-center gap-3 mb-3">
-                <FileText className="w-5 h-5 text-gray-600" />
+                <FileText className="w-5 h-5 text-muted-foreground" />
                 <div>
                   <div className="font-medium">Insurance Policies</div>
-                  <div className="text-sm text-gray-600">D&O, E&O Coverage</div>
+                  <div className="text-sm text-muted-foreground">D&O, E&O Coverage</div>
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <Badge className="bg-yellow-100 text-yellow-800">Pending</Badge>
+                <Badge className="bg-warning/10 text-yellow-800">Pending</Badge>
                 <Button size="sm" variant="ghost">
                   <Plus className="w-4 h-4" />
                 </Button>
@@ -357,14 +357,14 @@ const LegalEntities = ({ entities, getStatusColor }) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-orange-600" />
+            <AlertTriangle className="w-5 h-5 text-warning" />
             Entity Action Items
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             <div className="flex items-start gap-3 p-3 border border-orange-200 bg-orange-50 rounded-lg">
-              <Clock className="w-5 h-5 text-orange-600 mt-0.5" />
+              <Clock className="w-5 h-5 text-warning mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-orange-900">Complete Management Company Formation</h4>
                 <p className="text-sm text-orange-700">
@@ -381,11 +381,11 @@ const LegalEntities = ({ entities, getStatusColor }) => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 border border-blue-200 bg-blue-50 rounded-lg">
-              <FileText className="w-5 h-5 text-blue-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-primary/20 bg-primary/5 rounded-lg">
+              <FileText className="w-5 h-5 text-primary mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-blue-900">Setup Fund Banking Relationships</h4>
-                <p className="text-sm text-blue-700">
+                <p className="text-sm text-primary">
                   Open fund accounts with selected banking partners and establish operational procedures.
                 </p>
                 <div className="mt-2">
@@ -399,11 +399,11 @@ const LegalEntities = ({ entities, getStatusColor }) => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 border border-green-200 bg-green-50 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-green-600 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 border border-success/20 bg-success/5 rounded-lg">
+              <CheckCircle className="w-5 h-5 text-success mt-0.5" />
               <div className="flex-1">
                 <h4 className="font-medium text-green-900">Delaware Entity Formations Complete</h4>
-                <p className="text-sm text-green-700">
+                <p className="text-sm text-success">
                   Fund entity and general partner successfully incorporated with good standing certificates received.
                 </p>
                 <div className="mt-2">

@@ -118,7 +118,7 @@ const AnalyticsDashboard = () => {
               )}
               <span
                 className={`text-sm font-medium ${
-                  change > 0 ? 'text-green-600' : 'text-red-600'
+                  change > 0 ? 'text-success' : 'text-destructive'
                 }`}
               >
                 {Math.abs(change)}% from last month
@@ -327,7 +327,7 @@ const AnalyticsDashboard = () => {
               <span className="text-2xl font-bold text-foreground">
                 {formatCurrency(metrics.avgDealSize)}
               </span>
-              <span className="text-sm text-green-600">+15.2%</span>
+              <span className="text-sm text-success">+15.2%</span>
             </div>
             <div className="h-2 bg-muted rounded-full">
               <div className="h-2 bg-green-500 rounded-full" style={{ width: '75%' }}></div>
@@ -341,7 +341,7 @@ const AnalyticsDashboard = () => {
               <span className="text-2xl font-bold text-gray-900 dark:text-white">
                 {metrics.avgResponseTime}s
               </span>
-              <span className="text-sm text-red-600">+0.3s</span>
+              <span className="text-sm text-destructive">+0.3s</span>
             </div>
             <div className="h-2 bg-muted rounded-full">
               <div className="h-2 bg-red-500 rounded-full" style={{ width: '60%' }}></div>
@@ -355,7 +355,7 @@ const AnalyticsDashboard = () => {
               <span className="text-2xl font-bold text-gray-900 dark:text-white">
                 99.9%
               </span>
-              <span className="text-sm text-green-600">Excellent</span>
+              <span className="text-sm text-success">Excellent</span>
             </div>
             <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
               <div className="h-2 bg-green-500 rounded-full" style={{ width: '99.9%' }}></div>

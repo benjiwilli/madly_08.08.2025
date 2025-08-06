@@ -53,8 +53,8 @@ const defaultTarget = (n) => ({
 });
 
 const Section = ({ title, children }) => (
-  <div className="rounded border border-gray-200 bg-white p-4 shadow-sm">
-    <h3 className="text-sm font-semibold text-gray-700 mb-3">{title}</h3>
+  <div className="rounded border border-border bg-white p-4 shadow-sm">
+    <h3 className="text-sm font-semibold text-foreground mb-3">{title}</h3>
     {children}
   </div>
 );
@@ -62,7 +62,7 @@ const Section = ({ title, children }) => (
 function Slider({ label, value, onChange, min = 0, max = 1, step = 0.01, format = (v) => `${Math.round(v * 100)}%` }) {
   return (
     <div className="flex items-center gap-3 my-2">
-      <div className="w-48 text-xs text-gray-600">{label}</div>
+      <div className="w-48 text-xs text-muted-foreground">{label}</div>
       <input
         type="range"
         min={min}
@@ -72,7 +72,7 @@ function Slider({ label, value, onChange, min = 0, max = 1, step = 0.01, format 
         onChange={(e) => onChange(parseFloat(e.target.value))}
         className="flex-1"
       />
-      <div className="w-16 text-xs text-gray-800 text-right">{format(value)}</div>
+      <div className="w-16 text-xs text-foreground text-right">{format(value)}</div>
     </div>
   );
 }
@@ -80,7 +80,7 @@ function Slider({ label, value, onChange, min = 0, max = 1, step = 0.01, format 
 function NumberInput({ label, value, onChange, step = 0.01, suffix = '', min, max }) {
   return (
     <div className="flex items-center gap-3 my-2">
-      <div className="w-48 text-xs text-gray-600">{label}</div>
+      <div className="w-48 text-xs text-muted-foreground">{label}</div>
       <input
         type="number"
         className="flex-1 border rounded px-2 py-1 text-sm"
@@ -90,7 +90,7 @@ function NumberInput({ label, value, onChange, step = 0.01, suffix = '', min, ma
         max={max}
         onChange={(e) => onChange(parseFloat(e.target.value))}
       />
-      <div className="w-10 text-xs text-gray-500">{suffix}</div>
+      <div className="w-10 text-xs text-muted-foreground">{suffix}</div>
     </div>
   );
 }
@@ -121,7 +121,7 @@ function StackedWaterfall({ items }) {
   let x = 0;
   return (
     <div className="space-y-2">
-      <div className="text-xs text-gray-600">PPA Waterfall</div>
+      <div className="text-xs text-muted-foreground">PPA Waterfall</div>
       <svg width={width} height={barHeight}>
         {items.map((it, idx) => {
           const w = total !== 0 ? Math.max(0, (Math.abs(it.value) / Math.abs(total)) * width) : 0;
@@ -134,7 +134,7 @@ function StackedWaterfall({ items }) {
       </svg>
       <div className="grid grid-cols-3 gap-2">
         {items.map((it, idx) => (
-          <div className="text-[11px] text-gray-700" key={idx}>
+          <div className="text-[11px] text-foreground" key={idx}>
             <span className="inline-block w-2 h-2 mr-1" style={{ background: it.color || '#94a3b8' }} />
             {it.label}: {formatCurrency(it.value)}
           </div>
@@ -262,7 +262,7 @@ export default function MergerPanel() {
           <Slider label="Revenue Synergy %" value={synergyRevPct} onChange={setSynergyRevPct} />
           <Slider label="Cost Synergy %" value={synergyCostPct} onChange={setSynergyCostPct} />
           <div className="mt-3">
-            <div className="text-xs text-gray-600 mb-1">Ramp (applies over periods)</div>
+            <div className="text-xs text-muted-foreground mb-1">Ramp (applies over periods)</div>
             <Sparkline data={ramp} color="#10b981" />
           </div>
         </Section>
@@ -272,7 +272,7 @@ export default function MergerPanel() {
           <NumberInput label="Deferred Tax Rate" value={deferredTaxRate} onChange={setDeferredTaxRate} step={0.01} />
           <NumberInput label="PPA Periods" value={ppaPeriods} onChange={setPpaPeriods} step={1} />
           <div className="mt-2 space-y-1">
-            <div className="text-xs text-gray-600">Identifiable Intangibles</div>
+            <div className="text-xs text-muted-foreground">Identifiable Intangibles</div>
             {intangibles.map((it, idx) => (
               <div className="flex items-center gap-2" key={idx}>
                 <input className="w-28 border rounded px-2 py-1 text-xs" value={it.name} onChange={(e) => {
@@ -303,17 +303,17 @@ export default function MergerPanel() {
       <div className="grid md:grid-cols-2 gap-4">
         <Section title="Accretion/Dilution (%)">
           <Sparkline data={acc.map(v => v * 100)} color="#ef4444" />
-          <div className="text-[11px] text-gray-600">P0→Pn accretion: {Math.round(acc[0] * 100)}% → {Math.round(acc[acc.length - 1] * 100)}%</div>
+          <div className="text-[11px] text-muted-foreground">P0→Pn accretion: {Math.round(acc[0] * 100)}% → {Math.round(acc[acc.length - 1] * 100)}%</div>
         </Section>
 
         <Section title="EPS Timeline (Pro-forma vs Standalone)">
           <div className="flex gap-6">
             <div>
-              <div className="text-[11px] text-gray-600 mb-1">Pro-forma EPS</div>
+              <div className="text-[11px] text-muted-foreground mb-1">Pro-forma EPS</div>
               <Sparkline data={eps} color="#2563eb" />
             </div>
             <div>
-              <div className="text-[11px] text-gray-600 mb-1">Standalone EPS</div>
+              <div className="text-[11px] text-muted-foreground mb-1">Standalone EPS</div>
               <Sparkline data={epsStandalone} color="#64748b" />
             </div>
           </div>
@@ -324,7 +324,7 @@ export default function MergerPanel() {
         <div className="overflow-auto">
           <table className="min-w-full text-xs">
             <thead>
-              <tr className="text-left text-gray-600">
+              <tr className="text-left text-muted-foreground">
                 <th className="px-2 py-1">Period</th>
                 <th className="px-2 py-1">Revenue</th>
                 <th className="px-2 py-1">EBITDA</th>

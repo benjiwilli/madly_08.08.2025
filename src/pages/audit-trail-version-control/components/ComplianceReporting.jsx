@@ -92,11 +92,11 @@ const ComplianceReporting = ({ onGenerateReport }) => {
 
   const getStatusColor = (status) => {
     const colorMap = {
-      completed: 'text-green-600 bg-green-100',
-      processing: 'text-blue-600 bg-blue-100',
-      failed: 'text-red-600 bg-red-100'
+      completed: 'text-success bg-success/10',
+      processing: 'text-primary bg-primary/10',
+      failed: 'text-destructive bg-destructive/10'
     };
-    return colorMap?.[status] || 'text-gray-600 bg-gray-100';
+    return colorMap?.[status] || 'text-muted-foreground bg-muted';
   };
 
   return (
@@ -208,15 +208,15 @@ const ComplianceReporting = ({ onGenerateReport }) => {
             <div className="text-sm text-muted-foreground">Access Events</div>
           </div>
           
-          <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
-            <div className="text-2xl font-bold text-green-600">{mockReportStats?.complianceScore}%</div>
-            <div className="text-sm text-green-700">Compliance Score</div>
+          <div className="text-center p-4 bg-success/5 border border-success/20 rounded-lg">
+            <div className="text-2xl font-bold text-success">{mockReportStats?.complianceScore}%</div>
+            <div className="text-sm text-success">Compliance Score</div>
           </div>
         </div>
 
         <div className="flex items-center space-x-2 text-sm">
-          <Icon name="Shield" size={16} className="text-green-600" />
-          <span className="text-green-600 font-medium">SOC 2 Compliant</span>
+          <Icon name="Shield" size={16} className="text-success" />
+          <span className="text-success font-medium">SOC 2 Compliant</span>
           <span className="text-muted-foreground">• Last assessment: March 2024</span>
         </div>
       </div>

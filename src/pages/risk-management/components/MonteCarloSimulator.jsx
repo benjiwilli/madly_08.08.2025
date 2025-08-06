@@ -177,11 +177,11 @@ export default function MonteCarloSimulator() {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'READY': return 'text-blue-600';
-      case 'RUNNING': return 'text-orange-600';
-      case 'COMPLETED': return 'text-green-600';
-      case 'STOPPED': return 'text-red-600';
-      default: return 'text-gray-600';
+      case 'READY': return 'text-primary';
+      case 'RUNNING': return 'text-warning';
+      case 'COMPLETED': return 'text-success';
+      case 'STOPPED': return 'text-destructive';
+      default: return 'text-muted-foreground';
     }
   };
 
@@ -247,7 +247,7 @@ export default function MonteCarloSimulator() {
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Convergence</p>
-              <p className={`text-2xl font-bold ${simulationData.convergenceMetrics.convergenceReached ? 'text-green-600' : 'text-red-600'}`}>
+              <p className={`text-2xl font-bold ${simulationData.convergenceMetrics.convergenceReached ? 'text-success' : 'text-destructive'}`}>
                 {simulationData.convergenceMetrics.convergenceReached ? 'Reached' : 'Pending'}
               </p>
             </div>
@@ -288,22 +288,22 @@ export default function MonteCarloSimulator() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Mean Value</p>
-              <p className="text-xl font-bold text-blue-600">{formatCurrency(simulationData.results.portfolioValue.mean)}</p>
+              <p className="text-xl font-bold text-primary">{formatCurrency(simulationData.results.portfolioValue.mean)}</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Median Value</p>
-              <p className="text-xl font-bold text-green-600">{formatCurrency(simulationData.results.portfolioValue.median)}</p>
+              <p className="text-xl font-bold text-success">{formatCurrency(simulationData.results.portfolioValue.median)}</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Standard Deviation</p>
-              <p className="text-xl font-bold text-orange-600">{formatCurrency(simulationData.results.portfolioValue.std)}</p>
+              <p className="text-xl font-bold text-warning">{formatCurrency(simulationData.results.portfolioValue.std)}</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Range</p>
               <div>
-                <p className="text-sm font-medium text-red-600">{formatCurrency(simulationData.results.portfolioValue.min)}</p>
+                <p className="text-sm font-medium text-destructive">{formatCurrency(simulationData.results.portfolioValue.min)}</p>
                 <p className="text-xs text-muted-foreground">to</p>
-                <p className="text-sm font-medium text-green-600">{formatCurrency(simulationData.results.portfolioValue.max)}</p>
+                <p className="text-sm font-medium text-success">{formatCurrency(simulationData.results.portfolioValue.max)}</p>
               </div>
             </div>
           </div>
@@ -343,7 +343,7 @@ export default function MonteCarloSimulator() {
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">VaR (95%)</span>
-                <span className="font-medium text-red-600">{formatCurrency(simulationData.results.riskMetrics.var95)}</span>
+                <span className="font-medium text-destructive">{formatCurrency(simulationData.results.riskMetrics.var95)}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">VaR (99%)</span>
@@ -351,11 +351,11 @@ export default function MonteCarloSimulator() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Expected Shortfall</span>
-                <span className="font-medium text-red-600">{formatCurrency(simulationData.results.riskMetrics.expectedShortfall95)}</span>
+                <span className="font-medium text-destructive">{formatCurrency(simulationData.results.riskMetrics.expectedShortfall95)}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Max Drawdown</span>
-                <span className="font-medium text-red-600">{(simulationData.results.returns.maxDrawdown * 100).toFixed(1)}%</span>
+                <span className="font-medium text-destructive">{(simulationData.results.returns.maxDrawdown * 100).toFixed(1)}%</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Conditional Drawdown</span>
@@ -376,15 +376,15 @@ export default function MonteCarloSimulator() {
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Mean Return</span>
-                <span className="font-medium text-green-600">{(simulationData.results.returns.mean * 100).toFixed(1)}%</span>
+                <span className="font-medium text-success">{(simulationData.results.returns.mean * 100).toFixed(1)}%</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Median Return</span>
-                <span className="font-medium text-blue-600">{(simulationData.results.returns.median * 100).toFixed(1)}%</span>
+                <span className="font-medium text-primary">{(simulationData.results.returns.median * 100).toFixed(1)}%</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Volatility</span>
-                <span className="font-medium text-orange-600">{(simulationData.results.returns.std * 100).toFixed(1)}%</span>
+                <span className="font-medium text-warning">{(simulationData.results.returns.std * 100).toFixed(1)}%</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Sharpe Ratio</span>
@@ -455,7 +455,7 @@ export default function MonteCarloSimulator() {
                 <div className="grid grid-cols-3 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground">Avg Return:</span>
-                    <p className={`font-medium ${scenario.avgReturn > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <p className={`font-medium ${scenario.avgReturn > 0 ? 'text-success' : 'text-destructive'}`}>
                       {scenario.avgReturn > 0 ? '+' : ''}{(scenario.avgReturn * 100).toFixed(1)}%
                     </p>
                   </div>
@@ -465,7 +465,7 @@ export default function MonteCarloSimulator() {
                   </div>
                   <div>
                     <span className="text-muted-foreground">VaR (95%):</span>
-                    <p className="font-medium text-red-600">{formatCurrency(scenario.var95)}</p>
+                    <p className="font-medium text-destructive">{formatCurrency(scenario.var95)}</p>
                   </div>
                 </div>
                 <div className="mt-3">
@@ -494,28 +494,28 @@ export default function MonteCarloSimulator() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Mean Stability</p>
-              <p className="text-xl font-bold text-green-600">{simulationData.convergenceMetrics.meanStability.toFixed(4)}</p>
+              <p className="text-xl font-bold text-success">{simulationData.convergenceMetrics.meanStability.toFixed(4)}</p>
               <p className="text-xs text-muted-foreground mt-1">Target: &lt; 0.01</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">VaR Stability</p>
-              <p className="text-xl font-bold text-green-600">{simulationData.convergenceMetrics.varStability.toFixed(4)}</p>
+              <p className="text-xl font-bold text-success">{simulationData.convergenceMetrics.varStability.toFixed(4)}</p>
               <p className="text-xs text-muted-foreground mt-1">Target: &lt; 0.02</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Required Simulations</p>
-              <p className="text-xl font-bold text-blue-600">{simulationData.convergenceMetrics.requiredSimulations.toLocaleString()}</p>
+              <p className="text-xl font-bold text-primary">{simulationData.convergenceMetrics.requiredSimulations.toLocaleString()}</p>
               <p className="text-xs text-muted-foreground mt-1">For convergence</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Convergence Status</p>
               <div className="flex items-center justify-center gap-2">
                 {simulationData.convergenceMetrics.convergenceReached ? (
-                  <CheckCircle className="w-6 h-6 text-green-600" />
+                  <CheckCircle className="w-6 h-6 text-success" />
                 ) : (
-                  <AlertTriangle className="w-6 h-6 text-red-600" />
+                  <AlertTriangle className="w-6 h-6 text-destructive" />
                 )}
-                <span className={`text-lg font-bold ${simulationData.convergenceMetrics.convergenceReached ? 'text-green-600' : 'text-red-600'}`}>
+                <span className={`text-lg font-bold ${simulationData.convergenceMetrics.convergenceReached ? 'text-success' : 'text-destructive'}`}>
                   {simulationData.convergenceMetrics.convergenceReached ? 'Reached' : 'Pending'}
                 </span>
               </div>

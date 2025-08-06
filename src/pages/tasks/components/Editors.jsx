@@ -50,7 +50,7 @@ export function CapacityEditor({ team, overridesHook }) {
             <div key={m.id} className="flex items-center gap-2">
               <div className="flex-1 text-sm">
                 <div className="font-medium">{m.name}</div>
-                <div className="text-xs text-gray-500">{m.role} • TZ {m.timezone}</div>
+                <div className="text-xs text-muted-foreground">{m.role} • TZ {m.timezone}</div>
               </div>
               <div className="w-40">
                 <Input
@@ -60,7 +60,7 @@ export function CapacityEditor({ team, overridesHook }) {
                   onChange={(e) => setOne(m.id, Number(e.target.value || 0))}
                 />
               </div>
-              <div className="text-xs text-gray-500 w-28">hrs remaining</div>
+              <div className="text-xs text-muted-foreground w-28">hrs remaining</div>
             </div>
           );
         })}
@@ -121,12 +121,12 @@ export function HolidaysEditor({ hook }) {
       </div>
       <div className="flex flex-wrap gap-2">
         {(holidays || []).length === 0 ? (
-          <div className="text-sm text-gray-500">No holidays configured</div>
+          <div className="text-sm text-muted-foreground">No holidays configured</div>
         ) : (
           holidays.map((h) => (
-            <div key={h} className="px-2 py-1 text-xs border rounded bg-gray-50 flex items-center gap-2">
+            <div key={h} className="px-2 py-1 text-xs border rounded bg-muted/50 flex items-center gap-2">
               <span>{h}</span>
-              <button className="text-red-600" onClick={() => remove(h)}>✕</button>
+              <button className="text-destructive" onClick={() => remove(h)}>✕</button>
             </div>
           ))
         )}

@@ -471,7 +471,7 @@ export default function AdvancedDCFBuilder({ run, baseParams }) {
                         <option value="uniform">Uniform</option>
                       </select>
                       <button 
-                        className="px-2 py-1 bg-red-500 text-white rounded text-sm hover:bg-red-600" 
+                        className="px-2 py-1 bg-destructive/50 text-white rounded text-sm hover:bg-red-600" 
                         onClick={() => removeDriver(i)}
                       >
                         ×
@@ -633,26 +633,26 @@ export default function AdvancedDCFBuilder({ run, baseParams }) {
                 <div className="space-y-2">
                   <div className="flex justify-between items-center p-2 bg-muted/20 rounded">
                     <span className="text-sm">Climate Risk</span>
-                    <span className="text-xs px-2 py-1 bg-yellow-100 text-yellow-800 rounded">Medium</span>
+                    <span className="text-xs px-2 py-1 bg-warning/10 text-yellow-800 rounded">Medium</span>
                   </div>
                   <div className="flex justify-between items-center p-2 bg-muted/20 rounded">
                     <span className="text-sm">Regulatory Risk</span>
-                    <span className="text-xs px-2 py-1 bg-green-100 text-green-800 rounded">Low</span>
+                    <span className="text-xs px-2 py-1 bg-success/10 text-green-800 rounded">Low</span>
                   </div>
                   <div className="flex justify-between items-center p-2 bg-muted/20 rounded">
                     <span className="text-sm">Social License</span>
-                    <span className="text-xs px-2 py-1 bg-green-100 text-green-800 rounded">Low</span>
+                    <span className="text-xs px-2 py-1 bg-success/10 text-green-800 rounded">Low</span>
                   </div>
                   <div className="flex justify-between items-center p-2 bg-muted/20 rounded">
                     <span className="text-sm">Governance</span>
-                    <span className="text-xs px-2 py-1 bg-green-100 text-green-800 rounded">Low</span>
+                    <span className="text-xs px-2 py-1 bg-success/10 text-green-800 rounded">Low</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <div className="mt-4 p-4 bg-primary/5 border border-primary/20 rounded-lg">
                 <div className="text-sm font-medium text-blue-800 mb-1">Institutional Insight</div>
-                <div className="text-xs text-blue-700">
+                <div className="text-xs text-primary">
                   ESG factors integrated into cost of capital through risk premium adjustments. 
                   Model incorporates regulatory, climate, and stakeholder risks into valuation.
                 </div>
@@ -664,9 +664,9 @@ export default function AdvancedDCFBuilder({ run, baseParams }) {
 
       {/* Error Display */}
       {mc?.error && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+        <div className="bg-destructive/5 border border-destructive/20 rounded-xl p-4">
           <div className="text-red-800 font-medium">Monte Carlo Engine Error</div>
-          <div className="text-red-600 text-sm mt-1">{mc.error}</div>
+          <div className="text-destructive text-sm mt-1">{mc.error}</div>
         </div>
       )}
     </div>

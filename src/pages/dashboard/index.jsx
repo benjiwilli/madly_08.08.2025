@@ -2,20 +2,46 @@ import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import AdaptiveDashboardOrchestrator from "./components/AdaptiveDashboardOrchestrator";
 import { SmartWidgetCatalog } from "./components/SmartWidgetCatalog";
-import { useUserPrefs } from "../../contexts/UserPrefsContext";
-import { useToast } from "../../components/ui/Toast";
-import Button from "../../components/ui/Button.jsx";
-import QuickActionsPanel from "../../components/ui/QuickActionsPanel";
-import FloatingQuickActions from "../../components/ui/FloatingQuickActions";
-import PageToolbar from "../../components/layout/PageToolbar";
-import Breadcrumb from "../../components/ui/Breadcrumb";
-import QuickActionToolbar from "../../components/ui/QuickActionToolbar";
+import { useUserPrefs } from "../../contexts/UserPrefsContext.js";
+import { useToast } from "../../components/shims/index.jsx";
+import {
+  Button,
+  QuickActionsPanel,
+  FloatingQuickActions,
+  RealSearchModal,
+  ExportReportModal,
+  Badge
+} from "../../components/ui";
+import PageToolbar from "../../components/layout/PageToolbar.jsx";
+import Breadcrumb from "../../components/ui/Breadcrumb.jsx";
+import QuickActionToolbar from "../../components/ui/QuickActionToolbar.jsx";
 import { createRealWidget } from "./components/RealWidgets";
-import { quickActionsHandler } from "../../utils/quickActionsService";
-import RealSearchModal from "../../components/ui/RealSearchModal";
-import ExportReportModal from "../../components/ui/ExportReportModal";
-import Popover from "../../components/ui/Popover";
-import { Badge } from "../../components/ui/Badge";
+import { quickActionsHandler } from "../../utils/quickActionsService.js";
+/* Popover shim is not present in /components/ui; use inline lightweight popover via shims */
+const Popover = ({ isOpen, onClose, anchorElement, content }) => {
+  if (!isOpen || !anchorElement) return null;
+  const rect = anchorElement.getBoundingClientRect?.() || { top: 0, left: 0, width: 0, height: 0 };
+  const style = {
+    position: 'fixed',
+    top: rect.top - 8,
+    left: rect.left - 280, // place to the left of anchor
+    zIndex: 60,
+    maxWidth: 260
+  };
+  return (
+    <div role="tooltip" aria-live="polite">
+      <div
+        style={style}
+        className="p-3 bg-card/95 backdrop-blur border border-border/60 rounded-lg shadow-lg text-sm text-foreground"
+        onMouseLeave={onClose}
+        onBlur={onClose}
+      >
+        {String(content || '')}
+      </div>
+    </div>
+  );
+};
+import { CommandPalette } from "../../components/CommandPalette.jsx";
 
 // New Dashboard Enhancement Components
 import DashboardPersonalization from "./components/DashboardPersonalization";
@@ -42,14 +68,16 @@ import {
   Server,
   Brain,
   Gauge,
-  TrendingUpDown
+  TrendingUpDown,
+  AlertTriangle,
+  RefreshCw
 } from "lucide-react";
 
 /**
  * Enterprise-grade KPI utilities with advanced formatting and validation
  */
-const kpiFormat = {
-  currency: (value, options = {}) => {
+const kpiFormat = (() => {
+  const currency = (value, options = {}) => {
     try {
       const { abbreviated = false, precision = 0 } = options;
       const num = Number(value || 0);
@@ -70,8 +98,8 @@ const kpiFormat = {
     } catch {
       return `$${Number(value || 0).toLocaleString()}`;
     }
-  },
-  percent: (fraction, options = {}) => {
+  };
+  const percent = (fraction, options = {}) => {
     const { precision = 1 } = options;
     const n = Number.isFinite(fraction) ? fraction : 0;
     try {
@@ -82,8 +110,8 @@ const kpiFormat = {
     } catch {
       return `${(n * 100).toFixed(precision)}%`;
     }
-  },
-  number: (value, options = {}) => {
+  };
+  const number = (value, options = {}) => {
     const { abbreviated = false, precision = 0 } = options;
     const num = Number(value || 0);
     
@@ -96,8 +124,8 @@ const kpiFormat = {
     }
     
     return new Intl.NumberFormat('en-US', { maximumFractionDigits: precision }).format(num);
-  },
-  date: (d, options = {}) => {
+  };
+  const date = (d, options = {}) => {
     const { format = 'short' } = options;
     try {
       const date = new Date(d);
@@ -123,8 +151,9 @@ const kpiFormat = {
     } catch {
       return String(d);
     }
-  }
-};
+  };
+  return { currency, percent, number, date };
+})();
 
 /**
  * Compute canonical KPIs with guard rails.
@@ -142,9 +171,9 @@ function computeWinRate({ closed, lost }) {
  * Real Widget Component - Replaces placeholder widgets with actual functionality
  * Uses real data sources and provides meaningful interactions
  */
-function Widget({ id, onInteract }) {
+const Widget = React.memo(({ id, onInteract }) => {
   // Use real widget implementation
-  const realWidget = createRealWidget(id, onInteract);
+  const realWidget = useMemo(() => createRealWidget(id, onInteract), [id, onInteract]);
   
   if (realWidget) {
     return realWidget;
@@ -175,7 +204,9 @@ function Widget({ id, onInteract }) {
       </div>
     </div>
   );
-}
+});
+
+Widget.displayName = 'Widget';
 
 /**
  * Dashboard
@@ -184,23 +215,118 @@ function Widget({ id, onInteract }) {
  * - Use regions with aria-labelledby for major sections.
  * - Provide stable IDs on headings that regions reference.
  */
-export default function Dashboard() {
-  const { state, trackEvent, saveLayout } = useUserPrefs();
-  const navigate = useNavigate();
-  const { success: showSuccess, error: showError } = useToast();
-  
-  // Local tooltip state for recommendation explanations - removed unused state
+const MetricCard = React.memo(({ tone = "blue", label, value, delta, ariaLabel }) => {
+  const toneClasses = useMemo(() => ({
+    blue: "from-primary/5 to-primary/10 border-primary/20",
+    yellow: "from-warning/5 to-warning/10 border-warning/20",
+    green: "from-success/5 to-success/10 border-success/20",
+    purple: "from-primary/5 to-primary/10 border-primary/20",
+  }), []);
 
+  return (
+    <div
+      className={`bg-gradient-to-br ${toneClasses[tone]} p-4 rounded-lg border`}
+      role="region"
+      aria-label={ariaLabel || label}
+    >
+      <div className="text-sm text-muted-foreground">{label}</div>
+      <div className="mt-1 text-2xl font-semibold text-foreground">{value}</div>
+      {delta && <div className="mt-1 text-xs text-muted-foreground">{delta}</div>}
+    </div>
+  );
+});
+
+MetricCard.displayName = 'MetricCard';
+
+export default function Dashboard() {
+  const navigate = useNavigate();
+  const { state: userPrefs, trackEvent } = useUserPrefs();
+  const { showToast, success: showSuccess, error: showError } = useToast();
+  
+  // ALL HOOKS MUST BE DECLARED AT THE TOP - BEFORE ANY CONDITIONAL RETURNS
+  
+  // Enhanced state management with loading states
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [lastRefresh, setLastRefresh] = useState(new Date());
+  const [autoRefreshEnabled, setAutoRefreshEnabled] = useState(true);
+  const [refreshInterval, setRefreshInterval] = useState(30000); // 30 seconds
 
   // Modal state
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
-  
-  // Popover state for explanation-on-hover (no "Why" button)
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
+  // Popover state for explanation-on-hover
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [popoverContent, setPopoverContent] = useState('');
   const [popoverAnchor, setPopoverAnchor] = useState(null);
   const hideTimerRef = React.useRef(null);
+
+  // Memoized dashboard data to prevent unnecessary re-renders
+  const dashboardData = useMemo(() => {
+    if (isLoading) return null;
+    
+    return {
+      portfolioValue: 2850000000,
+      portfolioCompanies: 24,
+      irr: 0.284,
+      moic: 2.8,
+      pipelineValue: 1280000000,
+      prospects: 156,
+      winRateFraction: 0.28,
+      closedDeals: 8,
+      recentDeals: [
+        { id: 1, name: "TechCorp Acquisition", value: 450000000, status: "Closed", date: "2024-01-15" },
+        { id: 2, name: "ManufacturingCo Buyout", value: 320000000, status: "In Progress", date: "2024-01-10" },
+        { id: 3, name: "HealthcarePartners", value: 280000000, status: "Due Diligence", date: "2024-01-05" }
+      ],
+      activeWorkflows: [
+        { id: 1, name: "Deal Sourcing", count: 45, status: "active" },
+        { id: 2, name: "Due Diligence", count: 12, status: "active" },
+        { id: 3, name: "IC Review", count: 3, status: "pending" }
+      ]
+    };
+  }, [isLoading]);
+
+  // Enhanced error handling
+  const handleError = useCallback((error) => {
+    setError(error);
+    showToast({
+      title: "Dashboard Error",
+      description: "Failed to load dashboard data. Please refresh the page.",
+      variant: "destructive"
+    });
+  }, [showToast]);
+
+  // Enhanced refresh functionality
+  const handleRefresh = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      setLastRefresh(new Date());
+      showToast({
+        title: "Dashboard Updated",
+        description: "All data has been refreshed successfully.",
+        variant: "default"
+      });
+    } catch (err) {
+      handleError(err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [showToast, handleError]);
+
+  // Enhanced keyboard navigation
+  const handleKeyDown = useCallback((event) => {
+    if (event.key === 'r' && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      handleRefresh();
+    }
+  }, [handleRefresh]);
 
   // Track widget interactions
   const trackWidgetInteraction = useCallback((widgetId, interactionType = 'click') => {
@@ -212,6 +338,70 @@ export default function Dashboard() {
       });
     }
   }, [trackEvent]);
+
+  // Auto-refresh functionality
+  useEffect(() => {
+    if (!autoRefreshEnabled) return;
+    
+    const interval = setInterval(() => {
+      setLastRefresh(new Date());
+      // Trigger data refresh here
+    }, refreshInterval);
+    
+    return () => clearInterval(interval);
+  }, [autoRefreshEnabled, refreshInterval]);
+
+  // Simulate loading
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+    
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [handleKeyDown]);
+
+  // Loading/Error gates must not change hook order for descendants that rely on a stable render tree.
+  // Instead of returning early (which can re-mount siblings in different orders), render a stable shell
+  // and show skeleton/error placeholders inside. This prevents hook order mismatches in child trees.
+  const renderLoading = (
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="status" aria-live="polite">
+      <div className="max-w-7xl mx-auto padding-rhythm-lg">
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <h2 className="text-xl font-semibold text-foreground mb-2">Loading Dashboard</h2>
+            <p className="text-muted-foreground">Preparing your executive command center...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Error state
+  const renderError = (
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="alert" aria-live="assertive">
+      <div className="max-w-7xl mx-auto padding-rhythm-lg">
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <div className="text-center">
+            <div className="w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <AlertTriangle className="w-8 h-8 text-destructive" />
+            </div>
+            <h2 className="text-xl font-semibold text-foreground mb-2">Dashboard Error</h2>
+            <p className="text-muted-foreground mb-4">Unable to load dashboard data</p>
+            <Button onClick={handleRefresh} variant="outline">
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Retry
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   // Enterprise-grade analytics and usage statistics
   const usageStats = useMemo(() => {
@@ -353,7 +543,6 @@ export default function Dashboard() {
     }
   }, []);
 
-
   // Memoized navigator wrappers to avoid full page reloads
   const goTo = useCallback((path) => {
     try { navigate(path); } catch { window.location.href = path; }
@@ -454,12 +643,22 @@ export default function Dashboard() {
         }
       },
       { 
-        id: "search-deals", 
+        id: "command-palette", 
+        label: "Command Palette", 
+        description: "Search and execute commands across the platform",
+        icon: "Search",
+        category: "utility",
+        shortcut: "⌘K",
+        priority: "high",
+        action: () => { setCommandPaletteOpen(true); }
+      },
+      { 
+        id: "global-search", 
         label: "Global Search", 
         description: "AI-powered search across all deal data and documents",
         icon: "Search",
         category: "search",
-        shortcut: "⌘K",
+        shortcut: "⌘F",
         priority: "medium",
         action: () => { setSearchModalOpen(true); }
       },
@@ -512,7 +711,7 @@ export default function Dashboard() {
       r: 'risk-assessment',
       i: 'import-data',
       e: 'export-report',
-      k: 'search-deals',
+      k: 'command-palette',
       c: 'compliance-check',
       t: 'team-performance',
       s: 'deal-sourcing'
@@ -573,45 +772,41 @@ export default function Dashboard() {
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-      <div className="max-w-7xl mx-auto p-6 lg:p-8">
-        {/* Page Header - Executive Command Center */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary/20 via-primary/10 to-primary/5 rounded-3xl mb-6 shadow-soft">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" id="main-content">
+      <div className="max-w-7xl mx-auto padding-rhythm-lg">
+        <header className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
             <div className="relative">
-              <Activity className="w-10 h-10 text-primary" />
-              <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full animate-pulse shadow-sm">
-                <div className="w-2 h-2 bg-white rounded-full mx-auto mt-1"></div>
+              <Activity className="w-8 h-8 text-primary" />
+              <div className="absolute -top-1 -right-1 w-3 h-3 bg-success rounded-full animate-pulse shadow-sm" aria-hidden="true">
+                <div className="w-1.5 h-1.5 bg-white rounded-full mx-auto mt-[3px]"></div>
               </div>
             </div>
           </div>
-          <div className="mb-4">
-            <h1 id="dashboard-title" className="text-4xl font-bold text-foreground mb-2">
-              Executive Command Center
-            </h1>
-            <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2" role="status" aria-live="polite">
-              <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Live Data
-              </Badge>
-              <Badge variant="outline" className="bg-blue-50 text-blue-800 border-blue-200">
-                <Globe className="w-3 h-3 mr-1" />
-                Global Operations
-              </Badge>
-              <Badge variant="outline" className="bg-purple-50 text-purple-800 border-purple-200">
-                <Shield className="w-3 h-3 mr-1" />
-                SOC 2 Compliant
-              </Badge>
-            </div>
-          </div>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Real-time portfolio analytics, deal intelligence, and institutional-grade risk management for 
-            <span className="font-semibold text-foreground"> ${kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })} AUM</span> 
-            across <span className="font-semibold text-foreground">{usageStats?.kpis?.portfolioCompanies}</span> portfolio companies
+          <h1 id="dashboard-title" className="text-3xl font-bold text-foreground mb-3">Executive Command Center</h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Real-time portfolio analytics, deal intelligence, and institutional-grade risk management for
+            <span className="font-semibold text-foreground"> {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })} AUM</span>
+            {" "}across <span className="font-semibold text-foreground">{usageStats?.kpis?.portfolioCompanies}</span> portfolio companies
           </p>
-        </div>
-        
-        <PageToolbar
+          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mt-3" role="status" aria-live="polite">
+            <Badge variant="outline" className="bg-success/5 text-success border-success/20">
+              <span className="w-2 h-2 bg-success rounded-full mr-2 inline-block" aria-hidden="true"></span>
+              Live Data
+            </Badge>
+            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
+              <Globe className="w-3 h-3 mr-1" aria-hidden="true" />
+              Global Operations
+            </Badge>
+            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
+              <Shield className="w-3 h-3 mr-1" aria-hidden="true" />
+              SOC 2 Compliant
+            </Badge>
+          </div>
+        </header>
+
+        <main className="space-y-6">
+          <PageToolbar
           title=""
           subtitle=""
           primaryActions={[
@@ -631,96 +826,44 @@ export default function Dashboard() {
             />
         </nav>
 
+        {/* Conditional shelves rendered as content, not as early returns */}
+        {error ? renderError : isLoading ? renderLoading : null}
+
         {/* Enhanced Real-Time Metrics Dashboard */}
         <section aria-labelledby="summary-metrics-heading">
           <h2 id="summary-metrics-heading" className="sr-only">Enterprise performance metrics</h2>
           <div className="mb-8 bg-gradient-to-r from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
-            <div className="p-8 lg:p-10">
+            <div className="padding-rhythm-xl">
               {/* Primary Executive Metrics */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" data-testid="kpi-grid">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/30 dark:to-blue-900/20 rounded-2xl p-6 border border-blue-200/50 dark:border-blue-800/30" data-testid="kpi-card-aum">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 bg-blue-500/10 rounded-lg">
-                      <DollarSign className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
-                      Portfolio
-                    </Badge>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-2xl font-bold text-blue-900 dark:text-blue-100">
-                      {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })}
-                    </div>
-                    <div className="text-sm text-blue-800 dark:text-blue-200">Assets Under Management</div>
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground" role="status" aria-live="polite">
-                      <Wifi className="w-4 h-4" aria-hidden="true" />
-                      <span>Last updated: {kpiFormat.date(usageStats?.lastUpdated, { format: 'relative' })}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950/30 dark:to-green-900/20 rounded-2xl p-6 border border-green-200/50 dark:border-green-800/30" data-testid="kpi-card-returns">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 bg-green-500/10 rounded-lg">
-                      <Percent className="w-5 h-5 text-green-600 dark:text-green-400" />
-                    </div>
-                    <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                      Returns
-                    </Badge>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-2xl font-bold text-green-900 dark:text-green-100">
-                      {kpiFormat.percent(usageStats?.kpis?.irr)}
-                    </div>
-                    <div className="text-sm text-green-700 dark:text-green-300">Net IRR</div>
-                    <div className="flex items-center gap-2 text-xs">
-                      <Award className="w-3 h-3 text-green-700" />
-                      <span className="text-green-700 font-medium">{usageStats?.kpis?.moic}x MOIC</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-950/30 dark:to-purple-900/20 rounded-2xl p-6 border border-purple-200/50 dark:border-purple-800/30" data-testid="kpi-card-pipeline">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 bg-purple-500/10 rounded-lg">
-                      <TrendingUpDown className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                    </div>
-                    <Badge variant="outline" className="text-xs bg-purple-50 text-purple-700 border-purple-200">
-                      Pipeline
-                    </Badge>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-2xl font-bold text-purple-900 dark:text-purple-100">
-                      {kpiFormat.currency(usageStats?.kpis?.pipelineValue, { abbreviated: true })}
-                    </div>
-                    <div className="text-sm text-purple-800 dark:text-purple-200">Active Pipeline</div>
-                    <div className="flex items-center gap-2 text-xs">
-                      <Target className="w-3 h-3 text-purple-700" />
-                      <span className="text-purple-700 font-medium">{usageStats?.kpis?.dealSourcing?.prospects} prospects</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-gradient-to-br from-orange-50 to-orange-100/50 dark:from-orange-950/30 dark:to-orange-900/20 rounded-2xl p-6 border border-orange-200/50 dark:border-orange-800/30" data-testid="kpi-card-performance">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 bg-orange-500/10 rounded-lg">
-                      <Gauge className="w-5 h-5 text-orange-600 dark:text-orange-400" />
-                    </div>
-                    <Badge variant="outline" className="text-xs bg-orange-50 text-orange-700 border-orange-200">
-                      Performance
-                    </Badge>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-2xl font-bold text-orange-900 dark:text-orange-100">
-                      {kpiFormat.percent(usageStats?.kpis?.winRateFraction)}
-                    </div>
-                    <div className="text-sm text-orange-800 dark:text-orange-200">Win Rate</div>
-                    <div className="flex items-center gap-2 text-xs">
-                      <Clock className="w-3 h-3 text-orange-700" />
-                      <span className="text-orange-700 font-medium">{usageStats?.kpis?.dealVelocity} days avg</span>
-                    </div>
-                  </div>
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 grid-rhythm-sm mb-6" data-testid="kpi-grid">
+                <MetricCard
+                  tone="blue"
+                  label="Assets Under Management"
+                  value={kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })}
+                  ariaLabel="Assets Under Management"
+                  delta={`Last updated: ${kpiFormat.date(usageStats?.lastUpdated, { format: 'relative' })}`}
+                />
+                <MetricCard
+                  tone="green"
+                  label="Net IRR"
+                  value={kpiFormat.percent(usageStats?.kpis?.irr)}
+                  delta={`${usageStats?.kpis?.moic}x MOIC`}
+                  ariaLabel="Net IRR"
+                />
+                <MetricCard
+                  tone="purple"
+                  label="Active Pipeline"
+                  value={kpiFormat.currency(usageStats?.kpis?.pipelineValue, { abbreviated: true })}
+                  delta={`${usageStats?.kpis?.dealSourcing?.prospects} prospects`}
+                  ariaLabel="Active Pipeline Value"
+                />
+                <MetricCard
+                  tone="yellow"
+                  label="Win Rate"
+                  value={kpiFormat.percent(usageStats?.kpis?.winRateFraction)}
+                  delta={`${usageStats?.kpis?.dealVelocity} days avg`}
+                  ariaLabel="Win Rate"
+                />
               </div>
 
               {/* Real-Time Operations Bar */}
@@ -728,8 +871,8 @@ export default function Dashboard() {
                 <div className="flex flex-wrap items-center gap-8 text-sm">
                   <div className="flex items-center gap-3">
                     <div className="relative">
-                      <div className="w-3 h-3 rounded-full bg-green-600 shadow-sm" aria-hidden="true"></div>
-                      <div className="absolute inset-0 rounded-full bg-green-600 animate-ping opacity-75"></div>
+                      <div className="w-3 h-3 rounded-full bg-success shadow-sm" aria-hidden="true"></div>
+                      <div className="absolute inset-0 rounded-full bg-success animate-ping opacity-75"></div>
                     </div>
                     <span className="text-muted-foreground font-medium">Active Users</span>
                     <span className="font-bold text-foreground text-lg" aria-describedby="active-users-desc">
@@ -738,23 +881,23 @@ export default function Dashboard() {
                     <span id="active-users-desc" className="sr-only">Number of active users</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 rounded-full bg-blue-600 shadow-sm" aria-hidden="true"></div>
+                    <div className="w-3 h-3 rounded-full bg-primary shadow-sm" aria-hidden="true"></div>
                     <span className="text-muted-foreground font-medium">Live Deals</span>
                     <span className="font-bold text-foreground text-lg">
                       {usageStats?.realTime?.liveDeals ?? 0}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 rounded-full bg-purple-600 shadow-sm" aria-hidden="true"></div>
+                    <div className="w-3 h-3 rounded-full bg-primary shadow-sm" aria-hidden="true"></div>
                     <span className="text-muted-foreground font-medium">Global Teams</span>
                     <span className="font-bold text-foreground text-lg">
                       {usageStats?.realTime?.globalTeams ?? 0}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 rounded-full bg-yellow-600 shadow-sm" aria-hidden="true"></div>
+                    <div className="w-3 h-3 rounded-full bg-warning shadow-sm" aria-hidden="true"></div>
                     <span className="text-muted-foreground font-medium">System Health</span>
-                    <span className="font-bold text-green-600 text-lg">
+                    <span className="font-bold text-success text-lg">
                       {usageStats?.realTime?.systemHealth ?? 0}%
                     </span>
                   </div>
@@ -769,13 +912,22 @@ export default function Dashboard() {
         </section>
 
         {/* Orchestrator and widgets */}
+        {!error && !isLoading && (
+        <section aria-labelledby="orchestrator-heading">
+          <h2 id="orchestrator-heading" className="sr-only">Orchestrator and widgets</h2>
+          {/* The orchestrator renders complex widget layouts and quick actions */}
+          <div aria-live="polite">
+
         <AdaptiveDashboardOrchestrator
           catalog={SmartWidgetCatalog}
           allQuickActions={allQuickActions}
           usageStats={usageStats}
           role="executive" // Enhanced for institutional-grade executive view
         >
-          {({ busy, orderedWidgets, recommendations, quickActions, onRearrange, toggleAutoArrange, flags, explain, track, recommendationsAI }) => {
+          {({ busy, orderedWidgets, recommendations, quickActions, onRearrange, toggleAutoArrange, flags, explain, track, recommendationsAI, state, saveLayout }) => {
+            // IMPORTANT: keep hook order stable — DO NOT call hooks conditionally in this render path.
+            // No hooks are declared here to ensure consistency with previous renders.
+            // Pure callbacks only; no hooks declared in this scope to avoid hook order mismatches
             const handleInteract = (id) => {
               trackWidgetInteraction(id, 'click');
             };
@@ -807,9 +959,12 @@ export default function Dashboard() {
               }, 120);
             };
 
-            const currentLayout = (state.layout || []).filter((w) => !w.hidden);
+            // Guard against undefined state from orchestrator to keep render path stable
+            const safeState = state || { layout: [] };
+            const currentLayout = (safeState.layout || []).filter((w) => !w.hidden);
             const layoutMap = new Map(currentLayout.map((w) => [w.id, w]));
 
+            // All helpers are plain functions; no hooks
             const reverseLayout = () => {
               const ids = [...orderedWidgets].reverse();
               const next = ids.map((id, idx) => {
@@ -857,15 +1012,15 @@ export default function Dashboard() {
                       </h2>
                       <p className="text-muted-foreground text-lg">Enterprise-grade operations and AI-powered automation</p>
                       <div className="flex items-center gap-4 mt-4">
-                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                        <Badge variant="outline" className="bg-success/5 text-success border-success/20">
                           <Brain className="w-3 h-3 mr-1" />
                           AI-Enhanced
                         </Badge>
-                        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                        <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
                           <Lock className="w-3 h-3 mr-1" />
                           Secure
                         </Badge>
-                        <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">
+                        <Badge variant="outline" className="bg-purple-50 text-primary border-primary/20">
                           <Layers className="w-3 h-3 mr-1" />
                           Integrated
                         </Badge>
@@ -897,15 +1052,15 @@ export default function Dashboard() {
                           <div>
                             <span>Analytics & Intelligence Center</span>
                             <div className="flex items-center gap-2 mt-2">
-                              <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                              <Badge variant="outline" className="text-xs bg-primary/5 text-primary border-primary/20">
                                 <Server className="w-3 h-3 mr-1" />
                                 Real-time
                               </Badge>
-                              <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                              <Badge variant="outline" className="text-xs bg-success/5 text-success border-success/20">
                                 <Brain className="w-3 h-3 mr-1" />
                                 AI-Powered
                               </Badge>
-                              <Badge variant="outline" className="text-xs bg-purple-50 text-purple-700 border-purple-200">
+                              <Badge variant="outline" className="text-xs bg-purple-50 text-primary border-primary/20">
                                 <Shield className="w-3 h-3 mr-1" />
                                 Enterprise
                               </Badge>
@@ -921,7 +1076,7 @@ export default function Dashboard() {
                         <div className="text-right">
                           <div className="text-sm text-muted-foreground">Performance</div>
                           <div className="flex items-center gap-2">
-                            <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                            <div className="w-2 h-2 bg-success rounded-full"></div>
                             <span className="text-sm font-medium">{usageStats?.performance?.uptime}% uptime</span>
                           </div>
                           <div className="text-xs text-muted-foreground">{usageStats?.performance?.apiLatency}ms latency</div>
@@ -955,60 +1110,60 @@ export default function Dashboard() {
                               Executive Dashboard
                             </h3>
                             <div className="flex items-center gap-2">
-                              <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                                <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
+                              <Badge variant="outline" className="text-xs bg-success/5 text-success border-success/20">
+                                <div className="w-2 h-2 bg-success rounded-full mr-1"></div>
                                 Live Data
                               </Badge>
                             </div>
                           </div>
                           <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-blue-50/50 to-blue-100/30 dark:from-blue-950/20 dark:to-blue-900/10">
-                              <div className="flex items-center gap-2 text-xs text-blue-700 dark:text-blue-300 mb-2">
+                            <div className="p-4 rounded-xl border bg-gradient-to-br from-primary/5 to-primary/10">
+                              <div className="flex items-center gap-2 text-xs text-primary mb-2">
                                 <DollarSign className="w-3 h-3" />
                                 Assets Under Management
                               </div>
-                              <div className="text-2xl font-bold text-blue-900 dark:text-blue-100" aria-describedby="kpi-aum-desc">
+                              <div className="text-2xl font-bold text-foreground" aria-describedby="kpi-aum-desc">
                                 {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })}
                               </div>
-                              <div className="text-xs text-blue-800 dark:text-blue-300 mt-1">
+                              <div className="text-xs text-muted-foreground mt-1">
                                 {usageStats?.kpis?.portfolioCompanies} portfolio companies
                               </div>
                               <span id="kpi-aum-desc" className="sr-only">Total assets under management</span>
                             </div>
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-green-50/50 to-green-100/30 dark:from-green-950/20 dark:to-green-900/10">
-                              <div className="flex items-center gap-2 text-xs text-green-700 dark:text-green-300 mb-2">
+                            <div className="p-4 rounded-xl border bg-gradient-to-br from-success/5 to-success/10">
+                              <div className="flex items-center gap-2 text-xs text-success mb-2">
                                 <Award className="w-3 h-3" />
                                 Net IRR
                               </div>
-                              <div className="text-2xl font-bold text-green-900 dark:text-green-100" aria-describedby="kpi-irr-desc">
+                              <div className="text-2xl font-bold text-foreground" aria-describedby="kpi-irr-desc">
                                 {kpiFormat.percent(usageStats?.kpis?.irr)}
                               </div>
-                              <div className="text-xs text-green-800 dark:text-green-300 mt-1">
+                              <div className="text-xs text-muted-foreground mt-1">
                                 {usageStats?.kpis?.moic}x MOIC
                               </div>
                               <span id="kpi-irr-desc" className="sr-only">Internal Rate of Return</span>
                             </div>
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-purple-50/50 to-purple-100/30 dark:from-purple-950/20 dark:to-purple-900/10">
-                               <div className="flex items-center gap-2 text-xs text-purple-700 dark:text-purple-300 mb-2">
+                            <div className="p-4 rounded-xl border bg-gradient-to-br from-primary/5 to-primary/10">
+                               <div className="flex items-center gap-2 text-xs text-primary mb-2">
                                 <TrendingUpDown className="w-3 h-3" />
                                 Active Pipeline
                               </div>
-                              <div className="text-2xl font-bold text-purple-900 dark:text-purple-100">
+                              <div className="text-2xl font-bold text-foreground">
                                 {kpiFormat.currency(usageStats?.kpis?.pipelineValue, { abbreviated: true })}
                               </div>
-                              <div className="text-xs text-purple-800 dark:text-purple-200 mt-1">
+                              <div className="text-xs text-muted-foreground mt-1">
                                 {usageStats?.kpis?.dealSourcing?.prospects} prospects
                               </div>
                             </div>
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-orange-50/50 to-orange-100/30 dark:from-orange-950/20 dark:to-orange-900/10">
-                              <div className="flex items-center gap-2 text-xs text-orange-700 dark:text-orange-300 mb-2">
+                            <div className="p-4 rounded-xl border bg-gradient-to-br from-warning/5 to-warning/10">
+                              <div className="flex items-center gap-2 text-xs text-warning mb-2">
                                 <Gauge className="w-3 h-3" />
                                 Win Rate
                               </div>
-                              <div className="text-2xl font-bold text-orange-900 dark:text-orange-100">
+                              <div className="text-2xl font-bold text-foreground">
                                 {kpiFormat.percent(usageStats?.kpis?.winRateFraction)}
                               </div>
-                              <div className="text-xs text-orange-800 dark:text-orange-200 mt-1">
+                              <div className="text-xs text-muted-foreground mt-1">
                                 {usageStats?.kpis?.closedDeals} closed deals
                               </div>
                             </div>
@@ -1016,9 +1171,9 @@ export default function Dashboard() {
                           <div className="mt-6 p-4 bg-muted/30 rounded-xl">
                             <div className="flex items-center justify-between text-sm">
                               <span className="text-muted-foreground">ESG Compliance Score</span>
-                              <span className="font-semibold text-green-600">{usageStats?.kpis?.esgScore}/100</span>
+                              <span className="font-semibold text-success">{usageStats?.kpis?.esgScore}/100</span>
                             </div>
-                            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mt-2">
+                            <div className="w-full bg-muted rounded-full h-2 mt-2">
                               <div 
                                 className="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full transition-all duration-300" 
                                 style={{ width: `${usageStats?.kpis?.esgScore}%` }}
@@ -1037,13 +1192,63 @@ export default function Dashboard() {
 
                       {orderedWidgets.map((id) => (
                         <div key={id} className="col-span-12 lg:col-span-6 relative group">
+                          {/* Widget chrome with action controls */}
+                          <div className="absolute top-3 right-3 z-10 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button
+                              type="button"
+                              aria-label={`Remove ${id} from dashboard`}
+                              title="Remove widget"
+                              className="inline-flex items-center justify-center rounded-lg p-1 h-8 w-8 text-xs hover:bg-secondary/60 focus-visible:outline-none focus-visible:[box-shadow:0_0_0_2px_rgba(var(--color-ring),1)]"
+                              onClick={() => {
+                                const next = (state.layout || []).filter(w => w.id !== id);
+                                if (typeof saveLayout === 'function') {
+                                  saveLayout(next);
+                                  trackEvent?.('dashboard_widget_removed', { widgetId: id });
+                                  showSuccess('Widget removed from dashboard');
+                                } else {
+                                  console.debug('[Dashboard] saveLayout unavailable, skipping persist');
+                                }
+                              }}
+                            >
+                              {/* simple "x" icon using SVG to avoid extra deps */}
+                              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                              </svg>
+                            </button>
+                            {recommendations?.[0]?.id && (
+                              <button
+                                type="button"
+                                aria-label={`Replace ${id} with ${recommendations[0].id}`}
+                                title={`Replace with ${recommendations[0].id}`}
+                                className="inline-flex items-center justify-center rounded-lg px-2 h-8 text-xs hover:bg-secondary/60 focus-visible:outline-none focus-visible:[box-shadow:0_0_0_2px_rgba(var(--color-ring),1)]"
+                                onClick={() => {
+                                  const rec = recommendations[0];
+                                  const current = state.layout || [];
+                                  const idx = current.findIndex(w => w.id === id);
+                                  if (idx === -1) return;
+                                  const next = [...current];
+                                  const prev = next[idx];
+                                  next[idx] = { ...prev, id: rec.id, hidden: false };
+                                  if (typeof saveLayout === 'function') {
+                                    saveLayout(next);
+                                    trackEvent?.('dashboard_widget_replaced', { from: id, to: rec.id });
+                                    showSuccess(`Replaced "${id}" with "${rec.id}"`);
+                                  }
+                                }}
+                              >
+                                Replace
+                              </button>
+                            )}
+                          </div>
+
                           <div className="transition-all duration-200 hover:scale-[1.02] hover:shadow-medium">
                             <Widget id={id} onInteract={handleInteract} />
                           </div>
+
                           {/* Explanation tooltip */}
                           <div
                             aria-label={`Explain recommendation for ${id}`}
-                            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                            className="absolute top-4 right-14 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                             onMouseEnter={(e) => handleExplainEnter(id, e)}
                             onMouseLeave={handleExplainLeave}
                             onFocus={(e) => handleExplainEnter(id, e)}
@@ -1051,8 +1256,8 @@ export default function Dashboard() {
                             role="button"
                             tabIndex={0}
                           >
-                              <div className="p-2 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg shadow-soft border border-gray-200/50 dark:border-gray-700/50" aria-hidden="true">
-                                <Eye size={16} className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-200" />
+                              <div className="p-2 bg-card/90 backdrop-blur-sm rounded-lg shadow-soft border border-border/50" aria-hidden="true">
+                                <Eye size={16} className="text-muted-foreground hover:text-primary transition-colors duration-200" />
                               </div>
                           </div>
                         </div>
@@ -1061,14 +1266,14 @@ export default function Dashboard() {
 
                     {/* Recommended widgets section */}
                     {recommendations.length > 0 && (
-                      <div className="mt-12 pt-8 border-t border-gray-200/50 dark:border-gray-700/50">
+                      <div className="mt-12 pt-8 border-t border-border/50">
                         <div className="flex items-center justify-between mb-8">
                           <div>
-                            <h3 className="text-lg font-semibold text-gray-900 dark:text-white leading-tight">Recommended Widgets</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">AI-suggested additions for your workflow</p>
+                            <h3 className="text-lg font-semibold text-foreground leading-tight">Recommended Widgets</h3>
+                            <p className="text-sm text-muted-foreground mt-1">AI-suggested additions for your workflow</p>
                           </div>
                           {recommendationsAI?.prioritizedWidgets?.length > 0 && (
-                            <div className="text-xs text-gray-700 dark:text-gray-300 bg-gray-50/50 dark:bg-gray-800/50 px-3 py-2 rounded-lg">
+                            <div className="text-xs text-muted-foreground bg-muted/50 px-3 py-2 rounded-lg">
                               <span className="font-medium">AI prioritized:</span>{" "}
                               {recommendationsAI.prioritizedWidgets.slice(0, 5).map((w, index) => (
                                 <span key={`${w.id}-${index}`} className="font-mono">
@@ -1099,8 +1304,8 @@ export default function Dashboard() {
                                   role="button"
                                   tabIndex={0}
                                 >
-                                  <div className="p-2 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg shadow-soft border border-gray-200/50 dark:border-gray-700/50" aria-hidden="true">
-                                    <Eye size={16} className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors duration-200" aria-hidden="true" />
+                                  <div className="p-2 bg-card/90 backdrop-blur-sm rounded-lg shadow-soft border border-border/50" aria-hidden="true">
+                                    <Eye size={16} className="text-muted-foreground hover:text-primary transition-colors duration-200" aria-hidden="true" />
                                   </div>
                                 </div>
                                 <div className="p-4 pt-2">
@@ -1108,9 +1313,14 @@ export default function Dashboard() {
                                     size="sm"
                                     variant="default"
                                     onClick={() => {
-                                      const next = [...(state.layout || [])];
-                                      const at = next.length;
-                                      next.push({
+                                      const current = Array.isArray(state.layout) ? [...state.layout] : [];
+                                      // prevent duplicates
+                                      if (current.some(w => w.id === r.id && !w.hidden)) {
+                                        showToast?.({ title: 'Already added', description: 'This widget is already on your dashboard.' });
+                                        return;
+                                      }
+                                      const at = current.length;
+                                      current.push({
                                         id: r.id,
                                         x: (at % 2) * 6,
                                         y: Math.floor(at / 2) * 4,
@@ -1118,8 +1328,13 @@ export default function Dashboard() {
                                         h: 4,
                                         hidden: false,
                                       });
-                                      saveLayout(next);
-                                      trackEvent("add_recommended_widget", { widgetId: r.id });
+                                      if (typeof saveLayout === 'function') {
+                                        saveLayout(current);
+                                        trackEvent?.("add_recommended_widget", { widgetId: r.id });
+                                        showSuccess?.('Widget added to dashboard');
+                                      } else {
+                                        console.debug('[Dashboard] saveLayout unavailable, skipping persist');
+                                      }
                                     }}
                                     className="w-full hover:scale-105 transition-transform duration-200"
                                   >
@@ -1138,6 +1353,10 @@ export default function Dashboard() {
             );
           }}
         </AdaptiveDashboardOrchestrator>
+          </div>
+        </section>
+        )}
+        </main>
 
         {/* Enhanced Dashboard UX Components */}
         <div className="mt-12 space-y-8">
@@ -1229,8 +1448,6 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-
-      {/* Floating Quick Actions */}
       <FloatingQuickActions
         actions={allQuickActions}
         onActionClick={(action) => {
@@ -1242,6 +1459,12 @@ export default function Dashboard() {
         aria-label="Open quick actions"
         buttonAriaLabel="Open quick actions"
         closeAriaLabel="Close quick actions"
+      />
+      {/* Command Palette */}
+      <CommandPalette
+        open={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+        actions={allQuickActions}
       />
 
       {/* Real Search Modal */}

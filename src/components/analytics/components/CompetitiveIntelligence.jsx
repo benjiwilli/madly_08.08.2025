@@ -231,11 +231,11 @@ const CompetitiveIntelligence = ({
   const getThreatColor = (threat) => {
     switch (threat) {
       case 'high':
-        return 'text-red-600 bg-red-50';
+        return 'text-destructive bg-red-50';
       case 'medium':
         return 'text-orange-600 bg-orange-50';
       case 'low':
-        return 'text-green-600 bg-green-50';
+        return 'text-success bg-green-50';
       default:
         return 'text-gray-600 bg-gray-50';
     }
@@ -306,20 +306,20 @@ const CompetitiveIntelligence = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
           <div className="flex items-center space-x-3 mb-4">
-            <Trophy className="h-6 w-6 text-blue-600" />
+            <Trophy className="h-6 w-6 text-primary" />
             <h4 className="font-semibold text-blue-900">Market Position</h4>
           </div>
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-blue-800">Overall Rank</span>
               <div className="text-right">
-                <span className="text-2xl font-bold text-blue-600">#{marketPosition.overallRank}</span>
-                <p className="text-xs text-blue-600">of {marketPosition.totalFirms}</p>
+                <span className="text-2xl font-bold text-primary">#{marketPosition.overallRank}</span>
+                <p className="text-xs text-primary">of {marketPosition.totalFirms}</p>
               </div>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-blue-800">Percentile</span>
-              <span className="text-xl font-semibold text-blue-600">
+              <span className="text-xl font-semibold text-primary">
                 {marketPosition.percentile}%
               </span>
             </div>
@@ -331,19 +331,19 @@ const CompetitiveIntelligence = ({
 
         <Card className="p-6">
           <div className="flex items-center space-x-3 mb-4">
-            <Activity className="h-6 w-6 text-green-600" />
+            <Activity className="h-6 w-6 text-success" />
             <h4 className="font-semibold">Market Share</h4>
           </div>
           <div className="space-y-3">
             <div className="text-center">
-              <span className="text-3xl font-bold text-green-600">
+              <span className="text-3xl font-bold text-success">
                 {marketShare.overall}%
               </span>
               <p className="text-sm text-gray-600">Overall Market Share</p>
             </div>
             <div className="flex items-center justify-center space-x-1">
               <TrendingUp className="h-4 w-4 text-green-500" />
-              <span className="text-sm text-green-600">
+              <span className="text-sm text-success">
                 Projected: {marketShare.projection}%
               </span>
             </div>
@@ -392,7 +392,7 @@ const CompetitiveIntelligence = ({
                 `}
               >
                 <div className="flex items-center space-x-2 mb-2">
-                  <Icon className="h-4 w-4 text-green-600" />
+                  <Icon className="h-4 w-4 text-success" />
                   <Badge variant="outline" size="xs">Active</Badge>
                 </div>
                 <h5 className="font-medium text-sm">{category.label}</h5>
@@ -406,7 +406,7 @@ const CompetitiveIntelligence = ({
       {selectedBenchmark === 'performance' && (
         <Card className="p-6">
           <h4 className="font-semibold mb-4 flex items-center space-x-2">
-            <BarChart3 className="h-5 w-5 text-blue-600" />
+            <BarChart3 className="h-5 w-5 text-primary" />
             <span>Performance Benchmarks</span>
           </h4>
 
@@ -424,7 +424,7 @@ const CompetitiveIntelligence = ({
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 text-sm">
                   <div>
                     <p className="text-gray-600">Our Firm</p>
-                    <p className="text-lg font-semibold text-blue-600">
+                    <p className="text-lg font-semibold text-primary">
                       {benchmark.metric === 'Loss Ratio' ? 
                         `${benchmark.firmValue}%` : 
                         benchmark.metric === 'MOIC' || benchmark.metric === 'DPI' ? 
@@ -457,7 +457,7 @@ const CompetitiveIntelligence = ({
                   </div>
                   <div>
                     <p className="text-gray-600">Top Decile</p>
-                    <p className="font-semibold text-green-600">
+                    <p className="font-semibold text-success">
                       {benchmark.metric === 'Loss Ratio' ? 
                         `${benchmark.topDecile}%` : 
                         benchmark.metric === 'MOIC' || benchmark.metric === 'DPI' ? 
@@ -470,8 +470,8 @@ const CompetitiveIntelligence = ({
                     <p className="text-gray-600">YoY Change</p>
                     <p className={`font-semibold ${
                       benchmark.lowerIsBetter 
-                        ? (benchmark.improvement < 0 ? 'text-green-600' : 'text-red-600')
-                        : (benchmark.improvement > 0 ? 'text-green-600' : 'text-red-600')
+                        ? (benchmark.improvement < 0 ? 'text-success' : 'text-destructive')
+                        : (benchmark.improvement > 0 ? 'text-success' : 'text-destructive')
                     }`}>
                       {benchmark.improvement > 0 ? '+' : ''}{benchmark.improvement}
                       {benchmark.metric === 'Loss Ratio' ? '%' : 

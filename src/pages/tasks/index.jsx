@@ -247,7 +247,7 @@ function IntelligentAssignment({ tasks, team, onApplied, refresh, capacityOverri
           <div key={s.taskId} className="text-sm border rounded p-2">
             <div>Task: <span className="font-medium">{tasks.find((t) => t.id === s.taskId)?.title}</span></div>
             <div>Suggested Assignee: <span className="font-medium">{team.find((m) => m.id === s.memberId)?.name || "None"}</span> {s.memberId ? `(conf: ${Math.round(s.confidence * 100)}%)` : ""}</div>
-            <div className="text-xs text-gray-500">Reasons: {s.reasons.join("; ")}</div>
+            <div className="text-xs text-muted-foreground">Reasons: {s.reasons.join("; ")}</div>
           </div>
         ))}
       </div>
@@ -303,7 +303,7 @@ function AutomatedDeadlines({ tasks, onApplied, refresh, holidaysHook }) {
             <div key={s.taskId} className="text-sm border rounded p-2">
               <div>Task: <span className="font-medium">{t?.title}</span></div>
               <div>Suggested Due: <span className="font-medium">{new Date(s.dueAt).toLocaleDateString()}</span> (conf: {Math.round(s.confidence * 100)}%)</div>
-              <div className="text-xs text-gray-500">Reasons: {s.reasons.join("; ")}</div>
+              <div className="text-xs text-muted-foreground">Reasons: {s.reasons.join("; ")}</div>
             </div>
           );
         })}
@@ -349,16 +349,16 @@ function ContextualSuggestions({ task, onApplied, refresh }) {
     <Card>
       <div className="font-semibold mb-2">Contextual Suggestions</div>
       {!suggestions?.length ? (
-        <div className="text-sm text-gray-500">No suggestions available</div>
+        <div className="text-sm text-muted-foreground">No suggestions available</div>
       ) : (
         <div className="space-y-2">
           {suggestions.map((s, idx) => (
             <div key={idx} className="border rounded p-2">
               <div className="flex justify-between items-center">
                 <div className="text-sm font-medium">{s.label}</div>
-                <div className="text-xs text-gray-500">conf: {Math.round(s.confidence * 100)}%</div>
+                <div className="text-xs text-muted-foreground">conf: {Math.round(s.confidence * 100)}%</div>
               </div>
-              <div className="text-xs text-gray-500 mb-2">Reasons: {s.reasons.join("; ")}</div>
+              <div className="text-xs text-muted-foreground mb-2">Reasons: {s.reasons.join("; ")}</div>
               <div className="flex justify-end">
                 <Button size="sm" onClick={() => apply(s)}>Apply</Button>
               </div>
@@ -387,7 +387,7 @@ function ProgressVisualization({ tasks }) {
     return (
       <div className="flex items-center gap-2">
         <div className={`h-2 rounded`} style={{ width: `${pct}%`, backgroundColor: color }} />
-        <div className="text-xs text-gray-600 w-20">{label}: {count}</div>
+        <div className="text-xs text-muted-foreground w-20">{label}: {count}</div>
       </div>
     );
   };

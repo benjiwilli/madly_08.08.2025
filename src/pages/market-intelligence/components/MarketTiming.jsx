@@ -68,11 +68,11 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
   const getSignalColor = (signal) => {
     switch (signal) {
       case 'bullish':
-        return 'text-green-600 bg-green-50';
+        return 'text-success bg-success/5';
       case 'bearish':
-        return 'text-red-600 bg-red-50';
+        return 'text-destructive bg-destructive/5';
       default:
-        return 'text-yellow-600 bg-yellow-50';
+        return 'text-warning bg-warning/5';
     }
   };
 
@@ -80,37 +80,37 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
     switch (condition) {
       case 'favorable':
       case 'high':
-        return 'text-green-600 bg-green-50';
+        return 'text-success bg-success/5';
       case 'moderate':
       case 'medium':
-        return 'text-yellow-600 bg-yellow-50';
+        return 'text-warning bg-warning/5';
       case 'unfavorable':
       case 'low':
-        return 'text-red-600 bg-red-50';
+        return 'text-destructive bg-destructive/5';
       default:
-        return 'text-gray-600 bg-gray-50';
+        return 'text-muted-foreground bg-muted/50';
     }
   };
 
   const getTrendIcon = (trend) => {
     switch (trend) {
       case 'up':
-        return <TrendingUp className="h-4 w-4 text-green-600" />;
+        return <TrendingUp className="h-4 w-4 text-success" />;
       case 'down':
-        return <TrendingDown className="h-4 w-4 text-red-600" />;
+        return <TrendingDown className="h-4 w-4 text-destructive" />;
       default:
-        return <Activity className="h-4 w-4 text-gray-600" />;
+        return <Activity className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
   const getUrgencyIcon = (urgency) => {
     switch (urgency) {
       case 'high':
-        return <AlertTriangle className="h-4 w-4 text-red-600" />;
+        return <AlertTriangle className="h-4 w-4 text-destructive" />;
       case 'medium':
-        return <Clock className="h-4 w-4 text-yellow-600" />;
+        return <Clock className="h-4 w-4 text-warning" />;
       default:
-        return <CheckCircle className="h-4 w-4 text-green-600" />;
+        return <CheckCircle className="h-4 w-4 text-success" />;
     }
   };
 
@@ -121,9 +121,9 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
         <Card>
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+              <CheckCircle className="h-8 w-8 text-success" />
             </div>
-            <h3 className="font-medium text-gray-900">Overall Conditions</h3>
+            <h3 className="font-medium text-foreground">Overall Conditions</h3>
             <Badge className={getConditionColor(timingData.currentConditions.overall)}>
               {timingData.currentConditions.overall}
             </Badge>
@@ -133,9 +133,9 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
         <Card>
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
-              <BarChart3 className="h-8 w-8 text-blue-600" />
+              <BarChart3 className="h-8 w-8 text-primary" />
             </div>
-            <h3 className="font-medium text-gray-900">Valuation Environment</h3>
+            <h3 className="font-medium text-foreground">Valuation Environment</h3>
             <Badge className={getConditionColor(timingData.currentConditions.valuation)}>
               {timingData.currentConditions.valuation}
             </Badge>
@@ -145,9 +145,9 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
         <Card>
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
-              <Activity className="h-8 w-8 text-purple-600" />
+              <Activity className="h-8 w-8 text-primary" />
             </div>
-            <h3 className="font-medium text-gray-900">Market Liquidity</h3>
+            <h3 className="font-medium text-foreground">Market Liquidity</h3>
             <Badge className={getConditionColor(timingData.currentConditions.liquidity)}>
               {timingData.currentConditions.liquidity}
             </Badge>
@@ -157,9 +157,9 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
         <Card>
           <CardContent className="p-4 text-center">
             <div className="flex items-center justify-center mb-2">
-              <TrendingUp className="h-8 w-8 text-orange-600" />
+              <TrendingUp className="h-8 w-8 text-warning" />
             </div>
-            <h3 className="font-medium text-gray-900">Competition Level</h3>
+            <h3 className="font-medium text-foreground">Competition Level</h3>
             <Badge className={getConditionColor(timingData.currentConditions.competition)}>
               {timingData.currentConditions.competition}
             </Badge>
@@ -178,28 +178,28 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-gray-900 mb-4">Current Phase</h4>
+              <h4 className="font-medium text-foreground mb-4">Current Phase</h4>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600">Cycle Phase:</span>
-                  <Badge className="bg-blue-100 text-blue-800">
+                  <span className="text-muted-foreground">Cycle Phase:</span>
+                  <Badge className="bg-primary/10 text-blue-800">
                     {timingData.marketCycle.phase}
                   </Badge>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600">Confidence Level:</span>
+                  <span className="text-muted-foreground">Confidence Level:</span>
                   <span className="font-medium">
                     {(timingData.marketCycle.confidence * 100).toFixed(0)}%
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600">Time in Phase:</span>
+                  <span className="text-muted-foreground">Time in Phase:</span>
                   <span className="font-medium">
                     {timingData.marketCycle.timeInPhase} months
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600">Next Phase Est.:</span>
+                  <span className="text-muted-foreground">Next Phase Est.:</span>
                   <span className="font-medium">
                     {timingData.marketCycle.nextPhaseEstimate}
                   </span>
@@ -208,13 +208,13 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
             </div>
 
             <div>
-              <h4 className="font-medium text-gray-900 mb-4">Key Indicators</h4>
+              <h4 className="font-medium text-foreground mb-4">Key Indicators</h4>
               <div className="space-y-3">
                 {timingData.indicators.map((indicator, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                  <div key={index} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                     <div className="flex items-center space-x-3">
                       {getTrendIcon(indicator.trend)}
-                      <span className="font-medium text-gray-900">{indicator.name}</span>
+                      <span className="font-medium text-foreground">{indicator.name}</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <span className="font-medium">
@@ -251,17 +251,17 @@ export default function MarketTiming({ sector = 'Technology', timeframe = '12m' 
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-2">
                       {getUrgencyIcon(rec.urgency)}
-                      <h4 className="font-medium text-gray-900">{rec.action}</h4>
+                      <h4 className="font-medium text-foreground">{rec.action}</h4>
                       <Badge variant="outline">{rec.confidence} confidence</Badge>
                       <Badge className={
-                        rec.urgency === 'high' ? 'bg-red-100 text-red-800' :
-                        rec.urgency === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                        'bg-green-100 text-green-800'
+                        rec.urgency === 'high' ? 'bg-destructive/10 text-red-800' :
+                        rec.urgency === 'medium' ? 'bg-warning/10 text-yellow-800' :
+                        'bg-success/10 text-green-800'
                       }>
                         {rec.urgency} urgency
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-600">{rec.rationale}</p>
+                    <p className="text-sm text-muted-foreground">{rec.rationale}</p>
                   </div>
                 </div>
               </div>

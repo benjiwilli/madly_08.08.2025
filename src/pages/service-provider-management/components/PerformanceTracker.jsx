@@ -147,26 +147,26 @@ const PerformanceTracker = () => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white p-6 rounded-lg shadow-sm border border-gray-200"
+      className="bg-white p-6 rounded-lg shadow-sm border border-border"
     >
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600">{title}</p>
-          <p className="text-2xl font-bold text-gray-900">{value}%</p>
+          <p className="text-sm font-medium text-muted-foreground">{title}</p>
+          <p className="text-2xl font-bold text-foreground">{value}%</p>
         </div>
-        <Icon className="h-8 w-8 text-blue-600" />
+        <Icon className="h-8 w-8 text-primary" />
       </div>
       <div className="mt-2 flex items-center">
         {trend === 'up' ? (
-          <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
+          <TrendingUp className="h-4 w-4 text-success mr-1" />
         ) : trend === 'down' ? (
-          <TrendingDown className="h-4 w-4 text-red-600 mr-1" />
+          <TrendingDown className="h-4 w-4 text-destructive mr-1" />
         ) : (
-          <RefreshCw className="h-4 w-4 text-gray-600 mr-1" />
+          <RefreshCw className="h-4 w-4 text-muted-foreground mr-1" />
         )}
         <span className={`text-sm ${
-          trend === 'up' ? 'text-green-600' : 
-          trend === 'down' ? 'text-red-600' : 'text-gray-600'
+          trend === 'up' ? 'text-success' : 
+          trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
         }`}>
           {change > 0 ? '+' : ''}{change}% from last period
         </span>
@@ -175,24 +175,24 @@ const PerformanceTracker = () => {
   );
 
   const ProviderPerformanceRow = ({ provider }) => (
-    <div className="bg-white p-4 rounded-lg border border-gray-200 hover:shadow-sm transition-shadow">
+    <div className="bg-white p-4 rounded-lg border border-border hover:shadow-sm transition-shadow">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h4 className="font-medium text-gray-900">{provider.name}</h4>
-          <p className="text-sm text-gray-600">{provider.category}</p>
+          <h4 className="font-medium text-foreground">{provider.name}</h4>
+          <p className="text-sm text-muted-foreground">{provider.category}</p>
         </div>
         <div className="flex items-center space-x-2">
-          <span className="text-lg font-bold text-gray-900">{provider.score}%</span>
+          <span className="text-lg font-bold text-foreground">{provider.score}%</span>
           {provider.trend === 'up' ? (
-            <TrendingUp className="h-4 w-4 text-green-600" />
+            <TrendingUp className="h-4 w-4 text-success" />
           ) : provider.trend === 'down' ? (
-            <TrendingDown className="h-4 w-4 text-red-600" />
+            <TrendingDown className="h-4 w-4 text-destructive" />
           ) : (
-            <RefreshCw className="h-4 w-4 text-gray-600" />
+            <RefreshCw className="h-4 w-4 text-muted-foreground" />
           )}
           <span className={`text-sm ${
-            provider.trend === 'up' ? 'text-green-600' : 
-            provider.trend === 'down' ? 'text-red-600' : 'text-gray-600'
+            provider.trend === 'up' ? 'text-success' : 
+            provider.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
           }`}>
             {provider.change > 0 ? '+' : ''}{provider.change}%
           </span>
@@ -208,7 +208,7 @@ const PerformanceTracker = () => {
                 style={{ width: `${value}%` }}
               />
             </div>
-            <p className="text-xs text-gray-600 capitalize">{key}</p>
+            <p className="text-xs text-muted-foreground capitalize">{key}</p>
             <p className="text-sm font-medium">{value}%</p>
           </div>
         ))}
@@ -217,11 +217,11 @@ const PerformanceTracker = () => {
   );
 
   const ReviewCard = ({ review }) => (
-    <div className="bg-white p-4 rounded-lg border border-gray-200">
+    <div className="bg-white p-4 rounded-lg border border-border">
       <div className="flex items-start justify-between mb-2">
         <div>
-          <h4 className="font-medium text-gray-900">{review.provider}</h4>
-          <p className="text-sm text-gray-600">{review.project}</p>
+          <h4 className="font-medium text-foreground">{review.provider}</h4>
+          <p className="text-sm text-muted-foreground">{review.project}</p>
         </div>
         <div className="flex items-center">
           {[...Array(5)].map((_, i) => (
@@ -234,8 +234,8 @@ const PerformanceTracker = () => {
           ))}
         </div>
       </div>
-      <p className="text-sm text-gray-700 mb-3">{review.comment}</p>
-      <div className="flex items-center justify-between text-xs text-gray-500">
+      <p className="text-sm text-foreground mb-3">{review.comment}</p>
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>Reviewed by {review.reviewer}</span>
         <span>{review.date}</span>
       </div>
@@ -250,7 +250,7 @@ const PerformanceTracker = () => {
           <select
             value={selectedTimeRange}
             onChange={(e) => setSelectedTimeRange(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {timeRanges.map(range => (
               <option key={range.value} value={range.value}>
@@ -261,7 +261,7 @@ const PerformanceTracker = () => {
           <select
             value={selectedMetric}
             onChange={(e) => setSelectedMetric(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {metrics.map(metric => (
               <option key={metric.value} value={metric.value}>
@@ -271,11 +271,11 @@ const PerformanceTracker = () => {
           </select>
         </div>
         <div className="flex items-center space-x-2">
-          <button className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+          <button className="inline-flex items-center px-3 py-2 border border-border rounded-lg text-sm font-medium text-foreground bg-white hover:bg-muted/50">
             <RefreshCw className="h-4 w-4 mr-2" />
             Refresh
           </button>
-          <button className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+          <button className="inline-flex items-center px-3 py-2 border border-border rounded-lg text-sm font-medium text-foreground bg-white hover:bg-muted/50">
             <Download className="h-4 w-4 mr-2" />
             Export
           </button>
@@ -316,13 +316,13 @@ const PerformanceTracker = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top Performers */}
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-              <Award className="h-5 w-5 text-green-600 mr-2" />
+            <h3 className="text-lg font-semibold text-foreground flex items-center">
+              <Award className="h-5 w-5 text-success mr-2" />
               Top Performers
             </h3>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+            <button className="text-primary hover:text-primary text-sm font-medium">
               View All
             </button>
           </div>
@@ -334,13 +334,13 @@ const PerformanceTracker = () => {
         </div>
 
         {/* Improvement Needed */}
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-              <AlertTriangle className="h-5 w-5 text-orange-600 mr-2" />
+            <h3 className="text-lg font-semibold text-foreground flex items-center">
+              <AlertTriangle className="h-5 w-5 text-warning mr-2" />
               Needs Improvement
             </h3>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+            <button className="text-primary hover:text-primary text-sm font-medium">
               Take Action
             </button>
           </div>
@@ -349,19 +349,19 @@ const PerformanceTracker = () => {
               <div key={provider.id} className="bg-orange-50 p-4 rounded-lg border border-orange-200">
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <h4 className="font-medium text-gray-900">{provider.name}</h4>
-                    <p className="text-sm text-gray-600">{provider.category}</p>
+                    <h4 className="font-medium text-foreground">{provider.name}</h4>
+                    <p className="text-sm text-muted-foreground">{provider.category}</p>
                   </div>
                   <div className="text-right">
                     <span className="text-lg font-bold text-orange-700">{provider.score}%</span>
                     <div className="flex items-center">
-                      <TrendingDown className="h-4 w-4 text-red-600 mr-1" />
-                      <span className="text-sm text-red-600">{provider.change}%</span>
+                      <TrendingDown className="h-4 w-4 text-destructive mr-1" />
+                      <span className="text-sm text-destructive">{provider.change}%</span>
                     </div>
                   </div>
                 </div>
                 <div className="mb-3">
-                  <p className="text-sm text-gray-600 mb-1">Key Issues:</p>
+                  <p className="text-sm text-muted-foreground mb-1">Key Issues:</p>
                   <div className="flex flex-wrap gap-1">
                     {provider.issues.map((issue, index) => (
                       <span key={index} className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-md">
@@ -371,8 +371,8 @@ const PerformanceTracker = () => {
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-500">Last review: {provider.lastReview}</span>
-                  <button className="text-orange-600 hover:text-orange-700 text-sm font-medium">
+                  <span className="text-xs text-muted-foreground">Last review: {provider.lastReview}</span>
+                  <button className="text-warning hover:text-orange-700 text-sm font-medium">
                     Schedule Review
                   </button>
                 </div>
@@ -383,13 +383,13 @@ const PerformanceTracker = () => {
       </div>
 
       {/* Recent Reviews */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-            <ThumbsUp className="h-5 w-5 text-blue-600 mr-2" />
+          <h3 className="text-lg font-semibold text-foreground flex items-center">
+            <ThumbsUp className="h-5 w-5 text-primary mr-2" />
             Recent Reviews
           </h3>
-          <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+          <button className="text-primary hover:text-primary text-sm font-medium">
             Add Review
           </button>
         </div>
@@ -401,15 +401,15 @@ const PerformanceTracker = () => {
       </div>
 
       {/* Performance Trends Chart Placeholder */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-          <BarChart3 className="h-5 w-5 text-blue-600 mr-2" />
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
+        <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center">
+          <BarChart3 className="h-5 w-5 text-primary mr-2" />
           Performance Trends
         </h3>
-        <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+        <div className="h-64 bg-muted/50 rounded-lg flex items-center justify-center">
           <div className="text-center">
             <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-2" />
-            <p className="text-gray-500">Performance trend chart would be rendered here</p>
+            <p className="text-muted-foreground">Performance trend chart would be rendered here</p>
             <p className="text-sm text-gray-400">Integration with charting library needed</p>
           </div>
         </div>

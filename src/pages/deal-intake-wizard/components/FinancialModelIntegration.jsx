@@ -237,9 +237,9 @@ const FinancialModelIntegration = ({ dealData, extractedData, marketData, valuat
 
   const getValuationColor = (value, baseValue) => {
     const ratio = value / baseValue;
-    if (ratio > 1.1) return 'text-green-600';
-    if (ratio < 0.9) return 'text-red-600';
-    return 'text-yellow-600';
+    if (ratio > 1.1) return 'text-success';
+    if (ratio < 0.9) return 'text-destructive';
+    return 'text-warning';
   };
 
   return (
@@ -336,13 +336,13 @@ const FinancialModelIntegration = ({ dealData, extractedData, marketData, valuat
                 <p className="text-sm text-muted-foreground">Enterprise Value</p>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 mb-2">
+                <div className="text-2xl font-bold text-primary mb-2">
                   {formatPercentage(dcfModel.metrics.irr)}
                 </div>
                 <p className="text-sm text-muted-foreground">Projected IRR</p>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 mb-2">
+                <div className="text-2xl font-bold text-success mb-2">
                   {dcfModel.metrics.paybackPeriod}
                 </div>
                 <p className="text-sm text-muted-foreground">Payback Period (Years)</p>
@@ -496,13 +496,13 @@ const FinancialModelIntegration = ({ dealData, extractedData, marketData, valuat
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Growth vs Market:</span>
-                    <span className={`text-sm font-medium ${modelAssumptions.growthRate > (marketData.benchmarks.growthRate || 0) ? 'text-green-600' : 'text-red-600'}`}>
+                    <span className={`text-sm font-medium ${modelAssumptions.growthRate > (marketData.benchmarks.growthRate || 0) ? 'text-success' : 'text-destructive'}`}>
                       {modelAssumptions.growthRate > (marketData.benchmarks.growthRate || 0) ? 'Above' : 'Below'}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm text-muted-foreground">Multiple vs Market:</span>
-                    <span className={`text-sm font-medium ${dcfModel?.equityValue / (extractedData?.financial_metrics?.ebitda?.value || 1) > (marketData.benchmarks.avgMultiple || 0) ? 'text-green-600' : 'text-red-600'}`}>
+                    <span className={`text-sm font-medium ${dcfModel?.equityValue / (extractedData?.financial_metrics?.ebitda?.value || 1) > (marketData.benchmarks.avgMultiple || 0) ? 'text-success' : 'text-destructive'}`}>
                       {dcfModel?.equityValue / (extractedData?.financial_metrics?.ebitda?.value || 1) > (marketData.benchmarks.avgMultiple || 0) ? 'Above' : 'Below'}
                     </span>
                   </div>

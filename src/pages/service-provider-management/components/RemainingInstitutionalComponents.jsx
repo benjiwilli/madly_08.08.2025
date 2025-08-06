@@ -17,23 +17,23 @@ import {
  */
 
 const Section = ({ icon: Icon, title, subtitle, children, actionLabel }) => (
-  <div className="bg-white p-6 rounded-lg border border-gray-200">
+  <div className="bg-white p-6 rounded-lg border border-border">
     <div className="flex items-center justify-between mb-3">
-      <h3 className="text-lg font-semibold text-gray-900 flex items-center">
-        <Icon className="h-5 w-5 text-blue-600 mr-2" />
+      <h3 className="text-lg font-semibold text-foreground flex items-center">
+        <Icon className="h-5 w-5 text-primary mr-2" />
         {title}
       </h3>
-      {actionLabel && <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">{actionLabel}</button>}
+      {actionLabel && <button className="text-primary hover:text-primary text-sm font-medium">{actionLabel}</button>}
     </div>
-    {subtitle && <p className="text-sm text-gray-600 mb-4">{subtitle}</p>}
+    {subtitle && <p className="text-sm text-muted-foreground mb-4">{subtitle}</p>}
     {children}
   </div>
 );
 
 const Stat = ({ label, value, positive = true }) => (
-  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-    <p className="text-xs text-gray-500">{label}</p>
-    <p className={`mt-1 text-xl font-semibold ${positive ? 'text-gray-900' : 'text-gray-900'}`}>{value}</p>
+  <div className="p-4 bg-muted/50 rounded-lg border border-border">
+    <p className="text-xs text-muted-foreground">{label}</p>
+    <p className={`mt-1 text-xl font-semibold ${positive ? 'text-foreground' : 'text-foreground'}`}>{value}</p>
   </div>
 );
 
@@ -59,18 +59,18 @@ export const CostOptimizationEngine = () => {
       </div>
       <div className="space-y-3">
         {savings.map((s, i) => (
-          <div key={i} className="p-4 rounded-lg border border-gray-200 flex items-start justify-between">
+          <div key={i} className="p-4 rounded-lg border border-border flex items-start justify-between">
             <div>
-              <p className="font-medium text-gray-900">{s.area}</p>
-              <p className="text-sm text-gray-600">{s.lever}</p>
-              <div className="mt-2 text-xs text-gray-600 flex gap-3">
-                <span>Effort: <span className="font-medium text-gray-800">{s.effort}</span></span>
-                <span>Timeline: <span className="font-medium text-gray-800">{s.timeline}</span></span>
+              <p className="font-medium text-foreground">{s.area}</p>
+              <p className="text-sm text-muted-foreground">{s.lever}</p>
+              <div className="mt-2 text-xs text-muted-foreground flex gap-3">
+                <span>Effort: <span className="font-medium text-foreground">{s.effort}</span></span>
+                <span>Timeline: <span className="font-medium text-foreground">{s.timeline}</span></span>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-lg font-semibold text-green-700">${(s.potential / 1000).toFixed(0)}K</p>
-              <button className="mt-2 text-blue-600 hover:text-blue-700 text-sm font-medium">Create Playbook</button>
+              <p className="text-lg font-semibold text-success">${(s.potential / 1000).toFixed(0)}K</p>
+              <button className="mt-2 text-primary hover:text-primary text-sm font-medium">Create Playbook</button>
             </div>
           </div>
         ))}
@@ -95,13 +95,13 @@ export const BenchmarkPricingAnalyzer = () => {
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {data.map((row) => (
-          <div key={row.category} className="p-4 rounded-lg border border-gray-200">
-            <p className="font-medium text-gray-900">{row.category}</p>
+          <div key={row.category} className="p-4 rounded-lg border border-border">
+            <p className="font-medium text-foreground">{row.category}</p>
             <div className="mt-2 text-sm space-y-1">
-              <div className="flex justify-between"><span className="text-gray-600">Our Avg</span><span className="font-medium">${(row.ourAvg/1000).toFixed(0)}K</span></div>
-              <div className="flex justify-between"><span className="text-gray-600">Market Avg</span><span className="font-medium">${(row.market/1000).toFixed(0)}K</span></div>
-              <div className="flex justify-between"><span className="text-gray-600">Percentile</span>
-                <span className={`px-2 py-0.5 rounded-full text-xs ${row.percentile >= 80 ? 'bg-green-100 text-green-800' : row.percentile >= 60 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}`}>
+              <div className="flex justify-between"><span className="text-muted-foreground">Our Avg</span><span className="font-medium">${(row.ourAvg/1000).toFixed(0)}K</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Market Avg</span><span className="font-medium">${(row.market/1000).toFixed(0)}K</span></div>
+              <div className="flex justify-between"><span className="text-muted-foreground">Percentile</span>
+                <span className={`px-2 py-0.5 rounded-full text-xs ${row.percentile >= 80 ? 'bg-success/10 text-green-800' : row.percentile >= 60 ? 'bg-warning/10 text-yellow-800' : 'bg-destructive/10 text-red-800'}`}>
                   {row.percentile}th
                 </span>
               </div>
@@ -109,7 +109,7 @@ export const BenchmarkPricingAnalyzer = () => {
             <div className="mt-3 h-2 w-full bg-gray-200 rounded-full">
               <div className="h-2 bg-blue-600 rounded-full" style={{ width: `${(row.ourAvg/row.market)*100}%` }} />
             </div>
-            <button className="mt-3 text-blue-600 hover:text-blue-700 text-sm font-medium">Open Negotiation Pack</button>
+            <button className="mt-3 text-primary hover:text-primary text-sm font-medium">Open Negotiation Pack</button>
           </div>
         ))}
       </div>
@@ -142,15 +142,15 @@ export const ROITrackingCenter = () => {
       </div>
       <div className="space-y-3">
         {items.map((x) => (
-          <div key={x.name} className="p-4 rounded-lg border border-gray-200">
+          <div key={x.name} className="p-4 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium text-gray-900">{x.name}</p>
-                <p className="text-xs text-gray-500">ROI: {x.roi}%</p>
+                <p className="font-medium text-foreground">{x.name}</p>
+                <p className="text-xs text-muted-foreground">ROI: {x.roi}%</p>
               </div>
               <div className="text-right text-sm">
-                <div>Spend: <span className="font-medium text-gray-900">${(x.spend/1000).toFixed(0)}K</span></div>
-                <div>Benefit: <span className="font-medium text-gray-900">${(x.benefit/1000).toFixed(0)}K</span></div>
+                <div>Spend: <span className="font-medium text-foreground">${(x.spend/1000).toFixed(0)}K</span></div>
+                <div>Benefit: <span className="font-medium text-foreground">${(x.benefit/1000).toFixed(0)}K</span></div>
               </div>
             </div>
             <div className="mt-2 h-2 w-full bg-gray-200 rounded-full">
@@ -179,13 +179,13 @@ export const ContractOptimizer = () => {
     >
       <div className="space-y-3">
         {items.map((c, i) => (
-          <div key={i} className="p-4 rounded-lg border border-gray-200 flex items-start justify-between">
+          <div key={i} className="p-4 rounded-lg border border-border flex items-start justify-between">
             <div>
-              <p className="font-medium text-gray-900">{c.vendor}</p>
-              <p className="text-sm text-gray-600">{c.action} • Due in {c.dueIn}</p>
-              <p className="text-sm text-gray-700 mt-2">{c.rec}</p>
+              <p className="font-medium text-foreground">{c.vendor}</p>
+              <p className="text-sm text-muted-foreground">{c.action} • Due in {c.dueIn}</p>
+              <p className="text-sm text-foreground mt-2">{c.rec}</p>
             </div>
-            <span className={`px-2 py-1 rounded-full text-xs font-medium ${c.impact === 'High' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}`}>
+            <span className={`px-2 py-1 rounded-full text-xs font-medium ${c.impact === 'High' ? 'bg-destructive/10 text-red-800' : 'bg-warning/10 text-yellow-800'}`}>
               {c.impact} Impact
             </span>
           </div>
@@ -216,21 +216,21 @@ export const QualityAssuranceHub = () => {
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
         {programs.map((p) => (
-          <div key={p.name} className="p-4 rounded-lg border border-gray-200">
-            <p className="font-medium text-gray-900">{p.name}</p>
-            <p className="text-sm text-gray-600">Status: {p.status}</p>
-            <p className="text-sm text-gray-600">Coverage: {p.coverage}</p>
+          <div key={p.name} className="p-4 rounded-lg border border-border">
+            <p className="font-medium text-foreground">{p.name}</p>
+            <p className="text-sm text-muted-foreground">Status: {p.status}</p>
+            <p className="text-sm text-muted-foreground">Coverage: {p.coverage}</p>
           </div>
         ))}
       </div>
       <div className="space-y-3">
         {defects.map((d) => (
-          <div key={d.area} className="p-4 rounded-lg border border-gray-200 flex items-center justify-between">
+          <div key={d.area} className="p-4 rounded-lg border border-border flex items-center justify-between">
             <div>
-              <p className="font-medium text-gray-900">{d.area}</p>
-              <p className="text-sm text-gray-600">Defect Rate: {d.defectRate}%</p>
+              <p className="font-medium text-foreground">{d.area}</p>
+              <p className="text-sm text-muted-foreground">Defect Rate: {d.defectRate}%</p>
             </div>
-            <span className={`px-2 py-1 rounded-full text-xs font-medium ${d.trend === 'down' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+            <span className={`px-2 py-1 rounded-full text-xs font-medium ${d.trend === 'down' ? 'bg-success/10 text-green-800' : 'bg-destructive/10 text-red-800'}`}>
               {d.trend === 'down' ? 'Improving' : 'Worsening'}
             </span>
           </div>
@@ -248,7 +248,7 @@ export const ComplianceMonitor = () => {
     { name: 'Privacy DPA', status: 'Pending', expires: '—' },
     { name: 'Insurance COI', status: 'Expiring', expires: '2025-09-15' },
   ];
-  const statusColor = (s) => s === 'Valid' ? 'bg-green-100 text-green-800' : s === 'Pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800';
+  const statusColor = (s) => s === 'Valid' ? 'bg-success/10 text-green-800' : s === 'Pending' ? 'bg-warning/10 text-yellow-800' : 'bg-destructive/10 text-red-800';
 
   return (
     <Section
@@ -265,10 +265,10 @@ export const ComplianceMonitor = () => {
       </div>
       <div className="space-y-3">
         {items.map((x) => (
-          <div key={x.name} className="p-4 rounded-lg border border-gray-200 flex items-center justify-between">
+          <div key={x.name} className="p-4 rounded-lg border border-border flex items-center justify-between">
             <div>
-              <p className="font-medium text-gray-900">{x.name}</p>
-              <p className="text-sm text-gray-600">Expires: {x.expires}</p>
+              <p className="font-medium text-foreground">{x.name}</p>
+              <p className="text-sm text-muted-foreground">Expires: {x.expires}</p>
             </div>
             <span className={`px-2 py-1 rounded-full text-xs font-medium ${statusColor(x.status)}`}>{x.status}</span>
           </div>

@@ -156,10 +156,10 @@ const RealTaskModal = ({ isOpen, onClose, onTaskCreated }) => {
 
   const getPriorityColor = (priority) => {
     switch (priority) {
-      case 'urgent': return 'text-red-600 bg-red-50 dark:bg-red-950/20';
+      case 'urgent': return 'text-destructive bg-red-50 dark:bg-red-950/20';
       case 'high': return 'text-orange-600 bg-orange-50 dark:bg-orange-950/20';
-      case 'normal': return 'text-blue-600 bg-blue-50 dark:bg-blue-950/20';
-      case 'low': return 'text-green-600 bg-green-50 dark:bg-green-950/20';
+      case 'normal': return 'text-primary bg-blue-50 dark:bg-blue-950/20';
+      case 'low': return 'text-success bg-green-50 dark:bg-green-950/20';
       default: return 'text-gray-600 bg-gray-50 dark:bg-gray-950/20';
     }
   };
@@ -237,7 +237,7 @@ const RealTaskModal = ({ isOpen, onClose, onTaskCreated }) => {
                 className={errors.title ? 'border-red-500' : ''}
               />
               {errors.title && (
-                <p className="text-sm text-red-600 mt-1">{errors.title}</p>
+                <p className="text-sm text-destructive mt-1">{errors.title}</p>
               )}
             </div>
 
@@ -284,7 +284,7 @@ const RealTaskModal = ({ isOpen, onClose, onTaskCreated }) => {
                   className={errors.dueAt ? 'border-red-500' : ''}
                 />
                 {errors.dueAt && (
-                  <p className="text-sm text-red-600 mt-1">{errors.dueAt}</p>
+                  <p className="text-sm text-destructive mt-1">{errors.dueAt}</p>
                 )}
               </div>
             </div>
@@ -305,7 +305,7 @@ const RealTaskModal = ({ isOpen, onClose, onTaskCreated }) => {
                   className={errors.estimateHours ? 'border-red-500' : ''}
                 />
                 {errors.estimateHours && (
-                  <p className="text-sm text-red-600 mt-1">{errors.estimateHours}</p>
+                  <p className="text-sm text-destructive mt-1">{errors.estimateHours}</p>
                 )}
               </div>
 
@@ -343,7 +343,7 @@ const RealTaskModal = ({ isOpen, onClose, onTaskCreated }) => {
             {/* Submit Error */}
             {errors.submit && (
               <div className="p-3 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg">
-                <p className="text-sm text-red-600">{errors.submit}</p>
+                <p className="text-sm text-destructive">{errors.submit}</p>
               </div>
             )}
 

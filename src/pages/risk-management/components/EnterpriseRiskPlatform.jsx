@@ -28,21 +28,21 @@ import {
 } from 'lucide-react';
 
 const RISK_CATEGORIES = {
-  MARKET: { label: 'Market Risk', color: 'text-blue-600', bg: 'bg-blue-50' },
-  CREDIT: { label: 'Credit Risk', color: 'text-orange-600', bg: 'bg-orange-50' },
-  OPERATIONAL: { label: 'Operational Risk', color: 'text-purple-600', bg: 'bg-purple-50' },
+  MARKET: { label: 'Market Risk', color: 'text-primary', bg: 'bg-primary/5' },
+  CREDIT: { label: 'Credit Risk', color: 'text-warning', bg: 'bg-orange-50' },
+  OPERATIONAL: { label: 'Operational Risk', color: 'text-primary', bg: 'bg-purple-50' },
   LIQUIDITY: { label: 'Liquidity Risk', color: 'text-cyan-600', bg: 'bg-cyan-50' },
-  REGULATORY: { label: 'Regulatory Risk', color: 'text-red-600', bg: 'bg-red-50' },
-  ESG: { label: 'ESG Risk', color: 'text-green-600', bg: 'bg-green-50' },
-  CONCENTRATION: { label: 'Concentration Risk', color: 'text-yellow-600', bg: 'bg-yellow-50' },
-  COUNTERPARTY: { label: 'Counterparty Risk', color: 'text-indigo-600', bg: 'bg-indigo-50' }
+  REGULATORY: { label: 'Regulatory Risk', color: 'text-destructive', bg: 'bg-destructive/5' },
+  ESG: { label: 'ESG Risk', color: 'text-success', bg: 'bg-success/5' },
+  CONCENTRATION: { label: 'Concentration Risk', color: 'text-warning', bg: 'bg-warning/5' },
+  COUNTERPARTY: { label: 'Counterparty Risk', color: 'text-primary', bg: 'bg-indigo-50' }
 };
 
 const RISK_LEVELS = {
-  LOW: { color: 'text-green-600', bg: 'bg-green-50', label: 'Low', score: 1 },
-  MEDIUM: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Medium', score: 2 },
-  HIGH: { color: 'text-red-600', bg: 'bg-red-50', label: 'High', score: 3 },
-  CRITICAL: { color: 'text-red-800', bg: 'bg-red-100', label: 'Critical', score: 4 }
+  LOW: { color: 'text-success', bg: 'bg-success/5', label: 'Low', score: 1 },
+  MEDIUM: { color: 'text-warning', bg: 'bg-warning/5', label: 'Medium', score: 2 },
+  HIGH: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'High', score: 3 },
+  CRITICAL: { color: 'text-red-800', bg: 'bg-destructive/10', label: 'Critical', score: 4 }
 };
 
 export default function EnterpriseRiskPlatform() {
@@ -120,20 +120,20 @@ export default function EnterpriseRiskPlatform() {
 
   const getRiskIcon = (level) => {
     switch (level) {
-      case 'LOW': return <CheckCircle className="w-4 h-4 text-green-600" />;
-      case 'MEDIUM': return <AlertCircle className="w-4 h-4 text-yellow-600" />;
-      case 'HIGH': return <AlertTriangle className="w-4 h-4 text-red-600" />;
+      case 'LOW': return <CheckCircle className="w-4 h-4 text-success" />;
+      case 'MEDIUM': return <AlertCircle className="w-4 h-4 text-warning" />;
+      case 'HIGH': return <AlertTriangle className="w-4 h-4 text-destructive" />;
       case 'CRITICAL': return <XCircle className="w-4 h-4 text-red-800" />;
-      default: return <AlertCircle className="w-4 h-4 text-gray-600" />;
+      default: return <AlertCircle className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getTrendIcon = (trend) => {
     switch (trend) {
-      case 'up': return <ArrowUp className="w-4 h-4 text-red-600" />;
-      case 'down': return <ArrowDown className="w-4 h-4 text-green-600" />;
-      case 'stable': return <Minus className="w-4 h-4 text-gray-600" />;
-      default: return <Minus className="w-4 h-4 text-gray-600" />;
+      case 'up': return <ArrowUp className="w-4 h-4 text-destructive" />;
+      case 'down': return <ArrowDown className="w-4 h-4 text-success" />;
+      case 'stable': return <Minus className="w-4 h-4 text-muted-foreground" />;
+      default: return <Minus className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -165,7 +165,7 @@ export default function EnterpriseRiskPlatform() {
                   {RISK_LEVELS[riskData.portfolioRisk.overall].label} Risk Level
                 </p>
               </div>
-              <Shield className="w-8 h-8 text-blue-600" />
+              <Shield className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -182,7 +182,7 @@ export default function EnterpriseRiskPlatform() {
                   ${(riskData.keyMetrics.totalExposure * riskData.portfolioRisk.var95 / 100 / 1000000).toFixed(0)}M potential loss
                 </p>
               </div>
-              <TrendingDown className="w-8 h-8 text-red-600" />
+              <TrendingDown className="w-8 h-8 text-destructive" />
             </div>
           </CardContent>
         </Card>
@@ -202,7 +202,7 @@ export default function EnterpriseRiskPlatform() {
                   ></div>
                 </div>
               </div>
-              <Target className="w-8 h-8 text-blue-600" />
+              <Target className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -213,13 +213,13 @@ export default function EnterpriseRiskPlatform() {
               <div>
                 <p className="text-sm text-muted-foreground">Active Risk Alerts</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-2xl font-bold text-red-600">{activeRisks.length}</span>
+                  <span className="text-2xl font-bold text-destructive">{activeRisks.length}</span>
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
                   {activeRisks.filter(r => r.severity === 'HIGH').length} High Priority
                 </p>
               </div>
-              <AlertTriangle className="w-8 h-8 text-red-600" />
+              <AlertTriangle className="w-8 h-8 text-destructive" />
             </div>
           </CardContent>
         </Card>

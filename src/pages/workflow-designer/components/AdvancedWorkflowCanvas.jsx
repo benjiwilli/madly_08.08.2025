@@ -24,34 +24,34 @@ const AdvancedWorkflowCanvas = ({ workflow, setWorkflow, readonly = false }) => 
   // Node type configurations with enhanced styling
   const nodeConfigs = useMemo(() => ({
     Start: {
-      color: 'bg-green-100 border-green-300 text-green-800',
+      color: 'bg-success/10 border-green-300 text-green-800',
       icon: 'Play',
-      iconColor: 'text-green-600'
+      iconColor: 'text-success'
     },
     Task: {
-      color: 'bg-blue-100 border-blue-300 text-blue-800',
+      color: 'bg-primary/10 border-blue-300 text-blue-800',
       icon: 'CheckSquare',
-      iconColor: 'text-blue-600'
+      iconColor: 'text-primary'
     },
     Wait: {
-      color: 'bg-yellow-100 border-yellow-300 text-yellow-800',
+      color: 'bg-warning/10 border-yellow-300 text-yellow-800',
       icon: 'Clock',
-      iconColor: 'text-yellow-600'
+      iconColor: 'text-warning'
     },
     Approval: {
       color: 'bg-purple-100 border-purple-300 text-purple-800',
       icon: 'UserCheck',
-      iconColor: 'text-purple-600'
+      iconColor: 'text-primary'
     },
     Webhook: {
       color: 'bg-orange-100 border-orange-300 text-orange-800',
       icon: 'Zap',
-      iconColor: 'text-orange-600'
+      iconColor: 'text-warning'
     },
     End: {
-      color: 'bg-red-100 border-red-300 text-red-800',
+      color: 'bg-destructive/10 border-red-300 text-red-800',
       icon: 'Square',
-      iconColor: 'text-red-600'
+      iconColor: 'text-destructive'
     }
   }), []);
 
@@ -197,7 +197,7 @@ const AdvancedWorkflowCanvas = ({ workflow, setWorkflow, readonly = false }) => 
   };
 
   return (
-    <Card className="h-96 relative overflow-hidden bg-gray-50">
+    <Card className="h-96 relative overflow-hidden bg-muted/50">
       {/* Canvas Controls */}
       <div className="absolute top-2 left-2 z-10 flex gap-1">
         <Button size="sm" variant="secondary" onClick={() => handleZoom('in')}>
@@ -285,7 +285,7 @@ const AdvancedWorkflowCanvas = ({ workflow, setWorkflow, readonly = false }) => 
                 <span className="font-medium text-sm truncate">{node.type}</span>
               </div>
               
-              <div className="text-xs text-gray-600 truncate">
+              <div className="text-xs text-muted-foreground truncate">
                 {node.label || `${node.type} Node`}
               </div>
               
@@ -318,7 +318,7 @@ const AdvancedWorkflowCanvas = ({ workflow, setWorkflow, readonly = false }) => 
       </div>
 
       {/* Status bar */}
-      <div className="absolute bottom-0 left-0 right-0 bg-white border-t px-3 py-1 text-xs text-gray-500">
+      <div className="absolute bottom-0 left-0 right-0 bg-white border-t px-3 py-1 text-xs text-muted-foreground">
         {readonly ? 'Read-only mode' : 'Drag nodes to reposition • Click to select • Grid snapping enabled'}
       </div>
     </Card>

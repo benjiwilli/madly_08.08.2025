@@ -13,7 +13,7 @@ const StartNode = ({ data, selected }) => {
     <>
       <Card className={`min-w-32 border-green-500 ${selected ? 'ring-2 ring-blue-500' : ''}`}>
         <CardContent className="p-3">
-          <div className="flex items-center justify-center gap-2 text-green-600">
+          <div className="flex items-center justify-center gap-2 text-success">
             <Play className="w-4 h-4" />
             <span className="text-sm font-medium">{data.label || 'Start'}</span>
           </div>

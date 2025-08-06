@@ -66,11 +66,11 @@ const DealSelectorModal = ({ isOpen, onClose, onSelectDeals, availableDeals, sel
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'pipeline': return 'bg-blue-100 text-blue-800';
-      case 'diligence': return 'bg-yellow-100 text-yellow-800';
+      case 'pipeline': return 'bg-primary/10 text-blue-800';
+      case 'diligence': return 'bg-warning/10 text-yellow-800';
       case 'negotiation': return 'bg-orange-100 text-orange-800';
-      case 'closed': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'closed': return 'bg-success/10 text-green-800';
+      default: return 'bg-muted text-foreground';
     }
   };
 

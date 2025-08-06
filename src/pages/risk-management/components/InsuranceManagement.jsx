@@ -36,30 +36,30 @@ import {
 } from 'lucide-react';
 
 const INSURANCE_TYPES = {
-  DO: { name: 'Directors & Officers', icon: Users, color: 'text-blue-600' },
-  CYBER: { name: 'Cyber Liability', icon: Lock, color: 'text-red-600' },
-  KEY_PERSON: { name: 'Key Person', icon: Heart, color: 'text-green-600' },
-  GENERAL: { name: 'General Liability', icon: Shield, color: 'text-purple-600' },
-  PROPERTY: { name: 'Property Insurance', icon: Home, color: 'text-orange-600' },
+  DO: { name: 'Directors & Officers', icon: Users, color: 'text-primary' },
+  CYBER: { name: 'Cyber Liability', icon: Lock, color: 'text-destructive' },
+  KEY_PERSON: { name: 'Key Person', icon: Heart, color: 'text-success' },
+  GENERAL: { name: 'General Liability', icon: Shield, color: 'text-primary' },
+  PROPERTY: { name: 'Property Insurance', icon: Home, color: 'text-warning' },
   PROFESSIONAL: { name: 'Professional Indemnity', icon: Briefcase, color: 'text-teal-600' },
-  EMPLOYMENT: { name: 'Employment Practices', icon: Users, color: 'text-indigo-600' }
+  EMPLOYMENT: { name: 'Employment Practices', icon: Users, color: 'text-primary' }
 };
 
 const POLICY_STATUS = {
-  ACTIVE: { color: 'text-green-600', bg: 'bg-green-50', label: 'Active' },
-  EXPIRING: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Expiring Soon' },
-  EXPIRED: { color: 'text-red-600', bg: 'bg-red-50', label: 'Expired' },
-  PENDING: { color: 'text-blue-600', bg: 'bg-blue-50', label: 'Pending Renewal' },
-  CANCELLED: { color: 'text-gray-600', bg: 'bg-gray-50', label: 'Cancelled' }
+  ACTIVE: { color: 'text-success', bg: 'bg-success/5', label: 'Active' },
+  EXPIRING: { color: 'text-warning', bg: 'bg-warning/5', label: 'Expiring Soon' },
+  EXPIRED: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'Expired' },
+  PENDING: { color: 'text-primary', bg: 'bg-primary/5', label: 'Pending Renewal' },
+  CANCELLED: { color: 'text-muted-foreground', bg: 'bg-muted/50', label: 'Cancelled' }
 };
 
 const CLAIM_STATUS = {
-  OPEN: { color: 'text-red-600', bg: 'bg-red-50', label: 'Open' },
-  INVESTIGATING: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Under Investigation' },
-  APPROVED: { color: 'text-green-600', bg: 'bg-green-50', label: 'Approved' },
-  DENIED: { color: 'text-red-600', bg: 'bg-red-50', label: 'Denied' },
-  SETTLED: { color: 'text-blue-600', bg: 'bg-blue-50', label: 'Settled' },
-  CLOSED: { color: 'text-gray-600', bg: 'bg-gray-50', label: 'Closed' }
+  OPEN: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'Open' },
+  INVESTIGATING: { color: 'text-warning', bg: 'bg-warning/5', label: 'Under Investigation' },
+  APPROVED: { color: 'text-success', bg: 'bg-success/5', label: 'Approved' },
+  DENIED: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'Denied' },
+  SETTLED: { color: 'text-primary', bg: 'bg-primary/5', label: 'Settled' },
+  CLOSED: { color: 'text-muted-foreground', bg: 'bg-muted/50', label: 'Closed' }
 };
 
 export default function InsuranceManagement() {
@@ -317,12 +317,12 @@ export default function InsuranceManagement() {
                 <p className="text-sm text-muted-foreground">Total Premiums</p>
                 <p className="text-2xl font-bold">{formatCurrency(insuranceData.portfolioSummary.totalPremiums)}</p>
                 <div className="flex items-center gap-1 mt-1">
-                  <TrendingUp className="w-3 h-3 text-green-600" />
-                  <span className="text-xs text-green-600">+{insuranceData.metrics.premiumTrend}%</span>
+                  <TrendingUp className="w-3 h-3 text-success" />
+                  <span className="text-xs text-success">+{insuranceData.metrics.premiumTrend}%</span>
                 </div>
               </div>
-              <div className="p-3 rounded-full bg-blue-50">
-                <DollarSign className="w-6 h-6 text-blue-600" />
+              <div className="p-3 rounded-full bg-primary/5">
+                <DollarSign className="w-6 h-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -335,12 +335,12 @@ export default function InsuranceManagement() {
                 <p className="text-sm text-muted-foreground">Total Coverage</p>
                 <p className="text-2xl font-bold">{formatCurrency(insuranceData.portfolioSummary.totalCoverage)}</p>
                 <div className="flex items-center gap-1 mt-1">
-                  <TrendingUp className="w-3 h-3 text-green-600" />
-                  <span className="text-xs text-green-600">+{insuranceData.metrics.coverageTrend}%</span>
+                  <TrendingUp className="w-3 h-3 text-success" />
+                  <span className="text-xs text-success">+{insuranceData.metrics.coverageTrend}%</span>
                 </div>
               </div>
-              <div className="p-3 rounded-full bg-green-50">
-                <Shield className="w-6 h-6 text-green-600" />
+              <div className="p-3 rounded-full bg-success/5">
+                <Shield className="w-6 h-6 text-success" />
               </div>
             </div>
           </CardContent>
@@ -357,7 +357,7 @@ export default function InsuranceManagement() {
                 </p>
               </div>
               <div className="p-3 rounded-full bg-purple-50">
-                <FileText className="w-6 h-6 text-purple-600" />
+                <FileText className="w-6 h-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -368,13 +368,13 @@ export default function InsuranceManagement() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Open Claims</p>
-                <p className="text-2xl font-bold text-red-600">{insuranceData.portfolioSummary.openClaims}</p>
+                <p className="text-2xl font-bold text-destructive">{insuranceData.portfolioSummary.openClaims}</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   Loss ratio: {(insuranceData.metrics.lossRatio * 100).toFixed(0)}%
                 </p>
               </div>
-              <div className="p-3 rounded-full bg-red-50">
-                <AlertTriangle className="w-6 h-6 text-red-600" />
+              <div className="p-3 rounded-full bg-destructive/5">
+                <AlertTriangle className="w-6 h-6 text-destructive" />
               </div>
             </div>
           </CardContent>
@@ -386,7 +386,7 @@ export default function InsuranceManagement() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-red-600" />
+              <AlertTriangle className="w-5 h-5 text-destructive" />
               Coverage Gap Analysis
               <Badge variant="destructive">{insuranceData.coverageAnalysis.gapAnalysis.length}</Badge>
             </CardTitle>
@@ -394,8 +394,8 @@ export default function InsuranceManagement() {
           <CardContent>
             <div className="space-y-3">
               {insuranceData.coverageAnalysis.gapAnalysis.map((gap, index) => (
-                <div key={index} className="flex items-start gap-3 p-3 border border-red-200 bg-red-50 rounded-lg">
-                  <AlertTriangle className="w-4 h-4 text-red-600 mt-0.5" />
+                <div key={index} className="flex items-start gap-3 p-3 border border-destructive/20 bg-destructive/5 rounded-lg">
+                  <AlertTriangle className="w-4 h-4 text-destructive mt-0.5" />
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                       <h4 className="font-medium">{gap.company} - {INSURANCE_TYPES[gap.type].name}</h4>
@@ -434,8 +434,8 @@ export default function InsuranceManagement() {
               return (
                 <div key={index} className="flex items-center justify-between p-3 border border-border rounded-lg">
                   <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-full ${isUrgent ? 'bg-red-50' : 'bg-blue-50'}`}>
-                      <Calendar className={`w-4 h-4 ${isUrgent ? 'text-red-600' : 'text-blue-600'}`} />
+                    <div className={`p-2 rounded-full ${isUrgent ? 'bg-destructive/5' : 'bg-primary/5'}`}>
+                      <Calendar className={`w-4 h-4 ${isUrgent ? 'text-destructive' : 'text-primary'}`} />
                     </div>
                     <div>
                       <h4 className="font-medium">{renewal.company}</h4>
@@ -449,7 +449,7 @@ export default function InsuranceManagement() {
                       Expires: {formatDate(renewal.expiryDate)}
                     </p>
                     <div className="flex items-center gap-2">
-                      <span className={`text-xs ${isUrgent ? 'text-red-600' : 'text-muted-foreground'}`}>
+                      <span className={`text-xs ${isUrgent ? 'text-destructive' : 'text-muted-foreground'}`}>
                         {renewal.daysUntilExpiry} days
                       </span>
                       {renewal.rateChange > 0 && (
@@ -485,17 +485,17 @@ export default function InsuranceManagement() {
             {insuranceData.coverageAnalysis.adequacyRatios.map((item, index) => {
               const getAdequacyColor = (status) => {
                 switch (status) {
-                  case 'ADEQUATE': return 'text-green-600 bg-green-50';
-                  case 'BORDERLINE': return 'text-yellow-600 bg-yellow-50';
-                  case 'INADEQUATE': return 'text-red-600 bg-red-50';
-                  default: return 'text-gray-600 bg-gray-50';
+                  case 'ADEQUATE': return 'text-success bg-success/5';
+                  case 'BORDERLINE': return 'text-warning bg-warning/5';
+                  case 'INADEQUATE': return 'text-destructive bg-destructive/5';
+                  default: return 'text-muted-foreground bg-muted/50';
                 }
               };
               
               return (
                 <div key={index} className="flex items-center justify-between p-3 border border-border rounded-lg">
                   <div className="flex items-center gap-3">
-                    <Building className="w-5 h-5 text-gray-600" />
+                    <Building className="w-5 h-5 text-muted-foreground" />
                     <h4 className="font-medium">{item.company}</h4>
                   </div>
                   <div className="flex items-center gap-4">
@@ -540,7 +540,7 @@ export default function InsuranceManagement() {
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-full bg-blue-50">
+                  <div className="p-2 rounded-full bg-primary/5">
                     <Icon className={`w-5 h-5 ${typeInfo.color}`} />
                   </div>
                   <div>
@@ -569,7 +569,7 @@ export default function InsuranceManagement() {
                       </div>
                       <div>
                         <span className="text-muted-foreground">Expires:</span>
-                        <span className={`ml-1 ${daysUntilExpiry <= 90 ? 'font-semibold text-red-600' : ''}`}>
+                        <span className={`ml-1 ${daysUntilExpiry <= 90 ? 'font-semibold text-destructive' : ''}`}>
                           {formatDate(policy.expiryDate)}
                         </span>
                       </div>
@@ -618,7 +618,7 @@ export default function InsuranceManagement() {
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-full bg-red-50">
+                  <div className="p-2 rounded-full bg-destructive/5">
                     <Icon className={`w-5 h-5 ${typeInfo.color}`} />
                   </div>
                   <div>
@@ -691,7 +691,7 @@ export default function InsuranceManagement() {
                 py-2 px-1 border-b-2 font-medium text-sm
                 ${activeTab === tab.id
                   ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-gray-300'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                 }
               `}
             >

@@ -165,25 +165,25 @@ const ContactDatabase = () => {
 
   const getPriorityColor = (priority) => {
     const colors = {
-      HIGH: 'bg-red-100 text-red-800',
+      HIGH: 'bg-destructive/10 text-red-800',
       MEDIUM: 'bg-orange-100 text-orange-800',
-      LOW: 'bg-green-100 text-green-800'
+      LOW: 'bg-success/10 text-green-800'
     };
-    return colors[priority] || 'bg-gray-100 text-gray-800';
+    return colors[priority] || 'bg-muted text-foreground';
   };
 
   const getStageColor = (stage) => {
     const colors = {
-      'New Contact': 'bg-blue-100 text-blue-800',
+      'New Contact': 'bg-primary/10 text-blue-800',
       'First Meeting': 'bg-indigo-100 text-indigo-800',
       'Active Discussion': 'bg-purple-100 text-purple-800',
       'Due Diligence': 'bg-orange-100 text-orange-800',
-      'Term Sheet': 'bg-yellow-100 text-yellow-800',
-      'Closing': 'bg-red-100 text-red-800',
-      'Portfolio': 'bg-green-100 text-green-800',
-      'Exit': 'bg-gray-100 text-gray-800'
+      'Term Sheet': 'bg-warning/10 text-yellow-800',
+      'Closing': 'bg-destructive/10 text-red-800',
+      'Portfolio': 'bg-success/10 text-green-800',
+      'Exit': 'bg-muted text-foreground'
     };
-    return colors[stage] || 'bg-gray-100 text-gray-800';
+    return colors[stage] || 'bg-muted text-foreground';
   };
 
   const filteredContacts = contacts.filter(contact => {
@@ -218,13 +218,13 @@ const ContactDatabase = () => {
       <CardContent className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-              <Users className="w-6 h-6 text-blue-600" />
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <Users className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900">{contact.name}</h3>
-              <p className="text-sm text-gray-600">{contact.title}</p>
-              <p className="text-sm text-gray-500">{contact.company}</p>
+              <h3 className="font-semibold text-foreground">{contact.name}</h3>
+              <p className="text-sm text-muted-foreground">{contact.title}</p>
+              <p className="text-sm text-muted-foreground">{contact.company}</p>
             </div>
           </div>
           <div className="flex items-center space-x-1">
@@ -243,15 +243,15 @@ const ContactDatabase = () => {
         <div className="space-y-3">
           <div className="flex items-center space-x-2 text-sm">
             <Mail className="w-4 h-4 text-gray-400" />
-            <span className="text-gray-600">{contact.email}</span>
+            <span className="text-muted-foreground">{contact.email}</span>
           </div>
           <div className="flex items-center space-x-2 text-sm">
             <Phone className="w-4 h-4 text-gray-400" />
-            <span className="text-gray-600">{contact.phone}</span>
+            <span className="text-muted-foreground">{contact.phone}</span>
           </div>
           <div className="flex items-center space-x-2 text-sm">
             <MapPin className="w-4 h-4 text-gray-400" />
-            <span className="text-gray-600">{contact.location}</span>
+            <span className="text-muted-foreground">{contact.location}</span>
           </div>
         </div>
 
@@ -267,19 +267,19 @@ const ContactDatabase = () => {
 
         <div className="mt-4">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-600">Deal Potential</span>
+            <span className="text-muted-foreground">Deal Potential</span>
             <span className="font-medium">
               ${contact.dealPotential ? (contact.dealPotential / 1000000).toFixed(0) + 'M' : 'N/A'}
             </span>
           </div>
           <div className="flex items-center justify-between text-sm mt-1">
-            <span className="text-gray-600">Last Contact</span>
+            <span className="text-muted-foreground">Last Contact</span>
             <span className="font-medium">
               {new Date(contact.lastContact).toLocaleDateString()}
             </span>
           </div>
           <div className="flex items-center justify-between text-sm mt-1">
-            <span className="text-gray-600">Rating</span>
+            <span className="text-muted-foreground">Rating</span>
             <div className="flex items-center space-x-1">
               <Star className="w-4 h-4 text-yellow-400 fill-current" />
               <span className="font-medium">{contact.rating}</span>
@@ -288,7 +288,7 @@ const ContactDatabase = () => {
         </div>
 
         <div className="mt-4">
-          <p className="text-sm text-gray-600 line-clamp-2">{contact.notes}</p>
+          <p className="text-sm text-muted-foreground line-clamp-2">{contact.notes}</p>
         </div>
 
         <div className="mt-4 flex justify-between">
@@ -310,48 +310,48 @@ const ContactDatabase = () => {
       <CardContent className="p-0">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+            <thead className="bg-muted/50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Contact
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Company
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Type
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Stage
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Deal Potential
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Last Contact
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {sortedContacts.map((contact) => (
-                <tr key={contact.id} className="hover:bg-gray-50">
+                <tr key={contact.id} className="hover:bg-muted/50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
-                        <Users className="w-4 h-4 text-blue-600" />
+                      <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                        <Users className="w-4 h-4 text-primary" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-gray-900">{contact.name}</div>
-                        <div className="text-sm text-gray-500">{contact.title}</div>
+                        <div className="text-sm font-medium text-foreground">{contact.name}</div>
+                        <div className="text-sm text-muted-foreground">{contact.title}</div>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">{contact.company}</div>
-                    <div className="text-sm text-gray-500">{contact.location}</div>
+                    <div className="text-sm text-foreground">{contact.company}</div>
+                    <div className="text-sm text-muted-foreground">{contact.location}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <Badge variant="outline">{contact.type}</Badge>
@@ -362,14 +362,14 @@ const ContactDatabase = () => {
                     </Badge>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-sm font-medium text-foreground">
                       ${contact.dealPotential ? (contact.dealPotential / 1000000).toFixed(0) + 'M' : 'N/A'}
                     </div>
                     <Badge className={getPriorityColor(contact.priority)}>
                       {contact.priority}
                     </Badge>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
                     {new Date(contact.lastContact).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -423,13 +423,13 @@ const ContactDatabase = () => {
         <CardContent>
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Sort By
               </label>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="lastContact">Last Contact</option>
                 <option value="name">Name</option>
@@ -438,13 +438,13 @@ const ContactDatabase = () => {
               </select>
             </div>
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Filter by Priority
               </label>
               <select
                 value={filterPriority}
                 onChange={(e) => setFilterPriority(e.target.value)}
-                className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="all">All Priorities</option>
                 <option value="high">High Priority</option>
@@ -453,7 +453,7 @@ const ContactDatabase = () => {
               </select>
             </div>
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 View Mode
               </label>
               <div className="flex space-x-2">
@@ -491,8 +491,8 @@ const ContactDatabase = () => {
         <Card>
           <CardContent className="p-12 text-center">
             <Users className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No contacts found</h3>
-            <p className="text-gray-500 mb-4">
+            <h3 className="text-lg font-medium text-foreground mb-2">No contacts found</h3>
+            <p className="text-muted-foreground mb-4">
               Try adjusting your search criteria or add a new contact to get started.
             </p>
             <Button variant="primary">

@@ -13,7 +13,7 @@ export default function TrendForecastingEngine({ sector, timeframe }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center">
-          <Radar className="h-5 w-5 mr-2 text-green-600" />
+          <Radar className="h-5 w-5 mr-2 text-success" />
           Trend Forecasting - {sector}
         </CardTitle>
       </CardHeader>
@@ -22,25 +22,25 @@ export default function TrendForecastingEngine({ sector, timeframe }) {
           {forecasts.map(f => (
             <div key={f.horizon} className="p-4 rounded-lg border">
               <div className="flex items-center justify-between">
-                <div className="font-medium text-gray-900">{f.horizon.toUpperCase()} Forecast</div>
+                <div className="font-medium text-foreground">{f.horizon.toUpperCase()} Forecast</div>
                 <TrendingUp className={`h-4 w-4 ${
-                  f.trend === 'up' ? 'text-green-600' : f.trend === 'down' ? 'text-red-600' : 'text-gray-500'
+                  f.trend === 'up' ? 'text-success' : f.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
                 }`} />
               </div>
-              <div className="mt-1 text-sm text-gray-600">
+              <div className="mt-1 text-sm text-muted-foreground">
                 Expected trend: <span className="font-medium">{f.trend.toUpperCase()}</span>
               </div>
-              <div className="mt-2 text-xs text-gray-500">
+              <div className="mt-2 text-xs text-muted-foreground">
                 Drivers: {f.drivers.join(', ')}
               </div>
-              <div className="mt-3 flex items-center text-xs text-gray-600">
+              <div className="mt-3 flex items-center text-xs text-muted-foreground">
                 <Activity className="h-3 w-3 mr-1" />
                 Confidence: {(f.confidence * 100).toFixed(0)}%
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-4 text-sm text-gray-600">
+        <div className="mt-4 text-sm text-muted-foreground">
           Forecasts derive from ensemble models on market signals, macro variables, and transaction momentum for {timeframe} window alignment.
         </div>
       </CardContent>

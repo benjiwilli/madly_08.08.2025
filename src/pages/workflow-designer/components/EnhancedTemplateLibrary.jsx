@@ -185,10 +185,10 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
   // Get complexity color
   const getComplexityColor = (complexity) => {
     switch (complexity) {
-      case 'Simple': return 'text-green-600 bg-green-50 border-green-200';
-      case 'Medium': return 'text-yellow-600 bg-yellow-50 border-yellow-200';
-      case 'Complex': return 'text-red-600 bg-red-50 border-red-200';
-      default: return 'text-gray-600 bg-gray-50 border-gray-200';
+      case 'Simple': return 'text-success bg-success/5 border-success/20';
+      case 'Medium': return 'text-warning bg-warning/5 border-warning/20';
+      case 'Complex': return 'text-destructive bg-destructive/5 border-destructive/20';
+      default: return 'text-muted-foreground bg-muted/50 border-border';
     }
   };
 
@@ -266,9 +266,9 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
               options={categoryOptions.filter(opt => opt.value !== 'all')}
             />
 
-            <div className="bg-gray-50 p-3 rounded border">
-              <p className="text-sm text-gray-600 mb-2">Current Workflow Info:</p>
-              <ul className="text-xs text-gray-500 space-y-1">
+            <div className="bg-muted/50 p-3 rounded border">
+              <p className="text-sm text-muted-foreground mb-2">Current Workflow Info:</p>
+              <ul className="text-xs text-muted-foreground space-y-1">
                 <li>• Nodes: {currentWorkflow?.nodes?.length || 0}</li>
                 <li>• Connections: {currentWorkflow?.edges?.length || 0}</li>
                 <li>• Validation: {currentWorkflow ? 'Ready' : 'No workflow'}</li>
@@ -319,7 +319,7 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-2">
                 <h4 className="font-medium text-sm">Details</h4>
-                <div className="space-y-1 text-sm text-gray-600">
+                <div className="space-y-1 text-sm text-muted-foreground">
                   <p>Category: {template.categoryName}</p>
                   <p>Estimated Time: {template.estimatedTime}</p>
                   <p>Nodes: {template.nodeCount}</p>
@@ -331,7 +331,7 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
               
               <div className="space-y-2 md:col-span-2">
                 <h4 className="font-medium text-sm">Description</h4>
-                <p className="text-sm text-gray-600">{template.description}</p>
+                <p className="text-sm text-muted-foreground">{template.description}</p>
               </div>
             </div>
 
@@ -342,7 +342,7 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
                 {template.features.map((feature, index) => (
                   <span
                     key={index}
-                    className="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded border border-blue-200"
+                    className="px-2 py-1 bg-primary/5 text-primary text-xs rounded border border-primary/20"
                   >
                     {feature}
                   </span>
@@ -353,7 +353,7 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
             {/* Workflow Preview */}
             <div className="space-y-2">
               <h4 className="font-medium text-sm">Workflow Structure</h4>
-              <div className="bg-gray-50 p-4 rounded border min-h-[200px] relative overflow-hidden">
+              <div className="bg-muted/50 p-4 rounded border min-h-[200px] relative overflow-hidden">
                 <svg width="100%" height="200" className="absolute inset-0">
                   {/* Simple visualization of the workflow */}
                   {template.workflow.nodes.map((node, index) => {
@@ -496,10 +496,10 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
                   </span>
                 </div>
                 
-                <p className="text-xs text-gray-600 mb-3 line-clamp-2">{template.description}</p>
+                <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{template.description}</p>
                 
                 <div className="flex items-center justify-between">
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs text-muted-foreground">
                     {template.nodeCount} nodes • {template.estimatedTime}
                   </div>
                   <div className="flex gap-1">
@@ -530,7 +530,7 @@ const EnhancedTemplateLibrary = ({ onApply, onCreateFromCurrent, currentWorkflow
           </div>
 
           {filteredTemplates.length === 0 && (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               <Icon name="Search" size={32} className="mx-auto mb-2 text-gray-300" />
               <p>No templates found matching your criteria</p>
             </div>

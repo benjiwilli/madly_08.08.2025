@@ -97,9 +97,9 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-green-600 bg-green-100';
-    if (score >= 60) return 'text-blue-600 bg-blue-100';
-    return 'text-yellow-600 bg-yellow-100';
+    if (score >= 80) return 'text-success bg-success/10';
+    if (score >= 60) return 'text-primary bg-primary/10';
+    return 'text-warning bg-warning/10';
   };
 
   useEffect(() => {
@@ -116,9 +116,9 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="globe" className="w-6 h-6 text-green-600" />
+            <Icon name="globe" className="w-6 h-6 text-success" />
             <h2 className="text-xl font-semibold">ESG Modeling Integrator</h2>
-            <div className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-medium">
+            <div className="px-2 py-1 bg-success/10 text-success text-xs rounded font-medium">
               SUSTAINABILITY IMPACT
             </div>
           </div>
@@ -134,7 +134,7 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
             </select>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
             >
               <Icon name="x" className="w-5 h-5" />
             </button>
@@ -143,7 +143,7 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
 
         <div className="flex flex-1 overflow-hidden">
           {/* Categories Sidebar */}
-          <div className="w-80 border-r bg-gray-50 p-4 overflow-auto">
+          <div className="w-80 border-r bg-muted/50 p-4 overflow-auto">
             <h3 className="font-medium mb-4">ESG Categories</h3>
             <div className="space-y-2">
               {Object.entries(esgCategories).map(([key, category]) => (
@@ -153,7 +153,7 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
                   className={`w-full p-3 rounded-lg text-left transition-colors ${
                     activeCategory === key
                       ? `bg-${category.color}-600 text-white`
-                      : 'bg-white hover:bg-gray-100 border'
+                      : 'bg-white hover:bg-muted border'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -174,10 +174,10 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
               <div className="mt-6 p-4 bg-white rounded-lg border">
                 <h4 className="font-medium mb-3">Overall ESG Score</h4>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-1">
+                  <div className="text-3xl font-bold text-success mb-1">
                     {esgScores.overall.toFixed(0)}
                   </div>
-                  <div className="text-sm text-gray-600 mb-2">out of 100</div>
+                  <div className="text-sm text-muted-foreground mb-2">out of 100</div>
                   <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${getScoreColor(esgScores.overall)}`}>
                     {esgScores.msci_rating} Rating
                   </div>
@@ -192,7 +192,7 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
               <div className="flex items-center justify-center h-full">
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-2 border-green-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                  <p className="text-gray-600">Analyzing ESG impact on financial performance...</p>
+                  <p className="text-muted-foreground">Analyzing ESG impact on financial performance...</p>
                 </div>
               </div>
             ) : (
@@ -202,26 +202,26 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
                   <div>
                     <h3 className="text-lg font-semibold mb-4">Financial Impact Analysis</h3>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                      <div className="bg-blue-50 p-4 rounded-lg">
+                      <div className="bg-primary/5 p-4 rounded-lg">
                         <h4 className="font-medium text-blue-900 mb-1">Revenue Impact</h4>
-                        <p className="text-2xl font-bold text-blue-700">
+                        <p className="text-2xl font-bold text-primary">
                           +${impactAnalysis.financial_impact.revenue_impact.toFixed(1)}M
                         </p>
-                        <p className="text-sm text-blue-600">ESG premium</p>
+                        <p className="text-sm text-primary">ESG premium</p>
                       </div>
                       <div className="bg-purple-50 p-4 rounded-lg">
                         <h4 className="font-medium text-purple-900 mb-1">WACC Impact</h4>
                         <p className="text-2xl font-bold text-purple-700">
                           {impactAnalysis.financial_impact.wacc_impact.toFixed(0)}bps
                         </p>
-                        <p className="text-sm text-purple-600">Cost of capital</p>
+                        <p className="text-sm text-primary">Cost of capital</p>
                       </div>
                       <div className="bg-orange-50 p-4 rounded-lg">
                         <h4 className="font-medium text-orange-900 mb-1">Valuation Impact</h4>
                         <p className="text-2xl font-bold text-orange-700">
                           +{impactAnalysis.financial_impact.valuation_impact.toFixed(1)}%
                         </p>
-                        <p className="text-sm text-orange-600">Enterprise value</p>
+                        <p className="text-sm text-warning">Enterprise value</p>
                       </div>
                     </div>
                   </div>
@@ -239,12 +239,12 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
                         <h4 className="font-medium mb-3">{metric.name}</h4>
                         <div className="space-y-2">
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600">Current:</span>
+                            <span className="text-sm text-muted-foreground">Current:</span>
                             <span className="font-medium">{metric.current}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600">Target:</span>
-                            <span className="font-medium text-green-600">{metric.target}</span>
+                            <span className="text-sm text-muted-foreground">Target:</span>
+                            <span className="font-medium text-success">{metric.target}</span>
                           </div>
                           <div className="w-full bg-gray-200 rounded-full h-2">
                             <div 
@@ -264,17 +264,17 @@ const ESGModelingIntegrator = ({ isOpen, onClose, companyData, onESGUpdate }) =>
                     <h3 className="text-lg font-semibold mb-4">Regulatory Compliance</h3>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                       <div className="text-center">
-                        <div className="text-sm text-gray-600 mb-1">EU Taxonomy</div>
+                        <div className="text-sm text-muted-foreground mb-1">EU Taxonomy</div>
                         <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
                           impactAnalysis.regulatory_compliance.eu_taxonomy_alignment === 'Compliant' ? 
-                          'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                          'bg-success/10 text-success' : 'bg-warning/10 text-warning'
                         }`}>
                           {impactAnalysis.regulatory_compliance.eu_taxonomy_alignment}
                         </div>
                       </div>
                       <div className="text-center">
-                        <div className="text-sm text-gray-600 mb-1">Overall Status</div>
-                        <div className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-700">
+                        <div className="text-sm text-muted-foreground mb-1">Overall Status</div>
+                        <div className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-success/10 text-success">
                           {impactAnalysis.regulatory_compliance.overall_status}
                         </div>
                       </div>

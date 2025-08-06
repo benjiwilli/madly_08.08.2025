@@ -147,11 +147,11 @@ const DataIntegrationDashboard = () => {
   const getSyncStatusIcon = (status) => {
     switch (status) {
       case 'success':
-        return <CheckCircle className="w-4 h-4 text-green-600" />;
+        return <CheckCircle className="w-4 h-4 text-success" />;
       case 'warning':
         return <AlertCircle className="w-4 h-4 text-orange-600" />;
       case 'error':
-        return <AlertCircle className="w-4 h-4 text-red-600" />;
+        return <AlertCircle className="w-4 h-4 text-destructive" />;
       default:
         return <Clock className="w-4 h-4 text-gray-600" />;
     }
@@ -237,11 +237,11 @@ const DataIntegrationDashboard = () => {
                   {Object.values(integrations).filter(i => i.status === 'active').length}
                 </p>
               </div>
-              <Database className="h-8 w-8 text-blue-600" />
+              <Database className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <CheckCircle className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">All systems operational</span>
+              <CheckCircle className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">All systems operational</span>
             </div>
           </CardContent>
         </Card>
@@ -258,8 +258,8 @@ const DataIntegrationDashboard = () => {
               <Zap className="h-8 w-8 text-yellow-600" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Wifi className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">Live data streaming</span>
+              <Wifi className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">Live data streaming</span>
             </div>
           </CardContent>
         </Card>
@@ -273,11 +273,11 @@ const DataIntegrationDashboard = () => {
                   {syncHistory.filter(s => s.timestamp > new Date(Date.now() - 24*60*60*1000)).length}
                 </p>
               </div>
-              <RefreshCw className="h-8 w-8 text-green-600" />
+              <RefreshCw className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-blue-600 mr-1" />
-              <span className="text-blue-600">
+              <TrendingUp className="h-4 w-4 text-primary mr-1" />
+              <span className="text-primary">
                 {formatNumber(syncHistory.reduce((sum, s) => sum + s.recordCount, 0))} records
               </span>
             </div>
@@ -294,8 +294,8 @@ const DataIntegrationDashboard = () => {
               <BarChart3 className="h-8 w-8 text-purple-600" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <CheckCircle className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">Excellent quality</span>
+              <CheckCircle className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">Excellent quality</span>
             </div>
           </CardContent>
         </Card>
@@ -364,7 +364,7 @@ const DataIntegrationDashboard = () => {
                           <Badge className={getStatusColor(integration.status)}>
                             {integration.status}
                           </Badge>
-                          {integration.realTimeEnabled && <Wifi className="w-4 h-4 text-green-600" />}
+                          {integration.realTimeEnabled && <Wifi className="w-4 h-4 text-success" />}
                         </div>
                       </div>
                     ))}
@@ -450,7 +450,7 @@ const DataIntegrationDashboard = () => {
                             </Button>
                           )}
                           {realTimeStatus[integration.id]?.connected && (
-                            <div className="flex items-center space-x-1 text-green-600">
+                            <div className="flex items-center space-x-1 text-success">
                               <Wifi className="w-4 h-4" />
                               <span className="text-xs">Live</span>
                             </div>
@@ -516,7 +516,7 @@ const DataIntegrationDashboard = () => {
                             </Badge>
                           </div>
                           {sync.error && (
-                            <div className="text-xs text-red-600 mt-1">{sync.error}</div>
+                            <div className="text-xs text-destructive mt-1">{sync.error}</div>
                           )}
                           {sync.warning && (
                             <div className="text-xs text-orange-600 mt-1">{sync.warning}</div>
@@ -559,9 +559,9 @@ const DataIntegrationDashboard = () => {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-3">
                           {status.connected ? (
-                            <Wifi className="w-5 h-5 text-green-600" />
+                            <Wifi className="w-5 h-5 text-success" />
                           ) : (
-                            <WifiOff className="w-5 h-5 text-red-600" />
+                            <WifiOff className="w-5 h-5 text-destructive" />
                           )}
                           <div>
                             <h4 className="font-medium capitalize">{systemId.replace('_', ' ')}</h4>

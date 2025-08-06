@@ -20,22 +20,22 @@ export default function ExpertNetworkIntegrator({ sector }) {
       <CardContent>
         <div className="overflow-x-auto border rounded-lg">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+            <thead className="bg-muted/50">
               <tr>
-                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expert</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Specialty</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Availability</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rating</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Expert</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Specialty</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Availability</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Rating</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Action</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {experts.map(e => (
-                <tr key={e.name} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{e.name}</td>
-                  <td className="px-4 py-3 text-sm text-gray-700">{e.specialty}</td>
-                  <td className="px-4 py-3 text-sm text-gray-700">{e.availability}</td>
-                  <td className="px-4 py-3 text-sm text-gray-700">{e.rating.toFixed(1)}</td>
+                <tr key={e.name} className="hover:bg-muted/50">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground">{e.name}</td>
+                  <td className="px-4 py-3 text-sm text-foreground">{e.specialty}</td>
+                  <td className="px-4 py-3 text-sm text-foreground">{e.availability}</td>
+                  <td className="px-4 py-3 text-sm text-foreground">{e.rating.toFixed(1)}</td>
                   <td className="px-4 py-3 text-sm">
                     <button className="inline-flex items-center px-2.5 py-1.5 border rounded-md text-teal-700 border-teal-200 hover:bg-teal-50">
                       <PhoneCall className="h-3.5 w-3.5 mr-1" />
@@ -47,7 +47,7 @@ export default function ExpertNetworkIntegrator({ sector }) {
             </tbody>
           </table>
         </div>
-        <div className="mt-4 text-sm text-gray-600 flex items-center">
+        <div className="mt-4 text-sm text-muted-foreground flex items-center">
           <BookOpen className="h-4 w-4 mr-2 text-teal-600" />
           Integrates with preferred expert networks and maintains audit trails of calls and insights.
         </div>

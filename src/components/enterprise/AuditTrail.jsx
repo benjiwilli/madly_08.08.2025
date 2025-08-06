@@ -250,7 +250,7 @@ const AuditTrail = () => {
                 {log.details && log.details !== '{}' && (
                   <div className="mt-2 text-xs">
                     <details className="cursor-pointer">
-                      <summary className="text-blue-600 hover:text-blue-800">
+                      <summary className="text-primary hover:text-blue-800">
                         View Details
                       </summary>
                       <pre className="mt-1 text-gray-600 whitespace-pre-wrap text-xs">
@@ -404,7 +404,7 @@ const AuditTrail = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center">
-              <Activity className="w-6 h-6 text-blue-600" />
+              <Activity className="w-6 h-6 text-primary" />
               <div className="ml-3">
                 <p className="text-sm font-medium text-gray-600">Total Events</p>
                 <p className="text-lg font-bold">{auditLogs.length}</p>
@@ -416,7 +416,7 @@ const AuditTrail = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center">
-              <AlertTriangle className="w-6 h-6 text-red-600" />
+              <AlertTriangle className="w-6 h-6 text-destructive" />
               <div className="ml-3">
                 <p className="text-sm font-medium text-gray-600">Security Events</p>
                 <p className="text-lg font-bold">
@@ -430,7 +430,7 @@ const AuditTrail = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center">
-              <User className="w-6 h-6 text-green-600" />
+              <User className="w-6 h-6 text-success" />
               <div className="ml-3">
                 <p className="text-sm font-medium text-gray-600">Unique Users</p>
                 <p className="text-lg font-bold">

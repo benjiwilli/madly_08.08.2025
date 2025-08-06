@@ -116,10 +116,10 @@ export default function DiligenceStatusWidget({ dealId, compact = false, onNavig
   const data = MOCK_DILIGENCE_DATA;
 
   const getStatusColor = (completion) => {
-    if (completion >= 90) return 'text-green-600 bg-green-50';
-    if (completion >= 70) return 'text-blue-600 bg-blue-50';
+    if (completion >= 90) return 'text-success bg-green-50';
+    if (completion >= 70) return 'text-primary bg-blue-50';
     if (completion >= 50) return 'text-yellow-600 bg-yellow-50';
-    return 'text-red-600 bg-red-50';
+    return 'text-destructive bg-red-50';
   };
 
   const getPriorityColor = (priority) => {
@@ -187,7 +187,7 @@ export default function DiligenceStatusWidget({ dealId, compact = false, onNavig
           {/* Quick Stats */}
           <div className="grid grid-cols-3 gap-2 pt-2 border-t">
             <div className="text-center">
-              <div className="text-lg font-semibold text-green-600">{data.overall.completedItems}</div>
+              <div className="text-lg font-semibold text-success">{data.overall.completedItems}</div>
               <div className="text-xs text-muted-foreground">Complete</div>
             </div>
             <div className="text-center">
@@ -195,7 +195,7 @@ export default function DiligenceStatusWidget({ dealId, compact = false, onNavig
               <div className="text-xs text-muted-foreground">Pending</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-red-600">{data.overall.flaggedItems}</div>
+              <div className="text-lg font-semibold text-destructive">{data.overall.flaggedItems}</div>
               <div className="text-xs text-muted-foreground">Flagged</div>
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function DiligenceStatusWidget({ dealId, compact = false, onNavig
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-medium">{category.completion}%</span>
                         <TrendingUp className="w-3 h-3 text-green-500" />
-                        <span className="text-xs text-green-600">{category.trend}</span>
+                        <span className="text-xs text-success">{category.trend}</span>
                       </div>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-1.5">
@@ -363,7 +363,7 @@ export default function DiligenceStatusWidget({ dealId, compact = false, onNavig
                   <div className="text-right">
                     <div className={cn(
                       "text-sm font-medium",
-                      isOverdue ? "text-red-600" : isUrgent ? "text-yellow-600" : "text-foreground"
+                      isOverdue ? "text-destructive" : isUrgent ? "text-yellow-600" : "text-foreground"
                     )}>
                       {isOverdue 
                         ? `${Math.abs(daysUntil)} days overdue`

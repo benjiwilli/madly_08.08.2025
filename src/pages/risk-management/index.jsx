@@ -59,10 +59,10 @@ import RegulatoryComplianceCenter from './components/RegulatoryComplianceCenter'
 import ESGRiskIntegrator from './components/ESGRiskIntegrator';
 
 const RISK_LEVELS = {
-  LOW: { color: 'text-green-600', bg: 'bg-green-50', label: 'Low Risk' },
-  MEDIUM: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Medium Risk' },
-  HIGH: { color: 'text-red-600', bg: 'bg-red-50', label: 'High Risk' },
-  CRITICAL: { color: 'text-red-800', bg: 'bg-red-100', label: 'Critical Risk' }
+  LOW: { color: 'text-success', bg: 'bg-success/5', label: 'Low Risk' },
+  MEDIUM: { color: 'text-warning', bg: 'bg-warning/5', label: 'Medium Risk' },
+  HIGH: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'High Risk' },
+  CRITICAL: { color: 'text-red-800', bg: 'bg-destructive/10', label: 'Critical Risk' }
 };
 
 export default function RiskManagement() {
@@ -164,11 +164,11 @@ export default function RiskManagement() {
 
   const getRiskIcon = (level) => {
     switch (level) {
-      case 'LOW': return <CheckCircle className="w-4 h-4 text-green-600" />;
-      case 'MEDIUM': return <AlertCircle className="w-4 h-4 text-yellow-600" />;
-      case 'HIGH': return <AlertTriangle className="w-4 h-4 text-red-600" />;
+      case 'LOW': return <CheckCircle className="w-4 h-4 text-success" />;
+      case 'MEDIUM': return <AlertCircle className="w-4 h-4 text-warning" />;
+      case 'HIGH': return <AlertTriangle className="w-4 h-4 text-destructive" />;
       case 'CRITICAL': return <XCircle className="w-4 h-4 text-red-800" />;
-      default: return <AlertCircle className="w-4 h-4 text-gray-600" />;
+      default: return <AlertCircle className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -186,7 +186,7 @@ export default function RiskManagement() {
                   <span className="font-semibold">{RISK_LEVELS[riskMetrics.portfolioRisk.overall].label}</span>
                 </div>
               </div>
-              <PieChart className="w-8 h-8 text-blue-600" />
+              <PieChart className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -197,11 +197,11 @@ export default function RiskManagement() {
               <div>
                 <p className="text-sm text-muted-foreground">ESG Score</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-2xl font-bold text-green-600">{riskMetrics.esgRisk.score}</span>
+                  <span className="text-2xl font-bold text-success">{riskMetrics.esgRisk.score}</span>
                   <span className="text-sm text-muted-foreground">/100</span>
                 </div>
               </div>
-              <Leaf className="w-8 h-8 text-green-600" />
+              <Leaf className="w-8 h-8 text-success" />
             </div>
           </CardContent>
         </Card>
@@ -212,11 +212,11 @@ export default function RiskManagement() {
               <div>
                 <p className="text-sm text-muted-foreground">Compliance</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span className="font-semibold text-green-600">Compliant</span>
+                  <CheckCircle className="w-4 h-4 text-success" />
+                  <span className="font-semibold text-success">Compliant</span>
                 </div>
               </div>
-              <Scale className="w-8 h-8 text-green-600" />
+              <Scale className="w-8 h-8 text-success" />
             </div>
           </CardContent>
         </Card>
@@ -227,11 +227,11 @@ export default function RiskManagement() {
               <div>
                 <p className="text-sm text-muted-foreground">Cyber Score</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-2xl font-bold text-blue-600">{riskMetrics.cyber.score}</span>
+                  <span className="text-2xl font-bold text-primary">{riskMetrics.cyber.score}</span>
                   <span className="text-sm text-muted-foreground">/100</span>
                 </div>
               </div>
-              <Lock className="w-8 h-8 text-blue-600" />
+              <Lock className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -370,7 +370,7 @@ export default function RiskManagement() {
                     flex items-center gap-2 py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap
                     ${activeTab === tab.id
                       ? 'border-primary text-primary'
-                      : 'border-transparent text-muted-foreground hover:text-foreground hover:border-gray-300'
+                      : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                     }
                   `}
                 >

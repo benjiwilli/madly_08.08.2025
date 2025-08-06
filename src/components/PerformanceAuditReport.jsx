@@ -132,15 +132,15 @@ const PerformanceAuditReport = () => {
   const getSeverityIcon = (severity) => {
     switch (severity) {
       case 'critical':
-        return <AlertTriangle className="w-5 h-5 text-red-600" />;
+        return <AlertTriangle className="w-5 h-5 text-destructive" />;
       case 'high':
         return <AlertTriangle className="w-5 h-5 text-orange-600" />;
       case 'medium':
         return <Info className="w-5 h-5 text-yellow-600" />;
       case 'low':
-        return <Info className="w-5 h-5 text-blue-600" />;
+        return <Info className="w-5 h-5 text-primary" />;
       default:
-        return <CheckCircle className="w-5 h-5 text-green-600" />;
+        return <CheckCircle className="w-5 h-5 text-success" />;
     }
   };
 
@@ -178,7 +178,7 @@ const PerformanceAuditReport = () => {
     return (
       <div className="flex items-center justify-center p-12">
         <div className="text-center">
-          <Activity className="w-12 h-12 text-blue-600 animate-spin mx-auto mb-4" />
+          <Activity className="w-12 h-12 text-primary animate-spin mx-auto mb-4" />
           <h3 className="text-lg font-medium text-gray-900 mb-2">Running Performance Audit</h3>
           <p className="text-gray-600">Analyzing components and code quality...</p>
         </div>
@@ -227,11 +227,11 @@ const PerformanceAuditReport = () => {
           <div className="text-sm text-gray-600">Total Issues</div>
         </div>
         <div className="bg-white rounded-lg shadow-sm border p-4 text-center">
-          <div className="text-2xl font-bold text-red-600">{auditResults.summary.criticalIssues}</div>
+          <div className="text-2xl font-bold text-destructive">{auditResults.summary.criticalIssues}</div>
           <div className="text-sm text-gray-600">Critical Issues</div>
         </div>
         <div className="bg-white rounded-lg shadow-sm border p-4 text-center">
-          <div className="text-2xl font-bold text-green-600">{auditResults.summary.fixedIssues}</div>
+          <div className="text-2xl font-bold text-success">{auditResults.summary.fixedIssues}</div>
           <div className="text-sm text-gray-600">Fixed Issues</div>
         </div>
         <div className="bg-white rounded-lg shadow-sm border p-4 text-center">
@@ -287,7 +287,7 @@ const PerformanceAuditReport = () => {
               <ul className="space-y-2">
                 {recommendations.map((recommendation, index) => (
                   <li key={index} className="flex items-start">
-                    <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <CheckCircle className="w-4 h-4 text-success mr-2 mt-0.5 flex-shrink-0" />
                     <span className="text-gray-700">{recommendation}</span>
                   </li>
                 ))}

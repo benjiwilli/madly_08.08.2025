@@ -38,13 +38,13 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
   const getStatusIcon = (status) => {
     switch (status) {
       case 'approved':
-        return <CheckCircle className="w-4 h-4 text-green-600" />;
+        return <CheckCircle className="w-4 h-4 text-success" />;
       case 'review':
-        return <Clock className="w-4 h-4 text-orange-600" />;
+        return <Clock className="w-4 h-4 text-warning" />;
       case 'draft':
-        return <Edit className="w-4 h-4 text-gray-600" />;
+        return <Edit className="w-4 h-4 text-muted-foreground" />;
       default:
-        return <FileText className="w-4 h-4 text-gray-600" />;
+        return <FileText className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -56,10 +56,10 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Total Documents</p>
+                <p className="text-sm text-muted-foreground">Total Documents</p>
                 <p className="text-2xl font-bold">{documents.fundDocuments.length}</p>
               </div>
-              <FileText className="w-8 h-8 text-blue-600" />
+              <FileText className="w-8 h-8 text-primary" />
             </div>
           </CardContent>
         </Card>
@@ -68,12 +68,12 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Approved</p>
-                <p className="text-2xl font-bold text-green-600">
+                <p className="text-sm text-muted-foreground">Approved</p>
+                <p className="text-2xl font-bold text-success">
                   {documents.fundDocuments.filter(d => d.status === 'approved').length}
                 </p>
               </div>
-              <CheckCircle className="w-8 h-8 text-green-600" />
+              <CheckCircle className="w-8 h-8 text-success" />
             </div>
           </CardContent>
         </Card>
@@ -82,12 +82,12 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">In Review</p>
-                <p className="text-2xl font-bold text-orange-600">
+                <p className="text-sm text-muted-foreground">In Review</p>
+                <p className="text-2xl font-bold text-warning">
                   {documents.fundDocuments.filter(d => d.status === 'review').length}
                 </p>
               </div>
-              <Clock className="w-8 h-8 text-orange-600" />
+              <Clock className="w-8 h-8 text-warning" />
             </div>
           </CardContent>
         </Card>
@@ -96,12 +96,12 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Drafts</p>
-                <p className="text-2xl font-bold text-gray-600">
+                <p className="text-sm text-muted-foreground">Drafts</p>
+                <p className="text-2xl font-bold text-muted-foreground">
                   {documents.fundDocuments.filter(d => d.status === 'draft').length}
                 </p>
               </div>
-              <Edit className="w-8 h-8 text-gray-600" />
+              <Edit className="w-8 h-8 text-muted-foreground" />
             </div>
           </CardContent>
         </Card>
@@ -132,14 +132,14 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
                   placeholder="Search documents..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="pl-10 pr-4 py-2 w-full border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
             </div>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
             >
               <option value="all">All Types</option>
               <option value="LPA">LPA</option>
@@ -149,7 +149,7 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
             >
               <option value="all">All Status</option>
               <option value="draft">Draft</option>
@@ -161,12 +161,12 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
           {/* Document List */}
           <div className="space-y-3">
             {filteredDocuments.map(document => (
-              <div key={document.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+              <div key={document.id} className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-muted/50">
                 <div className="flex items-center gap-4">
                   {getStatusIcon(document.status)}
                   <div>
-                    <h4 className="font-medium text-gray-900">{document.name}</h4>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                    <h4 className="font-medium text-foreground">{document.name}</h4>
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <span>Version {document.version}</span>
                       <span>Updated {document.lastModified}</span>
                       <span>Assigned to {document.assignedTo}</span>
@@ -181,7 +181,7 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
                   <span className={`text-sm font-medium ${getPriorityColor(document.priority)}`}>
                     {document.priority?.toUpperCase()}
                   </span>
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm text-muted-foreground">
                     Due: {document.dueDate}
                   </div>
                   <div className="flex items-center gap-1">
@@ -213,16 +213,16 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {documents.templates.map((template, index) => (
-              <div key={index} className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <div key={index} className="p-4 border border-border rounded-lg hover:bg-muted/50 cursor-pointer">
                 <div className="flex items-center gap-3 mb-2">
-                  <FileText className="w-5 h-5 text-blue-600" />
+                  <FileText className="w-5 h-5 text-primary" />
                   <div className="flex-1">
-                    <h4 className="font-medium text-gray-900">{template.name}</h4>
-                    <p className="text-sm text-gray-600">{template.category}</p>
+                    <h4 className="font-medium text-foreground">{template.name}</h4>
+                    <p className="text-sm text-muted-foreground">{template.category}</p>
                   </div>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Used {template.usage} times</span>
+                  <span className="text-muted-foreground">Used {template.usage} times</span>
                   <Button size="sm" variant="outline">
                     Use Template
                   </Button>
@@ -243,27 +243,27 @@ const DocumentManager = ({ documents, getStatusColor, getPriorityColor }) => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-start gap-3 p-3 border border-gray-200 rounded-lg">
+            <div className="flex items-start gap-3 p-3 border border-border rounded-lg">
               <div className="w-2 h-2 bg-green-600 rounded-full mt-2"></div>
               <div>
                 <div className="font-medium">Subscription Agreement v1.0 approved</div>
-                <div className="text-sm text-gray-600">Legal Team • 2 hours ago</div>
+                <div className="text-sm text-muted-foreground">Legal Team • 2 hours ago</div>
               </div>
             </div>
             
-            <div className="flex items-start gap-3 p-3 border border-gray-200 rounded-lg">
+            <div className="flex items-start gap-3 p-3 border border-border rounded-lg">
               <div className="w-2 h-2 bg-orange-600 rounded-full mt-2"></div>
               <div>
                 <div className="font-medium">PPM v2.1 submitted for review</div>
-                <div className="text-sm text-gray-600">Investment Team • 6 hours ago</div>
+                <div className="text-sm text-muted-foreground">Investment Team • 6 hours ago</div>
               </div>
             </div>
             
-            <div className="flex items-start gap-3 p-3 border border-gray-200 rounded-lg">
+            <div className="flex items-start gap-3 p-3 border border-border rounded-lg">
               <div className="w-2 h-2 bg-blue-600 rounded-full mt-2"></div>
               <div>
                 <div className="font-medium">LPA v3.2 draft created</div>
-                <div className="text-sm text-gray-600">Sarah Johnson • 1 day ago</div>
+                <div className="text-sm text-muted-foreground">Sarah Johnson • 1 day ago</div>
               </div>
             </div>
           </div>

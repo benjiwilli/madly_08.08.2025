@@ -181,13 +181,13 @@ export function SignupForm({ onToggleMode }) {
               </button>
             </div>
             {!passwordsMatch && formData?.confirmPassword && (
-              <p className="text-red-600 text-xs mt-1">Passwords do not match</p>
+              <p className="text-destructive text-xs mt-1">Passwords do not match</p>
             )}
           </div>
 
           {authError && (
             <div className="bg-red-50 border border-red-200 rounded-md p-3">
-              <p className="text-red-600 text-sm">{authError}</p>
+              <p className="text-destructive text-sm">{authError}</p>
             </div>
           )}
 
@@ -205,7 +205,7 @@ export function SignupForm({ onToggleMode }) {
             Already have an account?{' '}
             <button
               onClick={onToggleMode}
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="text-primary hover:text-blue-700 font-medium"
             >
               Sign in here
             </button>

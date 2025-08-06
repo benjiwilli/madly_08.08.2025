@@ -85,20 +85,20 @@ export default function ValueCreationPlanner({ baseRevenue = 120_000_000, baseCo
   return (
     <section className={["space-y-4", className].join(" ")} aria-labelledby="value-creation-planner-heading">
       <header>
-        <h3 id="value-creation-planner-heading" className="text-lg font-semibold text-gray-900 dark:text-white">
+        <h3 id="value-creation-planner-heading" className="text-lg font-semibold text-foreground dark:text-white">
           Value Creation Planner
         </h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-muted-foreground dark:text-gray-400">
           Identify, prioritize, and quantify post-acquisition improvement initiatives.
         </p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-sm font-medium">Initiative Library</h4>
             <div className="flex items-center gap-2 text-xs">
-              <label className="text-gray-600 dark:text-gray-400">Horizon (months)</label>
+              <label className="text-muted-foreground dark:text-gray-400">Horizon (months)</label>
               <input
                 type="number"
                 min={3}
@@ -106,13 +106,13 @@ export default function ValueCreationPlanner({ baseRevenue = 120_000_000, baseCo
                 step={1}
                 value={horizonMonths}
                 onChange={updateHorizon}
-                className="w-20 px-2 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900"
+                className="w-20 px-2 py-1 rounded border border-border dark:border-gray-600 bg-white dark:bg-gray-900"
               />
             </div>
           </div>
           <div className="space-y-2 max-h-72 overflow-auto">
             {initiatives.map((i) => (
-              <label key={i.id} className="flex items-start gap-3 p-2 rounded border border-gray-200 dark:border-gray-700">
+              <label key={i.id} className="flex items-start gap-3 p-2 rounded border border-border dark:border-gray-700">
                 <input
                   type="checkbox"
                   checked={selectedIds.has(i.id)}
@@ -120,48 +120,48 @@ export default function ValueCreationPlanner({ baseRevenue = 120_000_000, baseCo
                   className="mt-1"
                 />
                 <div className="text-xs">
-                  <div className="font-medium text-gray-900 dark:text-gray-100">{i.name}</div>
-                  <div className="text-gray-600 dark:text-gray-400">
+                  <div className="font-medium text-foreground dark:text-gray-100">{i.name}</div>
+                  <div className="text-muted-foreground dark:text-gray-400">
                     Cat: {i.category} • Risk: {i.risk} • Cost: ${(i.cost || 0).toLocaleString()} • Duration: {i.durationMonths}m
                   </div>
-                  <div className="text-gray-600 dark:text-gray-400">
+                  <div className="text-muted-foreground dark:text-gray-400">
                     Impact: {i.impactPctRev ? `${(i.impactPctRev * 100).toFixed(1)}% Rev` : ""} {i.impactPctCost ? ` ${(i.impactPctCost * 100).toFixed(1)}% Cost` : ""}
                   </div>
-                  <div className="text-gray-500 dark:text-gray-400">Start M{i.startMonth}</div>
+                  <div className="text-muted-foreground dark:text-gray-400">Start M{i.startMonth}</div>
                 </div>
               </label>
             ))}
           </div>
         </div>
 
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Cumulative Impact</h4>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-gray-600 dark:text-gray-400">Revenue Uplift</dt>
+              <dt className="text-muted-foreground dark:text-gray-400">Revenue Uplift</dt>
               <dd className="font-semibold">${Math.round(totals.cumulative.uplift).toLocaleString()}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-gray-600 dark:text-gray-400">Cost Savings</dt>
+              <dt className="text-muted-foreground dark:text-gray-400">Cost Savings</dt>
               <dd className="font-semibold">${Math.round(totals.cumulative.costSave).toLocaleString()}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-gray-600 dark:text-gray-400">Program Spend</dt>
+              <dt className="text-muted-foreground dark:text-gray-400">Program Spend</dt>
               <dd className="font-semibold">${Math.round(totals.cumulative.programSpend).toLocaleString()}</dd>
             </div>
             <div className="flex justify-between border-t pt-2">
-              <dt className="text-gray-700 dark:text-gray-300">Net Value Creation</dt>
-              <dd className="text-green-700 dark:text-green-400 font-bold">${Math.round(totals.cumulative.net).toLocaleString()}</dd>
+              <dt className="text-foreground dark:text-gray-300">Net Value Creation</dt>
+              <dd className="text-success dark:text-green-400 font-bold">${Math.round(totals.cumulative.net).toLocaleString()}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+        <div className="p-4 border border-border dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
           <h4 className="text-sm font-medium mb-3">Monthly Impact (first 12 months)</h4>
           <div className="max-h-64 overflow-auto">
             <table className="min-w-full text-xs">
               <thead>
-                <tr className="text-left text-gray-600 dark:text-gray-400">
+                <tr className="text-left text-muted-foreground dark:text-gray-400">
                   <th className="px-2 py-1">Month</th>
                   <th className="px-2 py-1">Uplift</th>
                   <th className="px-2 py-1">Cost Save</th>

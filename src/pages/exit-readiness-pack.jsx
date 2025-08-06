@@ -494,8 +494,8 @@ export default function ExitReadinessPackPage() {
                 onClick={() => setIntelligenceEnabled(!intelligenceEnabled)}
                 className={`flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors ${
                   intelligenceEnabled 
-                    ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-primary/10 text-primary hover:bg-blue-200' 
+                    : 'bg-muted text-muted-foreground hover:bg-gray-200'
                 }`}
                 title={`${intelligenceEnabled ? 'Disable' : 'Enable'} AI Intelligence`}
               >
@@ -509,9 +509,9 @@ export default function ExitReadinessPackPage() {
             
             {/* Enhanced Intelligence Indicators */}
             {intelligenceEnabled && checklistInsights && (
-              <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-blue-50 border border-blue-200 rounded">
-                <Icon name="CheckSquare" size={14} className="text-blue-600" />
-                <span className="text-sm text-blue-700">
+              <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/20 rounded">
+                <Icon name="CheckSquare" size={14} className="text-primary" />
+                <span className="text-sm text-primary">
                   Checklist Score: {checklistInsights.avgScore}% • {checklistInsights.completionRate}% Complete
                 </span>
               </div>
@@ -792,58 +792,58 @@ export default function ExitReadinessPackPage() {
             {/* Key Metrics (detailed cards) */}
             {analytics && (
               <div className="grid grid-cols-12 gap-6 mb-6">
-                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Assessments</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                      <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">Total Assessments</p>
+                      <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
                         {analytics.total_assessments}
                       </p>
                     </div>
                     <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/20 rounded-lg flex items-center justify-center">
-                      <BarChart3 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+                      <BarChart3 className="w-6 h-6 text-primary dark:text-indigo-400" />
                     </div>
                   </div>
                 </div>
 
-                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Avg Readiness Score</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                      <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">Avg Readiness Score</p>
+                      <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
                         {analytics.average_readiness_score ?? 0}%
                       </p>
                     </div>
-                    <div className="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
-                      <Target className="w-6 h-6 text-green-600 dark:text-green-400" />
+                    <div className="w-12 h-12 bg-success/10 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
+                      <Target className="w-6 h-6 text-success dark:text-green-400" />
                     </div>
                   </div>
                 </div>
 
-                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">CIMs Generated</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                      <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">CIMs Generated</p>
+                      <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
                         {analytics.completion_metrics.cims_generated}
                       </p>
                     </div>
                     <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center">
-                      <FileText className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                      <FileText className="w-6 h-6 text-primary dark:text-purple-400" />
                     </div>
                   </div>
                 </div>
 
-                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                <div className="col-span-12 md:col-span-6 lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Avg Time to Exit</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
+                      <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">Avg Time to Exit</p>
+                      <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
                         {Math.round((analytics.time_to_exit_analysis?.average_days ?? 0) / 30)}M
                       </p>
                     </div>
                     <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/20 rounded-lg flex items-center justify-center">
-                      <Clock className="w-6 h-6 text-orange-600 dark:text-orange-400" />
+                      <Clock className="w-6 h-6 text-warning dark:text-orange-400" />
                     </div>
                   </div>
                 </div>
@@ -965,63 +965,63 @@ export default function ExitReadinessPackPage() {
                     <AnalyticsView analytics={analytics} assessments={assessments} />
                     {/* Enhanced performance metrics display */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                          <TrendingUp className="w-5 h-5 text-green-600" />
+                      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
+                        <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+                          <TrendingUp className="w-5 h-5 text-success" />
                           Exit Performance
                         </h3>
                         <div className="space-y-3">
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Expected Multiple</span>
-                            <span className="font-medium text-gray-900 dark:text-white">3.2x</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Expected Multiple</span>
+                            <span className="font-medium text-foreground dark:text-white">3.2x</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">IRR Projection</span>
-                            <span className="font-medium text-gray-900 dark:text-white">22.5%</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">IRR Projection</span>
+                            <span className="font-medium text-foreground dark:text-white">22.5%</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Time to Exit</span>
-                            <span className="font-medium text-gray-900 dark:text-white">18 months</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Time to Exit</span>
+                            <span className="font-medium text-foreground dark:text-white">18 months</span>
                           </div>
                         </div>
                       </div>
-                      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                          <Users className="w-5 h-5 text-blue-600" />
+                      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
+                        <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+                          <Users className="w-5 h-5 text-primary" />
                           Buyer Interest
                         </h3>
                         <div className="space-y-3">
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Strategic Buyers</span>
-                            <span className="font-medium text-gray-900 dark:text-white">12</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Strategic Buyers</span>
+                            <span className="font-medium text-foreground dark:text-white">12</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Financial Buyers</span>
-                            <span className="font-medium text-gray-900 dark:text-white">8</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Financial Buyers</span>
+                            <span className="font-medium text-foreground dark:text-white">8</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Active Interest</span>
-                            <span className="font-medium text-green-600 dark:text-green-400">High</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Active Interest</span>
+                            <span className="font-medium text-success dark:text-green-400">High</span>
                           </div>
                         </div>
                       </div>
-                      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                          <Shield className="w-5 h-5 text-orange-600" />
+                      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
+                        <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4 flex items-center gap-2">
+                          <Shield className="w-5 h-5 text-warning" />
                           Risk Assessment
                         </h3>
                         <div className="space-y-3">
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Market Risk</span>
-                            <span className="font-medium text-yellow-600 dark:text-yellow-400">Medium</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Market Risk</span>
+                            <span className="font-medium text-warning dark:text-yellow-400">Medium</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Execution Risk</span>
-                            <span className="font-medium text-green-600 dark:text-green-400">Low</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Execution Risk</span>
+                            <span className="font-medium text-success dark:text-green-400">Low</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Timing Risk</span>
-                            <span className="font-medium text-green-600 dark:text-green-400">Low</span>
+                            <span className="text-sm text-muted-foreground dark:text-gray-400">Timing Risk</span>
+                            <span className="font-medium text-success dark:text-green-400">Low</span>
                           </div>
                         </div>
                       </div>
@@ -1032,15 +1032,15 @@ export default function ExitReadinessPackPage() {
                 {/* Legacy Assessment Tools */}
                 {activeTab === 'legacy-assessments' && (
                   <div className="space-y-6">
-                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
                       <div className="flex items-center gap-3 mb-4">
-                        <FileText className="w-5 h-5 text-gray-600" />
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Legacy Assessment Tools</h3>
-                        <div className="bg-yellow-100 dark:bg-yellow-900/20 px-2 py-1 rounded text-xs font-medium text-yellow-800 dark:text-yellow-200">
+                        <FileText className="w-5 h-5 text-muted-foreground" />
+                        <h3 className="text-lg font-semibold text-foreground dark:text-white">Legacy Assessment Tools</h3>
+                        <div className="bg-warning/10 dark:bg-yellow-900/20 px-2 py-1 rounded text-xs font-medium text-yellow-800 dark:text-yellow-200">
                           Legacy
                         </div>
                       </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                      <p className="text-sm text-muted-foreground dark:text-gray-400 mb-6">
                         Traditional exit readiness assessment tools. Consider upgrading to institutional-grade components for enhanced capabilities.
                       </p>
                     </div>
@@ -1178,17 +1178,17 @@ function AssessmentsView({
   return (
     <div className="space-y-6">
       {/* Enhanced Filters with Intelligence Features */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-4">
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white">Filters & Search</h3>
+            <h3 className="text-lg font-medium text-foreground dark:text-white">Filters & Search</h3>
             {intelligenceEnabled && (
               <button
                 onClick={() => setShowIntelligentFilters(!showIntelligentFilters)}
                 className={`flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors ${
                   showIntelligentFilters 
-                    ? 'bg-blue-100 text-blue-700' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-primary/10 text-primary' 
+                    : 'bg-muted text-muted-foreground hover:bg-gray-200'
                 }`}
               >
                 <Icon name="Brain" size={12} />
@@ -1197,10 +1197,10 @@ function AssessmentsView({
             )}
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => setViewMode('grid')} className={cn('p-2 rounded-lg transition-colors', viewMode === 'grid' ? 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300')}>
+            <button onClick={() => setViewMode('grid')} className={cn('p-2 rounded-lg transition-colors', viewMode === 'grid' ? 'bg-indigo-100 text-primary dark:bg-indigo-900/20 dark:text-indigo-400' : 'text-gray-400 hover:text-muted-foreground dark:hover:text-gray-300')}>
               <BarChart3 className="w-4 h-4" />
             </button>
-            <button onClick={() => setViewMode('list')} className={cn('p-2 rounded-lg transition-colors', viewMode === 'list' ? 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300')}>
+            <button onClick={() => setViewMode('list')} className={cn('p-2 rounded-lg transition-colors', viewMode === 'list' ? 'bg-indigo-100 text-primary dark:bg-indigo-900/20 dark:text-indigo-400' : 'text-gray-400 hover:text-muted-foreground dark:hover:text-gray-300')}>
               <Activity className="w-4 h-4" />
             </button>
           </div>
@@ -1208,8 +1208,8 @@ function AssessmentsView({
         
         {/* Intelligence Summary */}
         {intelligenceEnabled && checklistInsights && (
-          <div className="mb-4 p-3 bg-blue-50 rounded border border-blue-200">
-            <div className="text-xs uppercase text-blue-600 tracking-wide mb-1">Intelligence Overview</div>
+          <div className="mb-4 p-3 bg-primary/5 rounded border border-primary/20">
+            <div className="text-xs uppercase text-primary tracking-wide mb-1">Intelligence Overview</div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>
                 <span className="font-medium">Checklist Coverage:</span> 
@@ -1229,7 +1229,7 @@ function AssessmentsView({
         
         <div className={`grid grid-cols-1 md:grid-cols-${intelligenceEnabled && showIntelligentFilters ? '6' : '5'} gap-4`}>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
               Search
             </label>
             <div className="relative">
@@ -1239,19 +1239,19 @@ function AssessmentsView({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={intelligenceEnabled ? "Search companies, AI insights..." : "Search companies..."}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
+                className="w-full pl-10 pr-4 py-2 border border-border dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
               Exit Type
             </label>
             <select
               value={filters.exit_type}
               onChange={(e) => onFilterChange('exit_type', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
             >
               <option value="">All Types</option>
               {Object.values(EXIT_TYPES).map(type => (
@@ -1261,13 +1261,13 @@ function AssessmentsView({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
               Stage
             </label>
             <select
               value={filters.current_stage}
               onChange={(e) => onFilterChange('current_stage', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
             >
               <option value="">All Stages</option>
               {Object.values(EXIT_STAGES).map(stage => (
@@ -1277,13 +1277,13 @@ function AssessmentsView({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
               Sort By
             </label>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
             >
               <option value="readiness_score">Readiness Score</option>
               <option value="company_name">Company Name</option>
@@ -1294,7 +1294,7 @@ function AssessmentsView({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
               Min Readiness Score
             </label>
             <input
@@ -1305,19 +1305,19 @@ function AssessmentsView({
               onChange={(e) => onFilterChange('readiness_threshold', parseInt(e.target.value))}
               className="w-full"
             />
-            <div className="text-sm text-gray-500 mt-1">{filters.readiness_threshold}%</div>
+            <div className="text-sm text-muted-foreground mt-1">{filters.readiness_threshold}%</div>
           </div>
 
           {/* Intelligent Filters */}
           {intelligenceEnabled && showIntelligentFilters && (
             <div>
-              <label className="block text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">
+              <label className="block text-sm font-medium text-primary dark:text-blue-300 mb-2">
                 AI Insights Filter
               </label>
               <select
                 value={filters.intelligence_filter || ''}
                 onChange={(e) => onFilterChange('intelligence_filter', e.target.value)}
-                className="w-full px-3 py-2 border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white bg-blue-50"
+                className="w-full px-3 py-2 border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white bg-primary/5"
               >
                 <option value="">All Intelligence</option>
                 <option value="high_potential">High Exit Potential</option>
@@ -1343,7 +1343,7 @@ function AssessmentsView({
           ))}
         </div>
       ) : (
-        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-border dark:border-gray-700 overflow-hidden">
           <AssessmentTable 
             assessments={sortedAssessments}
             onView={onViewAssessment}
@@ -1358,8 +1358,8 @@ function AssessmentsView({
       {sortedAssessments.length === 0 && (
         <div className="text-center py-12">
           <BarChart3 className="mx-auto h-12 w-12 text-gray-400" />
-          <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No assessments found</h3>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Try adjusting your filters or create a new assessment.</p>
+          <h3 className="mt-2 text-sm font-medium text-foreground dark:text-white">No assessments found</h3>
+          <p className="mt-1 text-sm text-muted-foreground dark:text-gray-400">Try adjusting your filters or create a new assessment.</p>
         </div>
       )}
     </div>
@@ -1387,29 +1387,29 @@ function AssessmentCard({
   const enhancedStatus = hasIntelligenceData ? getReadinessStatus(enhancedScore) : readinessStatus;
   
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow">
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700 hover:shadow-lg transition-shadow">
       <div className="flex items-start justify-between mb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{assessment.company_name}</h3>
+            <h3 className="text-lg font-semibold text-foreground dark:text-white">{assessment.company_name}</h3>
             {hasIntelligenceData && (
-              <span className="px-1.5 py-0.5 text-xs bg-blue-100 text-blue-800 rounded font-medium">
+              <span className="px-1.5 py-0.5 text-xs bg-primary/10 text-blue-800 rounded font-medium">
                 AI Enhanced
               </span>
             )}
           </div>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-sm text-gray-500 dark:text-gray-400">{getExitTypeLabel(assessment.exit_type)}</span>
-            <span className="text-gray-300 dark:text-gray-600">•</span>
-            <span className="text-sm text-gray-500 dark:text-gray-400">{getStageLabel(assessment.current_stage)}</span>
+            <span className="text-sm text-muted-foreground dark:text-gray-400">{getExitTypeLabel(assessment.exit_type)}</span>
+            <span className="text-gray-300 dark:text-muted-foreground">•</span>
+            <span className="text-sm text-muted-foreground dark:text-gray-400">{getStageLabel(assessment.current_stage)}</span>
           </div>
         </div>
         <div className={cn(
           'px-3 py-1 rounded-full text-xs font-medium',
-          enhancedStatus.color === 'green' && 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400',
-          enhancedStatus.color === 'blue' && 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400',
-          enhancedStatus.color === 'yellow' && 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400',
-          enhancedStatus.color === 'red' && 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400'
+          enhancedStatus.color === 'green' && 'bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400',
+          enhancedStatus.color === 'blue' && 'bg-primary/10 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400',
+          enhancedStatus.color === 'yellow' && 'bg-warning/10 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400',
+          enhancedStatus.color === 'red' && 'bg-destructive/10 text-red-800 dark:bg-red-900/20 dark:text-red-400'
         )}>
           {enhancedStatus.label}
         </div>
@@ -1417,16 +1417,16 @@ function AssessmentCard({
 
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <span className="text-sm font-medium text-foreground dark:text-gray-300">
             Overall Readiness
             {hasIntelligenceData && (
-              <span className="ml-1 text-xs text-blue-600">(+AI Boost)</span>
+              <span className="ml-1 text-xs text-primary">(+AI Boost)</span>
             )}
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-gray-900 dark:text-white">{enhancedScore}%</span>
+            <span className="text-sm font-bold text-foreground dark:text-white">{enhancedScore}%</span>
             {hasIntelligenceData && assessment.overall_score !== enhancedScore && (
-              <span className="text-xs text-gray-500">({assessment.overall_score}% base)</span>
+              <span className="text-xs text-muted-foreground">({assessment.overall_score}% base)</span>
             )}
           </div>
         </div>
@@ -1446,14 +1446,14 @@ function AssessmentCard({
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Critical Gaps</p>
-          <p className="text-sm font-medium text-gray-900 dark:text-white">{assessment.critical_gaps?.length || 0}</p>
+          <p className="text-xs text-muted-foreground dark:text-gray-400">Critical Gaps</p>
+          <p className="text-sm font-medium text-foreground dark:text-white">{assessment.critical_gaps?.length || 0}</p>
         </div>
         <div>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <p className="text-xs text-muted-foreground dark:text-gray-400">
             {hasIntelligenceData ? 'AI Score' : 'Days to Exit'}
           </p>
-          <p className="text-sm font-medium text-gray-900 dark:text-white">
+          <p className="text-sm font-medium text-foreground dark:text-white">
             {hasIntelligenceData ? `${intelligenceScore}%` : (daysToExit ? `${daysToExit}d` : 'TBD')}
           </p>
         </div>
@@ -1461,9 +1461,9 @@ function AssessmentCard({
 
       {/* Intelligence Insights */}
       {hasIntelligenceData && checklistInsights && (
-        <div className="mb-4 p-2 bg-blue-50 rounded border border-blue-200">
-          <div className="text-xs font-medium text-blue-700 mb-1">AI Insights</div>
-          <div className="text-xs text-blue-600">
+        <div className="mb-4 p-2 bg-primary/5 rounded border border-primary/20">
+          <div className="text-xs font-medium text-primary mb-1">AI Insights</div>
+          <div className="text-xs text-primary">
             Checklist coverage: {checklistInsights.instances.filter(inst => 
               inst.metadata?.assessment_id === assessment.id
             ).length} areas assessed
@@ -1471,17 +1471,17 @@ function AssessmentCard({
         </div>
       )}
 
-      <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
-        <button className="inline-flex items-center text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300">
+      <div className="flex items-center justify-between pt-4 border-t border-border dark:border-gray-700">
+        <button className="inline-flex items-center text-sm text-primary dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300">
           <Eye className="w-4 h-4 mr-1" />
           View Details
         </button>
         <div className="flex items-center gap-2">
-          <button className="inline-flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300">
+          <button className="inline-flex items-center text-sm text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-gray-300">
             <Edit className="w-4 h-4 mr-1" />
             Edit
           </button>
-          <button className="inline-flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300">
+          <button className="inline-flex items-center text-sm text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-gray-300">
             <Download className="w-4 h-4 mr-1" />
             Export
           </button>
@@ -1495,8 +1495,8 @@ function CIMView({ cimTemplates, onCreateCIM }) {
   return (
     <div className="text-center py-12">
       <FileText className="mx-auto h-12 w-12 text-gray-400" />
-      <h3 className="mt-2 text-lg font-medium text-gray-900 dark:text-white">CIM Generator</h3>
-      <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+      <h3 className="mt-2 text-lg font-medium text-foreground dark:text-white">CIM Generator</h3>
+      <p className="mt-1 text-sm text-muted-foreground dark:text-gray-400">
         Automated Confidential Information Memorandum generation coming soon.
       </p>
       <div className="mt-4">
@@ -1514,7 +1514,7 @@ function AnalyticsView({ analytics, assessments = [] }) {
     return (
       <div className="text-center py-12">
         <TrendingUp className="mx-auto h-12 w-12 text-gray-400" />
-        <h3 className="mt-2 text-lg font-medium text-gray-900 dark:text-white">Loading Analytics</h3>
+        <h3 className="mt-2 text-lg font-medium text-foreground dark:text-white">Loading Analytics</h3>
       </div>
     ); 
   }
@@ -1592,9 +1592,9 @@ function AnalyticsView({ analytics, assessments = [] }) {
         {/* Portfolio Overview */}
         <div className="lg:col-span-2 space-y-6">
           {/* Readiness Breakdown */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-foreground dark:text-white">
                 Portfolio Readiness Breakdown
               </h3>
               <RiskIndicator level={riskLevel} score={avgReadiness} />
@@ -1603,8 +1603,8 @@ function AnalyticsView({ analytics, assessments = [] }) {
           </div>
 
           {/* Exit Stage Distribution */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
+            <h3 className="text-lg font-semibold text-foreground dark:text-white mb-6">
               Exit Stage Distribution
             </h3>
             <div className="space-y-4">
@@ -1615,11 +1615,11 @@ function AnalyticsView({ analytics, assessments = [] }) {
                 return (
                   <div key={stage} className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-gray-900 dark:text-white capitalize">
+                      <span className="text-sm font-medium text-foreground dark:text-white capitalize">
                         {stage.replace(/_/g, ' ')}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                        <span className="text-sm text-muted-foreground dark:text-gray-400">
                           {count} ({percentage}%)
                         </span>
                       </div>
@@ -1640,8 +1640,8 @@ function AnalyticsView({ analytics, assessments = [] }) {
         {/* Sidebar Metrics */}
         <div className="space-y-6">
           {/* Overall Readiness Gauge */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
+            <h3 className="text-lg font-semibold text-foreground dark:text-white mb-6 text-center">
               Portfolio Readiness
             </h3>
             <div className="flex justify-center">
@@ -1650,18 +1650,18 @@ function AnalyticsView({ analytics, assessments = [] }) {
           </div>
 
           {/* Common Gaps Analysis */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
+            <h3 className="text-lg font-semibold text-foreground dark:text-white mb-6">
               Most Common Gaps
             </h3>
             <div className="space-y-4">
               {(analytics.common_gaps || []).slice(0,5).map((gap, idx) => (
                 <div key={idx} className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-900 dark:text-white capitalize">
+                    <span className="text-sm text-foreground dark:text-white capitalize">
                       {gap.gap}
                     </span>
-                    <span className="text-sm font-medium text-red-600 dark:text-red-400">
+                    <span className="text-sm font-medium text-destructive dark:text-red-400">
                       {gap.percentage}%
                     </span>
                   </div>
@@ -1677,8 +1677,8 @@ function AnalyticsView({ analytics, assessments = [] }) {
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
+            <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4">
               Quick Actions
             </h3>
             <div className="space-y-3">
@@ -1686,7 +1686,7 @@ function AnalyticsView({ analytics, assessments = [] }) {
                 <RefreshCw className="w-4 h-4" />
                 Refresh Analytics
               </button>
-              <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+              <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-muted dark:bg-gray-700 text-foreground dark:text-white rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
                 <Download className="w-4 h-4" />
                 Export Report
               </button>

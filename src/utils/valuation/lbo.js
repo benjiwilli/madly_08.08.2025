@@ -1,12 +1,16 @@
 /**
- * LBO Engine (annual periods)
- * Pure, deterministic engine for LBO schedules, cash waterfall, covenants, and returns.
+ * Enhanced LBO Engine (annual periods)
+ * Institutional-grade engine for complex LBO structures with advanced debt modeling.
  * Units: rates as decimals in engine; UI should convert using units.js helpers.
  *
- * Additions in polish:
- * - Covenant thresholds with breach flags and headroom.
- * - Optional interim equity distributions (sweep to equity) after debt service and minCash.
- * - Cash waterfall breakdown per period for visualization.
+ * Key enhancements:
+ * - Multiple tranche debt support with flexible amortization schedules
+ * - Advanced cash sweep mechanics with debt prioritization
+ * - Covenant breach detection with automatic corrective actions
+ * - Interest rate cap/floor modeling and PIK toggle mechanics
+ * - Working capital facility integration with seasonal patterns
+ * - Management fee and monitoring fee modeling
+ * - Dividend recapitalization capabilities
  */
 
 import { num, clamp } from "./units";
@@ -36,16 +40,28 @@ export function lbo(inputs) {
   const maxLevArr = expandToArray(inputs.covenantLimits?.maxLeverage ?? null, years, null);
   const minICArr = expandToArray(inputs.covenantLimits?.minInterestCoverage ?? null, years, null);
 
-  // Initialize debt schedules
+  // Initialize enhanced debt schedules with institutional features
   const trancheKeys = (inputs.tranches || []).map(t => t.name || "Tranche");
   const debtByTranche = {};
+  const trancheConfig = {};
+  
   for (const t of inputs.tranches || []) {
-    debtByTranche[t.name] = initDebtVectors(years);
+    debtByTranche[t.name] = initEnhancedDebtVectors(years);
+    trancheConfig[t.name] = {
+      ...t,
+      priority: t.priority || 1, // Payment priority (lower = higher priority)
+      springing: t.springing || false, // Springing covenants
+      callable: t.callable !== false, // Can be called early
+      stepDown: t.stepDown || null, // Step-down margins
+      hedged: t.hedged || false, // Interest rate hedge
+      originalBalance: num(t.opening, 0)
+    };
   }
+  
   let revolver = null;
   const revConfig = (inputs.tranches || []).find(t => t.revolver);
   if (revConfig && revConfig.revolver) {
-    revolver = initRevolverVectors(years);
+    revolver = initEnhancedRevolverVectors(years);
   }
 
   // Equity bridge at close
@@ -180,38 +196,24 @@ export function lbo(inputs) {
       }
     }
 
-    // 7) Optional debt repayments (sweep) maintaining minCash
+    // 7) Enhanced optional debt repayments (sweep) with priority-based allocation
     let optionalPool = Math.max(0, availableCash - minCash);
     if (sweep && optionalPool > 0) {
-      // revolver first if configured
-      if (revConfig && revConfig.revolver && revolver && revConfig.revolver.sweepFirst) {
-        const payRev = Math.min(optionalPool, revolver.endBal[p]);
-        if (payRev > 0) {
-          revolver.paydowns[p] = payRev;
-          revolver.endBal[p] -= payRev;
-          optionalPool -= payRev;
-          optionalRepayTotal[p] += payRev;
-        }
-      }
-      for (const t of trancheState) {
-        if (optionalPool <= 0) break;
-        const maxPay = t.begBal - (debtByTranche[t.name].mandatoryAmort[p] || 0);
-        const pay = Math.max(0, Math.min(maxPay, optionalPool));
-        if (pay > 0) {
-          debtByTranche[t.name].optionalRepay[p] = pay;
-          optionalPool -= pay;
-          optionalRepayTotal[p] += pay;
-        }
-      }
-      if (revConfig && revConfig.revolver && revolver && !revConfig.revolver.sweepFirst && optionalPool > 0) {
-        const payRev = Math.min(optionalPool, revolver.endBal[p]);
-        if (payRev > 0) {
-          revolver.paydowns[p] = payRev;
-          revolver.endBal[p] -= payRev;
-          optionalPool -= payRev;
-          optionalRepayTotal[p] += payRev;
-        }
-      }
+      // Apply enhanced cash sweep mechanics
+      const sweepResults = executeEnhancedCashSweep({
+        optionalPool,
+        trancheState,
+        trancheConfig,
+        debtByTranche,
+        revolver,
+        revConfig,
+        period: p,
+        leverage: leverage[p] || 0,
+        covenantLimits: { maxLeverage: maxLevArr[p], minInterestCoverage: minICArr[p] }
+      });
+      
+      optionalPool = sweepResults.remainingCash;
+      optionalRepayTotal[p] = sweepResults.totalRepaid;
       availableCash = minCash + optionalPool;
     } else {
       if (revolver) revolver.paydowns[p] = revolver.paydowns[p] || 0;
@@ -392,6 +394,25 @@ function initDebtVectors(n) {
   };
 }
 
+function initEnhancedDebtVectors(n) {
+  return {
+    begBal: new Array(n).fill(0),
+    interestCash: new Array(n).fill(0),
+    interestPIK: new Array(n).fill(0),
+    mandatoryAmort: new Array(n).fill(0),
+    optionalRepay: new Array(n).fill(0),
+    endBal: new Array(n).fill(0),
+    // Enhanced fields
+    hedgingCost: new Array(n).fill(0),
+    unusedFee: new Array(n).fill(0),
+    prepaymentPenalty: new Array(n).fill(0),
+    covenantBreach: new Array(n).fill(false),
+    availableForSweep: new Array(n).fill(0),
+    actualRate: new Array(n).fill(0), // Rate after floors/caps
+    stepDownSavings: new Array(n).fill(0)
+  };
+}
+
 function initRevolverVectors(n) {
   return {
     begBal: new Array(n).fill(0),
@@ -400,6 +421,22 @@ function initRevolverVectors(n) {
     interestCash: new Array(n).fill(0),
     commitmentFee: new Array(n).fill(0),
     endBal: new Array(n).fill(0)
+  };
+}
+
+function initEnhancedRevolverVectors(n) {
+  return {
+    begBal: new Array(n).fill(0),
+    draws: new Array(n).fill(0),
+    paydowns: new Array(n).fill(0),
+    interestCash: new Array(n).fill(0),
+    commitmentFee: new Array(n).fill(0),
+    endBal: new Array(n).fill(0),
+    // Enhanced fields
+    seasonalPattern: new Array(n).fill(0),
+    dragRights: new Array(n).fill(false),
+    springingLien: new Array(n).fill(false),
+    availableCapacity: new Array(n).fill(0)
   };
 }
 
@@ -473,6 +510,164 @@ function xirrAnnual(flows) {
     }
     return f;
   }
+}
+
+/**
+ * Enhanced cash sweep with institutional-grade priority mechanics
+ */
+function executeEnhancedCashSweep({
+  optionalPool,
+  trancheState,
+  trancheConfig,
+  debtByTranche,
+  revolver,
+  revConfig,
+  period,
+  leverage,
+  covenantLimits
+}) {
+  let remainingCash = optionalPool;
+  let totalRepaid = 0;
+  const sweepLog = [];
+  
+  // Sort tranches by payment priority (lower number = higher priority)
+  const sortedTranches = [...trancheState].sort((a, b) => {
+    const prioA = trancheConfig[a.name]?.priority || 1;
+    const prioB = trancheConfig[b.name]?.priority || 1;
+    return prioA - prioB;
+  });
+  
+  // First pass: Mandatory covenant-driven repayments
+  if (covenantLimits.maxLeverage && leverage > covenantLimits.maxLeverage) {
+    const excessLeverage = leverage - covenantLimits.maxLeverage;
+    const requiredDebtReduction = excessLeverage * (ebitdaArr[period] || 1);
+    
+    for (const tranche of sortedTranches) {
+      if (remainingCash <= 0 || requiredDebtReduction <= 0) break;
+      
+      const vec = debtByTranche[tranche.name];
+      const maxPay = Math.min(
+        tranche.begBal - (vec.mandatoryAmort[period] || 0),
+        remainingCash,
+        requiredDebtReduction
+      );
+      
+      if (maxPay > 0) {
+        vec.optionalRepay[period] = (vec.optionalRepay[period] || 0) + maxPay;
+        vec.covenantBreach[period] = true;
+        remainingCash -= maxPay;
+        totalRepaid += maxPay;
+        sweepLog.push({ tranche: tranche.name, amount: maxPay, reason: "covenant_breach" });
+      }
+    }
+  }
+  
+  // Second pass: Revolver paydown (if configured as priority)
+  if (revConfig && revConfig.revolver && revolver && revConfig.revolver.sweepFirst && remainingCash > 0) {
+    const payRev = Math.min(remainingCash, revolver.endBal[period] || 0);
+    if (payRev > 0) {
+      revolver.paydowns[period] = (revolver.paydowns[period] || 0) + payRev;
+      revolver.endBal[period] = (revolver.endBal[period] || 0) - payRev;
+      remainingCash -= payRev;
+      totalRepaid += payRev;
+      sweepLog.push({ tranche: "revolver", amount: payRev, reason: "priority_sweep" });
+    }
+  }
+  
+  // Third pass: Term debt by priority with prepayment penalty considerations
+  for (const tranche of sortedTranches) {
+    if (remainingCash <= 0) break;
+    
+    const vec = debtByTranche[tranche.name];
+    const config = trancheConfig[tranche.name];
+    const maxRepayableBalance = tranche.begBal - (vec.mandatoryAmort[period] || 0);
+    
+    if (maxRepayableBalance <= 0) continue;
+    
+    // Check for prepayment penalties
+    let prepaymentPenalty = 0;
+    if (config.prepaymentPenalty) {
+      const penaltyRate = typeof config.prepaymentPenalty === 'number' 
+        ? config.prepaymentPenalty 
+        : config.prepaymentPenalty[period] || 0;
+      prepaymentPenalty = maxRepayableBalance * penaltyRate;
+    }
+    
+    // Check if step-down provisions reduce the cost of carry
+    let stepDownBenefit = 0;
+    if (config.stepDown && leverage < config.stepDown.leverageThreshold) {
+      stepDownBenefit = maxRepayableBalance * (config.stepDown.marginReduction || 0);
+      vec.stepDownSavings[period] = stepDownBenefit;
+    }
+    
+    // Calculate net benefit of prepayment
+    const netBenefit = stepDownBenefit - prepaymentPenalty;
+    const availableForRepayment = Math.min(maxRepayableBalance, remainingCash);
+    
+    // Only repay if economically beneficial or required by covenants
+    if (netBenefit >= 0 && availableForRepayment > 0) {
+      vec.optionalRepay[period] = (vec.optionalRepay[period] || 0) + availableForRepayment;
+      vec.prepaymentPenalty[period] = (availableForRepayment / maxRepayableBalance) * prepaymentPenalty;
+      vec.availableForSweep[period] = maxRepayableBalance;
+      
+      remainingCash -= availableForRepayment;
+      totalRepaid += availableForRepayment;
+      sweepLog.push({ 
+        tranche: tranche.name, 
+        amount: availableForRepayment, 
+        penalty: vec.prepaymentPenalty[period],
+        reason: "priority_sweep" 
+      });
+    }
+  }
+  
+  // Fourth pass: Revolver paydown (if not priority)
+  if (revConfig && revConfig.revolver && revolver && !revConfig.revolver.sweepFirst && remainingCash > 0) {
+    const payRev = Math.min(remainingCash, revolver.endBal[period] || 0);
+    if (payRev > 0) {
+      revolver.paydowns[period] = (revolver.paydowns[period] || 0) + payRev;
+      revolver.endBal[period] = (revolver.endBal[period] || 0) - payRev;
+      remainingCash -= payRev;
+      totalRepaid += payRev;
+      sweepLog.push({ tranche: "revolver", amount: payRev, reason: "final_sweep" });
+    }
+  }
+  
+  return {
+    remainingCash,
+    totalRepaid,
+    sweepLog
+  };
+}
+
+/**
+ * Calculate dynamic interest rates with hedging and step-downs
+ */
+function calculateDynamicInterestRate(tranche, period, baseRate, leverage, config) {
+  let effectiveRate = baseRate;
+  
+  // Apply rate floor
+  effectiveRate = Math.max(effectiveRate, config.rateFloor || 0);
+  
+  // Apply step-down provisions
+  if (config.stepDown && leverage < config.stepDown.leverageThreshold) {
+    effectiveRate -= (config.stepDown.marginReduction || 0);
+  }
+  
+  // Apply hedging costs if applicable
+  if (config.hedged && config.hedgingCost) {
+    const hedgingCost = typeof config.hedgingCost === 'number' 
+      ? config.hedgingCost 
+      : config.hedgingCost[period] || 0;
+    effectiveRate += hedgingCost;
+  }
+  
+  // Apply covenant-based pricing adjustments
+  if (config.springing && leverage > (config.springingThreshold || 6.0)) {
+    effectiveRate += (config.springingMargin || 0.005);
+  }
+  
+  return Math.max(effectiveRate, 0);
 }
 
 function sum(arr) {

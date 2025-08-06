@@ -204,23 +204,23 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
 
   const getStatusBadge = (status) => {
     const statusMap = {
-      'Completed': 'bg-green-100 text-green-800',
-      'Pending': 'bg-yellow-100 text-yellow-800',
-      'In Progress': 'bg-blue-100 text-blue-800',
-      'Terminated': 'bg-red-100 text-red-800'
+      'Completed': 'bg-success/10 text-green-800',
+      'Pending': 'bg-warning/10 text-yellow-800',
+      'In Progress': 'bg-primary/10 text-blue-800',
+      'Terminated': 'bg-destructive/10 text-red-800'
     };
-    return statusMap[status] || 'bg-gray-100 text-gray-800';
+    return statusMap[status] || 'bg-muted text-foreground';
   };
 
   const getDealTypeBadge = (dealType) => {
     const typeMap = {
-      'Strategic Acquisition': 'bg-blue-100 text-blue-800',
+      'Strategic Acquisition': 'bg-primary/10 text-blue-800',
       'Financial Acquisition': 'bg-purple-100 text-purple-800',
-      'Strategic Merger': 'bg-green-100 text-green-800',
+      'Strategic Merger': 'bg-success/10 text-green-800',
       'Management Buyout': 'bg-orange-100 text-orange-800',
-      'Asset Acquisition': 'bg-gray-100 text-gray-800'
+      'Asset Acquisition': 'bg-muted text-foreground'
     };
-    return typeMap[dealType] || 'bg-gray-100 text-gray-800';
+    return typeMap[dealType] || 'bg-muted text-foreground';
   };
 
   return (
@@ -238,7 +238,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                     placeholder="Search transactions, companies, or advisors..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full pl-10 pr-4 py-2 border border-border rounded-md focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -252,7 +252,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
               <select
                 value={filters.dealType}
                 onChange={(e) => setFilters({...filters, dealType: e.target.value})}
-                className="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+                className="border border-border rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="all">All Deal Types</option>
                 <option value="strategic">Strategic</option>
@@ -262,7 +262,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
               <select
                 value={filters.dealSize}
                 onChange={(e) => setFilters({...filters, dealSize: e.target.value})}
-                className="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+                className="border border-border rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="all">All Sizes</option>
                 <option value="small">&lt; $100M</option>
@@ -273,7 +273,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
               <select
                 value={filters.status}
                 onChange={(e) => setFilters({...filters, status: e.target.value})}
-                className="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+                className="border border-border rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="all">All Status</option>
                 <option value="completed">Completed</option>
@@ -284,7 +284,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
               <select
                 value={filters.geography}
                 onChange={(e) => setFilters({...filters, geography: e.target.value})}
-                className="border border-gray-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+                className="border border-border rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="all">All Regions</option>
                 <option value="North America">North America</option>
@@ -313,7 +313,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
               <Database className="h-5 w-5 mr-2" />
               Transaction Database ({sortedTransactions.length} results)
             </div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-muted-foreground">
               {selectedTransactions.length} selected
             </div>
           </CardTitle>
@@ -321,7 +321,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
         <CardContent>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+              <thead className="bg-muted/50">
                 <tr>
                   <th className="px-2 py-3 text-left">
                     <input
@@ -338,7 +338,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                     />
                   </th>
                   <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
                     onClick={() => handleSort('target')}
                   >
                     <div className="flex items-center">
@@ -347,7 +347,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                     </div>
                   </th>
                   <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
                     onClick={() => handleSort('dealValue')}
                   >
                     <div className="flex items-center">
@@ -356,7 +356,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                     </div>
                   </th>
                   <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
                     onClick={() => handleSort('multiple')}
                   >
                     <div className="flex items-center">
@@ -364,11 +364,11 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                       <ArrowUpDown className="h-4 w-4 ml-1" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Deal Type
                   </th>
                   <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
                     onClick={() => handleSort('announced')}
                   >
                     <div className="flex items-center">
@@ -376,17 +376,17 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                       <ArrowUpDown className="h-4 w-4 ml-1" />
                     </div>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
                 {sortedTransactions.map((transaction) => (
-                  <tr key={transaction.id} className="hover:bg-gray-50">
+                  <tr key={transaction.id} className="hover:bg-muted/50">
                     <td className="px-2 py-4">
                       <input
                         type="checkbox"
@@ -397,10 +397,10 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                     </td>
                     <td className="px-4 py-4">
                       <div>
-                        <div className="text-sm font-medium text-gray-900">
+                        <div className="text-sm font-medium text-foreground">
                           {transaction.target}
                         </div>
-                        <div className="text-sm text-gray-500">
+                        <div className="text-sm text-muted-foreground">
                           {transaction.targetSubsector} • {transaction.geography}
                         </div>
                         <div className="text-xs text-gray-400 mt-1">
@@ -409,18 +409,18 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                       </div>
                     </td>
                     <td className="px-4 py-4">
-                      <div className="text-sm font-medium text-gray-900">
+                      <div className="text-sm font-medium text-foreground">
                         ${(transaction.dealValue / 1000000).toFixed(0)}M
                       </div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-muted-foreground">
                         Premium: {(transaction.premium * 100).toFixed(0)}%
                       </div>
                     </td>
                     <td className="px-4 py-4">
-                      <div className="text-sm font-medium text-gray-900">
+                      <div className="text-sm font-medium text-foreground">
                         {transaction.multiple}x
                       </div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-muted-foreground">
                         EV/EBITDA
                       </div>
                     </td>
@@ -430,11 +430,11 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                       </Badge>
                     </td>
                     <td className="px-4 py-4">
-                      <div className="text-sm text-gray-900">
+                      <div className="text-sm text-foreground">
                         {new Date(transaction.announced).toLocaleDateString()}
                       </div>
                       {transaction.closed && (
-                        <div className="text-sm text-gray-500">
+                        <div className="text-sm text-muted-foreground">
                           Closed: {new Date(transaction.closed).toLocaleDateString()}
                         </div>
                       )}
@@ -448,7 +448,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                       <div className="flex space-x-2">
                         <button
                           onClick={() => console.log('View details', transaction.id)}
-                          className="text-blue-600 hover:text-blue-900"
+                          className="text-primary hover:text-blue-900"
                         >
                           <Eye className="h-4 w-4" />
                         </button>
@@ -460,7 +460,7 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
                         </button>
                         <button
                           onClick={() => console.log('Compare', transaction.id)}
-                          className="text-gray-400 hover:text-green-600"
+                          className="text-gray-400 hover:text-success"
                         >
                           <BarChart3 className="h-4 w-4" />
                         </button>

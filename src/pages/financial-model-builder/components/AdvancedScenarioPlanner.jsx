@@ -174,7 +174,7 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="activity" className="w-6 h-6 text-purple-600" />
+            <Icon name="activity" className="w-6 h-6 text-primary" />
             <h2 className="text-xl font-semibold">Advanced Scenario Planner</h2>
             <div className="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded font-medium">
               MONTE CARLO & STRESS TESTING
@@ -182,7 +182,7 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-muted rounded-lg transition-colors"
           >
             <Icon name="x" className="w-5 h-5" />
           </button>
@@ -194,8 +194,8 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
             onClick={() => setActiveTab('monte-carlo')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeTab === 'monte-carlo'
-                ? 'border-b-2 border-purple-600 text-purple-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-purple-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Monte Carlo Simulation
@@ -204,8 +204,8 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
             onClick={() => setActiveTab('stress-testing')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeTab === 'stress-testing'
-                ? 'border-b-2 border-purple-600 text-purple-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-purple-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Stress Testing
@@ -214,8 +214,8 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
             onClick={() => setActiveTab('regulatory')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeTab === 'regulatory'
-                ? 'border-b-2 border-purple-600 text-purple-600'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'border-b-2 border-purple-600 text-primary'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Regulatory Scenarios
@@ -228,7 +228,7 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
             <div className="p-6 h-full overflow-auto">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
                 {/* Parameters Panel */}
-                <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="bg-muted/50 p-4 rounded-lg">
                   <h3 className="font-semibold mb-4">Simulation Parameters</h3>
                   
                   <div className="space-y-4">
@@ -254,19 +254,19 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                               <span className="text-sm font-medium capitalize">
                                 {key.replace('_', ' ')}
                               </span>
-                              <span className="text-xs text-gray-500">
+                              <span className="text-xs text-muted-foreground">
                                 {variable.distribution}
                               </span>
                             </div>
                             <div className="grid grid-cols-2 gap-2 text-sm">
                               <div>
-                                <span className="text-gray-600">Mean:</span>
+                                <span className="text-muted-foreground">Mean:</span>
                                 <span className="ml-1 font-medium">
                                   {(variable.mean * 100).toFixed(1)}%
                                 </span>
                               </div>
                               <div>
-                                <span className="text-gray-600">Std:</span>
+                                <span className="text-muted-foreground">Std:</span>
                                 <span className="ml-1 font-medium">
                                   {(variable.std * 100).toFixed(1)}%
                                 </span>
@@ -293,8 +293,8 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                     <div className="flex items-center justify-center h-full">
                       <div className="text-center">
                         <div className="animate-spin w-8 h-8 border-2 border-purple-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                        <p className="text-gray-600">Running Monte Carlo simulation...</p>
-                        <p className="text-sm text-gray-500 mt-1">{simulationParams.iterations.toLocaleString()} iterations</p>
+                        <p className="text-muted-foreground">Running Monte Carlo simulation...</p>
+                        <p className="text-sm text-muted-foreground mt-1">{simulationParams.iterations.toLocaleString()} iterations</p>
                       </div>
                     </div>
                   )}
@@ -305,21 +305,21 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                       
                       {/* Key Statistics */}
                       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div className="bg-blue-50 p-4 rounded-lg">
+                        <div className="bg-primary/5 p-4 rounded-lg">
                           <h4 className="text-sm font-medium text-blue-900">Mean Value</h4>
-                          <p className="text-xl font-bold text-blue-700">
+                          <p className="text-xl font-bold text-primary">
                             ${(simulationResults.mean / 1000000).toFixed(0)}M
                           </p>
                         </div>
-                        <div className="bg-green-50 p-4 rounded-lg">
+                        <div className="bg-success/5 p-4 rounded-lg">
                           <h4 className="text-sm font-medium text-green-900">Median Value</h4>
-                          <p className="text-xl font-bold text-green-700">
+                          <p className="text-xl font-bold text-success">
                             ${(simulationResults.median / 1000000).toFixed(0)}M
                           </p>
                         </div>
-                        <div className="bg-red-50 p-4 rounded-lg">
+                        <div className="bg-destructive/5 p-4 rounded-lg">
                           <h4 className="text-sm font-medium text-red-900">VaR (95%)</h4>
-                          <p className="text-xl font-bold text-red-700">
+                          <p className="text-xl font-bold text-destructive">
                             ${(simulationResults.var_95 / 1000000).toFixed(0)}M
                           </p>
                         </div>
@@ -332,12 +332,12 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                       </div>
 
                       {/* Percentile Analysis */}
-                      <div className="bg-gray-50 p-4 rounded-lg">
+                      <div className="bg-muted/50 p-4 rounded-lg">
                         <h4 className="font-medium mb-3">Percentile Analysis</h4>
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                           {Object.entries(simulationResults.percentiles).map(([key, value]) => (
                             <div key={key} className="flex justify-between">
-                              <span className="text-gray-600">{key.toUpperCase()}:</span>
+                              <span className="text-muted-foreground">{key.toUpperCase()}:</span>
                               <span className="font-medium">${(value / 1000000).toFixed(0)}M</span>
                             </div>
                           ))}
@@ -345,17 +345,17 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                       </div>
 
                       {/* Risk Metrics */}
-                      <div className="bg-yellow-50 p-4 rounded-lg">
+                      <div className="bg-warning/5 p-4 rounded-lg">
                         <h4 className="font-medium mb-3">Risk Metrics</h4>
                         <div className="grid grid-cols-2 gap-4 text-sm">
                           <div>
-                            <span className="text-gray-600">Standard Deviation:</span>
+                            <span className="text-muted-foreground">Standard Deviation:</span>
                             <span className="ml-2 font-medium">
                               ${(simulationResults.std / 1000000).toFixed(0)}M
                             </span>
                           </div>
                           <div>
-                            <span className="text-gray-600">Coefficient of Variation:</span>
+                            <span className="text-muted-foreground">Coefficient of Variation:</span>
                             <span className="ml-2 font-medium">
                               {(simulationResults.std / simulationResults.mean * 100).toFixed(1)}%
                             </span>
@@ -382,14 +382,14 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                         key={key}
                         onClick={() => runStressTest(key)}
                         disabled={isRunning}
-                        className="w-full p-4 text-left border rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+                        className="w-full p-4 text-left border rounded-lg hover:bg-muted/50 transition-colors disabled:opacity-50"
                       >
                         <div className="flex items-center gap-3 mb-2">
-                          <Icon name={scenario.icon} className="w-5 h-5 text-red-600" />
+                          <Icon name={scenario.icon} className="w-5 h-5 text-destructive" />
                           <span className="font-medium">{scenario.name}</span>
                         </div>
-                        <p className="text-sm text-gray-600">{scenario.description}</p>
-                        <div className="mt-2 text-xs text-gray-500">
+                        <p className="text-sm text-muted-foreground">{scenario.description}</p>
+                        <div className="mt-2 text-xs text-muted-foreground">
                           Key impacts: {Object.keys(scenario.impacts).join(', ')}
                         </div>
                       </button>
@@ -403,7 +403,7 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                     <div className="flex items-center justify-center h-64">
                       <div className="text-center">
                         <div className="animate-spin w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                        <p className="text-gray-600">Running stress test...</p>
+                        <p className="text-muted-foreground">Running stress test...</p>
                       </div>
                     </div>
                   )}
@@ -415,31 +415,31 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                       </h3>
                       
                       <div className="grid grid-cols-1 gap-4">
-                        <div className="bg-green-50 p-4 rounded-lg">
+                        <div className="bg-success/5 p-4 rounded-lg">
                           <h4 className="text-sm font-medium text-green-900">Base Case Value</h4>
-                          <p className="text-xl font-bold text-green-700">
+                          <p className="text-xl font-bold text-success">
                             ${(stressTestResults.base_case / 1000000).toFixed(0)}M
                           </p>
                         </div>
-                        <div className="bg-red-50 p-4 rounded-lg">
+                        <div className="bg-destructive/5 p-4 rounded-lg">
                           <h4 className="text-sm font-medium text-red-900">Stressed Value</h4>
-                          <p className="text-xl font-bold text-red-700">
+                          <p className="text-xl font-bold text-destructive">
                             ${(stressTestResults.stressed_case / 1000000).toFixed(0)}M
                           </p>
-                          <p className="text-sm text-red-600 mt-1">
+                          <p className="text-sm text-destructive mt-1">
                             Impact: {stressTestResults.impact.toFixed(1)}%
                           </p>
                         </div>
-                        <div className="bg-blue-50 p-4 rounded-lg">
+                        <div className="bg-primary/5 p-4 rounded-lg">
                           <h4 className="text-sm font-medium text-blue-900">Recovery Time</h4>
-                          <p className="text-xl font-bold text-blue-700">
+                          <p className="text-xl font-bold text-primary">
                             {stressTestResults.recovery_time} months
                           </p>
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <div className="bg-gray-50 p-4 rounded-lg">
+                        <div className="bg-muted/50 p-4 rounded-lg">
                           <h4 className="font-medium mb-2">Key Risks</h4>
                           <ul className="text-sm space-y-1">
                             {stressTestResults.key_risks.map((risk, index) => (
@@ -450,7 +450,7 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
                             ))}
                           </ul>
                         </div>
-                        <div className="bg-gray-50 p-4 rounded-lg">
+                        <div className="bg-muted/50 p-4 rounded-lg">
                           <h4 className="font-medium mb-2">Mitigation Strategies</h4>
                           <ul className="text-sm space-y-1">
                             {stressTestResults.mitigation_strategies.map((strategy, index) => (
@@ -474,8 +474,8 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
             <div className="p-6 h-full overflow-auto">
               <div className="text-center py-12">
                 <Icon name="construction" className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">Regulatory Scenarios</h3>
-                <p className="text-gray-600">Advanced regulatory compliance testing coming soon</p>
+                <h3 className="text-lg font-medium text-foreground mb-2">Regulatory Scenarios</h3>
+                <p className="text-muted-foreground">Advanced regulatory compliance testing coming soon</p>
               </div>
             </div>
           )}

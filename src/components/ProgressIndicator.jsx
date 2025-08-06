@@ -23,11 +23,11 @@ export default function ProgressIndicator({
   const getStepIcon = (stepStatus, stepIndex) => {
     switch (stepStatus) {
       case 'completed':
-        return <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />;
+        return <CheckCircle className="w-5 h-5 text-success dark:text-green-400" />;
       case 'in-progress':
         return <Loader2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400 animate-spin" />;
       case 'error':
-        return <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />;
+        return <AlertTriangle className="w-5 h-5 text-destructive dark:text-red-400" />;
       case 'pending':
       default:
         return (

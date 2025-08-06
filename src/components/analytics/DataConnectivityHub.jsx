@@ -124,7 +124,7 @@ const ConnectionStatus = ({ status, lastSync, error }) => {
       case 'connecting':
         return {
           icon: RefreshCw,
-          color: 'text-blue-600',
+          color: 'text-primary',
           bgColor: 'bg-blue-50',
           label: 'Connecting'
         };
@@ -783,7 +783,7 @@ const DataConnectivityHub = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <Database className="w-5 h-5 text-blue-600" />
+              <Database className="w-5 h-5 text-primary" />
               <div>
                 <p className="text-sm text-muted-foreground">Total Connections</p>
                 <p className="text-2xl font-bold text-foreground">{stats.total}</p>
@@ -807,7 +807,7 @@ const DataConnectivityHub = () => {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center space-x-2">
-              <Wifi className="w-5 h-5 text-blue-600" />
+              <Wifi className="w-5 h-5 text-primary" />
               <div>
                 <p className="text-sm text-muted-foreground">Connected</p>
                 <p className="text-2xl font-bold text-foreground">{stats.connected}</p>

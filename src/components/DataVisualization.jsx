@@ -263,8 +263,8 @@ export function MetricCard({
   className = ''
 }) {
   const trendConfig = {
-    up: { color: 'text-green-600 dark:text-green-400', bg: 'bg-green-50 dark:bg-green-900/20' },
-    down: { color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-900/20' },
+    up: { color: 'text-success dark:text-green-400', bg: 'bg-green-50 dark:bg-green-900/20' },
+    down: { color: 'text-destructive dark:text-red-400', bg: 'bg-red-50 dark:bg-red-900/20' },
     neutral: { color: 'text-gray-600 dark:text-gray-400', bg: 'bg-gray-50 dark:bg-gray-900/20' }
   };
 

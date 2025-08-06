@@ -113,10 +113,10 @@ const ContractManager = () => {
   const providers = ['all', ...new Set(contracts.map(c => c.provider))];
 
   const statusColors = {
-    'Active': 'bg-green-100 text-green-800',
-    'Expiring Soon': 'bg-yellow-100 text-yellow-800',
-    'Expired': 'bg-red-100 text-red-800',
-    'Under Review': 'bg-blue-100 text-blue-800',
+    'Active': 'bg-success/10 text-green-800',
+    'Expiring Soon': 'bg-warning/10 text-yellow-800',
+    'Expired': 'bg-destructive/10 text-red-800',
+    'Under Review': 'bg-primary/10 text-blue-800',
     'Pending Renewal': 'bg-purple-100 text-purple-800'
   };
 
@@ -147,13 +147,13 @@ const ContractManager = () => {
   const getStatusIcon = (status) => {
     switch (status) {
       case 'Active':
-        return <CheckCircle className="h-4 w-4 text-green-600" />;
+        return <CheckCircle className="h-4 w-4 text-success" />;
       case 'Expiring Soon':
-        return <AlertTriangle className="h-4 w-4 text-yellow-600" />;
+        return <AlertTriangle className="h-4 w-4 text-warning" />;
       case 'Expired':
-        return <Clock className="h-4 w-4 text-red-600" />;
+        return <Clock className="h-4 w-4 text-destructive" />;
       default:
-        return <Clock className="h-4 w-4 text-gray-600" />;
+        return <Clock className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
@@ -172,17 +172,17 @@ const ContractManager = () => {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow"
+        className="bg-white rounded-lg shadow-sm border border-border p-6 hover:shadow-md transition-shadow"
       >
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-start space-x-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-              <FileText className="h-5 w-5 text-blue-600" />
+            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+              <FileText className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900">{contract.title}</h3>
-              <p className="text-sm text-gray-600">{contract.provider}</p>
-              <p className="text-xs text-gray-500">{contract.contractNumber}</p>
+              <h3 className="font-semibold text-foreground">{contract.title}</h3>
+              <p className="text-sm text-muted-foreground">{contract.provider}</p>
+              <p className="text-xs text-muted-foreground">{contract.contractNumber}</p>
             </div>
           </div>
           <div className="flex items-center space-x-2">
@@ -195,33 +195,33 @@ const ContractManager = () => {
 
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div>
-            <p className="text-sm text-gray-600">Contract Value</p>
-            <p className="font-semibold text-gray-900">${(contract.value / 1000).toFixed(0)}K</p>
+            <p className="text-sm text-muted-foreground">Contract Value</p>
+            <p className="font-semibold text-foreground">${(contract.value / 1000).toFixed(0)}K</p>
           </div>
           <div>
-            <p className="text-sm text-gray-600">End Date</p>
-            <p className="font-semibold text-gray-900">{new Date(contract.endDate).toLocaleDateString()}</p>
+            <p className="text-sm text-muted-foreground">End Date</p>
+            <p className="font-semibold text-foreground">{new Date(contract.endDate).toLocaleDateString()}</p>
           </div>
           <div>
-            <p className="text-sm text-gray-600">Payment Terms</p>
-            <p className="font-semibold text-gray-900">{contract.paymentTerms}</p>
+            <p className="text-sm text-muted-foreground">Payment Terms</p>
+            <p className="font-semibold text-foreground">{contract.paymentTerms}</p>
           </div>
           <div>
-            <p className="text-sm text-gray-600">Assigned To</p>
-            <p className="font-semibold text-gray-900">{contract.assignedTo}</p>
+            <p className="text-sm text-muted-foreground">Assigned To</p>
+            <p className="font-semibold text-foreground">{contract.assignedTo}</p>
           </div>
         </div>
 
         {contract.status === 'Expiring Soon' && (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
+          <div className="bg-warning/5 border border-warning/20 rounded-lg p-3 mb-4">
             <div className="flex items-center">
-              <AlertTriangle className="h-4 w-4 text-yellow-600 mr-2" />
+              <AlertTriangle className="h-4 w-4 text-warning mr-2" />
               <span className="text-sm font-medium text-yellow-800">
                 Expires in {daysUntilExpiry} days
               </span>
             </div>
             {contract.renewalDate && (
-              <p className="text-xs text-yellow-700 mt-1">
+              <p className="text-xs text-warning mt-1">
                 Renewal notification due: {new Date(contract.renewalDate).toLocaleDateString()}
               </p>
             )}
@@ -229,15 +229,15 @@ const ContractManager = () => {
         )}
 
         <div className="mb-4">
-          <p className="text-sm text-gray-600 mb-2">Key Terms</p>
+          <p className="text-sm text-muted-foreground mb-2">Key Terms</p>
           <div className="flex flex-wrap gap-1">
             {contract.keyTerms.slice(0, 3).map((term, index) => (
-              <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md">
+              <span key={index} className="px-2 py-1 bg-muted text-foreground text-xs rounded-md">
                 {term}
               </span>
             ))}
             {contract.keyTerms.length > 3 && (
-              <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-md">
+              <span className="px-2 py-1 bg-muted text-muted-foreground text-xs rounded-md">
                 +{contract.keyTerms.length - 3} more
               </span>
             )}
@@ -245,15 +245,15 @@ const ContractManager = () => {
         </div>
 
         <div className="mb-4">
-          <p className="text-sm text-gray-600 mb-2">Documents ({contract.documents.length})</p>
+          <p className="text-sm text-muted-foreground mb-2">Documents ({contract.documents.length})</p>
           <div className="flex flex-wrap gap-1">
             {contract.documents.slice(0, 2).map((doc, index) => (
-              <span key={index} className="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-md">
+              <span key={index} className="px-2 py-1 bg-primary/5 text-primary text-xs rounded-md">
                 {doc}
               </span>
             ))}
             {contract.documents.length > 2 && (
-              <span className="px-2 py-1 bg-blue-50 text-blue-600 text-xs rounded-md">
+              <span className="px-2 py-1 bg-primary/5 text-primary text-xs rounded-md">
                 +{contract.documents.length - 2} more
               </span>
             )}
@@ -265,18 +265,18 @@ const ContractManager = () => {
             <span className={`w-2 h-2 rounded-full ${
               contract.autoRenewal ? 'bg-green-400' : 'bg-gray-400'
             }`} />
-            <span className="text-xs text-gray-600">
+            <span className="text-xs text-muted-foreground">
               {contract.autoRenewal ? 'Auto-renewal' : 'Manual renewal'}
             </span>
           </div>
           <div className="flex items-center space-x-2">
-            <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md">
+            <button className="p-2 text-gray-400 hover:text-primary hover:bg-primary/5 rounded-md">
               <Eye className="h-4 w-4" />
             </button>
-            <button className="p-2 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-md">
+            <button className="p-2 text-gray-400 hover:text-success hover:bg-success/5 rounded-md">
               <Edit className="h-4 w-4" />
             </button>
-            <button className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md">
+            <button className="p-2 text-gray-400 hover:text-primary hover:bg-primary/5 rounded-md">
               <Download className="h-4 w-4" />
             </button>
           </div>
@@ -286,12 +286,12 @@ const ContractManager = () => {
   };
 
   const SummaryCard = ({ title, value, icon: Icon, color = 'blue', subtitle }) => (
-    <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+    <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-600">{title}</p>
-          <p className="text-2xl font-bold text-gray-900">{value}</p>
-          {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
+          <p className="text-sm font-medium text-muted-foreground">{title}</p>
+          <p className="text-2xl font-bold text-foreground">{value}</p>
+          {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
         </div>
         <Icon className={`h-8 w-8 text-${color}-600`} />
       </div>
@@ -310,7 +310,7 @@ const ContractManager = () => {
               placeholder="Search contracts, providers, or contract numbers..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
         </div>
@@ -318,7 +318,7 @@ const ContractManager = () => {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {statusOptions.map(status => (
               <option key={status} value={status}>
@@ -329,7 +329,7 @@ const ContractManager = () => {
           <select
             value={selectedProvider}
             onChange={(e) => setSelectedProvider(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             {providers.map(provider => (
               <option key={provider} value={provider}>
@@ -340,7 +340,7 @@ const ContractManager = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             <option value="expiryDate">Sort by Expiry</option>
             <option value="value">Sort by Value</option>
@@ -391,18 +391,18 @@ const ContractManager = () => {
 
       {/* Renewal Alerts */}
       {contracts.some(c => c.status === 'Expiring Soon') && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+        <div className="bg-warning/5 border border-warning/20 rounded-lg p-4">
           <div className="flex items-center mb-2">
-            <Bell className="h-5 w-5 text-yellow-600 mr-2" />
+            <Bell className="h-5 w-5 text-warning mr-2" />
             <h3 className="text-sm font-medium text-yellow-800">Renewal Notifications</h3>
           </div>
           <div className="space-y-2">
             {contracts.filter(c => c.status === 'Expiring Soon').map(contract => (
               <div key={contract.id} className="flex items-center justify-between">
-                <span className="text-sm text-yellow-700">
+                <span className="text-sm text-warning">
                   {contract.title} with {contract.provider} expires in {getDaysUntilExpiry(contract.endDate)} days
                 </span>
-                <button className="text-yellow-600 hover:text-yellow-700 text-sm font-medium">
+                <button className="text-warning hover:text-warning text-sm font-medium">
                   Review
                 </button>
               </div>
@@ -412,8 +412,8 @@ const ContractManager = () => {
       )}
 
       {/* Results Summary */}
-      <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-        <p className="text-sm text-gray-600">
+      <div className="bg-white p-4 rounded-lg shadow-sm border border-border">
+        <p className="text-sm text-muted-foreground">
           Showing {sortedContracts.length} of {contracts.length} contracts
         </p>
       </div>
@@ -428,8 +428,8 @@ const ContractManager = () => {
       {sortedContracts.length === 0 && (
         <div className="text-center py-12">
           <FileText className="mx-auto h-12 w-12 text-gray-400" />
-          <h3 className="mt-2 text-sm font-medium text-gray-900">No contracts found</h3>
-          <p className="mt-1 text-sm text-gray-500">
+          <h3 className="mt-2 text-sm font-medium text-foreground">No contracts found</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
             Try adjusting your search criteria or add a new contract.
           </p>
           <div className="mt-6">
@@ -462,10 +462,10 @@ const ContractManager = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">New Contract</h2>
+                <h2 className="text-xl font-semibold text-foreground">New Contract</h2>
                 <button
                   onClick={() => setShowContractModal(false)}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-gray-400 hover:text-muted-foreground"
                 >
                   <Plus className="h-6 w-6 transform rotate-45" />
                 </button>
@@ -473,20 +473,20 @@ const ContractManager = () => {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-foreground mb-2">
                       Contract Title
                     </label>
                     <input
                       type="text"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       placeholder="Enter contract title"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-foreground mb-2">
                       Provider
                     </label>
-                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <select className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                       <option value="">Select provider</option>
                       {providers.filter(p => p !== 'all').map(provider => (
                         <option key={provider} value={provider}>{provider}</option>
@@ -494,9 +494,9 @@ const ContractManager = () => {
                     </select>
                   </div>
                 </div>
-                <div className="text-center py-8 border-2 border-dashed border-gray-300 rounded-lg">
+                <div className="text-center py-8 border-2 border-dashed border-border rounded-lg">
                   <FileText className="mx-auto h-8 w-8 text-gray-400 mb-2" />
-                  <p className="text-gray-500">Contract form would be implemented here</p>
+                  <p className="text-muted-foreground">Contract form would be implemented here</p>
                 </div>
               </div>
             </motion.div>

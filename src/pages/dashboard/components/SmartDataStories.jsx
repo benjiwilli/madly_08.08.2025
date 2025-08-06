@@ -342,25 +342,25 @@ const SmartDataStories = ({
           <div className={commonProps}>
             <div className="grid grid-cols-3 gap-4 h-full">
               <div className="flex flex-col items-center justify-center">
-                <DollarSign className="w-8 h-8 text-green-600 mb-2" />
-                <div className="text-2xl font-bold text-gray-900 dark:text-white">
+                <DollarSign className="w-8 h-8 text-success mb-2" />
+                <div className="text-2xl font-bold text-foreground dark:text-white">
                   ${(slideData.data.portfolioValue / 1e9).toFixed(1)}B
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Portfolio Value</div>
+                <div className="text-sm text-muted-foreground dark:text-gray-400">Portfolio Value</div>
               </div>
               <div className="flex flex-col items-center justify-center">
-                <TrendingUp className="w-8 h-8 text-blue-600 mb-2" />
-                <div className="text-2xl font-bold text-gray-900 dark:text-white">
+                <TrendingUp className="w-8 h-8 text-primary mb-2" />
+                <div className="text-2xl font-bold text-foreground dark:text-white">
                   {(slideData.data.quarterlyGrowth * 100).toFixed(1)}%
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Quarterly Growth</div>
+                <div className="text-sm text-muted-foreground dark:text-gray-400">Quarterly Growth</div>
               </div>
               <div className="flex flex-col items-center justify-center">
-                <Target className="w-8 h-8 text-purple-600 mb-2" />
-                <div className="text-2xl font-bold text-gray-900 dark:text-white">
+                <Target className="w-8 h-8 text-primary mb-2" />
+                <div className="text-2xl font-bold text-foreground dark:text-white">
                   {slideData.data.activeDeals}
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Active Deals</div>
+                <div className="text-sm text-muted-foreground dark:text-gray-400">Active Deals</div>
               </div>
             </div>
           </div>
@@ -372,10 +372,10 @@ const SmartDataStories = ({
             <div className="flex items-center justify-center h-full">
               <BarChart3 className="w-16 h-16 text-blue-500" />
               <div className="ml-4">
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="text-lg font-semibold text-foreground dark:text-white">
                   Growth Trend Visualization
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
+                <div className="text-sm text-muted-foreground dark:text-gray-400">
                   Interactive chart showing growth trajectory
                 </div>
               </div>
@@ -391,14 +391,14 @@ const SmartDataStories = ({
                 <BarChart3 className="w-12 h-12 text-green-500 mb-4" />
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">Win Rate:</span>
-                    <span className="font-medium text-gray-900 dark:text-white">
+                    <span className="text-sm text-muted-foreground dark:text-gray-400">Win Rate:</span>
+                    <span className="font-medium text-foreground dark:text-white">
                       {(slideData.data.dealMetrics.winRate * 100).toFixed(1)}%
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-gray-600 dark:text-gray-400">Avg Deal Size:</span>
-                    <span className="font-medium text-gray-900 dark:text-white">
+                    <span className="text-sm text-muted-foreground dark:text-gray-400">Avg Deal Size:</span>
+                    <span className="font-medium text-foreground dark:text-white">
                       ${(slideData.data.dealMetrics.avgDealSize / 1e6).toFixed(0)}M
                     </span>
                   </div>
@@ -414,10 +414,10 @@ const SmartDataStories = ({
             <div className="flex items-center justify-center h-full">
               <PieChart className="w-16 h-16 text-gray-400" />
               <div className="ml-4">
-                <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="text-lg font-semibold text-foreground dark:text-white">
                   {slideData.title} Visualization
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
+                <div className="text-sm text-muted-foreground dark:text-gray-400">
                   Interactive data visualization
                 </div>
               </div>
@@ -431,10 +431,10 @@ const SmartDataStories = ({
     return (
       <div className="p-6 text-center">
         <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-        <div className="text-lg font-medium text-gray-900 dark:text-white">
+        <div className="text-lg font-medium text-foreground dark:text-white">
           Story template not found
         </div>
-        <div className="text-sm text-gray-600 dark:text-gray-400">
+        <div className="text-sm text-muted-foreground dark:text-gray-400">
           The requested story template is not available
         </div>
       </div>
@@ -444,12 +444,12 @@ const SmartDataStories = ({
   return (
     <div className={`smart-data-stories ${className} ${isFullscreen ? 'fixed inset-0 z-50 bg-white dark:bg-gray-900' : ''}`}>
       {/* Story Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between p-4 border-b border-border dark:border-gray-700">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-foreground dark:text-white">
             {currentStory.title}
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-muted-foreground dark:text-gray-400">
             {currentStory.description}
           </p>
         </div>
@@ -470,7 +470,7 @@ const SmartDataStories = ({
       {/* Progress Bar */}
       <div className="w-full bg-gray-200 dark:bg-gray-700 h-1">
         <div 
-          className="bg-blue-500 h-1 transition-all duration-100 ease-linear"
+          className="bg-primary/50 h-1 transition-all duration-100 ease-linear"
           style={{ width: `${((currentSlide * 100) + progress) / totalSlides}%` }}
         />
       </div>
@@ -481,16 +481,16 @@ const SmartDataStories = ({
           {/* Slide Header */}
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-xl font-semibold text-foreground dark:text-white">
                 {currentSlideData.title}
               </h3>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <span className="text-sm text-muted-foreground dark:text-gray-400">
                 {currentSlide + 1} of {totalSlides}
               </span>
             </div>
             
             {/* Narration */}
-            <div className="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+            <div className="flex items-center gap-3 p-3 bg-primary/5 dark:bg-blue-900/20 rounded-lg">
               <Button
                 variant="ghost"
                 size="sm"
@@ -499,7 +499,7 @@ const SmartDataStories = ({
               >
                 {audioEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
               </Button>
-              <p className="text-sm text-gray-700 dark:text-gray-300 italic">
+              <p className="text-sm text-foreground dark:text-gray-300 italic">
                 {currentSlideData.narration}
               </p>
             </div>
@@ -512,14 +512,14 @@ const SmartDataStories = ({
 
           {/* Key Insights */}
           <div className="mb-6">
-            <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
+            <h4 className="text-sm font-medium text-foreground dark:text-white mb-3">
               Key Insights
             </h4>
             <div className="space-y-2">
               {currentSlideData.insights.map((insight, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full" />
-                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                  <div className="w-2 h-2 bg-primary/50 rounded-full" />
+                  <span className="text-sm text-muted-foreground dark:text-gray-400">
                     {insight}
                   </span>
                 </div>
@@ -530,14 +530,15 @@ const SmartDataStories = ({
       )}
 
       {/* Story Controls */}
-      <div className="flex items-center justify-between p-4 border-t border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between p-4 border-t border-border dark:border-gray-700 bg-muted/50/50 dark:bg-gray-800/50">
         {/* Navigation */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <Button
             variant="ghost"
             size="sm"
             onClick={prevSlide}
             disabled={currentSlide === 0}
+            className="hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
           </Button>
@@ -546,6 +547,7 @@ const SmartDataStories = ({
             variant="ghost"
             size="sm"
             onClick={togglePlayback}
+            className="hover:bg-primary/10 dark:hover:bg-blue-900/30 transition-colors"
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           </Button>
@@ -555,35 +557,73 @@ const SmartDataStories = ({
             size="sm"
             onClick={nextSlide}
             disabled={currentSlide === totalSlides - 1}
+            className="hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
           </Button>
         </div>
 
         {/* Slide Indicators */}
-        <div className="flex items-center gap-2">
-          {currentStory.slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`w-2 h-2 rounded-full transition-all ${
-                index === currentSlide
-                  ? 'bg-blue-500 w-6'
-                  : index < currentSlide
-                  ? 'bg-green-500'
-                  : 'bg-gray-300 dark:bg-gray-600'
-              }`}
-            />
-          ))}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            {currentStory.slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`relative transition-all duration-300 ease-in-out group ${
+                  index === currentSlide
+                    ? 'w-4 h-4'
+                    : 'w-3 h-3'
+                }`}
+                title={`${currentStory.slides[index]?.title || `Slide ${index + 1}`}`}
+              >
+                {/* Background circle */}
+                <div className={`absolute inset-0 rounded-full transition-all duration-300 ${
+                  index === currentSlide
+                    ? 'bg-primary/50 shadow-lg shadow-blue-500/30 story-circle-active'
+                    : index < currentSlide
+                    ? 'bg-success/50 shadow-md shadow-green-500/20 story-circle-complete'
+                    : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-muted/500 story-circle-hover'
+                }`} />
+                
+                {/* Active indicator dot */}
+                {index === currentSlide && (
+                  <div className="absolute inset-1 bg-white rounded-full animate-pulse" />
+                )}
+                
+                {/* Progress indicator for completed slides */}
+                {index < currentSlide && (
+                  <div className="absolute inset-0 rounded-full bg-green-400 opacity-60" />
+                )}
+                
+                {/* Tooltip */}
+                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 dark:bg-muted text-white dark:text-foreground text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
+                  {currentStory.slides[index]?.title || `Slide ${index + 1}`}
+                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900 dark:border-t-gray-100"></div>
+                </div>
+              </button>
+            ))}
+          </div>
+          
+          {/* Slide counter */}
+          <div className="flex items-center gap-1 px-2 py-1 bg-muted dark:bg-gray-700 rounded-full">
+            <span className="text-xs text-muted-foreground dark:text-gray-300 font-semibold">
+              {currentSlide + 1}
+            </span>
+            <span className="text-xs text-gray-400 dark:text-muted-foreground">/</span>
+            <span className="text-xs text-muted-foreground dark:text-gray-400">
+              {totalSlides}
+            </span>
+          </div>
         </div>
 
         {/* Speed Control */}
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-600 dark:text-gray-400">Speed:</span>
+          <span className="text-xs text-muted-foreground dark:text-gray-400 font-medium">Speed:</span>
           <select
             value={slideDuration}
             onChange={(e) => setSlideDuration(Number(e.target.value))}
-            className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-800"
+            className="text-xs border border-border dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-800 text-foreground dark:text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
           >
             <option value={3000}>Fast (3s)</option>
             <option value={5000}>Normal (5s)</option>

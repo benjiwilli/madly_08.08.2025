@@ -4,31 +4,31 @@ import Button from '../../../components/ui/Button';
 
 const StatusPill = ({ status }) => {
   const map = {
-    scheduled: 'bg-blue-100 text-blue-800',
-    planning: 'bg-yellow-100 text-yellow-800',
-    completed: 'bg-green-100 text-green-800',
-    canceled: 'bg-gray-100 text-gray-800',
+    scheduled: 'bg-primary/10 text-blue-800',
+    planning: 'bg-warning/10 text-yellow-800',
+    completed: 'bg-success/10 text-green-800',
+    canceled: 'bg-muted text-foreground',
   };
   return <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${map[status] || map.planning}`}>{status}</span>;
 };
 
 const EventRow = ({ ev }) => (
-  <div className="p-4 border-b border-gray-200 hover:bg-gray-50">
+  <div className="p-4 border-b border-border hover:bg-muted/50">
     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
       <div className="md:col-span-4">
-        <div className="font-medium text-gray-900">{ev.title}</div>
-        <div className="text-xs text-gray-600 flex items-center gap-2">
+        <div className="font-medium text-foreground">{ev.title}</div>
+        <div className="text-xs text-muted-foreground flex items-center gap-2">
           <Calendar size={14} className="text-gray-400" /> {ev.date}
         </div>
       </div>
       <div className="md:col-span-3 flex items-center gap-2">
         {ev.type === 'Virtual' ? <Video size={14} className="text-purple-500" /> : <MapPin size={14} className="text-gray-400" />}
-        <span className="text-sm text-gray-700">{ev.location}</span>
+        <span className="text-sm text-foreground">{ev.location}</span>
       </div>
       <div className="md:col-span-2">
         <StatusPill status={ev.status} />
       </div>
-      <div className="md:col-span-1 text-sm text-gray-900">{ev.attendees}</div>
+      <div className="md:col-span-1 text-sm text-foreground">{ev.attendees}</div>
       <div className="md:col-span-2 flex items-center justify-end gap-2">
         <Button size="sm" variant="outline" iconName="Eye">Details</Button>
         <Button size="sm" variant="outline" iconName="Send">Invite</Button>
@@ -38,13 +38,13 @@ const EventRow = ({ ev }) => (
 );
 
 const Metric = ({ icon: Icon, label, value, sub, color, bg }) => (
-  <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+  <div className="bg-white rounded-xl shadow-sm border border-border p-6">
     <div className="flex items-center gap-3">
       <div className={`p-3 rounded-lg ${bg}`}><Icon className={color} size={22} /></div>
       <div>
-        <p className="text-sm text-gray-600">{label}</p>
-        <p className="text-2xl font-bold text-gray-900">{value}</p>
-        {sub && <p className="text-sm text-gray-500">{sub}</p>}
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className="text-2xl font-bold text-foreground">{value}</p>
+        {sub && <p className="text-sm text-muted-foreground">{sub}</p>}
       </div>
     </div>
   </div>
@@ -60,11 +60,11 @@ const EventManagementHub = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Event Management</h2>
-            <p className="text-gray-600 mt-1">LP event planning and execution support</p>
+            <h2 className="text-xl font-semibold text-foreground">Event Management</h2>
+            <p className="text-muted-foreground mt-1">LP event planning and execution support</p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" iconName="Calendar">Calendar View</Button>
@@ -75,16 +75,16 @@ const EventManagementHub = () => {
 
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Metric icon={Users} label="Total Attendees" value="347" sub="Next 90 days" color="text-blue-600" bg="bg-blue-50" />
-        <Metric icon={CheckCircle} label="Confirmed RSVPs" value="82%" sub="Across events" color="text-green-600" bg="bg-green-50" />
-        <Metric icon={Clock} label="Days to Next Event" value="41" sub="Annual LP Meeting" color="text-orange-600" bg="bg-orange-50" />
-        <Metric icon={AlertCircle} label="Open Tasks" value="12" sub="AV, catering, materials" color="text-purple-600" bg="bg-purple-50" />
+        <Metric icon={Users} label="Total Attendees" value="347" sub="Next 90 days" color="text-primary" bg="bg-primary/5" />
+        <Metric icon={CheckCircle} label="Confirmed RSVPs" value="82%" sub="Across events" color="text-success" bg="bg-success/5" />
+        <Metric icon={Clock} label="Days to Next Event" value="41" sub="Annual LP Meeting" color="text-warning" bg="bg-orange-50" />
+        <Metric icon={AlertCircle} label="Open Tasks" value="12" sub="AV, catering, materials" color="text-primary" bg="bg-purple-50" />
       </div>
 
       {/* Event List */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-4 border-b border-gray-200">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs font-medium text-gray-500 uppercase">
+      <div className="bg-white rounded-xl shadow-sm border border-border">
+        <div className="p-4 border-b border-border">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs font-medium text-muted-foreground uppercase">
             <div className="md:col-span-4">Event</div>
             <div className="md:col-span-3">Location</div>
             <div className="md:col-span-2">Status</div>
@@ -98,8 +98,8 @@ const EventManagementHub = () => {
       </div>
 
       {/* Placeholder */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
-        <p className="text-sm text-gray-600">Future integration: venue sourcing, budget tracking, speaker management, and check-in analytics.</p>
+      <div className="bg-white rounded-xl shadow-sm border border-border p-8 text-center">
+        <p className="text-sm text-muted-foreground">Future integration: venue sourcing, budget tracking, speaker management, and check-in analytics.</p>
       </div>
     </div>
   );

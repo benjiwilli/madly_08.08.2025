@@ -173,15 +173,15 @@ const CapitalAccountManager = () => {
         className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 border-b border-gray-200">
+        <div className="p-6 border-b border-border">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">{lp.name}</h2>
-              <p className="text-gray-600">{lp.type} • Joined {lp.joinDate}</p>
+              <h2 className="text-2xl font-bold text-foreground">{lp.name}</h2>
+              <p className="text-muted-foreground">{lp.type} • Joined {lp.joinDate}</p>
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
             >
               ×
             </button>
@@ -190,56 +190,56 @@ const CapitalAccountManager = () => {
         
         <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            <div className="bg-blue-50 rounded-lg p-4">
+            <div className="bg-primary/5 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-blue-600">Total Commitment</p>
+                  <p className="text-sm font-medium text-primary">Total Commitment</p>
                   <p className="text-2xl font-bold text-blue-900">{formatCurrency(lp.commitment)}</p>
                 </div>
-                <DollarSign className="text-blue-600" size={24} />
+                <DollarSign className="text-primary" size={24} />
               </div>
             </div>
             
-            <div className="bg-green-50 rounded-lg p-4">
+            <div className="bg-success/5 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-green-600">Capital Called</p>
+                  <p className="text-sm font-medium text-success">Capital Called</p>
                   <p className="text-2xl font-bold text-green-900">{formatCurrency(lp.called)}</p>
-                  <p className="text-sm text-green-600">{((lp.called / lp.commitment) * 100).toFixed(1)}% of commitment</p>
+                  <p className="text-sm text-success">{((lp.called / lp.commitment) * 100).toFixed(1)}% of commitment</p>
                 </div>
-                <Upload className="text-green-600" size={24} />
+                <Upload className="text-success" size={24} />
               </div>
             </div>
             
             <div className="bg-purple-50 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-purple-600">Distributions</p>
+                  <p className="text-sm font-medium text-primary">Distributions</p>
                   <p className="text-2xl font-bold text-purple-900">{formatCurrency(lp.distributions)}</p>
-                  <p className="text-sm text-purple-600">{((lp.distributions / lp.called) * 100).toFixed(1)}% of called</p>
+                  <p className="text-sm text-primary">{((lp.distributions / lp.called) * 100).toFixed(1)}% of called</p>
                 </div>
-                <Download className="text-purple-600" size={24} />
+                <Download className="text-primary" size={24} />
               </div>
             </div>
             
             <div className="bg-orange-50 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-orange-600">Current NAV</p>
+                  <p className="text-sm font-medium text-warning">Current NAV</p>
                   <p className="text-2xl font-bold text-orange-900">{formatCurrency(lp.currentNAV)}</p>
                 </div>
-                <TrendingUp className="text-orange-600" size={24} />
+                <TrendingUp className="text-warning" size={24} />
               </div>
             </div>
             
             <div className="bg-indigo-50 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-indigo-600">Total Value</p>
+                  <p className="text-sm font-medium text-primary">Total Value</p>
                   <p className="text-2xl font-bold text-indigo-900">{formatCurrency(lp.totalValue)}</p>
-                  <p className="text-sm text-indigo-600">{lp.multiple.toFixed(2)}x Multiple</p>
+                  <p className="text-sm text-primary">{lp.multiple.toFixed(2)}x Multiple</p>
                 </div>
-                <ArrowUpRight className="text-indigo-600" size={24} />
+                <ArrowUpRight className="text-primary" size={24} />
               </div>
             </div>
             
@@ -255,8 +255,8 @@ const CapitalAccountManager = () => {
           </div>
           
           {/* Capital Account History */}
-          <div className="bg-gray-50 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Capital Account Activity</h3>
+          <div className="bg-muted/50 rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-foreground mb-4">Recent Capital Account Activity</h3>
             <div className="space-y-3">
               {[
                 { date: '2024-12-15', type: 'Capital Call', amount: 2500000, description: 'Call #8 - Portfolio Company Delta acquisition' },
@@ -264,23 +264,23 @@ const CapitalAccountManager = () => {
                 { date: '2024-09-15', type: 'Capital Call', amount: 2000000, description: 'Call #7 - Working capital for Portfolio Company Beta' },
                 { date: '2024-09-01', type: 'Distribution', amount: -1200000, description: 'Q3 2024 Distribution - Dividend from Portfolio Company Gamma' }
               ].map((transaction, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-white rounded border border-gray-200">
+                <div key={index} className="flex items-center justify-between p-3 bg-white rounded border border-border">
                   <div className="flex items-center space-x-3">
                     <div className={`w-2 h-2 rounded-full ${
-                      transaction.type === 'Capital Call' ? 'bg-red-500' : 'bg-green-500'
+                      transaction.type === 'Capital Call' ? 'bg-destructive/50' : 'bg-success/50'
                     }`} />
                     <div>
-                      <p className="font-medium text-gray-900">{transaction.type}</p>
-                      <p className="text-sm text-gray-600">{transaction.description}</p>
+                      <p className="font-medium text-foreground">{transaction.type}</p>
+                      <p className="text-sm text-muted-foreground">{transaction.description}</p>
                     </div>
                   </div>
                   <div className="text-right">
                     <p className={`font-semibold ${
-                      transaction.type === 'Capital Call' ? 'text-red-600' : 'text-green-600'
+                      transaction.type === 'Capital Call' ? 'text-destructive' : 'text-success'
                     }`}>
                       {transaction.type === 'Capital Call' ? '+' : ''}{formatCurrency(Math.abs(transaction.amount))}
                     </p>
-                    <p className="text-sm text-gray-600">{transaction.date}</p>
+                    <p className="text-sm text-muted-foreground">{transaction.date}</p>
                   </div>
                 </div>
               ))}
@@ -295,34 +295,34 @@ const CapitalAccountManager = () => {
     <div className="space-y-6">
       {/* Summary Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div className="bg-white rounded-lg p-4 border border-gray-200">
-          <p className="text-sm font-medium text-gray-600">Total Commitments</p>
-          <p className="text-lg font-bold text-gray-900">{formatCurrency(totalStats.totalCommitments)}</p>
+        <div className="bg-white rounded-lg p-4 border border-border">
+          <p className="text-sm font-medium text-muted-foreground">Total Commitments</p>
+          <p className="text-lg font-bold text-foreground">{formatCurrency(totalStats.totalCommitments)}</p>
         </div>
-        <div className="bg-white rounded-lg p-4 border border-gray-200">
-          <p className="text-sm font-medium text-gray-600">Capital Called</p>
-          <p className="text-lg font-bold text-gray-900">{formatCurrency(totalStats.totalCalled)}</p>
+        <div className="bg-white rounded-lg p-4 border border-border">
+          <p className="text-sm font-medium text-muted-foreground">Capital Called</p>
+          <p className="text-lg font-bold text-foreground">{formatCurrency(totalStats.totalCalled)}</p>
         </div>
-        <div className="bg-white rounded-lg p-4 border border-gray-200">
-          <p className="text-sm font-medium text-gray-600">Distributions</p>
-          <p className="text-lg font-bold text-gray-900">{formatCurrency(totalStats.totalDistributions)}</p>
+        <div className="bg-white rounded-lg p-4 border border-border">
+          <p className="text-sm font-medium text-muted-foreground">Distributions</p>
+          <p className="text-lg font-bold text-foreground">{formatCurrency(totalStats.totalDistributions)}</p>
         </div>
-        <div className="bg-white rounded-lg p-4 border border-gray-200">
-          <p className="text-sm font-medium text-gray-600">Current NAV</p>
-          <p className="text-lg font-bold text-gray-900">{formatCurrency(totalStats.totalNAV)}</p>
+        <div className="bg-white rounded-lg p-4 border border-border">
+          <p className="text-sm font-medium text-muted-foreground">Current NAV</p>
+          <p className="text-lg font-bold text-foreground">{formatCurrency(totalStats.totalNAV)}</p>
         </div>
-        <div className="bg-white rounded-lg p-4 border border-gray-200">
-          <p className="text-sm font-medium text-gray-600">Avg. Multiple</p>
-          <p className="text-lg font-bold text-gray-900">{totalStats.averageMultiple.toFixed(2)}x</p>
+        <div className="bg-white rounded-lg p-4 border border-border">
+          <p className="text-sm font-medium text-muted-foreground">Avg. Multiple</p>
+          <p className="text-lg font-bold text-foreground">{totalStats.averageMultiple.toFixed(2)}x</p>
         </div>
-        <div className="bg-white rounded-lg p-4 border border-gray-200">
-          <p className="text-sm font-medium text-gray-600">Avg. IRR</p>
-          <p className="text-lg font-bold text-gray-900">{formatPercentage(totalStats.averageIRR)}</p>
+        <div className="bg-white rounded-lg p-4 border border-border">
+          <p className="text-sm font-medium text-muted-foreground">Avg. IRR</p>
+          <p className="text-lg font-bold text-foreground">{formatPercentage(totalStats.averageIRR)}</p>
         </div>
       </div>
 
       {/* Controls */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
           <div className="flex items-center space-x-4">
             <div className="relative">
@@ -332,13 +332,13 @@ const CapitalAccountManager = () => {
                 placeholder="Search limited partners..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="all">All Status</option>
               <option value="current">Current</option>
@@ -360,77 +360,77 @@ const CapitalAccountManager = () => {
       </div>
 
       {/* Limited Partners Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900">Limited Partners</h3>
+      <div className="bg-white rounded-xl shadow-sm border border-border overflow-hidden">
+        <div className="px-6 py-4 border-b border-border">
+          <h3 className="text-lg font-semibold text-foreground">Limited Partners</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+            <thead className="bg-muted/50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Limited Partner
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Commitment
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Called
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Unfunded
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Distributions
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Current NAV
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Multiple
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   IRR
                 </th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {filteredLPs.map((lp) => (
-                <tr key={lp.id} className="hover:bg-gray-50">
+                <tr key={lp.id} className="hover:bg-muted/50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div>
-                      <div className="text-sm font-medium text-gray-900">{lp.name}</div>
-                      <div className="text-sm text-gray-500">{lp.type}</div>
+                      <div className="text-sm font-medium text-foreground">{lp.name}</div>
+                      <div className="text-sm text-muted-foreground">{lp.type}</div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                     {formatCurrency(lp.commitment)}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                     {formatCurrency(lp.called)}
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-muted-foreground">
                       {((lp.called / lp.commitment) * 100).toFixed(0)}%
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                     {formatCurrency(lp.unfunded)}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                     {formatCurrency(lp.distributions)}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
                     {formatCurrency(lp.currentNAV)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <span className={`${lp.multiple >= 2.0 ? 'text-green-600' : lp.multiple >= 1.5 ? 'text-yellow-600' : 'text-red-600'}`}>
+                    <span className={`${lp.multiple >= 2.0 ? 'text-success' : lp.multiple >= 1.5 ? 'text-warning' : 'text-destructive'}`}>
                       {lp.multiple.toFixed(2)}x
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <span className={`${lp.irr >= 0.2 ? 'text-green-600' : lp.irr >= 0.15 ? 'text-yellow-600' : 'text-red-600'}`}>
+                    <span className={`${lp.irr >= 0.2 ? 'text-success' : lp.irr >= 0.15 ? 'text-warning' : 'text-destructive'}`}>
                       {formatPercentage(lp.irr)}
                     </span>
                   </td>
@@ -438,11 +438,11 @@ const CapitalAccountManager = () => {
                     <div className="flex items-center justify-center space-x-2">
                       <button
                         onClick={() => setSelectedLP(lp)}
-                        className="text-blue-600 hover:text-blue-900"
+                        className="text-primary hover:text-blue-900"
                       >
                         <Eye size={16} />
                       </button>
-                      <button className="text-gray-600 hover:text-gray-900">
+                      <button className="text-muted-foreground hover:text-foreground">
                         <Edit size={16} />
                       </button>
                     </div>
@@ -508,29 +508,29 @@ const AddLPModal = ({ onClose, onSubmit }) => {
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto" onClick={(e)=>e.stopPropagation()}>
-        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-900">Add Limited Partner</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">×</button>
+        <div className="px-6 py-4 border-b border-border flex items-center justify-between">
+          <h2 className="text-xl font-semibold text-foreground">Add Limited Partner</h2>
+          <button onClick={onClose} className="text-gray-400 hover:text-muted-foreground">×</button>
         </div>
         <form onSubmit={submit} className="p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">LP Name *</label>
+              <label className="block text-sm font-medium text-foreground mb-2">LP Name *</label>
               <input
                 type="text"
                 value={form.name}
                 onChange={(e)=>update('name', e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
                 placeholder="e.g., CalPERS"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Type</label>
+              <label className="block text-sm font-medium text-foreground mb-2">Type</label>
               <select
                 value={form.type}
                 onChange={(e)=>update('type', e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500"
               >
                 <option>Public Pension</option>
                 <option>Endowment</option>
@@ -542,40 +542,40 @@ const AddLPModal = ({ onClose, onSubmit }) => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Commitment ($)</label>
-              <input type="number" value={form.commitment} onChange={(e)=>update('commitment', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
+              <label className="block text-sm font-medium text-foreground mb-2">Commitment ($)</label>
+              <input type="number" value={form.commitment} onChange={(e)=>update('commitment', e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Called to Date ($)</label>
-              <input type="number" value={form.called} onChange={(e)=>update('called', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
+              <label className="block text-sm font-medium text-foreground mb-2">Called to Date ($)</label>
+              <input type="number" value={form.called} onChange={(e)=>update('called', e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Distributions to Date ($)</label>
-              <input type="number" value={form.distributions} onChange={(e)=>update('distributions', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
+              <label className="block text-sm font-medium text-foreground mb-2">Distributions to Date ($)</label>
+              <input type="number" value={form.distributions} onChange={(e)=>update('distributions', e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Current NAV ($)</label>
-              <input type="number" value={form.currentNAV} onChange={(e)=>update('currentNAV', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
+              <label className="block text-sm font-medium text-foreground mb-2">Current NAV ($)</label>
+              <input type="number" value={form.currentNAV} onChange={(e)=>update('currentNAV', e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="1000" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">IRR (%)</label>
-              <input type="number" value={form.irr} onChange={(e)=>update('irr', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="0.1" />
+              <label className="block text-sm font-medium text-foreground mb-2">IRR (%)</label>
+              <input type="number" value={form.irr} onChange={(e)=>update('irr', e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500" min="0" step="0.1" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
-              <select value={form.status} onChange={(e)=>update('status', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+              <label className="block text-sm font-medium text-foreground mb-2">Status</label>
+              <select value={form.status} onChange={(e)=>update('status', e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500">
                 <option value="current">Current</option>
                 <option value="defaulted">Defaulted</option>
                 <option value="exited">Exited</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Join Date</label>
-              <input type="date" value={form.joinDate} onChange={(e)=>update('joinDate', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+              <label className="block text-sm font-medium text-foreground mb-2">Join Date</label>
+              <input type="date" value={form.joinDate} onChange={(e)=>update('joinDate', e.target.value)} className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
-          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
-            <button type="button" onClick={onClose} className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancel</button>
+          <div className="flex justify-end gap-3 pt-4 border-t border-border">
+            <button type="button" onClick={onClose} className="px-4 py-2 bg-gray-200 text-foreground rounded-lg hover:bg-gray-300">Cancel</button>
             <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Add LP</button>
           </div>
         </form>

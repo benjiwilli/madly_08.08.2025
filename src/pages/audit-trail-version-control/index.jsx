@@ -240,7 +240,7 @@ const AuditTrailVersionControl = () => {
                 <div className="text-sm text-muted-foreground">Active Users</div>
               </div>
               <div className="p-2 rounded bg-card border border-border">
-                <Icon name="Users" size={20} className="text-green-600" />
+                <Icon name="Users" size={20} className="text-success" />
               </div>
             </div>
           </div>
@@ -253,7 +253,7 @@ const AuditTrailVersionControl = () => {
                 <div className="text-sm text-muted-foreground">Data Modifications</div>
               </div>
               <div className="p-2 rounded bg-card border border-border">
-                <Icon name="Edit" size={20} className="text-orange-600" />
+                <Icon name="Edit" size={20} className="text-warning" />
               </div>
             </div>
           </div>
@@ -262,11 +262,11 @@ const AuditTrailVersionControl = () => {
           <div className="rhythm-card">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-2xl font-bold text-green-600">98.5%</div>
+                <div className="text-2xl font-bold text-success">98.5%</div>
                 <div className="text-sm text-muted-foreground">Compliance Score</div>
               </div>
               <div className="p-2 rounded bg-card border border-border">
-                <Icon name="Shield" size={20} className="text-green-600" />
+                <Icon name="Shield" size={20} className="text-success" />
               </div>
             </div>
           </div>

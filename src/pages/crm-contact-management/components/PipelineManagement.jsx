@@ -33,12 +33,12 @@ const PipelineManagement = () => {
   const [sortBy, setSortBy] = useState('probability');
 
   const pipelineStages = [
-    { id: 'lead', name: 'Lead', color: 'bg-blue-500', count: 45 },
+    { id: 'lead', name: 'Lead', color: 'bg-primary/50', count: 45 },
     { id: 'qualified', name: 'Qualified', color: 'bg-indigo-500', count: 23 },
     { id: 'proposal', name: 'Proposal', color: 'bg-purple-500', count: 12 },
     { id: 'negotiation', name: 'Negotiation', color: 'bg-orange-500', count: 8 },
-    { id: 'closing', name: 'Closing', color: 'bg-red-500', count: 5 },
-    { id: 'closed', name: 'Closed Won', color: 'bg-green-500', count: 18 }
+    { id: 'closing', name: 'Closing', color: 'bg-destructive/50', count: 5 },
+    { id: 'closed', name: 'Closed Won', color: 'bg-success/50', count: 18 }
   ];
 
   // Sample pipeline data
@@ -148,33 +148,33 @@ const PipelineManagement = () => {
 
   const getPriorityColor = (priority) => {
     const colors = {
-      HIGH: 'bg-red-100 text-red-800',
+      HIGH: 'bg-destructive/10 text-red-800',
       MEDIUM: 'bg-orange-100 text-orange-800',
-      LOW: 'bg-green-100 text-green-800'
+      LOW: 'bg-success/10 text-green-800'
     };
-    return colors[priority] || 'bg-gray-100 text-gray-800';
+    return colors[priority] || 'bg-muted text-foreground';
   };
 
   const getStageInfo = (stageId) => {
     return pipelineStages.find(stage => stage.id === stageId) || 
-           { name: stageId, color: 'bg-gray-500' };
+           { name: stageId, color: 'bg-muted/500' };
   };
 
   const getProbabilityIcon = (probability) => {
-    if (probability >= 0.8) return <ArrowUp className="w-4 h-4 text-green-600" />;
-    if (probability >= 0.5) return <Minus className="w-4 h-4 text-orange-600" />;
-    return <ArrowDown className="w-4 h-4 text-red-600" />;
+    if (probability >= 0.8) return <ArrowUp className="w-4 h-4 text-success" />;
+    if (probability >= 0.5) return <Minus className="w-4 h-4 text-warning" />;
+    return <ArrowDown className="w-4 h-4 text-destructive" />;
   };
 
   const getActivityStatus = (lastActivity) => {
     const daysSinceActivity = Math.floor((new Date() - new Date(lastActivity)) / (1000 * 60 * 60 * 24));
     
     if (daysSinceActivity <= 7) {
-      return { status: 'recent', color: 'text-green-600', label: 'Recent' };
+      return { status: 'recent', color: 'text-success', label: 'Recent' };
     } else if (daysSinceActivity <= 14) {
-      return { status: 'warning', color: 'text-orange-600', label: 'Follow up needed' };
+      return { status: 'warning', color: 'text-warning', label: 'Follow up needed' };
     } else {
-      return { status: 'overdue', color: 'text-red-600', label: 'Overdue' };
+      return { status: 'overdue', color: 'text-destructive', label: 'Overdue' };
     }
   };
 
@@ -206,16 +206,16 @@ const PipelineManagement = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pipeline Value</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Pipeline Value</p>
+                <p className="text-2xl font-bold text-foreground">
                   ${(pipelineData.metrics.totalValue / 1000000000).toFixed(1)}B
                 </p>
               </div>
-              <DollarSign className="h-8 w-8 text-blue-600" />
+              <DollarSign className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">Strong pipeline</span>
+              <TrendingUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">Strong pipeline</span>
             </div>
           </CardContent>
         </Card>
@@ -224,16 +224,16 @@ const PipelineManagement = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Deals</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Active Deals</p>
+                <p className="text-2xl font-bold text-foreground">
                   {pipelineData.metrics.dealCount}
                 </p>
               </div>
-              <Target className="h-8 w-8 text-green-600" />
+              <Target className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Activity className="h-4 w-4 text-blue-600 mr-1" />
-              <span className="text-blue-600">Active pipeline</span>
+              <Activity className="h-4 w-4 text-primary mr-1" />
+              <span className="text-primary">Active pipeline</span>
             </div>
           </CardContent>
         </Card>
@@ -242,16 +242,16 @@ const PipelineManagement = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Conversion Rate</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Conversion Rate</p>
+                <p className="text-2xl font-bold text-foreground">
                   {(pipelineData.metrics.conversionRate * 100).toFixed(1)}%
                 </p>
               </div>
-              <BarChart3 className="h-8 w-8 text-purple-600" />
+              <BarChart3 className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <ArrowUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">Above target</span>
+              <ArrowUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">Above target</span>
             </div>
           </CardContent>
         </Card>
@@ -260,16 +260,16 @@ const PipelineManagement = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Sales Cycle</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Avg Sales Cycle</p>
+                <p className="text-2xl font-bold text-foreground">
                   {pipelineData.metrics.avgSalesCycle}d
                 </p>
               </div>
-              <Clock className="h-8 w-8 text-orange-600" />
+              <Clock className="h-8 w-8 text-warning" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Minus className="h-4 w-4 text-gray-600 mr-1" />
-              <span className="text-gray-600">Industry avg</span>
+              <Minus className="h-4 w-4 text-muted-foreground mr-1" />
+              <span className="text-muted-foreground">Industry avg</span>
             </div>
           </CardContent>
         </Card>
@@ -290,15 +290,15 @@ const PipelineManagement = () => {
                 key={stage.id}
                 className={`p-4 rounded-lg text-center cursor-pointer transition-all ${
                   selectedStage === stage.id 
-                    ? 'ring-2 ring-blue-500 bg-blue-50' 
-                    : 'hover:bg-gray-50'
+                    ? 'ring-2 ring-blue-500 bg-primary/5' 
+                    : 'hover:bg-muted/50'
                 }`}
                 onClick={() => setSelectedStage(stage.id === selectedStage ? 'all' : stage.id)}
               >
                 <div className={`w-8 h-8 ${stage.color} rounded-full mx-auto mb-2`} />
-                <div className="font-medium text-gray-900">{stage.name}</div>
-                <div className="text-2xl font-bold text-gray-900 mt-1">{stage.count}</div>
-                <div className="text-sm text-gray-500">deals</div>
+                <div className="font-medium text-foreground">{stage.name}</div>
+                <div className="text-2xl font-bold text-foreground mt-1">{stage.count}</div>
+                <div className="text-sm text-muted-foreground">deals</div>
               </div>
             ))}
           </div>
@@ -332,13 +332,13 @@ const PipelineManagement = () => {
         <CardContent>
           <div className="flex flex-col sm:flex-row gap-4 mb-6">
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Stage Filter
               </label>
               <select
                 value={selectedStage}
                 onChange={(e) => setSelectedStage(e.target.value)}
-                className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="all">All Stages</option>
                 {pipelineStages.map((stage) => (
@@ -349,13 +349,13 @@ const PipelineManagement = () => {
               </select>
             </div>
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Sort By
               </label>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="probability">Probability</option>
                 <option value="value">Deal Value</option>
@@ -364,13 +364,13 @@ const PipelineManagement = () => {
               </select>
             </div>
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Timeframe
               </label>
               <select
                 value={timeframe}
                 onChange={(e) => setTimeframe(e.target.value)}
-                className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="current">Current Quarter</option>
                 <option value="next">Next Quarter</option>
@@ -389,14 +389,14 @@ const PipelineManagement = () => {
               return (
                 <div
                   key={opportunity.id}
-                  className="p-6 border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
+                  className="p-6 border border-border rounded-lg hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center space-x-4">
                       <div className={`w-3 h-12 ${stageInfo.color} rounded-full`} />
                       <div>
-                        <h3 className="font-semibold text-gray-900">{opportunity.name}</h3>
-                        <p className="text-sm text-gray-600">{opportunity.company}</p>
+                        <h3 className="font-semibold text-foreground">{opportunity.name}</h3>
+                        <p className="text-sm text-muted-foreground">{opportunity.company}</p>
                         <div className="flex items-center gap-2 mt-1">
                           <Badge variant="outline">{stageInfo.name}</Badge>
                           <Badge className={getPriorityColor(opportunity.priority)}>
@@ -406,7 +406,7 @@ const PipelineManagement = () => {
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-lg font-bold text-gray-900">
+                      <p className="text-lg font-bold text-foreground">
                         ${(opportunity.value / 1000000).toFixed(1)}M
                       </p>
                       <div className="flex items-center justify-end gap-1 mt-1">
@@ -420,25 +420,25 @@ const PipelineManagement = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-4">
                     <div>
-                      <div className="text-sm text-gray-600">Expected Close</div>
+                      <div className="text-sm text-muted-foreground">Expected Close</div>
                       <div className="font-medium">
                         {new Date(opportunity.expectedClose).toLocaleDateString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-600">Owner</div>
+                      <div className="text-sm text-muted-foreground">Owner</div>
                       <div className="font-medium">{opportunity.owner}</div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-600">Source</div>
+                      <div className="text-sm text-muted-foreground">Source</div>
                       <div className="font-medium">{opportunity.source}</div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-600">Days in Stage</div>
+                      <div className="text-sm text-muted-foreground">Days in Stage</div>
                       <div className="font-medium">{opportunity.daysInStage} days</div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-600">Last Activity</div>
+                      <div className="text-sm text-muted-foreground">Last Activity</div>
                       <div className={`font-medium ${activityStatus.color}`}>
                         {activityStatus.label}
                       </div>
@@ -446,14 +446,14 @@ const PipelineManagement = () => {
                   </div>
 
                   <div className="mb-4">
-                    <div className="text-sm text-gray-600 mb-1">Next Steps</div>
-                    <p className="text-sm text-gray-900">{opportunity.nextSteps}</p>
+                    <div className="text-sm text-muted-foreground mb-1">Next Steps</div>
+                    <p className="text-sm text-foreground">{opportunity.nextSteps}</p>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <Users className="w-4 h-4 text-gray-400" />
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-muted-foreground">
                         {opportunity.contacts.length} contact(s)
                       </span>
                       <div className="flex flex-wrap gap-1">
@@ -485,8 +485,8 @@ const PipelineManagement = () => {
           {sortedOpportunities.length === 0 && (
             <div className="text-center py-12">
               <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No opportunities found</h3>
-              <p className="text-gray-500 mb-4">
+              <h3 className="text-lg font-medium text-foreground mb-2">No opportunities found</h3>
+              <p className="text-muted-foreground mb-4">
                 No deals match your current filter criteria.
               </p>
               <Button variant="primary">
@@ -508,11 +508,11 @@ const PipelineManagement = () => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center p-4 bg-blue-50 rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">
+            <div className="text-center p-4 bg-primary/5 rounded-lg">
+              <div className="text-2xl font-bold text-primary">
                 ${(pipelineData.metrics.quarterlyTarget / 1000000000).toFixed(1)}B
               </div>
-              <div className="text-sm text-blue-700">Quarterly Target</div>
+              <div className="text-sm text-primary">Quarterly Target</div>
               <div className="mt-2">
                 <div className="w-full bg-blue-200 rounded-full h-2">
                   <div 
@@ -520,31 +520,31 @@ const PipelineManagement = () => {
                     style={{ width: `${pipelineData.metrics.qtdProgress * 100}%` }}
                   />
                 </div>
-                <div className="text-xs text-blue-600 mt-1">
+                <div className="text-xs text-primary mt-1">
                   {(pipelineData.metrics.qtdProgress * 100).toFixed(0)}% complete
                 </div>
               </div>
             </div>
 
-            <div className="text-center p-4 bg-green-50 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">
+            <div className="text-center p-4 bg-success/5 rounded-lg">
+              <div className="text-2xl font-bold text-success">
                 ${(pipelineData.metrics.avgDealSize / 1000000).toFixed(1)}M
               </div>
-              <div className="text-sm text-green-700">Avg Deal Size</div>
+              <div className="text-sm text-success">Avg Deal Size</div>
               <div className="mt-2 flex items-center justify-center text-sm">
-                <TrendingUp className="w-4 h-4 text-green-600 mr-1" />
-                <span className="text-green-600">Increasing</span>
+                <TrendingUp className="w-4 h-4 text-success mr-1" />
+                <span className="text-success">Increasing</span>
               </div>
             </div>
 
             <div className="text-center p-4 bg-orange-50 rounded-lg">
-              <div className="text-2xl font-bold text-orange-600">
+              <div className="text-2xl font-bold text-warning">
                 {pipelineData.metrics.avgSalesCycle}
               </div>
               <div className="text-sm text-orange-700">Avg Days to Close</div>
               <div className="mt-2 flex items-center justify-center text-sm">
-                <Clock className="w-4 h-4 text-orange-600 mr-1" />
-                <span className="text-orange-600">Standard cycle</span>
+                <Clock className="w-4 h-4 text-warning mr-1" />
+                <span className="text-warning">Standard cycle</span>
               </div>
             </div>
           </div>

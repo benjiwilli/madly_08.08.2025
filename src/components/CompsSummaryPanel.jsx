@@ -130,7 +130,7 @@ export default function CompsSummaryPanel({ peers = [], metric = "EV/Revenue", s
     return (
       <div className={"border rounded-md p-3 " + className}>
         <h3 className="font-semibold">Comps Summary</h3>
-        <p className="text-xs text-red-600">Finance valuation core not available.</p>
+        <p className="text-xs text-destructive">Finance valuation core not available.</p>
       </div>
     );
   }

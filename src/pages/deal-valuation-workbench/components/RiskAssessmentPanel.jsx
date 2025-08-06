@@ -97,11 +97,11 @@ const RiskAssessmentPanel = ({ modelData, industryContext = {} }) => {
   };
 
   const getRiskColor = (score) => {
-    if (score >= 0.8) return 'text-red-600 bg-red-50';
-    if (score >= 0.6) return 'text-orange-600 bg-orange-50';
-    if (score >= 0.4) return 'text-yellow-600 bg-yellow-50';
-    if (score >= 0.2) return 'text-blue-600 bg-blue-50';
-    return 'text-green-600 bg-green-50';
+    if (score >= 0.8) return 'text-destructive bg-destructive/5';
+    if (score >= 0.6) return 'text-warning bg-orange-50';
+    if (score >= 0.4) return 'text-warning bg-warning/5';
+    if (score >= 0.2) return 'text-primary bg-primary/5';
+    return 'text-success bg-success/5';
   };
 
   const renderOverviewView = () => (
@@ -230,7 +230,7 @@ const RiskAssessmentPanel = ({ modelData, industryContext = {} }) => {
                       <div className="text-muted-foreground text-xs">Valuation Change</div>
                       <div className={`text-xs font-semibold ${
                         stressTestResults.stressResults[stressScenario].impact.valuationChangePercent < 0 
-                          ? 'text-red-600' : 'text-green-600'
+                          ? 'text-destructive' : 'text-success'
                       }`}>
                         {stressTestResults.stressResults[stressScenario].impact.valuationChangePercent.toFixed(1)}%
                       </div>
@@ -254,7 +254,7 @@ const RiskAssessmentPanel = ({ modelData, industryContext = {} }) => {
                       <div className="text-muted-foreground">
                         {factor.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
                       </div>
-                      <div className="font-medium text-red-600">
+                      <div className="font-medium text-destructive">
                         {formatPercentage(value)}
                       </div>
                     </div>
@@ -331,7 +331,7 @@ const RiskAssessmentPanel = ({ modelData, industryContext = {} }) => {
                 </div>
                 <div className="flex justify-between text-xs">
                   <div className="text-muted-foreground">Additional Capacity</div>
-                  <div className="font-medium text-green-600">
+                  <div className="font-medium text-success">
                     {formatCurrency((creditAnalysis.debtCapacity?.maxDebt / 1000 || 2500) - (modelData.netDebt || 1948.12) / 1000)}
                   </div>
                 </div>

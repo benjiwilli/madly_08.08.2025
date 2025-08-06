@@ -338,17 +338,17 @@ const ValuationEngine = ({ method, params, onResults }) => {
 
   if (results.error) {
     return (
-      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+      <div className="p-4 bg-destructive/5 border border-destructive/20 rounded-lg">
         <div className="text-red-800 font-medium">Valuation Engine Error</div>
-        <div className="text-red-600 text-sm mt-1">{results.error}</div>
+        <div className="text-destructive text-sm mt-1">{results.error}</div>
       </div>
     );
   }
 
   return (
-    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+    <div className="p-4 bg-success/5 border border-success/20 rounded-lg">
       <div className="text-green-800 font-medium mb-2">Valuation Analysis Complete</div>
-      <div className="text-green-700 text-sm">
+      <div className="text-success text-sm">
         Method: {method.toUpperCase()} | Status: Ready for institutional review
       </div>
     </div>

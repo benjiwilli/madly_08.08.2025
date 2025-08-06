@@ -344,15 +344,15 @@ const DashboardCharts = ({ className = '' }) => {
                         <Activity className="w-4 h-4 text-gray-500" />
                       )}
                       <span className={`text-sm ml-1 ${
-                        kpi.trend === 'up' ? 'text-green-600' : 
-                        kpi.trend === 'down' ? 'text-red-600' : 'text-gray-600'
+                        kpi.trend === 'up' ? 'text-success' : 
+                        kpi.trend === 'down' ? 'text-destructive' : 'text-gray-600'
                       }`}>
                         {kpi.change}
                       </span>
                     </div>
                   </div>
                   <div className="p-3 bg-blue-100 rounded-lg">
-                    <IconComponent className="w-6 h-6 text-blue-600" />
+                    <IconComponent className="w-6 h-6 text-primary" />
                   </div>
                 </div>
               </CardContent>

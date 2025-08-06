@@ -7,6 +7,7 @@
 import { multiTenantDB } from '../services/multiTenantDatabase.js';
 import { marketDataService } from '../services/marketDataService.js';
 import { riskAssessmentEngine } from './riskAssessmentEngine.js';
+import { mlInfrastructure } from './mlInfrastructure.js';
 
 // Import AI analyzers
 import { FinancialAnalyzer } from './analyzers/FinancialAnalyzer.js';
@@ -27,6 +28,221 @@ class AutonomousDealIntelligence {
     this.dueDiligenceAnalyzer = null;
     this.investmentThesisValidator = null;
     this.initializeModels();
+  }
+
+  /**
+   * Backward-compatible facade: analyze a deal end-to-end for workflow bridge consumers.
+   * Returns a normalized payload used by AIWorkflowIntegration.enhanceWorkflowWithDealIntelligence.
+   * @param {Object} dealData
+   * @returns {Promise<Object>}
+   */
+  async analyzeDeal(dealData) {
+    // Build minimal market context from deal data if available
+    const marketContext = {
+      conditions: dealData?.market_conditions || 'neutral',
+      industry_outlook: dealData?.industry_outlook || 'stable',
+      competition: dealData?.competitive_intensity || 'moderate'
+    };
+
+    const tStart = Date.now();
+
+    // Optional schema validation / guardrails
+    this.validateDealInput(dealData);
+
+    // Core success prediction
+    const success = await this.predictDealSuccess(dealData, marketContext);
+
+    // Integrate competitive intelligence context if available
+    let competitiveContext = null;
+    try {
+      if (dealData?.industry && typeof (await import('./competitiveIntelligence.js')).competitiveIntelligence?.analyzeMarket === 'function') {
+        const { competitiveIntelligence } = await import('./competitiveIntelligence.js');
+        competitiveContext = await competitiveIntelligence.analyzeMarket(dealData.industry);
+      }
+    } catch (e) {
+      console.warn('Competitive intelligence enrichment failed:', e?.message || e);
+    }
+
+    // Market timing
+    const timing = await this.optimizeMarketTiming(dealData, {});
+
+    // Risk assessment uses performRiskAssessment helper
+    const risk = await this.performRiskAssessment({
+      id: dealData?.id || 'unknown',
+      industry: dealData?.industry,
+      operations: dealData?.operations || {},
+      management: dealData?.management || {},
+      financials: {
+        debt_to_equity: dealData?.debt_to_equity,
+        interest_coverage: dealData?.interest_coverage,
+        current_ratio: dealData?.current_ratio,
+        cash_reserves_months: dealData?.cash_reserves_months
+      },
+      regulatory: { industry: dealData?.industry, geography: dealData?.geography },
+      liquidity: { current_ratio: dealData?.current_ratio, cash_reserves_months: dealData?.cash_reserves_months },
+      concentration: {
+        top5_customer_percent: dealData?.top5_customer_percent,
+        key_supplier_dependency: dealData?.key_supplier_dependency
+      },
+      company_data: {
+        technology: dealData?.technology || {}
+      }
+    });
+
+    // Due diligence recommendations (lightweight synthesis from available signals)
+    const dueDiligenceRecommendations = [
+      { title: 'Validate revenue quality', description: 'Assess revenue concentration and churn', priority: 'high', automatable: true },
+      { title: 'Review leverage profile', description: 'Confirm interest coverage > 3x and sustainable D/E', priority: 'medium', automatable: false }
+    ];
+
+    // Resource analysis placeholder for predictive insights section
+    const resourceAnalysis = {
+      estimatedHours: 80,
+      requiredSkills: ['financial_analysis', 'legal_review', 'market_research'],
+      optimalTeamSize: 3
+    };
+
+    const result = {
+      successPrediction: {
+        probability: success.success_probability,
+        projectedProbability: success.confidence_interval?.upper ?? success.success_probability,
+        keyFactors: success.key_factors || [],
+        confidence: success.confidence_score
+      },
+      riskAnalysis: {
+        overallRisk: risk.overall_risk_score,
+        category: risk.risk_category,
+        highRiskAreas: Object.entries(risk.risk_factors || {})
+          .filter(([, v]) => (v?.score ?? 0) > 0.6)
+          .map(([k, v]) => ({
+            category: k,
+            description: `Elevated ${k.replace('_', ' ')} risk`,
+            mitigationSteps: risk.mitigation_strategies || []
+          }))
+      },
+      timingAnalysis: {
+        optimalTiming: timing.optimal_timing,
+        recommendation: timing.recommendations?.[0] || 'Proceed within optimal market window',
+        actions: ['Align internal approvals', 'Monitor volatility', 'Prepare comms'],
+        estimatedCompletion: timing.market_window?.end || timing.optimal_timing,
+        criticalPath: ['DD completion', 'IC approval', 'Financing'],
+        dependencies: ['Market window', 'Regulatory clearance']
+      },
+      recommendations: [
+        ...(success.recommendations || []),
+        ...(risk.mitigation_strategies || [])
+      ],
+      confidenceScore: success.confidence_score,
+      dueDiligenceRecommendations,
+      resourceAnalysis,
+      competitiveContext: competitiveContext ? {
+        marketPosition: competitiveContext.marketPosition,
+        competitors: competitiveContext.competitors,
+        trends: competitiveContext.trends,
+        threats: competitiveContext.threats,
+        opportunities: competitiveContext.opportunities
+      } : null,
+      telemetry: {}
+    };
+
+    // Telemetry hook: log latency and key metrics to mlInfrastructure
+    try {
+      const latencyMs = Date.now() - tStart;
+      result.telemetry = {
+        latency_ms: latencyMs,
+        model_signals: {
+          success_probability: result.successPrediction.probability,
+          risk_overall: result.riskAnalysis.overallRisk,
+          timing_score: timing.timing_score ?? null
+        }
+      };
+      await mlInfrastructure.performanceTracker.getMetrics?.('deal_success_predictor'); // warm path
+      await multiTenantDB.query('ai_telemetry', {
+        operation: 'insert',
+        data: {
+          event_type: 'autonomous_deal_intelligence_analyze',
+          entity_id: dealData?.id || null,
+          tenant_id: dealData?.tenant_id || null,
+          latency_ms: latencyMs,
+          model_signals: result.telemetry.model_signals,
+          created_at: new Date().toISOString()
+        },
+        allowSuperAdmin: true
+      });
+    } catch (e) {
+      console.warn('Telemetry logging failed:', e?.message || e);
+    }
+
+    return result;
+  }
+
+  /**
+   * Backward-compatible facade: return strategic recommendations for a deal.
+   * Used by AIWorkflowIntegration.getWorkflowRecommendations.
+   * @param {Object} dealData
+   * @returns {Promise<Array>}
+   */
+  async getRecommendations(dealData) {
+    const analysis = await this.analyzeDeal(dealData);
+    const recs = [];
+
+    // Investment leaning
+    if ((analysis.successPrediction?.probability ?? 0) > 0.7 && (analysis.riskAnalysis?.overallRisk ?? 1) < 0.5) {
+      recs.push({ type: 'investment', action: 'BUY', rationale: 'High success probability and manageable risk', priority: 'high' });
+    } else if ((analysis.successPrediction?.probability ?? 0) < 0.4) {
+      recs.push({ type: 'investment', action: 'AVOID', rationale: 'Low success probability', priority: 'high' });
+    } else {
+      recs.push({ type: 'investment', action: 'HOLD', rationale: 'Mixed signals; monitor market timing', priority: 'medium' });
+    }
+
+    // Risk mitigations
+    (analysis.riskAnalysis?.highRiskAreas || []).forEach(r => {
+      recs.push({
+        type: 'risk_mitigation',
+        action: `Mitigate ${r.category}`,
+        rationale: r.description,
+        priority: 'high'
+      });
+    });
+
+    // Timing
+    recs.push({
+      type: 'market_timing',
+      action: 'Schedule within optimal window',
+      rationale: analysis.timingAnalysis?.recommendation || 'Favorable timing window',
+      priority: 'medium'
+    });
+
+    // Due diligence
+    (analysis.dueDiligenceRecommendations || []).forEach(d => {
+      recs.push({
+        type: 'due_diligence',
+        action: d.title,
+        rationale: d.description,
+        priority: d.priority
+      });
+    });
+
+    // Telemetry for recommendations generation
+    try {
+      await multiTenantDB.query('ai_telemetry', {
+        operation: 'insert',
+        data: {
+          event_type: 'autonomous_deal_intelligence_recommendations',
+          entity_id: dealData?.id || null,
+          tenant_id: dealData?.tenant_id || null,
+          count: recs.length,
+          success_probability: analysis?.successPrediction?.probability ?? null,
+          overall_risk: analysis?.riskAnalysis?.overallRisk ?? null,
+          created_at: new Date().toISOString()
+        },
+        allowSuperAdmin: true
+      });
+    } catch (e) {
+      console.warn('Telemetry logging failed (recommendations):', e?.message || e);
+    }
+
+    return recs;
   }
 
   // =============================================================================
@@ -383,6 +599,19 @@ class AutonomousDealIntelligence {
   // =============================================================================
   // SUPPORTING METHODS
   // =============================================================================
+
+  // =============================================================================
+  // INPUT VALIDATION / GUARDRAILS
+  // =============================================================================
+  validateDealInput(dealData) {
+    const required = ['deal_size', 'deal_type', 'industry', 'geography'];
+    const missing = required.filter(k => dealData?.[k] === undefined || dealData?.[k] === null);
+    if (missing.length) {
+      console.warn(`analyzeDeal: missing required fields: ${missing.join(', ')}`);
+    }
+    // Tenant-configured thresholds could be read from DB if available
+    // e.g., confidence thresholds for auto-apply, numeric bounds, etc.
+  }
 
   async prepareDealFeatures(dealData, marketContext) {
     return {

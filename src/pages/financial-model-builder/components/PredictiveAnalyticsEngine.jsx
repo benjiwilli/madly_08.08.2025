@@ -183,7 +183,7 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">
-            <Icon name="cpu" className="w-6 h-6 text-purple-600" />
+            <Icon name="cpu" className="w-6 h-6 text-primary" />
             <h2 className="text-xl font-semibold">Predictive Analytics Engine</h2>
             <div className="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded font-medium">
               AI-POWERED
@@ -205,7 +205,7 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-muted rounded-lg transition-colors"
             >
               <Icon name="x" className="w-5 h-5" />
             </button>
@@ -214,7 +214,7 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
 
         <div className="flex flex-1 overflow-hidden">
           {/* Models Sidebar */}
-          <div className="w-80 border-r bg-gray-50 p-4 overflow-auto">
+          <div className="w-80 border-r bg-muted/50 p-4 overflow-auto">
             <h3 className="font-medium mb-4">AI Models</h3>
             <div className="space-y-2">
               {Object.entries(aiModels).map(([key, model]) => (
@@ -224,16 +224,16 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
                   className={`w-full p-3 rounded-lg text-left transition-colors ${
                     activeModel === key
                       ? 'bg-purple-600 text-white'
-                      : 'bg-white hover:bg-gray-100 border'
+                      : 'bg-white hover:bg-muted border'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <Icon name={model.icon} className="w-5 h-5" />
                     <span className="font-medium">{model.name}</span>
                     <div className={`w-2 h-2 rounded-full ${
-                      model.status === 'trained' ? 'bg-green-500' :
-                      model.status === 'training' ? 'bg-yellow-500' :
-                      'bg-blue-500'
+                      model.status === 'trained' ? 'bg-success/50' :
+                      model.status === 'training' ? 'bg-warning/50' :
+                      'bg-primary/50'
                     }`}></div>
                   </div>
                   <p className="text-sm opacity-75 mb-2">{model.description}</p>
@@ -277,11 +277,11 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
                 {Object.entries(macroIndicators).slice(0, 4).map(([key, indicator]) => (
                   <div key={key} className="bg-white rounded p-2 text-sm">
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-600">{indicator.name}</span>
+                      <span className="text-muted-foreground">{indicator.name}</span>
                       <div className="text-right">
                         <div className="font-medium">{indicator.current}%</div>
                         <div className={`text-xs ${
-                          indicator.forecast > indicator.current ? 'text-green-600' : 'text-red-600'
+                          indicator.forecast > indicator.current ? 'text-success' : 'text-destructive'
                         }`}>
                           →{indicator.forecast}%
                         </div>
@@ -299,8 +299,8 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
               <div className="flex items-center justify-center h-full">
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-2 border-purple-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-                  <p className="text-gray-600">Training AI model and generating forecasts...</p>
-                  <p className="text-sm text-gray-500 mt-1">Analyzing {forecastHorizon} months ahead</p>
+                  <p className="text-muted-foreground">Training AI model and generating forecasts...</p>
+                  <p className="text-sm text-muted-foreground mt-1">Analyzing {forecastHorizon} months ahead</p>
                 </div>
               </div>
             ) : (
@@ -322,33 +322,33 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
                       </div>
 
                       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
-                        <div className="bg-green-50 p-4 rounded-lg">
+                        <div className="bg-success/5 p-4 rounded-lg">
                           <h4 className="font-medium text-green-900 mb-1">Total Growth</h4>
-                          <p className="text-2xl font-bold text-green-700">
+                          <p className="text-2xl font-bold text-success">
                             {forecastResults[activeModel].total_growth.toFixed(1)}%
                           </p>
-                          <p className="text-sm text-green-600">{forecastHorizon} months</p>
+                          <p className="text-sm text-success">{forecastHorizon} months</p>
                         </div>
-                        <div className="bg-blue-50 p-4 rounded-lg">
+                        <div className="bg-primary/5 p-4 rounded-lg">
                           <h4 className="font-medium text-blue-900 mb-1">Avg Monthly Growth</h4>
-                          <p className="text-2xl font-bold text-blue-700">
+                          <p className="text-2xl font-bold text-primary">
                             {(forecastResults[activeModel].average_growth / forecastHorizon).toFixed(2)}%
                           </p>
-                          <p className="text-sm text-blue-600">Per month</p>
+                          <p className="text-sm text-primary">Per month</p>
                         </div>
                         <div className="bg-orange-50 p-4 rounded-lg">
                           <h4 className="font-medium text-orange-900 mb-1">Forecast Volatility</h4>
                           <p className="text-2xl font-bold text-orange-700">
                             {forecastResults[activeModel].volatility.toFixed(1)}%
                           </p>
-                          <p className="text-sm text-orange-600">Standard deviation</p>
+                          <p className="text-sm text-warning">Standard deviation</p>
                         </div>
                         <div className="bg-purple-50 p-4 rounded-lg">
                           <h4 className="font-medium text-purple-900 mb-1">Peak Performance</h4>
                           <p className="text-2xl font-bold text-purple-700">
                             Month {forecastResults[activeModel].peak_month}
                           </p>
-                          <p className="text-sm text-purple-600">Optimal timing</p>
+                          <p className="text-sm text-primary">Optimal timing</p>
                         </div>
                       </div>
                     </div>
@@ -356,8 +356,8 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
                     {/* Forecast Chart Placeholder */}
                     <div className="bg-white border rounded-lg p-6">
                       <h4 className="font-medium mb-4">Forecast Visualization</h4>
-                      <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
-                        <div className="text-center text-gray-500">
+                      <div className="h-64 bg-muted/50 rounded-lg flex items-center justify-center">
+                        <div className="text-center text-muted-foreground">
                           <Icon name="trending-up" className="w-12 h-12 mx-auto mb-2" />
                           <p>Interactive forecast chart would be displayed here</p>
                           <p className="text-sm">Showing {forecastHorizon}-month prediction with confidence bands</p>
@@ -367,26 +367,26 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
 
                     {/* Scenario Analysis */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                      <div className="bg-green-50 p-4 rounded-lg">
+                      <div className="bg-success/5 p-4 rounded-lg">
                         <h4 className="font-medium text-green-900 mb-2">Optimistic Scenario</h4>
-                        <p className="text-lg font-bold text-green-700">
+                        <p className="text-lg font-bold text-success">
                           +{((forecastResults[activeModel].scenario_analysis.optimistic[forecastHorizon-1].value / 1000 - 1) * 100).toFixed(1)}%
                         </p>
-                        <p className="text-sm text-green-600">25% probability</p>
+                        <p className="text-sm text-success">25% probability</p>
                       </div>
-                      <div className="bg-yellow-50 p-4 rounded-lg">
+                      <div className="bg-warning/5 p-4 rounded-lg">
                         <h4 className="font-medium text-yellow-900 mb-2">Base Case</h4>
-                        <p className="text-lg font-bold text-yellow-700">
+                        <p className="text-lg font-bold text-warning">
                           +{forecastResults[activeModel].total_growth.toFixed(1)}%
                         </p>
-                        <p className="text-sm text-yellow-600">50% probability</p>
+                        <p className="text-sm text-warning">50% probability</p>
                       </div>
-                      <div className="bg-red-50 p-4 rounded-lg">
+                      <div className="bg-destructive/5 p-4 rounded-lg">
                         <h4 className="font-medium text-red-900 mb-2">Pessimistic Scenario</h4>
-                        <p className="text-lg font-bold text-red-700">
+                        <p className="text-lg font-bold text-destructive">
                           {((forecastResults[activeModel].scenario_analysis.pessimistic[forecastHorizon-1].value / 1000 - 1) * 100).toFixed(1)}%
                         </p>
-                        <p className="text-sm text-red-600">25% probability</p>
+                        <p className="text-sm text-destructive">25% probability</p>
                       </div>
                     </div>
 
@@ -395,7 +395,7 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
                       <h4 className="font-medium mb-3">Key Risk Factors</h4>
                       <div className="space-y-3">
                         {forecastResults[activeModel].risk_factors.map((risk, index) => (
-                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                          <div key={index} className="flex items-center justify-between p-3 bg-muted/50 rounded">
                             <div className="flex items-center gap-3">
                               <Icon name="alert-triangle" className="w-4 h-4 text-orange-500" />
                               <span className="font-medium">{risk.factor}</span>
@@ -404,7 +404,7 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
                               <div className="font-medium">
                                 {(risk.probability * 100).toFixed(0)}% probability
                               </div>
-                              <div className="text-red-600">
+                              <div className="text-destructive">
                                 {(risk.impact * 100).toFixed(0)}% impact
                               </div>
                             </div>
@@ -414,23 +414,23 @@ const PredictiveAnalyticsEngine = ({ isOpen, onClose, gridData, historicalData, 
                     </div>
 
                     {/* Model Insights */}
-                    <div className="bg-blue-50 p-4 rounded-lg">
+                    <div className="bg-primary/5 p-4 rounded-lg">
                       <h4 className="font-medium mb-2">AI Model Insights</h4>
                       <ul className="text-sm space-y-1">
                         <li className="flex items-start gap-2">
-                          <Icon name="brain" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                          <Icon name="brain" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                           Strong seasonal patterns detected in historical data
                         </li>
                         <li className="flex items-start gap-2">
-                          <Icon name="activity" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                          <Icon name="activity" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                           Model confidence decreases beyond 18-month horizon
                         </li>
                         <li className="flex items-start gap-2">
-                          <Icon name="trending-up" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                          <Icon name="trending-up" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                           External economic indicators show moderate correlation
                         </li>
                         <li className="flex items-start gap-2">
-                          <Icon name="shield" className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+                          <Icon name="shield" className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                           Recommend monthly model retraining for optimal accuracy
                         </li>
                       </ul>

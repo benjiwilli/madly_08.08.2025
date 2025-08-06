@@ -87,11 +87,11 @@ const DiffViewer = ({ selectedEntry, comparisonMode, onComparisonModeChange }) =
 
   const getChangeTypeColor = (type) => {
     const colorMap = {
-      added: 'text-green-600 bg-green-50 border-green-200',
-      deleted: 'text-red-600 bg-red-50 border-red-200',
-      modified: 'text-blue-600 bg-blue-50 border-blue-200'
+      added: 'text-success bg-success/5 border-success/20',
+      deleted: 'text-destructive bg-destructive/5 border-destructive/20',
+      modified: 'text-primary bg-primary/5 border-primary/20'
     };
-    return colorMap?.[type] || 'text-gray-600 bg-gray-50 border-gray-200';
+    return colorMap?.[type] || 'text-muted-foreground bg-muted/50 border-border';
   };
 
   const getChangeTypeIcon = (type) => {
@@ -108,7 +108,7 @@ const DiffViewer = ({ selectedEntry, comparisonMode, onComparisonModeChange }) =
       <div className="grid grid-cols-2 gap-4 h-full">
         {/* Before */}
         <div className="border border-border rounded-lg">
-          <div className="p-3 border-b border-border bg-red-50">
+          <div className="p-3 border-b border-border bg-destructive/5">
             <h4 className="font-medium text-red-800 flex items-center space-x-2">
               <Icon name="Minus" size={16} />
               <span>Before Changes</span>
@@ -116,17 +116,17 @@ const DiffViewer = ({ selectedEntry, comparisonMode, onComparisonModeChange }) =
           </div>
           <div className="p-4 space-y-3 overflow-y-auto max-h-96">
             {changes?.filter(change => change?.oldValue)?.map((change, index) => (
-              <div key={index} className="p-3 bg-red-50 border border-red-200 rounded">
+              <div key={index} className="p-3 bg-destructive/5 border border-destructive/20 rounded">
                 <div className="text-sm font-medium text-foreground mb-1">{change?.field}</div>
                 <div className="text-sm text-muted-foreground mb-1">{change?.section}</div>
-                <div className="font-mono text-sm text-red-700">{change?.oldValue}</div>
+                <div className="font-mono text-sm text-destructive">{change?.oldValue}</div>
               </div>
             ))}
           </div>
         </div>
         {/* After */}
         <div className="border border-border rounded-lg">
-          <div className="p-3 border-b border-border bg-green-50">
+          <div className="p-3 border-b border-border bg-success/5">
             <h4 className="font-medium text-green-800 flex items-center space-x-2">
               <Icon name="Plus" size={16} />
               <span>After Changes</span>
@@ -134,10 +134,10 @@ const DiffViewer = ({ selectedEntry, comparisonMode, onComparisonModeChange }) =
           </div>
           <div className="p-4 space-y-3 overflow-y-auto max-h-96">
             {changes?.filter(change => change?.newValue)?.map((change, index) => (
-              <div key={index} className="p-3 bg-green-50 border border-green-200 rounded">
+              <div key={index} className="p-3 bg-success/5 border border-success/20 rounded">
                 <div className="text-sm font-medium text-foreground mb-1">{change?.field}</div>
                 <div className="text-sm text-muted-foreground mb-1">{change?.section}</div>
-                <div className="font-mono text-sm text-green-700">{change?.newValue}</div>
+                <div className="font-mono text-sm text-success">{change?.newValue}</div>
                 {change?.rationale && (
                   <div className="text-xs text-muted-foreground mt-2 italic">
                     {change?.rationale}
@@ -167,15 +167,15 @@ const DiffViewer = ({ selectedEntry, comparisonMode, onComparisonModeChange }) =
             <div className="space-y-2">
               {change?.oldValue && (
                 <div className="flex items-center space-x-2">
-                  <Icon name="Minus" size={14} className="text-red-600" />
-                  <span className="font-mono text-sm line-through text-red-700">{change?.oldValue}</span>
+                  <Icon name="Minus" size={14} className="text-destructive" />
+                  <span className="font-mono text-sm line-through text-destructive">{change?.oldValue}</span>
                 </div>
               )}
               
               {change?.newValue && (
                 <div className="flex items-center space-x-2">
-                  <Icon name="Plus" size={14} className="text-green-600" />
-                  <span className="font-mono text-sm text-green-700">{change?.newValue}</span>
+                  <Icon name="Plus" size={14} className="text-success" />
+                  <span className="font-mono text-sm text-success">{change?.newValue}</span>
                 </div>
               )}
               

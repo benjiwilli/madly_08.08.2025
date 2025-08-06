@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useCallback, useEffect } from 'react';
 import { DEAL_INTAKE_SECTIONS, defaultValues } from '../../utils/formSchema';
 import { validateAll, validateSection, computeQualityScore } from '../../utils/validation';
 import useAutosaveForm from '../../hooks/useAutosaveForm';
@@ -7,14 +7,10 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useDeals } from '../../hooks/useDeals';
 import { useToast } from '../../components/ui/Toast';
 import { useSessionSecurity } from '../../hooks/useSessionSecurity';
-import Button from '../../components/ui/Button';
-import Breadcrumb from '../../components/ui/Breadcrumb';
-import QuickActionToolbar from '../../components/ui/QuickActionToolbar';
+import { Button, Breadcrumb, QuickActionToolbar, Card, CardContent, CardHeader, CardTitle, Badge } from '../../components/ui';
 import PageToolbar from '../../components/layout/PageToolbar';
 import Input from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
-import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
-import { Badge } from '../../components/ui/Badge';
 import FileUploadZone from './components/FileUploadZone';
 import DataMappingStep from './components/DataMappingStep';
 import DealScoringPanel from './components/DealScoringPanel';
@@ -57,7 +53,7 @@ export function DealIntakeWizard() {
   // Remove conditional hook usage; show non-hook error UI via state flags
   const [hooksOk] = useState(true);
 
-  // Simplified state management without problematic hooks
+  // Enhanced state management with data quality tracking
   const [currentStep, setCurrentStep] = useState(1);
   const [dealData, setDealData] = useState({
     name: '',
@@ -96,6 +92,307 @@ export function DealIntakeWizard() {
   const [currentStage, setCurrentStage] = useState('origination');
   const [diligenceData, setDiligenceData] = useState({});
   const [documentTrackerData, setDocumentTrackerData] = useState([]);
+
+  // Enhanced data quality tracking
+  const [dataQualityScore, setDataQualityScore] = useState(0);
+  const [dataQualityIssues, setDataQualityIssues] = useState([]);
+  const [completionProgress, setCompletionProgress] = useState(0);
+  const [validationErrors, setValidationErrors] = useState({});
+  const [autoSaveEnabled, setAutoSaveEnabled] = useState(true);
+  const [lastAutoSave, setLastAutoSave] = useState(null);
+  const [onboardingMode, setOnboardingMode] = useState(true);
+  const [helpTooltips, setHelpTooltips] = useState({});
+
+  // Enhanced validation with real-time feedback
+  const validateField = useCallback((field, value) => {
+    const errors = {};
+    
+    switch (field) {
+      case 'target_company':
+        if (!value || value.trim().length < 2) {
+          errors[field] = 'Company name must be at least 2 characters';
+        }
+        break;
+      case 'deal_size_usd':
+        const size = parseFloat(value);
+        if (isNaN(size) || size <= 0) {
+          errors[field] = 'Deal size must be a positive number';
+        } else if (size < 1000000) {
+          errors[field] = 'Deal size should be at least $1M';
+        }
+        break;
+      case 'expected_irr':
+        const irr = parseFloat(value);
+        if (isNaN(irr) || irr < 0 || irr > 100) {
+          errors[field] = 'IRR must be between 0% and 100%';
+        }
+        break;
+      case 'expected_close_date':
+        const date = new Date(value);
+        if (isNaN(date.getTime())) {
+          errors[field] = 'Please enter a valid date';
+        } else if (date < new Date()) {
+          errors[field] = 'Close date cannot be in the past';
+        }
+        break;
+      default:
+        break;
+    }
+    
+    return errors;
+  }, []);
+
+  // Enhanced data quality scoring
+  const calculateDataQualityScore = useCallback((data) => {
+    let score = 0;
+    const issues = [];
+    const requiredFields = ['target_company', 'deal_size_usd', 'sector', 'deal_type'];
+    const optionalFields = ['description', 'expected_irr', 'hold_period', 'equity_contribution'];
+    
+    // Check required fields
+    requiredFields.forEach(field => {
+      if (data[field] && data[field].toString().trim()) {
+        score += 15; // 15 points per required field
+      } else {
+        issues.push(`Missing required field: ${field.replace(/_/g, ' ')}`);
+      }
+    });
+    
+    // Check optional fields
+    optionalFields.forEach(field => {
+      if (data[field] && data[field].toString().trim()) {
+        score += 5; // 5 points per optional field
+      }
+    });
+    
+    // Check file uploads
+    if (financialFiles.length > 0) {
+      score += 10;
+    } else {
+      issues.push('No financial files uploaded');
+    }
+    
+    // Check data consistency
+    if (data.deal_size_usd && data.equity_contribution) {
+      const dealSize = parseFloat(data.deal_size_usd);
+      const equity = parseFloat(data.equity_contribution);
+      if (equity > dealSize) {
+        issues.push('Equity contribution cannot exceed deal size');
+        score -= 10;
+      }
+    }
+    
+    return { score: Math.min(100, Math.max(0, score)), issues };
+  }, [financialFiles]);
+
+  // Enhanced completion progress tracking
+  const calculateCompletionProgress = useCallback((data, files, mapping) => {
+    const totalSteps = 5; // Basic info, files, mapping, validation, review
+    let completedSteps = 0;
+    
+    // Step 1: Basic information
+    const requiredBasicFields = ['target_company', 'deal_size_usd', 'sector'];
+    const basicComplete = requiredBasicFields.every(field => 
+      data[field] && data[field].toString().trim()
+    );
+    if (basicComplete) completedSteps++;
+    
+    // Step 2: File uploads
+    if (files.length > 0) completedSteps++;
+    
+    // Step 3: Data mapping
+    if (Object.keys(mapping).length > 0) completedSteps++;
+    
+    // Step 4: Validation
+    if (Object.keys(validationResults).length > 0) completedSteps++;
+    
+    // Step 5: Review (always available)
+    completedSteps++;
+    
+    return Math.round((completedSteps / totalSteps) * 100);
+  }, [validationResults]);
+
+  // Enhanced auto-save functionality
+  const autoSave = useCallback(async () => {
+    if (!autoSaveEnabled) return;
+    
+    try {
+      const draftData = {
+        dealData,
+        financialFiles: financialFiles.map(f => ({ name: f.name, size: f.size })),
+        mappingData,
+        lastModified: new Date().toISOString()
+      };
+      
+      await saveDraftToServer(draftData);
+      setLastAutoSave(new Date());
+    } catch (error) {
+      console.error('Auto-save failed:', error);
+    }
+  }, [dealData, financialFiles, mappingData, autoSaveEnabled]);
+
+  // Auto-save on data changes
+  useEffect(() => {
+    const timeoutId = setTimeout(autoSave, 2000); // 2 second delay
+    return () => clearTimeout(timeoutId);
+  }, [autoSave]);
+
+  // Enhanced data quality monitoring
+  useEffect(() => {
+    const { score, issues } = calculateDataQualityScore(dealData);
+    setDataQualityScore(score);
+    setDataQualityIssues(issues);
+  }, [dealData, calculateDataQualityScore]);
+
+  // Enhanced completion progress monitoring
+  useEffect(() => {
+    const progress = calculateCompletionProgress(dealData, financialFiles, mappingData);
+    setCompletionProgress(progress);
+  }, [dealData, financialFiles, mappingData, calculateCompletionProgress]);
+
+  // Enhanced field validation on change
+  const handleDealDataChange = useCallback((e) => {
+    const { name, value } = e.target;
+    setDealData(prev => ({ ...prev, [name]: value }));
+    
+    // Real-time validation
+    const fieldErrors = validateField(name, value);
+    setValidationErrors(prev => ({
+      ...prev,
+      [name]: fieldErrors[name]
+    }));
+  }, [validateField]);
+
+  // Enhanced file processing with progress tracking
+  const handleFilesChange = useCallback(async (newFiles) => {
+    setFinancialFiles(newFiles);
+    setProcessingStatus('processing');
+    
+    try {
+      const extracted = {};
+      const insights = [];
+      
+      for (let i = 0; i < newFiles.length; i++) {
+        const file = newFiles[i];
+        setProcessingStatus(`Processing ${file.name}...`);
+        
+        const fileData = await parseFinancialFile(file);
+        extracted[file.name] = fileData;
+        
+        // Generate insights for each file
+        const fileInsights = await generateAIInsights(fileData, dealData);
+        insights.push(...fileInsights);
+        
+        // Update progress
+        setProcessingStatus(`Processed ${i + 1} of ${newFiles.length} files`);
+      }
+      
+      setExtractedData(extracted);
+      setAiInsights(insights);
+      setProcessingStatus('completed');
+      
+      // Auto-map data if possible
+      const autoMapping = {};
+      Object.keys(extracted).forEach(fileName => {
+        const fileData = extracted[fileName];
+        // Auto-map common fields
+        if (fileData.revenue && !dealData.revenue) {
+          autoMapping.revenue = `${fileName}.revenue`;
+        }
+        if (fileData.ebitda && !dealData.ebitda) {
+          autoMapping.ebitda = `${fileName}.ebitda`;
+        }
+      });
+      
+      if (Object.keys(autoMapping).length > 0) {
+        setMappingData(autoMapping);
+      }
+      
+    } catch (error) {
+      setError(`Failed to process files: ${error.message}`);
+      setProcessingStatus('error');
+    }
+  }, [dealData]);
+
+  // Enhanced validation with comprehensive checks
+  const performValidation = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      // Comprehensive validation
+      const validation = await validateAll(dealData, extractedData, mappingData);
+      setValidationResults(validation);
+      
+      // Calculate deal score
+      const score = await calculateConfidenceScore(dealData, validation, aiInsights);
+      setDealScore(score);
+      
+      // Generate advanced insights
+      const insights = await generateAIInsights(extractedData, dealData);
+      setAdvancedInsights(insights);
+      
+      // Risk assessment
+      const risk = await performAdvancedRiskAssessment(extractedData, insights, dealData);
+      setRiskAssessment(risk);
+      
+      // Market data
+      const market = await fetchMarketData(dealData, extractedData);
+      setMarketData(market);
+      
+      // Deal outcome prediction
+      const outcome = await predictDealOutcome(dealData, validation, risk);
+      setDealOutcome(outcome);
+      
+      // Valuation estimate
+      const val = await performValuation(dealData, extractedData, market);
+      setValuation(val);
+      
+    } catch (error) {
+      setError(`Validation failed: ${error.message}`);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [dealData, extractedData, mappingData, aiInsights]);
+
+  // Enhanced step navigation with validation
+  const goToStep = useCallback((step) => {
+    // Validate current step before proceeding
+    if (step > currentStep) {
+      const currentStepValid = validateCurrentStep();
+      if (!currentStepValid) {
+        setError('Please complete all required fields before proceeding');
+        return;
+      }
+    }
+    
+    setCurrentStep(step);
+    setError(null);
+  }, [currentStep]);
+
+  // Enhanced current step validation
+  const validateCurrentStep = useCallback(() => {
+    switch (currentStep) {
+      case 1: // Basic information
+        return dealData.target_company && dealData.deal_size_usd && dealData.sector;
+      case 2: // File upload
+        return financialFiles.length > 0;
+      case 3: // Data mapping
+        return Object.keys(mappingData).length > 0;
+      case 4: // Validation
+        return Object.keys(validationResults).length > 0;
+      default:
+        return true;
+    }
+  }, [currentStep, dealData, financialFiles, mappingData, validationResults]);
+
+  // Enhanced onboarding help system
+  const showHelpTooltip = useCallback((field) => {
+    setHelpTooltips(prev => ({
+      ...prev,
+      [field]: !prev[field]
+    }));
+  }, []);
 
   // Mock functions for hooks that might be failing
   const mockToast = {
@@ -172,360 +469,6 @@ export function DealIntakeWizard() {
     { id: 'review', label: 'Review', targetStep: 7, icon: Eye },
   ];
 
-  const goToStep = (step) => {
-    // Enhanced navigation with better validation
-    if (step > currentStep) {
-      // Prevent jumping to AI analysis without files
-      if (step >= 4 && financialFiles.length === 0) {
-        mockToast.info('Please upload at least one financial file before AI Analysis.');
-        setCurrentStep(2);
-        return;
-      }
-      // Ensure validation has run before review
-      if (step === 7 && !validationResults?.overall) {
-        mockToast.info('Running validation before review...');
-        performValidation().then(() => {
-          setCurrentStep(7);
-        });
-        return;
-      }
-    }
-    setCurrentStep(step);
-    announce(`Navigated to step ${step}: ${steps.find(s => s.id === step)?.title}`);
-  };
-
-  // AI-powered data extraction simulation
-  // Backend-backed analysis (mock endpoints via dealIntakeApi)
-  const performAIExtraction = async (files) => {
-    setProcessingStatus('processing');
-    try {
-      const { success, data } = await dealIntakeApi.runAnalysis({ dealData, files });
-      if (!success) throw new Error('Analysis failed');
-
-      setExtractedData(data.extractedData || {});
-      setAiInsights(data.aiInsights || []);
-      setDealScore(data.dealScore ?? null);
-      setRiskAssessment(data.riskAssessment || {});
-      setMarketData(data.marketData || {});
-      setValuation(data.valuation || null);
-
-      setProcessingStatus('completed');
-    } catch (error) {
-      console.error('AI extraction failed:', error);
-      setProcessingStatus('error');
-      mockToast.error('AI analysis failed. Please try again.');
-    }
-  };
-
-  const processFinancialFiles = async (files) => {
-    const processedData = {
-      financial_metrics: {},
-      operational_metrics: {},
-      market_data: {}
-    };
-    
-    for (const file of files) {
-      try {
-        const fileData = await parseFinancialFile(file);
-        Object.assign(processedData.financial_metrics, fileData.financial_metrics);
-        Object.assign(processedData.operational_metrics, fileData.operational_metrics);
-        Object.assign(processedData.market_data, fileData.market_data);
-      } catch (error) {
-        console.error(`Error processing file ${file.name}:`, error);
-      }
-    }
-    
-    return processedData;
-  };
-
-  const parseFinancialFile = async (file) => {
-    // This would integrate with actual file parsing logic
-    // For now, we'll use a more sophisticated mock that simulates real parsing
-    const fileType = file.name.split('.').pop().toLowerCase();
-    
-    if (fileType === 'csv' || fileType === 'xlsx' || fileType === 'xls') {
-      return await parseSpreadsheetFile(file);
-    } else if (fileType === 'pdf') {
-      return await parsePDFFile(file);
-    }
-    
-    throw new Error(`Unsupported file type: ${fileType}`);
-  };
-
-  const parseSpreadsheetFile = async (file) => {
-    // Simulate parsing with more realistic data extraction
-    const mockData = {
-      financial_metrics: {
-        revenue: { 
-          value: Math.random() * 50000000 + 10000000, 
-          confidence: 0.85 + Math.random() * 0.1,
-          source: 'income_statement',
-          period: '2023'
-        },
-        ebitda: { 
-          value: Math.random() * 10000000 + 2000000, 
-          confidence: 0.80 + Math.random() * 0.15,
-          source: 'income_statement',
-          period: '2023'
-        },
-        ebitda_margin: { 
-          value: 15 + Math.random() * 10, 
-          confidence: 0.90 + Math.random() * 0.08,
-          source: 'calculated',
-          period: '2023'
-        },
-        growth_rate: { 
-          value: 5 + Math.random() * 20, 
-          confidence: 0.75 + Math.random() * 0.20,
-          source: 'trend_analysis',
-          period: '2023'
-        }
-      },
-      operational_metrics: {
-        employee_count: { 
-          value: Math.floor(Math.random() * 200) + 50, 
-          confidence: 0.85 + Math.random() * 0.12,
-          source: 'hr_data'
-        },
-        locations: { 
-          value: Math.floor(Math.random() * 10) + 1, 
-          confidence: 0.90 + Math.random() * 0.08,
-          source: 'operational_data'
-        },
-        customer_count: { 
-          value: Math.floor(Math.random() * 5000) + 1000, 
-          confidence: 0.80 + Math.random() * 0.15,
-          source: 'crm_data'
-        }
-      },
-      market_data: {
-        industry_multiple: { 
-          value: 6 + Math.random() * 6, 
-          confidence: 0.85 + Math.random() * 0.12,
-          source: 'market_research'
-        },
-        comparable_companies: ['CompA', 'CompB', 'CompC'],
-        market_size: { 
-          value: Math.random() * 10000000000 + 1000000000, 
-          confidence: 0.75 + Math.random() * 0.20,
-          source: 'industry_reports'
-        }
-      }
-    };
-    
-    // Simulate processing delay
-    await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
-    
-    return mockData;
-  };
-
-  const fetchMarketData = async (dealData, extractedData) => {
-    try {
-      const { success, data } = await dealIntakeApi.getMarketData({ sector: dealData?.sector, dealData });
-      if (!success) throw new Error('Market data fetch failed');
-      return data;
-    } catch (error) {
-      console.error('Error fetching market data:', error);
-      return {};
-    }
-  };
-
-  const parsePDFFile = async (file) => {
-    // Simulate PDF parsing with different data structure
-    const mockData = {
-      financial_metrics: {
-        revenue: { 
-          value: Math.random() * 30000000 + 8000000, 
-          confidence: 0.70 + Math.random() * 0.25,
-          source: 'pdf_extraction',
-          period: '2023'
-        },
-        ebitda: { 
-          value: Math.random() * 8000000 + 1500000, 
-          confidence: 0.65 + Math.random() * 0.30,
-          source: 'pdf_extraction',
-          period: '2023'
-        }
-      },
-      operational_metrics: {},
-      market_data: {}
-    };
-    
-    await new Promise(resolve => setTimeout(resolve, 2000 + Math.random() * 3000));
-    
-    return mockData;
-  };
-
-  // Advanced risk assessment using AI patterns
-  const performAdvancedRiskAssessment = (extractedData, insights, dealData) => {
-    const risks = [];
-    let overallRisk = 'low';
-    let riskScore = 0;
-    
-    // Analyze financial patterns for risks
-    if (extractedData.patterns) {
-      const { revenuePattern, profitabilityPattern, cashFlowPattern } = extractedData.patterns;
-      
-      // Revenue concentration risk
-      if (revenuePattern?.concentrationRisk > 0.3) {
-        risks.push({
-          category: 'operational',
-          title: 'Revenue Concentration Risk',
-          severity: revenuePattern.concentrationRisk > 0.5 ? 'high' : 'medium',
-          description: `High customer concentration detected (${(revenuePattern.concentrationRisk * 100).toFixed(1)}%)`,
-          mitigation: 'Diversify customer base and implement retention strategies',
-          confidence: revenuePattern.confidence || 0.8
-        });
-        riskScore += revenuePattern.concentrationRisk * 30;
-      }
-      
-      // Profitability risk
-      if (profitabilityPattern?.marginTrend === 'declining') {
-        risks.push({
-          category: 'financial',
-          title: 'Declining Profitability',
-          severity: 'high',
-          description: 'EBITDA margins showing declining trend',
-          mitigation: 'Implement cost optimization and pricing strategies',
-          confidence: profitabilityPattern.confidence || 0.85
-        });
-        riskScore += 25;
-      }
-      
-      // Cash flow risk
-      if (cashFlowPattern?.volatility > 0.4) {
-        risks.push({
-          category: 'financial',
-          title: 'Cash Flow Volatility',
-          severity: cashFlowPattern.volatility > 0.6 ? 'high' : 'medium',
-          description: 'High cash flow volatility detected',
-          mitigation: 'Implement cash flow management and forecasting',
-          confidence: cashFlowPattern.confidence || 0.75
-        });
-        riskScore += cashFlowPattern.volatility * 20;
-      }
-    }
-    
-    // Market risk assessment
-    if (extractedData.market_data?.industry_multiple?.value) {
-      const multiple = extractedData.market_data.industry_multiple.value;
-      if (multiple > 12) {
-        risks.push({
-          category: 'market',
-          title: 'High Valuation Multiple',
-          severity: 'medium',
-          description: `Industry multiple of ${multiple.toFixed(1)}x is above historical average`,
-          mitigation: 'Verify growth assumptions and market positioning',
-          confidence: 0.8
-        });
-        riskScore += 15;
-      }
-    }
-    
-    // Deal-specific risks
-    if (dealData.deal_size_usd && parseFloat(dealData.deal_size_usd) > 50000000) {
-      risks.push({
-        category: 'deal',
-        title: 'Large Deal Size Risk',
-        severity: 'medium',
-        description: 'Large deal size may require additional financing or syndication',
-        mitigation: 'Secure financing commitments and consider syndication options',
-        confidence: 0.9
-      });
-      riskScore += 10;
-    }
-    
-    // Insight-based risk assessment
-    (insights || []).forEach(insight => {
-      if (insight.type === 'risk') {
-        risks.push({
-          category: 'ai_identified',
-          title: insight.title,
-          severity: insight.impact === 'negative' ? 'medium' : 'low',
-          description: insight.description,
-          mitigation: insight.mitigation || 'Review and address identified concerns',
-          confidence: insight.confidence || 0.7
-        });
-        riskScore += insight.impact === 'negative' ? 15 : 5;
-      }
-    });
-    
-    // Determine overall risk level
-    if (riskScore > 50) overallRisk = 'high';
-    else if (riskScore > 25) overallRisk = 'medium';
-    else overallRisk = 'low';
-    
-    return { 
-      risks, 
-      overallRisk, 
-      riskScore,
-      riskFactors: {
-        financial: risks.filter(r => r.category === 'financial').length,
-        operational: risks.filter(r => r.category === 'operational').length,
-        market: risks.filter(r => r.category === 'market').length,
-        deal: risks.filter(r => r.category === 'deal').length
-      }
-    };
-  };
-
-
-
-  // Enhanced validation with better error handling
-  const performValidation = async () => {
-    try {
-      setProcessingStatus('processing');
-      mockToast.info('Starting validation...');
-      
-      const { success, data } = await dealIntakeApi.validate({
-        dealData,
-        files: financialFiles,
-        extractedData,
-        riskAssessment,
-      });
-      
-      if (!success) {
-        throw new Error('Validation failed');
-      }
-      
-      setValidationResults(data);
-      setProcessingStatus('completed');
-      mockToast.success('Validation completed successfully!');
-      announce('Validation completed. All checks passed.');
-      return data;
-    } catch (e) {
-      setProcessingStatus('error');
-      mockToast.error('Validation failed. Please check your data and try again.');
-      announce('Validation failed. Please review your data.');
-      return null;
-    }
-  };
-
-  const handleDealDataChange = (e) => {
-    const { name, value } = e?.target || {};
-    if (!name) return;
-    
-    setDealData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    
-    // Clear any previous errors for this field
-    if (error) {
-      setError(null);
-    }
-  };
-
-  const announce = (message) => {
-    const liveRegion = document.getElementById('sr-live-region');
-    if (liveRegion) {
-      liveRegion.textContent = ''; // reset to retrigger
-      // Use setTimeout to ensure DOM update and re-announce
-      setTimeout(() => {
-        liveRegion.textContent = message;
-      }, 0);
-    }
-  };
-
   const handleNext = async () => {
     // Enhanced navigation with automatic processing
     if (currentStep === 2 && financialFiles.length > 0) {
@@ -561,21 +504,6 @@ export function DealIntakeWizard() {
   // The following validation/submit logic was accidentally placed at top-level.
   // It belongs inside an event handler and caused "Unexpected reserved word 'await'".
   // Keeping the proper submit handler below inside the Review step button.
-
-  const handleFilesChange = (newFiles) => {
-    setFinancialFiles(newFiles);
-    
-    // Reset AI analysis state when files change
-    if (newFiles.length !== financialFiles.length) {
-      setProcessingStatus('idle');
-      setExtractedData({});
-      setAiInsights([]);
-      setDealScore(null);
-      setRiskAssessment({});
-      
-      announce(`${newFiles.length} file${newFiles.length !== 1 ? 's' : ''} uploaded. Ready for AI analysis.`);
-    }
-  };
 
   const handleMappingChange = (newMapping) => {
     setMappingData(newMapping);
@@ -814,8 +742,8 @@ export function DealIntakeWizard() {
             <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
-                  <div className="p-2 bg-blue-500/10 rounded-lg">
-                    <FileText className="w-5 h-5 text-blue-600" />
+                  <div className="p-2 bg-primary/10 rounded-lg">
+                    <FileText className="w-5 h-5 text-primary" />
                   </div>
                   Additional Information
                 </CardTitle>
@@ -883,11 +811,11 @@ export function DealIntakeWizard() {
             
             {/* Upload Status */}
             {financialFiles.length > 0 && (
-              <Card className="border-0 shadow-subtle bg-green-50/50 border-green-200/50 mb-6">
+              <Card className="border-0 shadow-subtle bg-success/5 border-success/20 mb-6">
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-600" />
-                    <span className="font-medium text-green-800">
+                    <CheckCircle className="w-5 h-5 text-success" />
+                    <span className="font-medium text-success">
                       {financialFiles.length} file{financialFiles.length !== 1 ? 's' : ''} uploaded successfully
                     </span>
                     <Button
@@ -898,7 +826,7 @@ export function DealIntakeWizard() {
                           setCurrentStep(4); // Jump to AI analysis
                         }
                       }}
-                      className="ml-auto bg-green-600 hover:bg-green-700"
+                      className="ml-auto bg-success hover:bg-success"
                     >
                       <Brain className="w-4 h-4 mr-2" />
                       Analyze Now
@@ -934,8 +862,8 @@ export function DealIntakeWizard() {
             <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
-                  <div className="p-2 bg-blue-500/10 rounded-lg">
-                    <Info className="w-5 h-5 text-blue-600" />
+                  <div className="p-2 bg-primary/10 rounded-lg">
+                    <Info className="w-5 h-5 text-primary" />
                   </div>
                   Upload Guidelines & AI Processing
                 </CardTitle>
@@ -968,7 +896,7 @@ export function DealIntakeWizard() {
                   </div>
                   <div className="space-y-4">
                     <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+                      <div className="w-2 h-2 bg-primary rounded-full"></div>
                       AI Processing
                     </h4>
                     <ul className="space-y-2 text-sm text-muted-foreground">
@@ -1039,8 +967,8 @@ export function DealIntakeWizard() {
             <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
-                  <div className="p-2 bg-blue-500/10 rounded-lg">
-                    <Info className="w-5 h-5 text-blue-600" />
+                  <div className="p-2 bg-primary/10 rounded-lg">
+                    <Info className="w-5 h-5 text-primary" />
                   </div>
                   Diligence Summary
                 </CardTitle>
@@ -1060,8 +988,8 @@ export function DealIntakeWizard() {
         return (
           <div className="space-y-6">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-500/10 rounded-2xl mb-4">
-                <Brain className="w-8 h-8 text-purple-600" />
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
+                <Brain className="w-8 h-8 text-primary" />
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3">AI-Powered Analysis</h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Our advanced AI is extracting insights and analyzing your financial data with precision</p>
@@ -1071,8 +999,8 @@ export function DealIntakeWizard() {
               <Card className="border-0 shadow-lg bg-gradient-to-br from-purple-50/80 to-blue-50/80 backdrop-blur-sm">
                 <CardHeader className="pb-6">
                   <CardTitle className="flex items-center gap-3 text-xl font-semibold">
-                    <div className="p-2 bg-purple-500/10 rounded-lg">
-                      <Brain className="w-5 h-5 text-purple-600 animate-pulse" />
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <Brain className="w-5 h-5 text-primary animate-pulse" />
                     </div>
                     AI Processing in Progress
                   </CardTitle>
@@ -1098,7 +1026,7 @@ export function DealIntakeWizard() {
                       </div>
                     </div>
                     <div className="flex items-center gap-4 p-4 bg-white/60 rounded-lg">
-                      <div className="w-3 h-3 bg-purple-600 rounded-full animate-pulse" style={{animationDelay: '0.8s'}}></div>
+                      <div className="w-3 h-3 bg-primary rounded-full animate-pulse" style={{animationDelay: '0.8s'}}></div>
                       <div className="flex-1">
                         <span className="font-medium text-foreground">Generating insights...</span>
                         <div className="text-xs text-muted-foreground mt-1">Creating deal score and risk assessment</div>
@@ -1157,7 +1085,7 @@ export function DealIntakeWizard() {
               <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
-                    <Brain className="w-5 h-5 text-purple-600" />
+                    <Brain className="w-5 h-5 text-primary" />
                     Ready for AI Analysis
                   </CardTitle>
                 </CardHeader>
@@ -1210,8 +1138,8 @@ export function DealIntakeWizard() {
         return (
           <div className="space-y-6">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-500/10 rounded-2xl mb-4">
-                <BarChart3 className="w-8 h-8 text-blue-600" />
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
+                <BarChart3 className="w-8 h-8 text-primary" />
               </div>
               <h1 className="text-3xl font-bold text-foreground mb-3">Data Mapping & Configuration</h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Map extracted data to standardized fields and configure analysis parameters</p>
@@ -1221,8 +1149,8 @@ export function DealIntakeWizard() {
             <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-6">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
-                  <div className="p-2 bg-blue-500/10 rounded-lg">
-                    <BarChart3 className="w-5 h-5 text-blue-600" />
+                  <div className="p-2 bg-primary/10 rounded-lg">
+                    <BarChart3 className="w-5 h-5 text-primary" />
                   </div>
                   Mapping Controls
                 </CardTitle>
@@ -1325,8 +1253,8 @@ export function DealIntakeWizard() {
                   
                   {validationResults?.overall && (
                     <div className="flex items-center gap-2">
-                      <CheckCircle className="w-5 h-5 text-green-600" />
-                      <span className="text-sm font-medium text-green-600">
+                      <CheckCircle className="w-5 h-5 text-success" />
+                      <span className="text-sm font-medium text-success">
                         Validation completed successfully
                       </span>
                     </div>
@@ -1463,8 +1391,8 @@ export function DealIntakeWizard() {
               <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-8">
                 <CardHeader className="pb-6">
                   <CardTitle className="flex items-center gap-3 text-xl font-semibold">
-                    <div className="p-2 bg-purple-500/10 rounded-lg">
-                      <Brain className="w-5 h-5 text-purple-600" />
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <Brain className="w-5 h-5 text-primary" />
                     </div>
                     AI Insights ({aiInsights?.length})
                   </CardTitle>
@@ -1474,7 +1402,7 @@ export function DealIntakeWizard() {
                     {aiInsights?.slice(0, 3).map((insight, index) => (
                       <div key={index} className="flex items-start gap-4 p-4 bg-gradient-to-r from-muted/40 to-muted/20 rounded-lg border border-border/30">
                         <div className={`w-3 h-3 rounded-full mt-2 flex-shrink-0 ${
-                          insight.impact === 'positive' ? 'bg-green-500' : 'bg-red-500'
+                          insight.impact === 'positive' ? 'bg-success/50' : 'bg-destructive/50'
                         }`}></div>
                         <div className="flex-1">
                           <h4 className="font-semibold text-foreground mb-1">{insight.title}</h4>
@@ -1511,9 +1439,9 @@ export function DealIntakeWizard() {
           <div className="text-center space-y-8 max-w-2xl mx-auto">
             <div className="relative">
               <div className="w-24 h-24 bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle className="w-12 h-12 text-green-600" />
+                <CheckCircle className="w-12 h-12 text-success" />
               </div>
-              <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full animate-pulse"></div>
+              <div className="absolute -top-2 -right-2 w-6 h-6 bg-success/50 rounded-full animate-pulse"></div>
             </div>
             <div>
               <h2 className="text-4xl font-bold text-foreground mb-4">Deal Created Successfully!</h2>
@@ -1521,9 +1449,9 @@ export function DealIntakeWizard() {
                 Your deal "{dealData?.name}" has been added to the system and is ready for comprehensive analysis.
               </p>
               {dealScore && (
-                <div className="p-4 bg-green-50/50 border border-green-200/50 rounded-lg">
+                <div className="p-4 bg-success/5 border border-success/20 rounded-lg">
                   <p className="text-sm text-muted-foreground mb-1">Final Deal Score</p>
-                  <div className="text-2xl font-bold text-green-600">{dealScore}/100</div>
+                  <div className="text-2xl font-bold text-success">{dealScore}/100</div>
                 </div>
               )}
             </div>
@@ -1597,7 +1525,7 @@ export function DealIntakeWizard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="document" aria-label="Deal Intake document">
-      <div className="max-w-7xl mx-auto p-6 lg:p-8">
+      <div className="max-w-7xl mx-auto padding-rhythm-lg">
         {/* Live region for screen reader announcements */}
         <div id="sr-live-region" className="sr-only" aria-live="polite" aria-atomic="true"></div>
 
@@ -1663,20 +1591,20 @@ export function DealIntakeWizard() {
                   <button
                     key={action.id}
                     type="button"
-                    onClick={() => goToStep(action.targetStep)}
+                    onClick={() => setCurrentStep(action.targetStep)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         goToStep(action.targetStep);
                       }
                     }}
-                    aria-label={`${action.label}${reached ? '' : ' (requires previous steps)'}`}
+                    aria-label={`${action.label}`}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring/20 ${
                       isActive
                         ? 'bg-primary text-primary-foreground shadow-md'
                         : reached
                         ? 'bg-primary/10 text-primary hover:bg-primary/20 hover:scale-105'
-                        : 'bg-muted/50 text-muted-foreground hover:bg-muted/70 cursor-pointer'
+                        : 'bg-muted/50 text-muted-foreground hover:bg-muted/70'
                     }`}
                   >
                     <IconComponent className="w-4 h-4" />
@@ -1701,7 +1629,7 @@ export function DealIntakeWizard() {
                     mockToast.info('Re-running AI analysis...');
                     await performAIExtraction(financialFiles);
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium bg-purple-500/10 text-purple-600 hover:bg-purple-500/20 transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium bg-primary/10 text-primary hover:bg-purple-500/20 transition-colors"
                   aria-label="Re-run AI analysis"
                 >
                   <Brain className="w-3 h-3" />
@@ -1722,7 +1650,7 @@ export function DealIntakeWizard() {
                       mockToast.error('Mapping update failed');
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium bg-primary/10 text-primary hover:bg-primary/50/20 transition-colors"
                   aria-label="Update data mapping"
                 >
                   <BarChart3 className="w-3 h-3" />
@@ -1755,7 +1683,8 @@ export function DealIntakeWizard() {
         </div>
 
         {/* Enhanced Progress Steps - now interactive and keyboard accessible */}
-        {currentStep <= 7 && (
+        {/* Hiding the duplicate horizontal step navigation to remove extra bar */}
+        {false && currentStep <= 7 && (
           <div className="mb-12" role="region" aria-label="Deal intake progress">
             <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-6 shadow-subtle">
               <nav aria-label="Deal intake steps" className="flex items-center justify-between">

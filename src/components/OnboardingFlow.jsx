@@ -276,7 +276,7 @@ const OnboardingFlow = ({ onComplete, onSkip }) => {
 const WelcomeStep = ({ onNext }) => (
   <div className="text-center">
     <div className="w-20 h-20 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-6">
-      <Zap className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+      <Zap className="w-10 h-10 text-primary dark:text-blue-400" />
     </div>
     <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
               Welcome to mad lab
@@ -289,7 +289,7 @@ const WelcomeStep = ({ onNext }) => (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
       <div className="text-center">
         <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-          <Target className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+          <Target className="w-6 h-6 text-primary dark:text-blue-400" />
         </div>
         <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
           Deal Management
@@ -301,7 +301,7 @@ const WelcomeStep = ({ onNext }) => (
       
       <div className="text-center">
         <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-          <BarChart3 className="w-6 h-6 text-green-600 dark:text-green-400" />
+          <BarChart3 className="w-6 h-6 text-success dark:text-green-400" />
         </div>
         <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
           Analytics
@@ -571,7 +571,7 @@ const PreferencesStep = ({ data, updateData, onNext }) => {
                       : data.preferences.dealTypes.filter(t => t !== type);
                     updateData('preferences', { dealTypes: newTypes });
                   }}
-                  className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  className="w-4 h-4 text-primary border-gray-300 rounded focus:ring-blue-500"
                 />
                 <span className="ml-3 text-sm text-gray-700 dark:text-gray-300">
                   {type}
@@ -598,7 +598,7 @@ const PreferencesStep = ({ data, updateData, onNext }) => {
                   type="checkbox"
                   checked={value}
                   onChange={(e) => handlePreferenceChange('notifications', key, e.target.checked)}
-                  className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  className="w-4 h-4 text-primary border-gray-300 rounded focus:ring-blue-500"
                 />
               </label>
             ))}
@@ -680,7 +680,7 @@ const SetupStep = ({ data, updateData, onNext }) => {
               type="checkbox"
               checked={data.setup.sampleData}
               onChange={(e) => handleChange('sampleData', e.target.checked)}
-              className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+              className="w-4 h-4 text-primary border-gray-300 rounded focus:ring-blue-500"
             />
             <span className="ml-3 text-sm text-blue-700 dark:text-blue-400">
               Add sample data to my workspace
@@ -700,7 +700,7 @@ const SetupStep = ({ data, updateData, onNext }) => {
               type="checkbox"
               checked={data.setup.tutorials}
               onChange={(e) => handleChange('tutorials', e.target.checked)}
-              className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
+              className="w-4 h-4 text-success border-gray-300 rounded focus:ring-green-500"
             />
             <span className="ml-3 text-sm text-green-700 dark:text-green-400">
               Show interactive tutorials
@@ -744,7 +744,7 @@ const SetupStep = ({ data, updateData, onNext }) => {
 const CompleteStep = ({ onComplete, loading }) => (
   <div className="text-center max-w-2xl mx-auto">
     <div className="w-20 h-20 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-6">
-      <Check className="w-10 h-10 text-green-600 dark:text-green-400" />
+      <Check className="w-10 h-10 text-success dark:text-green-400" />
     </div>
     
     <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
@@ -760,7 +760,7 @@ const CompleteStep = ({ onComplete, loading }) => (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
       <div className="text-center">
         <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-          <Target className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+          <Target className="w-6 h-6 text-primary dark:text-blue-400" />
         </div>
         <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
           Create Your First Deal
@@ -772,7 +772,7 @@ const CompleteStep = ({ onComplete, loading }) => (
       
       <div className="text-center">
         <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-          <Users className="w-6 h-6 text-green-600 dark:text-green-400" />
+          <Users className="w-6 h-6 text-success dark:text-green-400" />
         </div>
         <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
           Invite Team Members

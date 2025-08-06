@@ -278,7 +278,7 @@ export default function ExitTimeline({
                       Edit
                     </button>
                     <button
-                      className="p-1 rounded bg-red-50 text-red-600 hover:bg-red-100"
+                      className="p-1 rounded bg-red-50 text-destructive hover:bg-red-100"
                       onClick={() => removeMilestone(m.id)}
                       aria-label="Delete milestone"
                       title="Delete"

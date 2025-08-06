@@ -33,10 +33,10 @@ import {
 } from 'lucide-react';
 
 const COMPLIANCE_STATUS = {
-  COMPLIANT: { color: 'text-green-600', bg: 'bg-green-50', icon: CheckCircle },
-  NON_COMPLIANT: { color: 'text-red-600', bg: 'bg-red-50', icon: XCircle },
-  PENDING: { color: 'text-yellow-600', bg: 'bg-yellow-50', icon: Clock },
-  UNDER_REVIEW: { color: 'text-blue-600', bg: 'bg-blue-50', icon: Eye }
+  COMPLIANT: { color: 'text-success', bg: 'bg-success/5', icon: CheckCircle },
+  NON_COMPLIANT: { color: 'text-destructive', bg: 'bg-destructive/5', icon: XCircle },
+  PENDING: { color: 'text-warning', bg: 'bg-warning/5', icon: Clock },
+  UNDER_REVIEW: { color: 'text-primary', bg: 'bg-primary/5', icon: Eye }
 };
 
 export default function RegulatoryCompliance() {
@@ -268,10 +268,10 @@ export default function RegulatoryCompliance() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Overall Score</p>
-                <p className="text-2xl font-bold text-green-600">{complianceData.overallStatus.score}</p>
+                <p className="text-2xl font-bold text-success">{complianceData.overallStatus.score}</p>
               </div>
-              <div className="p-3 rounded-full bg-green-50">
-                <CheckCircle className="w-6 h-6 text-green-600" />
+              <div className="p-3 rounded-full bg-success/5">
+                <CheckCircle className="w-6 h-6 text-success" />
               </div>
             </div>
           </CardContent>
@@ -282,10 +282,10 @@ export default function RegulatoryCompliance() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Active Violations</p>
-                <p className="text-2xl font-bold text-green-600">{complianceData.overallStatus.violations}</p>
+                <p className="text-2xl font-bold text-success">{complianceData.overallStatus.violations}</p>
               </div>
-              <div className="p-3 rounded-full bg-green-50">
-                <Shield className="w-6 h-6 text-green-600" />
+              <div className="p-3 rounded-full bg-success/5">
+                <Shield className="w-6 h-6 text-success" />
               </div>
             </div>
           </CardContent>
@@ -298,8 +298,8 @@ export default function RegulatoryCompliance() {
                 <p className="text-sm text-muted-foreground">Coverage</p>
                 <p className="text-2xl font-bold">{complianceData.overallStatus.coverage}%</p>
               </div>
-              <div className="p-3 rounded-full bg-blue-50">
-                <Target className="w-6 h-6 text-blue-600" />
+              <div className="p-3 rounded-full bg-primary/5">
+                <Target className="w-6 h-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -313,7 +313,7 @@ export default function RegulatoryCompliance() {
                 <p className="text-2xl font-bold">{complianceData.overallStatus.checksCompleted}/{complianceData.overallStatus.totalChecks}</p>
               </div>
               <div className="p-3 rounded-full bg-purple-50">
-                <BarChart3 className="w-6 h-6 text-purple-600" />
+                <BarChart3 className="w-6 h-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -325,7 +325,7 @@ export default function RegulatoryCompliance() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Bell className="w-5 h-5 text-red-600" />
+              <Bell className="w-5 h-5 text-destructive" />
               Compliance Alerts
               <Badge variant="destructive">{complianceData.alerts.length}</Badge>
             </CardTitle>
@@ -336,9 +336,9 @@ export default function RegulatoryCompliance() {
                 <div key={alert.id} className="flex items-start gap-3 p-3 border border-border rounded-lg">
                   <div className="mt-1">
                     {alert.severity === 'HIGH' ? (
-                      <AlertTriangle className="w-4 h-4 text-red-600" />
+                      <AlertTriangle className="w-4 h-4 text-destructive" />
                     ) : (
-                      <AlertCircle className="w-4 h-4 text-yellow-600" />
+                      <AlertCircle className="w-4 h-4 text-warning" />
                     )}
                   </div>
                   <div className="flex-1">
@@ -387,7 +387,7 @@ export default function RegulatoryCompliance() {
                     <span className="text-sm">Single Investment Limit</span>
                     <div className="flex items-center gap-2">
                       <span className="text-sm">{complianceData.investmentLimits.singleInvestment.current}% / {complianceData.investmentLimits.singleInvestment.limit}%</span>
-                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <CheckCircle className="w-4 h-4 text-success" />
                     </div>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -405,7 +405,7 @@ export default function RegulatoryCompliance() {
                     <span className="text-sm">Sector Concentration</span>
                     <div className="flex items-center gap-2">
                       <span className="text-sm">{complianceData.investmentLimits.sectorConcentration.current}% / {complianceData.investmentLimits.sectorConcentration.limit}%</span>
-                      <XCircle className="w-4 h-4 text-red-600" />
+                      <XCircle className="w-4 h-4 text-destructive" />
                     </div>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -423,7 +423,7 @@ export default function RegulatoryCompliance() {
                     <span className="text-sm">Geographic Concentration</span>
                     <div className="flex items-center gap-2">
                       <span className="text-sm">{complianceData.investmentLimits.geographicConcentration.current}% / {complianceData.investmentLimits.geographicConcentration.limit}%</span>
-                      <CheckCircle className="w-4 h-4 text-green-600" />
+                      <CheckCircle className="w-4 h-4 text-success" />
                     </div>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -445,7 +445,7 @@ export default function RegulatoryCompliance() {
                   <span className="text-sm">Minimum Investments</span>
                   <div className="flex items-center gap-2">
                     <span className="text-sm">{complianceData.diversificationRules.minimumInvestments.current} / {complianceData.diversificationRules.minimumInvestments.requirement}</span>
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <CheckCircle className="w-4 h-4 text-success" />
                   </div>
                 </div>
 
@@ -453,7 +453,7 @@ export default function RegulatoryCompliance() {
                   <span className="text-sm">Max Single Position</span>
                   <div className="flex items-center gap-2">
                     <span className="text-sm">{complianceData.diversificationRules.maximumSinglePosition.current}% / {complianceData.diversificationRules.maximumSinglePosition.requirement}%</span>
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <CheckCircle className="w-4 h-4 text-success" />
                   </div>
                 </div>
 
@@ -461,7 +461,7 @@ export default function RegulatoryCompliance() {
                   <span className="text-sm">Sector Diversification</span>
                   <div className="flex items-center gap-2">
                     <span className="text-sm">{complianceData.diversificationRules.sectorDiversification.current} / {complianceData.diversificationRules.sectorDiversification.requirement}</span>
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <CheckCircle className="w-4 h-4 text-success" />
                   </div>
                 </div>
 
@@ -469,7 +469,7 @@ export default function RegulatoryCompliance() {
                   <span className="text-sm">Leverage Ratio</span>
                   <div className="flex items-center gap-2">
                     <span className="text-sm">{complianceData.investmentLimits.leverageRatio.current} / {complianceData.investmentLimits.leverageRatio.limit}</span>
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <CheckCircle className="w-4 h-4 text-success" />
                   </div>
                 </div>
               </div>
@@ -495,8 +495,8 @@ export default function RegulatoryCompliance() {
               return (
                 <div key={index} className="flex items-center justify-between p-3 border border-border rounded-lg">
                   <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-full ${isUrgent ? 'bg-red-50' : 'bg-blue-50'}`}>
-                      <Calendar className={`w-4 h-4 ${isUrgent ? 'text-red-600' : 'text-blue-600'}`} />
+                    <div className={`p-2 rounded-full ${isUrgent ? 'bg-destructive/5' : 'bg-primary/5'}`}>
+                      <Calendar className={`w-4 h-4 ${isUrgent ? 'text-destructive' : 'text-primary'}`} />
                     </div>
                     <div>
                       <h4 className="font-medium">{review.framework} - {review.type}</h4>
@@ -506,7 +506,7 @@ export default function RegulatoryCompliance() {
                   <div className="text-right">
                     <p className="text-sm font-medium">Due: {review.due}</p>
                     <div className="flex items-center gap-2">
-                      <span className={`text-xs ${isUrgent ? 'text-red-600' : 'text-muted-foreground'}`}>
+                      <span className={`text-xs ${isUrgent ? 'text-destructive' : 'text-muted-foreground'}`}>
                         {daysUntil} days
                       </span>
                       <Badge size="sm" variant={review.priority === 'HIGH' ? 'destructive' : 'secondary'}>

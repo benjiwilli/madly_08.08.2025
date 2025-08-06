@@ -42,9 +42,9 @@ const CONTACT_TYPES = [
 ];
 
 const PRIORITY_LEVELS = {
-  HIGH: { color: 'text-red-600', bg: 'bg-red-50', label: 'High Priority' },
-  MEDIUM: { color: 'text-orange-600', bg: 'bg-orange-50', label: 'Medium Priority' },
-  LOW: { color: 'text-green-600', bg: 'bg-green-50', label: 'Low Priority' }
+  HIGH: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'High Priority' },
+  MEDIUM: { color: 'text-warning', bg: 'bg-orange-50', label: 'Medium Priority' },
+  LOW: { color: 'text-success', bg: 'bg-success/5', label: 'Low Priority' }
 };
 
 export default function CRMContactManagement() {
@@ -177,13 +177,13 @@ export default function CRMContactManagement() {
   const getActivityIcon = (type) => {
     switch (type) {
       case 'email':
-        return <Mail className="w-4 h-4 text-blue-600" />;
+        return <Mail className="w-4 h-4 text-primary" />;
       case 'meeting':
-        return <Calendar className="w-4 h-4 text-green-600" />;
+        return <Calendar className="w-4 h-4 text-success" />;
       case 'note':
-        return <MessageSquare className="w-4 h-4 text-purple-600" />;
+        return <MessageSquare className="w-4 h-4 text-primary" />;
       default:
-        return <Activity className="w-4 h-4 text-gray-600" />;
+        return <Activity className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
@@ -205,16 +205,16 @@ export default function CRMContactManagement() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Contacts</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Total Contacts</p>
+                <p className="text-2xl font-bold text-foreground">
                   {crmData.overview.totalContacts.toLocaleString()}
                 </p>
               </div>
-              <Users className="h-8 w-8 text-blue-600" />
+              <Users className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <UserPlus className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">+47 this month</span>
+              <UserPlus className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">+47 this month</span>
             </div>
           </CardContent>
         </Card>
@@ -223,16 +223,16 @@ export default function CRMContactManagement() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Deals</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Active Deals</p>
+                <p className="text-2xl font-bold text-foreground">
                   {crmData.overview.activeDeals}
                 </p>
               </div>
-              <Target className="h-8 w-8 text-green-600" />
+              <Target className="h-8 w-8 text-success" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">+12% from last month</span>
+              <TrendingUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">+12% from last month</span>
             </div>
           </CardContent>
         </Card>
@@ -241,16 +241,16 @@ export default function CRMContactManagement() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pipeline Value</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Pipeline Value</p>
+                <p className="text-2xl font-bold text-foreground">
                   ${(crmData.overview.pipelineValue / 1000000000).toFixed(1)}B
                 </p>
               </div>
-              <DollarSign className="h-8 w-8 text-purple-600" />
+              <DollarSign className="h-8 w-8 text-primary" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
-              <span className="text-green-600">Strong pipeline</span>
+              <TrendingUp className="h-4 w-4 text-success mr-1" />
+              <span className="text-success">Strong pipeline</span>
             </div>
           </CardContent>
         </Card>
@@ -259,16 +259,16 @@ export default function CRMContactManagement() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Follow-ups Due</p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-sm font-medium text-muted-foreground">Follow-ups Due</p>
+                <p className="text-2xl font-bold text-foreground">
                   {crmData.overview.followUpsDue}
                 </p>
               </div>
-              <Clock className="h-8 w-8 text-orange-600" />
+              <Clock className="h-8 w-8 text-warning" />
             </div>
             <div className="mt-2 flex items-center text-sm">
-              <Clock className="h-4 w-4 text-orange-600 mr-1" />
-              <span className="text-orange-600">Needs attention</span>
+              <Clock className="h-4 w-4 text-warning mr-1" />
+              <span className="text-warning">Needs attention</span>
             </div>
           </CardContent>
         </Card>
@@ -320,14 +320,14 @@ export default function CRMContactManagement() {
         <CardContent>
           <div className="space-y-4">
             {crmData.recentContacts.map((contact) => (
-              <div key={contact.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div key={contact.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
                 <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                    <Users className="w-5 h-5 text-blue-600" />
+                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                    <Users className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-medium text-gray-900">{contact.name}</h4>
-                    <p className="text-sm text-gray-600">{contact.title} at {contact.company}</p>
+                    <h4 className="font-medium text-foreground">{contact.name}</h4>
+                    <p className="text-sm text-muted-foreground">{contact.title} at {contact.company}</p>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge variant="outline" className="text-xs">
                         {contact.type}
@@ -341,10 +341,10 @@ export default function CRMContactManagement() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-medium text-gray-900">
+                  <p className="font-medium text-foreground">
                     ${(contact.dealPotential / 1000000).toFixed(0)}M potential
                   </p>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     Last contact: {new Date(contact.lastContact).toLocaleDateString()}
                   </p>
                   <div className="flex items-center gap-1 mt-2">
@@ -377,12 +377,12 @@ export default function CRMContactManagement() {
           <CardContent>
             <div className="space-y-3">
               {crmData.upcomingMeetings.map((meeting) => (
-                <div key={meeting.id} className="flex items-start space-x-3 p-3 border border-gray-200 rounded-lg">
-                  <Calendar className="w-5 h-5 text-blue-600 mt-1" />
+                <div key={meeting.id} className="flex items-start space-x-3 p-3 border border-border rounded-lg">
+                  <Calendar className="w-5 h-5 text-primary mt-1" />
                   <div className="flex-1">
-                    <h4 className="font-medium text-gray-900">{meeting.title}</h4>
-                    <p className="text-sm text-gray-600">{meeting.contact} - {meeting.company}</p>
-                    <div className="flex items-center gap-4 mt-2 text-sm text-gray-500">
+                    <h4 className="font-medium text-foreground">{meeting.title}</h4>
+                    <p className="text-sm text-muted-foreground">{meeting.contact} - {meeting.company}</p>
+                    <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
                       <span>{new Date(meeting.date).toLocaleDateString()}</span>
                       <span>{meeting.time}</span>
                       <Badge variant="outline" className="text-xs">
@@ -407,12 +407,12 @@ export default function CRMContactManagement() {
           <CardContent>
             <div className="space-y-3">
               {crmData.recentActivity.map((activity) => (
-                <div key={activity.id} className="flex items-start space-x-3 p-3 border border-gray-200 rounded-lg">
+                <div key={activity.id} className="flex items-start space-x-3 p-3 border border-border rounded-lg">
                   {getActivityIcon(activity.type)}
                   <div className="flex-1">
-                    <p className="text-sm text-gray-900">{activity.description}</p>
+                    <p className="text-sm text-foreground">{activity.description}</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-muted-foreground">
                         {activity.timestamp.toLocaleTimeString()}
                       </span>
                       <Badge variant="outline" className="text-xs">
@@ -456,8 +456,8 @@ export default function CRMContactManagement() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">CRM & Contact Management</h1>
-            <p className="mt-1 text-sm text-gray-500">
+            <h1 className="text-2xl font-bold text-foreground">CRM & Contact Management</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
               Comprehensive relationship management, deal team collaboration, and pipeline tracking
             </p>
           </div>
@@ -489,13 +489,13 @@ export default function CRMContactManagement() {
           <CardContent className="p-4">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Contact Type
                 </label>
                 <select
                   value={selectedContactType}
                   onChange={(e) => setSelectedContactType(e.target.value)}
-                  className="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="All">All Contact Types</option>
                   {CONTACT_TYPES.map((type) => (
@@ -506,7 +506,7 @@ export default function CRMContactManagement() {
                 </select>
               </div>
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-foreground mb-1">
                   Search Contacts
                 </label>
                 <div className="relative">
@@ -516,12 +516,12 @@ export default function CRMContactManagement() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by name, company, or title..."
-                    className="w-full pl-10 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full pl-10 border-border rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>
               </div>
               <div className="flex items-end">
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-muted-foreground">
                   Last updated: {lastUpdated.toLocaleTimeString()}
                 </div>
               </div>
@@ -530,7 +530,7 @@ export default function CRMContactManagement() {
         </Card>
 
         {/* Navigation Tabs */}
-        <div className="border-b border-gray-200">
+        <div className="border-b border-border">
           <nav className="-mb-px flex space-x-8 overflow-x-auto">
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -540,8 +540,8 @@ export default function CRMContactManagement() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
                     activeTab === tab.id
-                      ? 'border-blue-500 text-blue-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      ? 'border-blue-500 text-primary'
+                      : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'
                   }`}
                 >
                   <div className="flex items-center space-x-2">

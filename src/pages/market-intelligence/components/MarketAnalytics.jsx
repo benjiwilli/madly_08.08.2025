@@ -70,26 +70,26 @@ export default function MarketAnalytics({ sector = 'Technology', timeframe = '12
   const getInsightIcon = (type) => {
     switch (type) {
       case 'prediction':
-        return <TrendingUp className="h-4 w-4 text-blue-600" />;
+        return <TrendingUp className="h-4 w-4 text-primary" />;
       case 'warning':
-        return <Activity className="h-4 w-4 text-yellow-600" />;
+        return <Activity className="h-4 w-4 text-warning" />;
       case 'opportunity':
-        return <Target className="h-4 w-4 text-green-600" />;
+        return <Target className="h-4 w-4 text-success" />;
       default:
-        return <Brain className="h-4 w-4 text-gray-600" />;
+        return <Brain className="h-4 w-4 text-muted-foreground" />;
     }
   };
 
   const getInsightColor = (type) => {
     switch (type) {
       case 'prediction':
-        return 'bg-blue-50 border-blue-200';
+        return 'bg-primary/5 border-primary/20';
       case 'warning':
-        return 'bg-yellow-50 border-yellow-200';
+        return 'bg-warning/5 border-warning/20';
       case 'opportunity':
-        return 'bg-green-50 border-green-200';
+        return 'bg-success/5 border-success/20';
       default:
-        return 'bg-gray-50 border-gray-200';
+        return 'bg-muted/50 border-border';
     }
   };
 
@@ -107,27 +107,27 @@ export default function MarketAnalytics({ sector = 'Technology', timeframe = '12
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-600">Next 3 Months:</span>
+                <span className="text-muted-foreground">Next 3 Months:</span>
                 <span className="font-medium text-lg">
                   {analyticsData.predictiveMetrics.dealVolumeProjection.next3Months}
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-gray-600">Next 6 Months:</span>
+                <span className="text-muted-foreground">Next 6 Months:</span>
                 <span className="font-medium text-lg">
                   {analyticsData.predictiveMetrics.dealVolumeProjection.next6Months}
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-gray-600">Next 12 Months:</span>
+                <span className="text-muted-foreground">Next 12 Months:</span>
                 <span className="font-medium text-lg">
                   {analyticsData.predictiveMetrics.dealVolumeProjection.next12Months}
                 </span>
               </div>
               <div className="pt-3 border-t">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Confidence Level:</span>
-                  <Badge className="bg-green-100 text-green-800">
+                  <span className="text-sm text-muted-foreground">Confidence Level:</span>
+                  <Badge className="bg-success/10 text-green-800">
                     {(analyticsData.predictiveMetrics.dealVolumeProjection.confidence * 100).toFixed(0)}%
                   </Badge>
                 </div>
@@ -146,21 +146,21 @@ export default function MarketAnalytics({ sector = 'Technology', timeframe = '12
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-600">Trend Direction:</span>
-                <Badge className="bg-yellow-100 text-yellow-800">
+                <span className="text-muted-foreground">Trend Direction:</span>
+                <Badge className="bg-warning/10 text-yellow-800">
                   {analyticsData.predictiveMetrics.valuationForecast.evEbitdaTrend}
                 </Badge>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-gray-600">Projected EV/EBITDA:</span>
+                <span className="text-muted-foreground">Projected EV/EBITDA:</span>
                 <span className="font-medium text-lg">
                   {analyticsData.predictiveMetrics.valuationForecast.projectedMultiple}x
                 </span>
               </div>
               <div className="pt-3 border-t">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Confidence Level:</span>
-                  <Badge className="bg-yellow-100 text-yellow-800">
+                  <span className="text-sm text-muted-foreground">Confidence Level:</span>
+                  <Badge className="bg-warning/10 text-yellow-800">
                     {(analyticsData.predictiveMetrics.valuationForecast.confidence * 100).toFixed(0)}%
                   </Badge>
                 </div>
@@ -181,17 +181,17 @@ export default function MarketAnalytics({ sector = 'Technology', timeframe = '12
         <CardContent>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-gray-900 mb-4">By Deal Size</h4>
+              <h4 className="font-medium text-foreground mb-4">By Deal Size</h4>
               <div className="space-y-3">
                 {analyticsData.marketSegmentation.byDealSize.map((segment, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                  <div key={index} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                     <div>
-                      <div className="font-medium text-gray-900">{segment.segment}</div>
-                      <div className="text-sm text-gray-600">
+                      <div className="font-medium text-foreground">{segment.segment}</div>
+                      <div className="text-sm text-muted-foreground">
                         {segment.count} deals • ${(segment.value / 1000000000).toFixed(0)}B
                       </div>
                     </div>
-                    <div className="text-lg font-bold text-blue-600">
+                    <div className="text-lg font-bold text-primary">
                       {(segment.percentage * 100).toFixed(0)}%
                     </div>
                   </div>
@@ -200,17 +200,17 @@ export default function MarketAnalytics({ sector = 'Technology', timeframe = '12
             </div>
 
             <div>
-              <h4 className="font-medium text-gray-900 mb-4">By Geography</h4>
+              <h4 className="font-medium text-foreground mb-4">By Geography</h4>
               <div className="space-y-3">
                 {analyticsData.marketSegmentation.byGeography.map((region, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                  <div key={index} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                     <div>
-                      <div className="font-medium text-gray-900">{region.region}</div>
-                      <div className="text-sm text-gray-600">
+                      <div className="font-medium text-foreground">{region.region}</div>
+                      <div className="text-sm text-muted-foreground">
                         {region.deals} deals
                       </div>
                     </div>
-                    <div className="text-lg font-bold text-green-600">
+                    <div className="text-lg font-bold text-success">
                       ${(region.value / 1000000000).toFixed(0)}B
                     </div>
                   </div>
@@ -238,20 +238,20 @@ export default function MarketAnalytics({ sector = 'Technology', timeframe = '12
                     {getInsightIcon(insight.type)}
                   </div>
                   <div className="flex-1">
-                    <p className="text-gray-900 font-medium">{insight.insight}</p>
+                    <p className="text-foreground font-medium">{insight.insight}</p>
                     <div className="flex items-center space-x-4 mt-2">
                       <div className="flex items-center space-x-2">
-                        <span className="text-sm text-gray-600">Confidence:</span>
+                        <span className="text-sm text-muted-foreground">Confidence:</span>
                         <Badge variant="outline">
                           {(insight.confidence * 100).toFixed(0)}%
                         </Badge>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className="text-sm text-gray-600">Impact:</span>
+                        <span className="text-sm text-muted-foreground">Impact:</span>
                         <Badge className={
-                          insight.impact === 'high' ? 'bg-red-100 text-red-800' :
-                          insight.impact === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                          'bg-green-100 text-green-800'
+                          insight.impact === 'high' ? 'bg-destructive/10 text-red-800' :
+                          insight.impact === 'medium' ? 'bg-warning/10 text-yellow-800' :
+                          'bg-success/10 text-green-800'
                         }>
                           {insight.impact}
                         </Badge>
@@ -275,32 +275,32 @@ export default function MarketAnalytics({ sector = 'Technology', timeframe = '12
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="text-center p-4 bg-blue-50 rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">
+            <div className="text-center p-4 bg-primary/5 rounded-lg">
+              <div className="text-2xl font-bold text-primary">
                 {(analyticsData.performanceMetrics.dealSuccessRate * 100).toFixed(0)}%
               </div>
-              <div className="text-sm text-gray-600">Deal Success Rate</div>
+              <div className="text-sm text-muted-foreground">Deal Success Rate</div>
             </div>
             
-            <div className="text-center p-4 bg-green-50 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">
+            <div className="text-center p-4 bg-success/5 rounded-lg">
+              <div className="text-2xl font-bold text-success">
                 {analyticsData.performanceMetrics.avgTimeToClose}
               </div>
-              <div className="text-sm text-gray-600">Avg Days to Close</div>
+              <div className="text-sm text-muted-foreground">Avg Days to Close</div>
             </div>
             
             <div className="text-center p-4 bg-purple-50 rounded-lg">
-              <div className="text-2xl font-bold text-purple-600">
+              <div className="text-2xl font-bold text-primary">
                 {(analyticsData.performanceMetrics.synergiesRealized * 100).toFixed(0)}%
               </div>
-              <div className="text-sm text-gray-600">Synergies Realized</div>
+              <div className="text-sm text-muted-foreground">Synergies Realized</div>
             </div>
             
             <div className="text-center p-4 bg-orange-50 rounded-lg">
-              <div className="text-2xl font-bold text-orange-600">
+              <div className="text-2xl font-bold text-warning">
                 {analyticsData.performanceMetrics.returnMultiples}x
               </div>
-              <div className="text-sm text-gray-600">Avg Return Multiple</div>
+              <div className="text-sm text-muted-foreground">Avg Return Multiple</div>
             </div>
           </div>
         </CardContent>

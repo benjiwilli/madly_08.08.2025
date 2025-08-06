@@ -82,7 +82,7 @@ export default function IntelligentDealInsights({
       <header className="flex items-center justify-between">
         <div>
           <h3 className="text-base font-semibold">Intelligent Deal Insights</h3>
-          <p className="text-xs text-gray-500">Client-only baseline heuristics</p>
+          <p className="text-xs text-muted-foreground">Client-only baseline heuristics</p>
         </div>
         {finalScoring && (
           <div className="text-right">
@@ -94,10 +94,10 @@ export default function IntelligentDealInsights({
               <span
                 className={
                   (scoring.confidence?.level || "medium") === "low"
-                    ? "text-green-600"
+                    ? "text-success"
                     : (scoring.confidence?.level || "medium") === "medium"
                     ? "text-amber-600"
-                    : "text-red-600"
+                    : "text-destructive"
                 }
               >
                 {scoring.confidence?.level || "medium"}
@@ -114,7 +114,7 @@ export default function IntelligentDealInsights({
             {Object.entries(finalScoring.breakdown).slice(0, 4).map(([key, value]) => (
               <li key={key} className="flex items-center justify-between border rounded px-2 py-1">
                 <span className="capitalize">{key}</span>
-                <span className="text-gray-600">{typeof value === 'number' ? `${Math.round(value * 100)}%` : String(value)}</span>
+                <span className="text-muted-foreground">{typeof value === 'number' ? `${Math.round(value * 100)}%` : String(value)}</span>
               </li>
             ))}
           </ul>
@@ -128,11 +128,11 @@ export default function IntelligentDealInsights({
             {finalComparisons.map((c, index) => (
               <button
                 key={c.deal?.id || c.dealId || `comparison-${index}`}
-                className="text-xs px-2 py-1 border rounded hover:bg-gray-50"
+                className="text-xs px-2 py-1 border rounded hover:bg-muted/50"
                 onClick={() => onSelectComparison?.(c.deal?.id || c.dealId)}
                 title={c.recommendation || c.reason}
               >
-                {c.deal?.id || c.dealId} <span className="text-gray-500">({c.similarity?.toFixed(2) || '0.00'})</span>
+                {c.deal?.id || c.dealId} <span className="text-muted-foreground">({c.similarity?.toFixed(2) || '0.00'})</span>
               </button>
             ))}
           </div>
@@ -149,10 +149,10 @@ export default function IntelligentDealInsights({
                 <span
                   className={
                     it.priority === "high"
-                      ? "text-red-600"
+                      ? "text-destructive"
                       : it.priority === "medium"
                       ? "text-amber-600"
-                      : "text-green-600"
+                      : "text-success"
                   }
                 >
                   {it.priority}
@@ -172,17 +172,17 @@ export default function IntelligentDealInsights({
               <span
                 className={
                   finalTimeline.riskLevel === "Low"
-                    ? "text-green-600"
+                    ? "text-success"
                     : finalTimeline.riskLevel === "Medium"
                     ? "text-amber-600"
-                    : "text-red-600"
+                    : "text-destructive"
                 }
               >
                 {finalTimeline.riskLevel}
               </span>
             </div>
             {finalTimeline.riskFactors?.length > 0 && (
-              <div className="text-gray-500">Factors: {finalTimeline.riskFactors.slice(0, 2).join(", ")}</div>
+              <div className="text-muted-foreground">Factors: {finalTimeline.riskFactors.slice(0, 2).join(", ")}</div>
             )}
           </div>
         </section>
@@ -198,10 +198,10 @@ export default function IntelligentDealInsights({
                 <span
                   className={
                     insight.priority === "high"
-                      ? "text-red-600"
+                      ? "text-destructive"
                       : insight.priority === "medium"
                       ? "text-amber-600"
-                      : "text-green-600"
+                      : "text-success"
                   }
                 >
                   {insight.priority}

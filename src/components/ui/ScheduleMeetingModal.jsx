@@ -90,9 +90,9 @@ const ScheduleMeetingModal = ({
   const getMeetingTypeIcon = () => {
     switch (formData.type) {
       case '1:1':
-        return <Users className="w-4 h-4 text-blue-600" />;
+        return <Users className="w-4 h-4 text-primary" />;
       case 'Team Review':
-        return <Users className="w-4 h-4 text-green-600" />;
+        return <Users className="w-4 h-4 text-success" />;
       case 'Client Call':
         return <Users className="w-4 h-4 text-purple-600" />;
       case 'Due Diligence':

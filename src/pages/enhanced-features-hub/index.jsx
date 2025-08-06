@@ -23,9 +23,7 @@ import {
   Share2,
 } from 'lucide-react';
 
-import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
-import { Badge } from '../../components/ui/Badge';
-import Button from '../../components/ui/Button';
+import { Card, CardHeader, CardTitle, CardContent, Badge, Button } from '../../components/ui';
 
 // Import the new feature components
 import RealtimeCollaborationHub from '../../components/collaboration/RealtimeCollaborationHub';
@@ -99,7 +97,7 @@ const EnhancedFeaturesHub = () => {
       name: 'Real-time Collaboration',
       description: 'Live editing, presence awareness, and team coordination tools',
       icon: Users,
-      color: 'bg-blue-500',
+      color: 'bg-primary',
       status: featureStatus.collaboration?.status || 'pending',
       metrics: [
         { label: 'Active Users', value: featureStatus.collaboration?.users || 0 },
@@ -118,7 +116,7 @@ const EnhancedFeaturesHub = () => {
       name: 'Data Integration Hub',
       description: 'Connect CRM, market data, and external APIs for unified intelligence',
       icon: Database,
-      color: 'bg-green-500',
+      color: 'bg-success',
       status: featureStatus.dataIntegration?.status || 'pending',
       metrics: [
         { label: 'Integrations', value: featureStatus.dataIntegration?.integrations || 0 },
@@ -137,7 +135,7 @@ const EnhancedFeaturesHub = () => {
       name: 'Mobile Decision Hub',
       description: 'On-the-go decision making with offline capabilities',
       icon: Smartphone,
-      color: 'bg-purple-500',
+      color: 'bg-primary',
       status: featureStatus.mobile?.status || 'pending',
       metrics: [
         { label: 'App Installs', value: featureStatus.mobile?.installs || 0 },
@@ -156,7 +154,7 @@ const EnhancedFeaturesHub = () => {
       name: 'AI Decision Support',
       description: 'Machine learning powered deal scoring and recommendations',
       icon: Brain,
-      color: 'bg-orange-500',
+      color: 'bg-warning',
       status: featureStatus.aiDecisionSupport?.status || 'pending',
       metrics: [
         { label: 'AI Analyses', value: featureStatus.aiDecisionSupport?.analyses || 0 },
@@ -174,336 +172,214 @@ const EnhancedFeaturesHub = () => {
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'active': return <CheckCircle className="w-4 h-4 text-green-600" />;
-      case 'testing': return <Clock className="w-4 h-4 text-orange-600" />;
-      case 'pending': return <AlertTriangle className="w-4 h-4 text-red-600" />;
-      default: return <Clock className="w-4 h-4 text-gray-600" />;
+      case 'active': return <CheckCircle className="w-4 h-4 text-success" />;
+      case 'testing': return <Clock className="w-4 h-4 text-warning" />;
+      case 'pending': return <AlertTriangle className="w-4 h-4 text-destructive" />;
+      default: return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-900';
-      case 'testing': return 'bg-amber-100 text-amber-900';
-      case 'pending': return 'bg-red-100 text-red-900';
-      default: return 'bg-gray-100 text-gray-900';
-    }
-  };
-
-  const renderOverview = () => (
-    <div className="space-y-6" role="region" aria-label="Overview metrics and features">
-      {/* Beta Program Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" role="region" aria-label="Key statistics">
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-700">Total Users</p>
-                <p className="text-2xl font-bold text-gray-900">{usageAnalytics.totalUsers}</p>
-              </div>
-              <Users className="h-8 w-8 text-blue-700" />
-            </div>
-            <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-green-700 mr-1" />
-              <span className="text-green-700">{usageAnalytics.weeklyGrowth} weekly growth</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-700">Active Features</p>
-                <p className="text-2xl font-bold text-gray-900">{usageAnalytics.activeFeatures}</p>
-              </div>
-              <Zap className="h-8 w-8 text-yellow-700" />
-            </div>
-            <div className="mt-2 flex items-center text-sm">
-              <CheckCircle className="h-4 w-4 text-blue-700 mr-1" />
-              <span className="text-blue-700">All systems operational</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-700">Engagement</p>
-                <p className="text-2xl font-bold text-gray-900">{usageAnalytics.averageEngagement}</p>
-              </div>
-              <Activity className="h-8 w-8 text-green-700" />
-            </div>
-            <div className="mt-2 flex items-center text-sm">
-              <Star className="h-4 w-4 text-yellow-700 mr-1" />
-              <span className="text-yellow-700">Excellent user adoption</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-700">Satisfaction</p>
-                <p className="text-2xl font-bold text-gray-900">{usageAnalytics.satisfactionScore}/5</p>
-              </div>
-              <Star className="h-8 w-8 text-purple-700" />
-            </div>
-            <div className="mt-2 flex items-center text-sm">
-              <TrendingUp className="h-4 w-4 text-purple-700 mr-1" />
-              <span className="text-purple-700">Above target</span>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Feature Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" role="region" aria-label="Feature cards">
-        {features.map((feature) => (
-          <Card key={feature.id} className="hover:shadow-lg transition-shadow cursor-pointer">
-            <CardContent className="p-6">
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center space-x-3">
-                  <div className={`${feature.color} text-white p-3 rounded-lg`} aria-hidden="true">
-                    <feature.icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h2 className="text-base font-semibold text-gray-900">{feature.name}</h2>
-                    <p className="text-sm text-gray-700">{feature.description}</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-2">
-                  {getStatusIcon(feature.status)}
-                  <Badge className={getStatusColor(feature.status)}>
-                    {feature.status}
-                  </Badge>
-                </div>
-              </div>
-
-              {/* Metrics */}
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                {feature.metrics.map((metric, index) => (
-                  <div key={index} className="text-center p-2 bg-gray-100 rounded">
-                    <div className="text-lg font-bold text-gray-900">{metric.value}</div>
-                    <div className="text-xs text-gray-800 dark:text-gray-300">{metric.label}</div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Capabilities */}
-              <div className="mb-4">
-                <h3 className="text-sm font-semibold text-gray-900 mb-2">Key Capabilities:</h3>
-                <div className="space-y-1">
-                  {feature.capabilities.slice(0, 3).map((capability, index) => (
-                    <div key={index} className="flex items-center text-sm text-gray-800">
-                      <CheckCircle className="w-3 h-3 text-green-700 mr-2" />
-                      {capability}
-                    </div>
-                  ))}
-                  {feature.capabilities.length > 3 && (
-                    <div className="text-xs text-gray-800">
-                      +{feature.capabilities.length - 3} more capabilities
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="flex items-center justify-between">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setActiveFeature(feature.id)}
-                  aria-label={`Explore ${feature.name}`}
-                  aria-current={activeFeature === feature.id ? 'page' : undefined}
-                  disabled={activeFeature === feature.id}
-                  className="focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-60"
-                >
-                  <Eye className="w-4 h-4 mr-1" />
-                  Explore
-                </Button>
-                <Button size="sm" aria-label={`Launch ${feature.name}`} className="focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
-                  <ArrowRight className="w-4 h-4 mr-1" />
-                  Launch
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {/* Recent Beta Feedback */}
-      <Card role="region" aria-label="Recent beta feedback">
-        <CardHeader>
-          <CardTitle className="flex items-center">
-            <MessageSquare className="w-5 h-5 mr-2" />
-            Recent Beta Feedback
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {betaFeedback.map((feedback) => (
-              <div key={feedback.id} className="border-l-4 border-blue-500 pl-4 py-2">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center space-x-2">
-                    <span className="font-medium text-gray-900">{feedback.user}</span>
-                    <Badge variant="outline">{feedback.feature}</Badge>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`w-4 h-4 ${
-                          i < feedback.rating ? 'text-yellow-400 fill-current' : 'text-gray-300'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-sm text-gray-600 mb-1">{feedback.comment}</p>
-                <p className="text-xs text-gray-500">{feedback.timestamp.toLocaleString()}</p>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-
-  const renderFeatureView = () => {
-    const currentFeature = features.find(f => f.id === activeFeature);
-    if (!currentFeature) return null;
-
-    // Sample deal data for demonstrations
-    const sampleDealData = {
-      id: 'DEAL-001',
-      name: 'HealthTech Acquisition',
-      target_company: 'MedFlow Systems',
-      deal_size_usd: 125000000,
-      expected_irr: 22,
-      financial: {
-        revenue: 50000000,
-        ebitda: 12500000,
-        netIncome: 8750000,
-        totalAssets: 75000000,
-        totalDebt: 25000000
-      },
-      market: {
-        marketSize: 15000000000,
-        growthRate: 0.12,
-        competitiveIntensity: 0.6,
-        marketShare: 0.03
-      },
-      operational: {
-        efficiency: 0.8,
-        scalability: 0.9,
-        technologyScore: 0.85,
-        managementScore: 0.75
-      }
-    };
-
-    switch (activeFeature) {
-      case 'collaboration':
-        return (
-          <RealtimeCollaborationHub
-            workspaceId="demo-workspace"
-            dealId="DEAL-001"
-            userId="user-123"
-            userName="Demo User"
-          />
-        );
-      
-      case 'dataIntegration':
-        return <DataIntegrationDashboard />;
-      
-      case 'mobile':
-        return (
-          <MobileDecisionHub
-            deals={[sampleDealData]}
-            currentUser={{ id: 'user-123', name: 'Demo User' }}
-            onDecision={(decision) => console.log('Decision:', decision)}
-          />
-        );
-      
-      case 'aiDecisionSupport':
-        return (
-          <AIDecisionDashboard
-            dealId="DEAL-001"
-            dealData={sampleDealData}
-            onDecisionUpdate={(update) => console.log('Decision update:', update)}
-          />
-        );
-      
-      default:
-        return <div>Feature not found</div>;
+      case 'active': return 'bg-success/15 text-success';
+      case 'testing': return 'bg-warning/15 text-warning';
+      case 'pending': return 'bg-destructive/15 text-destructive';
+      default: return 'bg-secondary text-secondary-foreground';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900" role="region" aria-label="Enhanced Features Hub container">
-      {/* Section header inside content (not a landmark banner to avoid nesting within app banner) */}
-      <div className="bg-white dark:bg-gray-800 shadow-sm border-b" aria-label="Enhanced Features Hub header">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center space-x-4">
-              {activeFeature !== 'overview' && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setActiveFeature('overview')}
-                  aria-label="Back to overview"
-                  className="focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-                >
-                  ← Back to Overview
-                </Button>
-              )}
-              <div>
-                <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                  {activeFeature === 'overview' ? 'Enhanced Features Hub' : 
-                   features.find(f => f.id === activeFeature)?.name}
-                </h1>
-                <p className="text-sm text-gray-800 dark:text-gray-300">
-                  {activeFeature === 'overview' ? 'Beta testing platform for advanced capabilities' :
-                   features.find(f => f.id === activeFeature)?.description}
-                </p>
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+      <div className="max-w-7xl mx-auto padding-rhythm-lg">
+        {/* Page Header */}
+        <header className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
+            <Zap className="w-8 h-8 text-primary" />
+          </div>
+          <h1 className="text-3xl font-bold text-foreground mb-3">Enhanced Features Hub</h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Beta testing platform for advanced capabilities and next-generation tools
+          </p>
+        </header>
+
+        {/* Main Content */}
+        <main className="space-y-6">
+          {/* Overview Metrics - Sticky Header */}
+          <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle">
+            <div className="padding-rhythm-md">
+              <div className="grid grid-cols-2 md:grid-cols-4 grid-rhythm-md">
+                <div className="surface-elevated padding-rhythm-md rounded-lg border border-border/50 bg-primary/5">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <p className="text-xs font-medium text-primary/90 uppercase tracking-wide">Total Users</p>
+                      <p className="text-2xl font-bold text-foreground">{usageAnalytics.totalUsers}</p>
+                    </div>
+                    <Users className="h-8 w-8 text-primary" />
+                  </div>
+                  <div className="flex items-center text-xs">
+                    <TrendingUp className="h-3 w-3 text-success mr-1" />
+                    <span className="text-success">{usageAnalytics.weeklyGrowth} weekly growth</span>
+                  </div>
+                </div>
+
+                <div className="surface-elevated padding-rhythm-md rounded-lg border border-border/50 bg-warning/5">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <p className="text-xs font-medium text-warning uppercase tracking-wide">Active Features</p>
+                      <p className="text-2xl font-bold text-foreground">{usageAnalytics.activeFeatures}</p>
+                    </div>
+                    <Zap className="h-8 w-8 text-warning" />
+                  </div>
+                  <div className="flex items-center text-xs">
+                    <CheckCircle className="h-3 w-3 text-primary mr-1" />
+                    <span className="text-primary">All systems operational</span>
+                  </div>
+                </div>
+
+                <div className="surface-elevated padding-rhythm-md rounded-lg border border-border/50 bg-success/5">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <p className="text-xs font-medium text-success uppercase tracking-wide">Engagement</p>
+                      <p className="text-2xl font-bold text-foreground">{usageAnalytics.averageEngagement}</p>
+                    </div>
+                    <Activity className="h-8 w-8 text-success" />
+                  </div>
+                  <div className="flex items-center text-xs">
+                    <Star className="h-3 w-3 text-warning mr-1" />
+                    <span className="text-warning">Excellent user adoption</span>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950/50 dark:to-purple-900/50 p-4 rounded-lg border border-purple-200 dark:border-purple-800">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <p className="text-xs font-medium text-primary uppercase tracking-wide">Satisfaction</p>
+                      <p className="text-2xl font-bold text-foreground">{usageAnalytics.satisfactionScore}/5</p>
+                    </div>
+                    <Star className="h-8 w-8 text-primary" />
+                  </div>
+                  <div className="flex items-center text-xs">
+                    <TrendingUp className="h-3 w-3 text-primary mr-1" />
+                    <span className="text-primary">Above target</span>
+                  </div>
+                </div>
               </div>
             </div>
-            
-            <div className="flex items-center space-x-2" role="toolbar" aria-label="Page actions">
-              <Badge className="bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-300">BETA</Badge>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                aria-label="Open feedback panel"
-                className="focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-                onClick={() => console.info('[hub] Feedback clicked')}
-              >
-                <Bell className="w-4 h-4 mr-1" aria-hidden="true" />
-                <span className="sr-only">Feedback</span>
-                Feedback
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                aria-label="Share this page"
-                className="focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-                onClick={() => console.info('[hub] Share clicked')}
-              >
-                <Share2 className="w-4 h-4 mr-1" aria-hidden="true" />
-                <span className="sr-only">Share</span>
-                Share
-              </Button>
+          </div>
+
+          {/* Feature Cards Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {features.map((feature) => (
+              <div key={feature.id} className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle hover:shadow-lg transition-all duration-200">
+                <div className="p-6">
+                  {/* Feature Header */}
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className={`${feature.color} text-white p-3 rounded-lg shadow-sm`}>
+                        <feature.icon className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-semibold text-foreground">{feature.name}</h3>
+                        <p className="text-sm text-muted-foreground">{feature.description}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {getStatusIcon(feature.status)}
+                      <Badge className={getStatusColor(feature.status)}>
+                        {feature.status}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  {/* Metrics */}
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    {feature.metrics.map((metric, index) => (
+                      <div key={index} className="bg-muted/50 p-3 rounded-lg border border-border">
+                        <div className="text-lg font-bold text-foreground">{metric.value}</div>
+                        <div className="text-xs text-muted-foreground">{metric.label}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Capabilities */}
+                  <div className="mb-4">
+                    <h4 className="text-sm font-semibold text-foreground mb-2">Key Capabilities:</h4>
+                    <div className="space-y-1">
+                      {feature.capabilities.slice(0, 3).map((capability, index) => (
+                        <div key={index} className="flex items-center text-sm text-foreground">
+                          <CheckCircle className="w-3 h-3 text-success mr-2 flex-shrink-0" />
+                          <span className="truncate">{capability}</span>
+                        </div>
+                      ))}
+                      {feature.capabilities.length > 3 && (
+                        <div className="text-xs text-muted-foreground">
+                          +{feature.capabilities.length - 3} more capabilities
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex items-center justify-between">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setActiveFeature(feature.id)}
+                      disabled={activeFeature === feature.id}
+                      className="flex items-center gap-2"
+                    >
+                      <Eye className="w-4 h-4" />
+                      Explore
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      className="flex items-center gap-2 bg-primary hover:bg-primary/90"
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                      Launch
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Beta Feedback Section */}
+          <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle">
+            <div className="p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <MessageSquare className="w-5 h-5 text-primary" />
+                <h3 className="text-lg font-semibold text-foreground">Recent Beta Feedback</h3>
+              </div>
+              <div className="space-y-4">
+                {betaFeedback.map((feedback) => (
+                  <div key={feedback.id} className="border-l-4 border-blue-500 pl-4 py-3 bg-primary/5 dark:bg-blue-950/20 rounded-r-lg">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-medium text-foreground">{feedback.user}</span>
+                        <Badge variant="outline" className="text-xs">
+                          {feedback.feature}
+                        </Badge>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        {[...Array(5)].map((_, i) => (
+                          <Star 
+                            key={i} 
+                            className={`w-3 h-3 ${i < feedback.rating ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} 
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-2">{feedback.comment}</p>
+                    <div className="text-xs text-muted-foreground">
+                      {feedback.timestamp.toLocaleDateString()} at {feedback.timestamp.toLocaleTimeString()}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Content region inside the app's single main landmark */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" role="region" aria-labelledby="enhanced-features-heading">
-        <h1 id="enhanced-features-heading" className="sr-only">Enhanced Features Hub</h1>
-        {activeFeature === 'overview' ? renderOverview() : renderFeatureView()}
+        </main>
       </div>
     </div>
   );

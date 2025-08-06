@@ -111,60 +111,60 @@ const WaterfallDistributor = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
         <div className="flex items-center gap-3 mb-4">
-          <BarChart3 size={28} className="text-gray-600" />
-          <h3 className="text-lg font-semibold text-gray-900">Waterfall Distribution Calculator</h3>
+          <BarChart3 size={28} className="text-muted-foreground" />
+          <h3 className="text-lg font-semibold text-foreground">Waterfall Distribution Calculator</h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm text-gray-600 mb-1">Total Commitments</label>
+            <label className="block text-sm text-muted-foreground mb-1">Total Commitments</label>
             <input type="number" className="input" value={inputs.commitments} onChange={onChange('commitments')} min={0} step={100000} />
           </div>
           <div>
-            <label className="block text-sm text-gray-600 mb-1">Contributed Capital</label>
+            <label className="block text-sm text-muted-foreground mb-1">Contributed Capital</label>
             <input type="number" className="input" value={inputs.contributed} onChange={onChange('contributed')} min={0} step={100000} />
           </div>
           <div>
-            <label className="block text-sm text-gray-600 mb-1">Distributable Proceeds (Gross)</label>
+            <label className="block text-sm text-muted-foreground mb-1">Distributable Proceeds (Gross)</label>
             <input type="number" className="input" value={inputs.proceeds} onChange={onChange('proceeds')} min={0} step={100000} />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-600 mb-1">Expenses</label>
+            <label className="block text-sm text-muted-foreground mb-1">Expenses</label>
             <input type="number" className="input" value={inputs.expenses} onChange={onChange('expenses')} min={0} step={10000} />
           </div>
           <div>
-            <label className="block text-sm text-gray-600 mb-1">Preferred Return %</label>
+            <label className="block text-sm text-muted-foreground mb-1">Preferred Return %</label>
             <input type="number" className="input" value={inputs.prefRate} onChange={onChange('prefRate')} min={0} step={0.5} />
           </div>
           <div>
-            <label className="block text-sm text-gray-600 mb-1">GP Catch-up %</label>
+            <label className="block text-sm text-muted-foreground mb-1">GP Catch-up %</label>
             <input type="number" className="input" value={inputs.catchUpPct} onChange={onChange('catchUpPct')} min={0} max={100} step={5} />
           </div>
           <div>
-            <label className="block text-sm text-gray-600 mb-1">Carry % (GP share of residual)</label>
+            <label className="block text-sm text-muted-foreground mb-1">Carry % (GP share of residual)</label>
             <input type="number" className="input" value={inputs.carryPct} onChange={onChange('carryPct')} min={0} max={100} step={1} />
           </div>
         </div>
 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="bg-gray-50 rounded-lg p-4 border">
-            <h4 className="font-medium text-gray-900 mb-2">Summary</h4>
+          <div className="bg-muted/50 rounded-lg p-4 border">
+            <h4 className="font-medium text-foreground mb-2">Summary</h4>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between"><span>Gross Proceeds</span><span className="font-medium">{currency(inputs.proceeds)}</span></div>
-              <div className="flex justify-between"><span>Expenses</span><span className="font-medium text-red-600">-{currency(inputs.expenses)}</span></div>
+              <div className="flex justify-between"><span>Expenses</span><span className="font-medium text-destructive">-{currency(inputs.expenses)}</span></div>
               <div className="flex justify-between border-t pt-2"><span>Net Proceeds</span><span className="font-semibold">{currency(result.totals.netProceeds)}</span></div>
             </div>
           </div>
 
-          <div className="lg:col-span-2 bg-gray-50 rounded-lg p-4 border">
-            <h4 className="font-medium text-gray-900 mb-2">Tier Breakdown</h4>
+          <div className="lg:col-span-2 bg-muted/50 rounded-lg p-4 border">
+            <h4 className="font-medium text-foreground mb-2">Tier Breakdown</h4>
             <div className="space-y-2">
               {result.tiers.map((t, idx) => (
                 <div key={idx} className="flex items-center justify-between p-3 bg-white rounded border">
-                  <div className="text-sm font-medium text-gray-800">{t.name}</div>
+                  <div className="text-sm font-medium text-foreground">{t.name}</div>
                   <div className="text-sm">
                     <span className="mr-4">LP: <strong>{currency(t.toLP)}</strong></span>
                     <span>GP: <strong>{currency(t.toGP)}</strong></span>
@@ -172,7 +172,7 @@ const WaterfallDistributor = () => {
                 </div>
               ))}
               {result.tiers.length === 0 && (
-                <div className="text-sm text-gray-500">No tiers allocated.</div>
+                <div className="text-sm text-muted-foreground">No tiers allocated.</div>
               )}
             </div>
 
@@ -186,7 +186,7 @@ const WaterfallDistributor = () => {
           </div>
         </div>
 
-        <div className="mt-6 text-xs text-gray-500">
+        <div className="mt-6 text-xs text-muted-foreground">
           Assumptions: single period; preferred return computed on contributed capital at stated annual rate; catch-up applied as a percentage of the remaining after pref; residual split by carry. Expenses reduce gross proceeds before tiers.
         </div>
       </div>

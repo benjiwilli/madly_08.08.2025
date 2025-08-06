@@ -38,31 +38,31 @@ const ESG_CATEGORIES = {
   ENVIRONMENTAL: {
     label: 'Environmental',
     icon: Leaf,
-    color: 'text-green-600',
-    bg: 'bg-green-50',
+    color: 'text-success',
+    bg: 'bg-success/5',
     subcategories: ['Carbon Emissions', 'Water Usage', 'Waste Management', 'Energy Efficiency']
   },
   SOCIAL: {
     label: 'Social',
     icon: Users,
-    color: 'text-blue-600',
-    bg: 'bg-blue-50',
+    color: 'text-primary',
+    bg: 'bg-primary/5',
     subcategories: ['Employee Welfare', 'Community Impact', 'Product Safety', 'Supply Chain']
   },
   GOVERNANCE: {
     label: 'Governance',
     icon: Building2,
-    color: 'text-purple-600',
+    color: 'text-primary',
     bg: 'bg-purple-50',
     subcategories: ['Board Composition', 'Executive Compensation', 'Audit Quality', 'Shareholder Rights']
   }
 };
 
 const RISK_LEVELS = {
-  LOW: { color: 'text-green-600', bg: 'bg-green-50', label: 'Low Risk', score: 1 },
-  MEDIUM: { color: 'text-yellow-600', bg: 'bg-yellow-50', label: 'Medium Risk', score: 2 },
-  HIGH: { color: 'text-red-600', bg: 'bg-red-50', label: 'High Risk', score: 3 },
-  CRITICAL: { color: 'text-red-800', bg: 'bg-red-100', label: 'Critical Risk', score: 4 }
+  LOW: { color: 'text-success', bg: 'bg-success/5', label: 'Low Risk', score: 1 },
+  MEDIUM: { color: 'text-warning', bg: 'bg-warning/5', label: 'Medium Risk', score: 2 },
+  HIGH: { color: 'text-destructive', bg: 'bg-destructive/5', label: 'High Risk', score: 3 },
+  CRITICAL: { color: 'text-red-800', bg: 'bg-destructive/10', label: 'Critical Risk', score: 4 }
 };
 
 const ESG_FRAMEWORKS = {
@@ -241,27 +241,27 @@ export default function ESGRiskIntegrator() {
 
   const getTrendIcon = (trend) => {
     switch (trend) {
-      case 'up': return <ArrowUp className="w-4 h-4 text-green-600" />;
-      case 'down': return <ArrowDown className="w-4 h-4 text-red-600" />;
-      case 'stable': return <Minus className="w-4 h-4 text-gray-600" />;
-      default: return <Minus className="w-4 h-4 text-gray-600" />;
+      case 'up': return <ArrowUp className="w-4 h-4 text-success" />;
+      case 'down': return <ArrowDown className="w-4 h-4 text-destructive" />;
+      case 'stable': return <Minus className="w-4 h-4 text-muted-foreground" />;
+      default: return <Minus className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getRiskIcon = (level) => {
     switch (level) {
-      case 'LOW': return <CheckCircle className="w-4 h-4 text-green-600" />;
-      case 'MEDIUM': return <AlertTriangle className="w-4 h-4 text-yellow-600" />;
-      case 'HIGH': return <XCircle className="w-4 h-4 text-red-600" />;
+      case 'LOW': return <CheckCircle className="w-4 h-4 text-success" />;
+      case 'MEDIUM': return <AlertTriangle className="w-4 h-4 text-warning" />;
+      case 'HIGH': return <XCircle className="w-4 h-4 text-destructive" />;
       case 'CRITICAL': return <XCircle className="w-4 h-4 text-red-800" />;
-      default: return <AlertTriangle className="w-4 h-4 text-gray-600" />;
+      default: return <AlertTriangle className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-green-600';
-    if (score >= 60) return 'text-yellow-600';
-    return 'text-red-600';
+    if (score >= 80) return 'text-success';
+    if (score >= 60) return 'text-warning';
+    return 'text-destructive';
   };
 
   const getMitigationBadge = (status) => {
@@ -343,22 +343,22 @@ export default function ESGRiskIntegrator() {
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center gap-2 mb-2">
-                <Leaf className="w-6 h-6 text-green-600" />
-                <span className="text-2xl font-bold text-green-600">{esgData.overallScore.environmental}</span>
+                <Leaf className="w-6 h-6 text-success" />
+                <span className="text-2xl font-bold text-success">{esgData.overallScore.environmental}</span>
               </div>
               <p className="text-sm text-muted-foreground">Environmental</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center gap-2 mb-2">
-                <Users className="w-6 h-6 text-blue-600" />
-                <span className="text-2xl font-bold text-blue-600">{esgData.overallScore.social}</span>
+                <Users className="w-6 h-6 text-primary" />
+                <span className="text-2xl font-bold text-primary">{esgData.overallScore.social}</span>
               </div>
               <p className="text-sm text-muted-foreground">Social</p>
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <div className="flex items-center justify-center gap-2 mb-2">
-                <Building2 className="w-6 h-6 text-purple-600" />
-                <span className="text-2xl font-bold text-purple-600">{esgData.overallScore.governance}</span>
+                <Building2 className="w-6 h-6 text-primary" />
+                <span className="text-2xl font-bold text-primary">{esgData.overallScore.governance}</span>
               </div>
               <p className="text-sm text-muted-foreground">Governance</p>
             </div>
@@ -382,11 +382,11 @@ export default function ESGRiskIntegrator() {
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">ESG Compliant</p>
-              <p className="text-2xl font-bold text-green-600">{esgData.portfolioMetrics.compliantAssets}</p>
+              <p className="text-2xl font-bold text-success">{esgData.portfolioMetrics.compliantAssets}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Compliance Rate</p>
-              <p className="text-2xl font-bold text-green-600">{Math.round(esgData.portfolioMetrics.complianceRate * 100)}%</p>
+              <p className="text-2xl font-bold text-success">{Math.round(esgData.portfolioMetrics.complianceRate * 100)}%</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Avg ESG Score</p>
@@ -394,12 +394,12 @@ export default function ESGRiskIntegrator() {
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Carbon Intensity</p>
-              <p className="text-2xl font-bold text-orange-600">{esgData.portfolioMetrics.carbonIntensity}</p>
+              <p className="text-2xl font-bold text-warning">{esgData.portfolioMetrics.carbonIntensity}</p>
               <p className="text-xs text-muted-foreground">tCO2e/revenue</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-muted-foreground">Diversity Ratio</p>
-              <p className="text-2xl font-bold text-blue-600">{Math.round(esgData.portfolioMetrics.diversityRatio * 100)}%</p>
+              <p className="text-2xl font-bold text-primary">{Math.round(esgData.portfolioMetrics.diversityRatio * 100)}%</p>
             </div>
           </div>
         </CardContent>
@@ -447,7 +447,7 @@ export default function ESGRiskIntegrator() {
                           </div>
                           <div>
                             <span className="text-muted-foreground">Financial Impact:</span>
-                            <p className="font-medium text-red-600">{formatCurrency(risk.financialImpact)}</p>
+                            <p className="font-medium text-destructive">{formatCurrency(risk.financialImpact)}</p>
                           </div>
                           <div>
                             <span className="text-muted-foreground">Category:</span>
@@ -565,9 +565,9 @@ export default function ESGRiskIntegrator() {
             <div className="space-y-4">
               {esgData.alerts.map(alert => (
                 <div key={alert.id} className={`p-4 border-l-4 rounded-lg ${
-                  alert.severity === 'HIGH' ? 'border-l-red-600 bg-red-50' :
-                  alert.severity === 'MEDIUM' ? 'border-l-yellow-600 bg-yellow-50' :
-                  'border-l-green-600 bg-green-50'
+                  alert.severity === 'HIGH' ? 'border-l-red-600 bg-destructive/5' :
+                  alert.severity === 'MEDIUM' ? 'border-l-yellow-600 bg-warning/5' :
+                  'border-l-green-600 bg-success/5'
                 }`}>
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -585,7 +585,7 @@ export default function ESGRiskIntegrator() {
                         </div>
                         <div>
                           <span className="text-muted-foreground">Financial Impact:</span>
-                          <p className={`font-medium ${alert.financialImpact < 0 ? 'text-green-600' : 'text-red-600'}`}>
+                          <p className={`font-medium ${alert.financialImpact < 0 ? 'text-success' : 'text-destructive'}`}>
                             {formatCurrency(alert.financialImpact)}
                           </p>
                         </div>
@@ -630,7 +630,7 @@ export default function ESGRiskIntegrator() {
                 </div>
                 <div>
                   <span className="text-muted-foreground">Temperature Alignment:</span>
-                  <p className={`font-medium ${esgData.climateMetrics.temperatureAlignment <= 2.0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className={`font-medium ${esgData.climateMetrics.temperatureAlignment <= 2.0 ? 'text-success' : 'text-destructive'}`}>
                     {esgData.climateMetrics.temperatureAlignment}°C
                   </p>
                 </div>
@@ -668,7 +668,7 @@ export default function ESGRiskIntegrator() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Industry Average</p>
-              <p className="text-2xl font-bold text-gray-600">{esgData.benchmarks.industry}</p>
+              <p className="text-2xl font-bold text-muted-foreground">{esgData.benchmarks.industry}</p>
               <div className="mt-2">
                 <Badge variant="outline" size="sm">
                   {esgData.overallScore.composite > esgData.benchmarks.industry ? '+' : ''}
@@ -678,7 +678,7 @@ export default function ESGRiskIntegrator() {
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Peer Average</p>
-              <p className="text-2xl font-bold text-blue-600">{esgData.benchmarks.peers}</p>
+              <p className="text-2xl font-bold text-primary">{esgData.benchmarks.peers}</p>
               <div className="mt-2">
                 <Badge variant="outline" size="sm">
                   {esgData.overallScore.composite > esgData.benchmarks.peers ? '+' : ''}
@@ -688,7 +688,7 @@ export default function ESGRiskIntegrator() {
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Best in Class</p>
-              <p className="text-2xl font-bold text-green-600">{esgData.benchmarks.bestInClass}</p>
+              <p className="text-2xl font-bold text-success">{esgData.benchmarks.bestInClass}</p>
               <div className="mt-2">
                 <Badge variant="outline" size="sm">
                   {esgData.overallScore.composite > esgData.benchmarks.bestInClass ? '+' : ''}
@@ -698,7 +698,7 @@ export default function ESGRiskIntegrator() {
             </div>
             <div className="text-center p-4 border border-border rounded-lg">
               <p className="text-sm text-muted-foreground mb-2">Market Average</p>
-              <p className="text-2xl font-bold text-purple-600">{esgData.benchmarks.marketAverage}</p>
+              <p className="text-2xl font-bold text-primary">{esgData.benchmarks.marketAverage}</p>
               <div className="mt-2">
                 <Badge variant="outline" size="sm">
                   {esgData.overallScore.composite > esgData.benchmarks.marketAverage ? '+' : ''}

@@ -6,7 +6,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import Button from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -259,7 +259,7 @@ const TenantManagementDashboard = ({
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-blue-600" />
+              <Building2 className="w-4 h-4 text-primary" />
               <div>
                 <p className="text-sm text-gray-600">Total Organizations</p>
                 <p className="text-2xl font-bold">{organizations.length}</p>
@@ -271,10 +271,10 @@ const TenantManagementDashboard = ({
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-green-600" />
+              <CheckCircle className="w-4 h-4 text-success" />
               <div>
                 <p className="text-sm text-gray-600">Active</p>
-                <p className="text-2xl font-bold text-green-600">
+                <p className="text-2xl font-bold text-success">
                   {organizations.filter(org => org.status === 'active').length}
                 </p>
               </div>
@@ -285,10 +285,10 @@ const TenantManagementDashboard = ({
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-blue-600" />
+              <Clock className="w-4 h-4 text-primary" />
               <div>
                 <p className="text-sm text-gray-600">Trial</p>
-                <p className="text-2xl font-bold text-blue-600">
+                <p className="text-2xl font-bold text-primary">
                   {organizations.filter(org => org.plan === 'trial').length}
                 </p>
               </div>
@@ -412,7 +412,7 @@ const TenantManagementDashboard = ({
                             variant="ghost"
                             size="sm"
                             onClick={() => deleteOrganization(org.id)}
-                            className="text-red-600 hover:text-red-700"
+                            className="text-destructive hover:text-red-700"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>

@@ -209,17 +209,17 @@ const ScenarioPlanning = ({
   };
 
   const getImpactColor = (value) => {
-    if (value > 10) return 'text-green-600';
+    if (value > 10) return 'text-success';
     if (value > 0) return 'text-green-500';
     if (value > -10) return 'text-orange-500';
-    return 'text-red-600';
+    return 'text-destructive';
   };
 
   const getImpactIcon = (value) => {
-    if (value > 5) return <TrendingUp className="h-4 w-4 text-green-600" />;
+    if (value > 5) return <TrendingUp className="h-4 w-4 text-success" />;
     if (value > 0) return <TrendingUp className="h-4 w-4 text-green-500" />;
     if (value > -5) return <TrendingDown className="h-4 w-4 text-orange-500" />;
-    return <TrendingDown className="h-4 w-4 text-red-600" />;
+    return <TrendingDown className="h-4 w-4 text-destructive" />;
   };
 
   const currentScenario = scenarios.find(s => s.id === activeScenario);
@@ -390,11 +390,11 @@ const ScenarioPlanning = ({
 
             <div className="mt-4 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
               <div className="flex items-center space-x-2 mb-1">
-                <CheckCircle2 className="h-4 w-4 text-blue-600" />
+                <CheckCircle2 className="h-4 w-4 text-primary" />
                 <span className="font-medium text-blue-900">Scenario Probability</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-2xl font-bold text-blue-600">
+                <span className="text-2xl font-bold text-primary">
                   {Math.round(currentScenario.probability * 100)}%
                 </span>
                 <Badge variant="outline" className={currentScenario.textColor}>
@@ -422,7 +422,7 @@ const ScenarioPlanning = ({
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">90th Percentile</span>
-                <span className="font-semibold text-green-600">
+                <span className="font-semibold text-success">
                   +{simulationResults.portfolioValue.p90}%
                 </span>
               </div>
@@ -434,7 +434,7 @@ const ScenarioPlanning = ({
               </div>
               <div className="flex justify-between items-center font-medium">
                 <span className="text-gray-700">Expected (50th)</span>
-                <span className="text-blue-600">
+                <span className="text-primary">
                   +{simulationResults.portfolioValue.p50}%
                 </span>
               </div>
@@ -491,7 +491,7 @@ const ScenarioPlanning = ({
               <div className="pt-2 border-t border-gray-200">
                 <div className="flex justify-between items-center font-medium">
                   <span className="text-gray-700">Total Value</span>
-                  <span className="text-green-600">
+                  <span className="text-success">
                     ${simulationResults.exitOpportunities.totalValue}M
                   </span>
                 </div>

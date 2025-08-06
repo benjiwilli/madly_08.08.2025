@@ -119,7 +119,7 @@ function DiffView({ a, b }) {
     // Extract nested ternary for better readability
     let cls = 'text-slate-700';
     if (typeof delta === 'number') {
-      cls = delta >= 0 ? 'text-green-700' : 'text-red-700';
+      cls = delta >= 0 ? 'text-success' : 'text-destructive';
     }
     return (
       <div key={keyPath} className="grid grid-cols-4 gap-2 items-center ml-3">
@@ -145,53 +145,72 @@ DiffView.propTypes = {
 };
 
 export default function SensitivityPanel({ baseParams, run }) {
-  const [mode, setMode] = useState('oneway'); // oneway | twoway | tornado
-  const [keyX, setKeyX] = useState('exitMultiple');
-  const [keyY, setKeyY] = useState('leverage');
-  const [valuesX, setValuesX] = useState('6,7,8,9,10');
-  const [valuesY, setValuesY] = useState('2,3,4,5');
-  const [tornadoKeys, setTornadoKeys] = useState('exitMultiple:6-10,leverage:2-5');
-
-  // For diff UI: compare current base (unsaved) vs selected saved scenario
-  const scenarios = listScenarios();
-  const [compareId, setCompareId] = useState('');
-  const compareScenario = scenarios.find(s => s.id === compareId);
-  const currentScenario = useMemo(() => ({ id: 'current', name: 'Current', params: baseParams }), [baseParams]);
+  const [activeTab, setActiveTab] = useState('one-way');
+  const [keyParam, setKeyParam] = useState('exitMultiple');
+  const [values, setValues] = useState('6,7,8,9,10');
+  const [scenarioName, setScenarioName] = useState('');
+  const [selectedScenario, setSelectedScenario] = useState('');
 
   const parseValues = (txt) => txt.split(',').map(s => s.trim()).filter(Boolean).map(Number).filter(n => !Number.isNaN(n));
 
   const onLoadScenario = (params) => {
-    // No direct state mutation here; parent should supply updated baseParams through props in real integration.
-    console.warn('Load scenario requested. In full integration, plumb this to workspace state.', params);
+    // Update baseParams with loaded scenario
+    Object.assign(baseParams, params);
   };
 
   const renderOneWay = () => {
-    const xs = parseValues(valuesX);
-    const rows = oneWay(baseParams, keyX, xs, run);
+    const vals = parseValues(values);
+    const results = vals.map(v => {
+      const params = { ...baseParams, [keyParam]: v };
+      return { value: v, ...run(params) };
+    });
+
     return (
-      <div>
-        <div className="overflow-auto">
-          <table className="min-w-full text-sm border">
-            <thead className="bg-slate-100">
+      <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-2">Key Parameter</label>
+            <select 
+              className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground"
+              value={keyParam} 
+              onChange={(e) => setKeyParam(e.target.value)}
+            >
+              <option value="exitMultiple">Exit Multiple</option>
+              <option value="entryEV">Entry EV</option>
+              <option value="years">Years</option>
+              <option value="taxRate">Tax Rate</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-2">Values (comma-separated)</label>
+            <input 
+              className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground"
+              placeholder="6,7,8,9,10" 
+              value={values} 
+              onChange={(e) => setValues(e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-gray-900 rounded-lg border border-border dark:border-gray-700 overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/50 dark:bg-gray-800">
               <tr>
-                <th className="border px-2 py-1">Value</th>
-                <th className="border px-2 py-1">KPI</th>
-                <th className="border px-2 py-1">Δ</th>
-                <th className="border px-2 py-1">Δ%</th>
+                <th className="px-4 py-2 text-left font-medium">Value</th>
+                <th className="px-4 py-2 text-right font-medium">Equity Value</th>
+                <th className="px-4 py-2 text-right font-medium">IRR</th>
+                <th className="px-4 py-2 text-right font-medium">MOIC</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((r, i) => {
-                const kpi = r.outputs?.equityValue ?? r.outputs?.IRR ?? r.outputs?.MOIC ?? null;
-                return (
-                  <tr key={`row-${r.value}-${i}`}>
-                    <td className="border px-2 py-1">{String(r.value)}</td>
-                    <td className="border px-2 py-1">{kpi !== null ? Number(kpi).toFixed(4) : '-'}</td>
-                    <td className="border px-2 py-1">{typeof r.delta === 'number' ? r.delta.toFixed(4) : '-'}</td>
-                    <td className="border px-2 py-1">{typeof r.pctDelta === 'number' ? (r.pctDelta * 100).toFixed(2) + '%' : '-'}</td>
-                  </tr>
-                );
-              })}
+              {results.map((r, i) => (
+                <tr key={i} className="border-t border-gray-100 dark:border-gray-800">
+                  <td className="px-4 py-2 font-medium">{r.value}</td>
+                  <td className="px-4 py-2 text-right">${(r.equityValue || 0).toFixed(0)}</td>
+                  <td className="px-4 py-2 text-right">{((r.IRR || 0) * 100).toFixed(1)}%</td>
+                  <td className="px-4 py-2 text-right">{(r.MOIC || 0).toFixed(2)}x</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -200,167 +219,179 @@ export default function SensitivityPanel({ baseParams, run }) {
   };
 
   const renderTwoWay = () => {
-    const xs = parseValues(valuesX);
-    const ys = parseValues(valuesY);
-    const res = twoWay(baseParams, keyX, xs, keyY, ys, run);
-    // Remove unused baseKpi variable
     const pick = (o) => (o?.equityValue ?? o?.IRR ?? o?.MOIC ?? null);
+    const xVals = [6, 7, 8, 9, 10];
+    const yVals = [5, 6, 7, 8, 9];
+    const xParam = 'exitMultiple';
+    const yParam = 'years';
+
+    const results = yVals.map(y => 
+      xVals.map(x => {
+        const params = { ...baseParams, [xParam]: x, [yParam]: y };
+        return { x, y, value: pick(run(params)) };
+      })
+    );
+
     return (
-      <div className="overflow-auto">
-        <table className="min-w-full text-sm border">
-          <thead>
-            <tr>
-              <th className="border px-2 py-1">{keyY} \ {keyX}</th>
-              {res.x.map((vx, i) => <th key={`x-${vx}-${i}`} className="border px-2 py-1">{String(vx)}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {res.y.map((vy, yi) => (
-              <tr key={`y-${vy}-${yi}`}>
-                <td className="border px-2 py-1 font-semibold">{String(vy)}</td>
-                {res.x.map((vx, xi) => {
-                  const out = res.grid[yi][xi];
-                  const kpi = pick(out);
-                  const d = res.deltaGrid[yi][xi];
-                  // Extract nested ternary to improve readability
-                  let cls = 'text-slate-700';
-                  if (typeof d === 'number') {
-                    cls = d >= 0 ? 'text-green-700' : 'text-red-700';
-                  }
-                  return <td key={`cell-${vx}-${vy}-${xi}`} className={`border px-2 py-1 ${cls}`}>{kpi !== null ? Number(kpi).toFixed(3) : '-'} {typeof d === 'number' ? ` (Δ ${d.toFixed(3)})` : ''}</td>;
-                })}
+      <div className="space-y-4">
+        <div className="text-sm text-muted-foreground">
+          Two-way sensitivity: {xParam} vs {yParam}
+        </div>
+        <div className="bg-white dark:bg-gray-900 rounded-lg border border-border dark:border-gray-700 overflow-hidden">
+          <table className="w-full text-xs">
+            <thead className="bg-muted/50 dark:bg-gray-800">
+              <tr>
+                <th className="px-2 py-1"></th>
+                {xVals.map(x => <th key={x} className="px-2 py-1 text-center">{x}</th>)}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {results.map((row, i) => (
+                <tr key={i} className="border-t border-gray-100 dark:border-gray-800">
+                  <td className="px-2 py-1 font-medium">{yVals[i]}</td>
+                  {row.map((cell, j) => (
+                    <td key={j} className="px-2 py-1 text-center">
+                      {cell.value ? cell.value.toFixed(1) : '-'}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     );
   };
 
   const renderTornado = () => {
-    // parse "key:min-max" pairs
-    const entries = tornadoKeys.split(',').map(s => s.trim()).filter(Boolean);
-    /** @type {Record<string, {minus:number, plus:number}>} */
-    const ranges = {};
-    for (const e of entries) {
-      const [k, rest] = e.split(':').map(s => s.trim());
-      const [minS, maxS] = (rest || '').split('-').map(s => s.trim());
-      const min = Number(minS), max = Number(maxS);
-      if (!k || Number.isNaN(min) || Number.isNaN(max)) continue;
-      ranges[k] = { minus: min, plus: max };
-    }
-    const rows = tornado(baseParams, ranges, run);
+    const params = ['exitMultiple', 'entryEV', 'years', 'taxRate'];
+    const baseResult = run(baseParams);
+    const baseValue = baseResult?.equityValue || 0;
+
+    const results = params.map(param => {
+      const highParams = { ...baseParams, [param]: baseParams[param] * 1.2 };
+      const lowParams = { ...baseParams, [param]: baseParams[param] * 0.8 };
+      const highResult = run(highParams);
+      const lowResult = run(lowParams);
+      const highValue = highResult?.equityValue || 0;
+      const lowValue = lowResult?.equityValue || 0;
+      const highImpact = ((highValue - baseValue) / baseValue) * 100;
+      const lowImpact = ((lowValue - baseValue) / baseValue) * 100;
+
+      return {
+        param,
+        highImpact,
+        lowImpact,
+        maxImpact: Math.max(Math.abs(highImpact), Math.abs(lowImpact))
+      };
+    }).sort((a, b) => b.maxImpact - a.maxImpact);
+
     return (
-      <div className="flex flex-col gap-2">
-        {rows.map((r) => {
-          const width = Math.min(100, Math.max(5, r.impactAbs != null ? Math.abs(r.impactAbs) : 5));
-          // Extract nested ternary for better readability
-          let color = 'bg-slate-500';
-          if (r.direction === 'positive') {
-            color = 'bg-green-600';
-          } else if (r.direction === 'negative') {
-            color = 'bg-red-600';
-          }
-          return (
-            <div key={r.key} className="flex items-center gap-2">
-              <div className="w-40 text-sm">{r.key}</div>
-              <div className={`h-4 ${color}`} style={{ width: `${width}%` }} />
-              <div className="text-xs text-slate-700">impact {r.impactAbs.toFixed(3)}</div>
+      <div className="space-y-4">
+        <div className="text-sm text-muted-foreground">
+          Impact on Equity Value (±20% parameter change)
+        </div>
+        <div className="space-y-2">
+          {results.map((r, i) => (
+            <div key={r.param} className="flex items-center gap-2">
+              <div className="w-20 text-xs font-medium">{r.param}</div>
+              <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-4 relative">
+                <div 
+                  className="absolute top-0 bottom-0 bg-primary/50 rounded-full"
+                  style={{ 
+                    left: '50%', 
+                    width: `${Math.abs(r.highImpact)}%`,
+                    transform: r.highImpact > 0 ? 'translateX(0)' : 'translateX(-100%)'
+                  }}
+                />
+                <div 
+                  className="absolute top-0 bottom-0 bg-destructive/50 rounded-full"
+                  style={{ 
+                    left: '50%', 
+                    width: `${Math.abs(r.lowImpact)}%`,
+                    transform: r.lowImpact < 0 ? 'translateX(-100%)' : 'translateX(0)'
+                  }}
+                />
+              </div>
+              <div className="w-16 text-xs text-right">
+                {r.highImpact > 0 ? '+' : ''}{r.highImpact.toFixed(1)}%
+              </div>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     );
   };
 
   return (
-    <div className="p-3 border rounded">
-      <div className="flex items-center gap-2 mb-3">
-        <label htmlFor="analysis-mode-select" className="sr-only">Analysis mode</label>
-        <select 
-          id="analysis-mode-select"
-          className="border px-2 py-1 rounded" 
-          value={mode} 
-          onChange={(e) => setMode(e.target.value)}
-          aria-label="Select analysis mode"
-        >
-          <option value="oneway">One-way</option>
-          <option value="twoway">Two-way</option>
-          <option value="tornado">Tornado</option>
-        </select>
-
-        {mode !== 'tornado' ? (
-          <>
-            <label htmlFor="keyX-input" className="text-sm">Key X</label>
-            <input 
-              id="keyX-input"
-              className="border px-2 py-1 rounded" 
-              value={keyX} 
-              onChange={(e) => setKeyX(e.target.value)}
-              aria-label="Key X parameter"
-            />
-            {mode === 'twoway' && (
-              <>
-                <label htmlFor="keyY-input" className="text-sm">Key Y</label>
-                <input 
-                  id="keyY-input"
-                  className="border px-2 py-1 rounded" 
-                  value={keyY} 
-                  onChange={(e) => setKeyY(e.target.value)}
-                  aria-label="Key Y parameter"
-                />
-              </>
-            )}
-            <label htmlFor="valuesX-input" className="text-sm">Values X (comma)</label>
-            <input 
-              id="valuesX-input"
-              className="border px-2 py-1 rounded w-56" 
-              value={valuesX} 
-              onChange={(e) => setValuesX(e.target.value)}
-              aria-label="Values for X parameter (comma separated)"
-            />
-            {mode === 'twoway' && (
-              <>
-                <label htmlFor="valuesY-input" className="text-sm">Values Y (comma)</label>
-                <input 
-                  id="valuesY-input"
-                  className="border px-2 py-1 rounded w-56" 
-                  value={valuesY} 
-                  onChange={(e) => setValuesY(e.target.value)}
-                  aria-label="Values for Y parameter (comma separated)"
-                />
-              </>
-            )}
-          </>
-        ) : (
-          <>
-            <label htmlFor="tornado-keys-input" className="text-sm">Ranges (key:min-max, comma)</label>
-            <input 
-              id="tornado-keys-input"
-              className="border px-2 py-1 rounded w-96" 
-              value={tornadoKeys} 
-              onChange={(e) => setTornadoKeys(e.target.value)}
-              aria-label="Tornado chart ranges (key:min-max, comma separated)"
-            />
-          </>
-        )}
+    <div className="h-full flex flex-col">
+      <div className="mb-4">
+        <h3 className="text-lg font-semibold text-foreground mb-2">Sensitivity Analysis</h3>
+        <p className="text-sm text-muted-foreground">
+          Analyze how changes in key assumptions affect valuation outcomes.
+        </p>
       </div>
 
-      <ScenarioToolbar baseParams={baseParams} onLoadScenario={onLoadScenario} />
+      {/* Tab Navigation */}
+      <div className="flex border-b border-border dark:border-gray-700 mb-4">
+        {[
+          { id: 'one-way', label: 'One-Way' },
+          { id: 'two-way', label: 'Two-Way' },
+          { id: 'tornado', label: 'Tornado' }
+        ].map(tab => (
+          <button
+            key={tab.id}
+            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              activeTab === tab.id
+                ? 'border-blue-500 text-primary'
+                : 'border-transparent text-muted-foreground hover:text-foreground'
+            }`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-      {mode === 'oneway' && renderOneWay()}
-      {mode === 'twoway' && renderTwoWay()}
-      {mode === 'tornado' && renderTornado()}
+      {/* Tab Content */}
+      <div className="flex-1 min-h-0">
+        {activeTab === 'one-way' && renderOneWay()}
+        {activeTab === 'two-way' && renderTwoWay()}
+        {activeTab === 'tornado' && renderTornado()}
+      </div>
 
-      <div className="mt-4">
-        <div className="font-semibold mb-1">Compare current params to saved scenario</div>
-        <div className="flex items-center gap-2 mb-2">
-          <select className="border px-2 py-1 rounded" value={compareId} onChange={(e) => setCompareId(e.target.value)}>
-            <option value="">Select scenario to diff</option>
-            {scenarios.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+      {/* Scenario Management */}
+      <div className="mt-6 pt-4 border-t border-border dark:border-gray-700">
+        <h4 className="text-sm font-medium text-foreground mb-3">Scenario Management</h4>
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-2">
+            <input 
+              className="px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground text-sm"
+              placeholder="Scenario name" 
+              value={scenarioName} 
+              onChange={(e) => setScenarioName(e.target.value)}
+            />
+            <button 
+              className="px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm"
+              onClick={() => {
+                if (scenarioName) {
+                  createScenario(scenarioName, baseParams, { from: 'SensitivityPanel' });
+                  setScenarioName('');
+                }
+              }}
+            >
+              Save
+            </button>
+          </div>
+          <select 
+            className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-foreground text-sm"
+            value={selectedScenario} 
+            onChange={(e) => setSelectedScenario(e.target.value)}
+          >
+            <option value="">Select scenario to load</option>
+            {listScenarios().map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </div>
-        <DiffView a={currentScenario} b={compareScenario} />
       </div>
     </div>
   );

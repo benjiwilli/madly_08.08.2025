@@ -318,8 +318,8 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
     <div className="space-y-8">
       {/* LBO Summary Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-green-200">
-          <div className="text-sm font-medium text-green-600 mb-1">Target IRR</div>
+        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-success/20">
+          <div className="text-sm font-medium text-success mb-1">Target IRR</div>
           <div className="text-2xl font-bold text-green-900">
             {(lboModel.returns.irr * 100).toFixed(1)}%
           </div>
@@ -328,8 +328,8 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
-          <div className="text-sm font-medium text-blue-600 mb-1">MOIC</div>
+        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+          <div className="text-sm font-medium text-primary mb-1">MOIC</div>
           <div className="text-2xl font-bold text-blue-900">
             {lboModel.returns.moic.toFixed(1)}x
           </div>
@@ -339,7 +339,7 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
         </div>
 
         <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
-          <div className="text-sm font-medium text-purple-600 mb-1">Entry Multiple</div>
+          <div className="text-sm font-medium text-primary mb-1">Entry Multiple</div>
           <div className="text-2xl font-bold text-purple-900">
             {(lboSettings.entryValuation / (operationalProjections.revenue[0] * operationalProjections.ebitdaMargin[0])).toFixed(1)}x
           </div>
@@ -349,7 +349,7 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
         </div>
 
         <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
-          <div className="text-sm font-medium text-orange-600 mb-1">Exit Multiple</div>
+          <div className="text-sm font-medium text-warning mb-1">Exit Multiple</div>
           <div className="text-2xl font-bold text-orange-900">
             {exitAssumptions.exitMultiple.toFixed(1)}x
           </div>
@@ -361,16 +361,16 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
 
       {/* Sources and Uses */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Sources & Uses</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Sources & Uses</h3>
           
           <div className="grid grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-gray-700 mb-3">Uses of Funds</h4>
+              <h4 className="font-medium text-foreground mb-3">Uses of Funds</h4>
               <div className="space-y-2">
                 {Object.entries(lboModel.sourcesUses.uses).map(([key, value]) => (
                   <div key={key} className="flex justify-between">
-                    <span className="text-sm text-gray-600 capitalize">
+                    <span className="text-sm text-muted-foreground capitalize">
                       {key.replace(/([A-Z])/g, ' $1')}
                     </span>
                     <span className="font-medium">${value.toFixed(0)}M</span>
@@ -380,11 +380,11 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
             </div>
 
             <div>
-              <h4 className="font-medium text-gray-700 mb-3">Sources of Funds</h4>
+              <h4 className="font-medium text-foreground mb-3">Sources of Funds</h4>
               <div className="space-y-2">
                 {Object.entries(lboModel.sourcesUses.sources).map(([key, value]) => (
                   <div key={key} className="flex justify-between">
-                    <span className="text-sm text-gray-600 capitalize">
+                    <span className="text-sm text-muted-foreground capitalize">
                       {key.replace(/([A-Z])/g, ' $1')}
                     </span>
                     <span className="font-medium">${value.toFixed(0)}M</span>
@@ -396,8 +396,8 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
         </div>
 
         {/* Value Creation Waterfall */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Value Creation Analysis</h3>
+        <div className="bg-white rounded-xl border border-border p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-4">Value Creation Analysis</h3>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={waterfallData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
@@ -426,21 +426,21 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
       </div>
 
       {/* Financial Projections */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Financial Projections</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Financial Projections</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-2 font-medium text-gray-700">Metric</th>
+              <tr className="border-b border-border">
+                <th className="text-left py-2 font-medium text-foreground">Metric</th>
                 {lboModel.projections.map((proj, index) => (
-                  <th key={index} className="text-center py-2 font-medium text-gray-700">
+                  <th key={index} className="text-center py-2 font-medium text-foreground">
                     Year {proj.year}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="text-gray-600">
+            <tbody className="text-muted-foreground">
               <tr className="border-b border-gray-100">
                 <td className="py-2 font-medium">Revenue ($M)</td>
                 {lboModel.projections.map((proj, index) => (
@@ -483,31 +483,31 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
       </div>
 
       {/* Debt Structure Configuration */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Debt Structure</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Debt Structure</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {Object.entries(debtStructure).map(([tranche, details]) => (
             <div key={tranche} className="space-y-4">
-              <h4 className="font-medium text-gray-700 capitalize">
+              <h4 className="font-medium text-foreground capitalize">
                 {tranche.replace(/([A-Z])/g, ' $1')}
               </h4>
               
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                  <label className="block text-xs font-medium text-muted-foreground mb-1">
                     Amount ($M)
                   </label>
                   <input
                     type="number"
                     value={details.amount || details.commitment || 0}
                     onChange={(e) => handleDebtStructureChange(tranche, 'amount', e.target.value)}
-                    className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+                    className="w-full px-2 py-1 border border-border rounded text-sm"
                   />
                 </div>
                 
                 <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                  <label className="block text-xs font-medium text-muted-foreground mb-1">
                     Rate (%)
                   </label>
                   <input
@@ -515,20 +515,20 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
                     step="0.01"
                     value={(details.rate * 100).toFixed(2)}
                     onChange={(e) => handleDebtStructureChange(tranche, 'rate', Number(e.target.value) / 100)}
-                    className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+                    className="w-full px-2 py-1 border border-border rounded text-sm"
                   />
                 </div>
                 
                 {details.term && (
                   <div>
-                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">
                       Term (years)
                     </label>
                     <input
                       type="number"
                       value={details.term}
                       onChange={(e) => handleDebtStructureChange(tranche, 'term', e.target.value)}
-                      className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+                      className="w-full px-2 py-1 border border-border rounded text-sm"
                     />
                   </div>
                 )}
@@ -539,12 +539,12 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
       </div>
 
       {/* Covenant Analysis */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Covenant Analysis</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Covenant Analysis</h3>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div>
-            <h4 className="font-medium text-gray-700 mb-3">Leverage Covenant</h4>
+            <h4 className="font-medium text-foreground mb-3">Leverage Covenant</h4>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={lboModel.projections}>
@@ -576,7 +576,7 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
           </div>
 
           <div>
-            <h4 className="font-medium text-gray-700 mb-3">Interest Coverage</h4>
+            <h4 className="font-medium text-foreground mb-3">Interest Coverage</h4>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={lboModel.projections}>
@@ -610,9 +610,9 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
 
         {/* Covenant breach alerts */}
         {lboModel.covenantAnalysis.breaches.length > 0 && (
-          <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="mt-4 p-4 bg-destructive/5 border border-destructive/20 rounded-lg">
             <h5 className="font-medium text-red-800 mb-2">Covenant Breach Alert</h5>
-            <div className="text-sm text-red-700">
+            <div className="text-sm text-destructive">
               Potential breaches detected in year(s): {lboModel.covenantAnalysis.breaches.map(b => b.year).join(', ')}
             </div>
           </div>
@@ -620,23 +620,23 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
       </div>
 
       {/* Exit Scenarios */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Exit Scenarios</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Exit Scenarios</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {Object.entries(lboModel.exitScenarios).map(([key, scenario]) => (
-            <div key={key} className="bg-gray-50 rounded-lg p-4">
+            <div key={key} className="bg-muted/50 rounded-lg p-4">
               <div className="text-center">
-                <h4 className="font-medium text-gray-900 mb-2">{scenario.name}</h4>
-                <div className="text-2xl font-bold text-gray-900 mb-1">
+                <h4 className="font-medium text-foreground mb-2">{scenario.name}</h4>
+                <div className="text-2xl font-bold text-foreground mb-1">
                   ${(scenario.value / 1000).toFixed(1)}B
                 </div>
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-muted-foreground">
                   Probability: {(scenario.probability * 100).toFixed(0)}%
                 </div>
                 
-                <div className="mt-3 pt-3 border-t border-gray-200">
-                  <div className="text-xs text-gray-600">
+                <div className="mt-3 pt-3 border-t border-border">
+                  <div className="text-xs text-muted-foreground">
                     Equity Value: ${((scenario.value - lboModel.projections[lboModel.projections.length - 1].totalDebt) / 1000).toFixed(1)}B
                   </div>
                 </div>
@@ -647,25 +647,25 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
       </div>
 
       {/* Sensitivity Analysis Grid */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">IRR Sensitivity Analysis</h3>
+      <div className="bg-white rounded-xl border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">IRR Sensitivity Analysis</h3>
         
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr>
-                <th className="text-left p-2 border border-gray-200">Revenue Growth →<br />Exit Multiple ↓</th>
-                <th className="text-center p-2 border border-gray-200">-20%</th>
-                <th className="text-center p-2 border border-gray-200">-10%</th>
-                <th className="text-center p-2 border border-gray-200 bg-blue-50">Base</th>
-                <th className="text-center p-2 border border-gray-200">+10%</th>
-                <th className="text-center p-2 border border-gray-200">+20%</th>
+                <th className="text-left p-2 border border-border">Revenue Growth →<br />Exit Multiple ↓</th>
+                <th className="text-center p-2 border border-border">-20%</th>
+                <th className="text-center p-2 border border-border">-10%</th>
+                <th className="text-center p-2 border border-border bg-primary/5">Base</th>
+                <th className="text-center p-2 border border-border">+10%</th>
+                <th className="text-center p-2 border border-border">+20%</th>
               </tr>
             </thead>
             <tbody>
               {[-2, -1, 0, 1, 2].map(multipleShock => (
                 <tr key={multipleShock}>
-                  <td className="p-2 border border-gray-200 font-medium">
+                  <td className="p-2 border border-border font-medium">
                     {exitAssumptions.exitMultiple + multipleShock}x
                   </td>
                   {[-0.2, -0.1, 0, 0.1, 0.2].map(revenueShock => {
@@ -676,9 +676,9 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
                     return (
                       <td 
                         key={revenueShock} 
-                        className={`p-2 border border-gray-200 text-center ${
-                          isBase ? 'bg-blue-50 font-bold' : 
-                          scenario?.irr > lboModel.returns.irr ? 'bg-green-50' : 'bg-red-50'
+                        className={`p-2 border border-border text-center ${
+                          isBase ? 'bg-primary/5 font-bold' : 
+                          scenario?.irr > lboModel.returns.irr ? 'bg-success/5' : 'bg-destructive/5'
                         }`}
                       >
                         {((scenario?.irr || 0) * 100).toFixed(1)}%
