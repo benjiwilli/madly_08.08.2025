@@ -14,3 +14,6 @@ vite.config.*s.*
 personalaccesstoken.md
 *.pat
 *.token
+
+# Local Netlify folder
+.netlify

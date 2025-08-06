@@ -16,6 +16,11 @@ class MLInfrastructure {
     this.featureStore = new Map();
     this.dataProcessors = new Map();
     this.initializeInfrastructure();
+
+    // In-memory short-term caches (non-persistent)
+    this._telemetryBuffer = [];
+    this._industryCache = new Map(); // key: industry string, value: { data, ts }
+    this._industryCacheTTLms = 5 * 60 * 1000; // 5 minutes default
   }
 
   // =============================================================================
@@ -53,6 +58,66 @@ class MLInfrastructure {
     this.scheduler = new TrainingScheduler();
     
     this.initializeDefaultModels();
+  }
+
+  // =============================================================================
+  // LIGHTWEIGHT TELEMETRY AND CACHING HELPERS
+  // =============================================================================
+
+  /**
+   * Log telemetry in a standardized way for AI components.
+   * Buffers locally and writes through to multiTenantDB for durability.
+   * @param {string} toolName - component name e.g., 'autonomous_deal_intelligence'
+   * @param {Object} payload - telemetry payload (latency, metrics)
+   * @returns {Promise<boolean>}
+   */
+  async logTelemetry(toolName, payload = {}) {
+    try {
+      const record = {
+        event_type: `${toolName}_telemetry`,
+        payload,
+        created_at: new Date().toISOString()
+      };
+      this._telemetryBuffer.push(record);
+
+      // Write-through for now (can batch in future)
+      await multiTenantDB.query('ai_telemetry', {
+        operation: 'insert',
+        data: record,
+        allowSuperAdmin: true
+      });
+
+      return true;
+    } catch (e) {
+      console.warn('mlInfrastructure.logTelemetry failed:', e?.message || e);
+      return false;
+    }
+  }
+
+  /**
+   * Get cached competitive intelligence for an industry if fresh.
+   * @param {string} industry
+   * @returns {any|null}
+   */
+  getIndustryCIFromCache(industry) {
+    if (!industry) return null;
+    const entry = this._industryCache.get(industry);
+    if (!entry) return null;
+    if (Date.now() - entry.ts > this._industryCacheTTLms) {
+      this._industryCache.delete(industry);
+      return null;
+    }
+    return entry.data;
+  }
+
+  /**
+   * Set competitive intelligence industry cache.
+   * @param {string} industry
+   * @param {any} data
+   */
+  setIndustryCIToCache(industry, data) {
+    if (!industry) return;
+    this._industryCache.set(industry, { data, ts: Date.now() });
   }
 
   initializeDefaultModels() {
