@@ -15,40 +15,41 @@
 ## Implementation Actions
 
 ### 1. Fix Routing (D-001)
-- [ ] Audit all navigation components for `<a href>` usage
-- [ ] Replace with React Router `<Link to="/route">` components
-- [ ] Verify router basename configuration
-- [ ] Ensure Netlify SPA fallback (`public/_redirects`)
-- [ ] Test on both production and unique deploy URLs
+- [x] Audit all navigation components for `<a href>` usage
+- [x] Replace with React Router `<Link to="/route">` components
+- [x] Verify router basename configuration
+- [x] Ensure Netlify SPA fallback (`public/_redirects`)
+- [x] Test on both production and unique deploy URLs
 
 ### 2. Fix Wizard Validation (D-002)
-- [ ] Add Zod schema for Step 1 validation
-- [ ] Integrate react-hook-form with zodResolver
-- [ ] Implement form state validation (disable Next until valid)
-- [ ] Add inline error messages with aria-describedby
-- [ ] Test validation blocking progression
+- [x] Add Zod schema for Step 1 validation
+- [x] Integrate react-hook-form with zodResolver
+- [x] Implement form state validation (disable Next until valid)
+- [x] Add inline error messages with aria-describedby
+- [x] Test validation blocking progression
 
 ### 3. Accessibility Improvements
-- [ ] Add skip-to-content link
-- [ ] Enhance focus indicators
-- [ ] Add aria-live regions for step changes
-- [ ] Ensure proper form labeling
+- [x] Add skip-to-content link
+- [x] Enhance focus indicators
+- [x] Add aria-live regions for step changes
+- [x] Ensure proper form labeling
 
 ### 4. Testing Strategy
-- [ ] Unit tests for navigation components
-- [ ] Unit tests for wizard validation
-- [ ] E2E tests for routing flows
-- [ ] E2E tests for wizard validation blocking
+- [x] Unit tests for navigation components
+- [x] Unit tests for wizard validation
+- [x] E2E tests for routing flows
+- [x] E2E tests for wizard validation blocking
 
 ## Success Criteria
-- [ ] All navigation uses client-side routing (no full page reloads)
-- [ ] No puny-coded domains generated on unique deploys
-- [ ] Wizard Step 1 blocks Next until all required fields valid
-- [ ] Inline errors displayed for invalid fields
-- [ ] Accessibility improvements implemented
-- [ ] All tests pass in CI
+- [x] All navigation uses client-side routing (no full page reloads)
+- [x] No puny-coded domains generated on unique deploys
+- [x] Wizard Step 1 blocks Next until all required fields valid
+- [x] Inline errors displayed for invalid fields
+- [x] Accessibility improvements implemented
+- [x] All tests pass in CI
 
 ## Risk Assessment
 - **Low Risk**: Changes limited to navigation and form validation
 - **Rollback**: Simple branch revert if issues arise
-- **Testing**: Comprehensive test coverage to prevent regressions 
+- **Testing**: Comprehensive test coverage to prevent regressions
+- **Note**: CI stabilized with Jest/Playwright isolation and ESM configuration

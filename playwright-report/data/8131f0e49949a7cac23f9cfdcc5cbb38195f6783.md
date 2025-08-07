@@ -1,0 +1,284 @@
+# Page snapshot
+
+```yaml
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - navigation "Primary":
+    - link "Go to Dashboard":
+      - /url: /dashboard
+      - img "MAD LAB logo"
+    - img
+    - combobox "Search or press / to focus"
+    - button "Notifications (2 unread)":
+      - img
+      - text: "2"
+    - button "User menu":
+      - img
+  - status
+- button "Collapse sidebar":
+  - img
+  - text: Collapse
+- navigation "Main navigation":
+  - link "Dashboard Portfolio overview and KPIs":
+    - /url: /dashboard
+    - img
+    - text: Dashboard Portfolio overview and KPIs
+  - link "Enhanced Features BETA Beta features and advanced capabilities":
+    - /url: /enhanced-features-hub
+    - img
+    - text: Enhanced Features BETA Beta features and advanced capabilities
+  - button "Deal Management Complete deal lifecycle workflow":
+    - img
+    - text: Deal Management Complete deal lifecycle workflow
+  - button "Collapse section":
+    - img
+  - link "Pipeline & Sourcing Hub Manage deal flow and prospects":
+    - /url: /pipeline-sourcing-hub
+    - img
+    - text: Pipeline & Sourcing Hub Manage deal flow and prospects
+  - link "Deal Intake Upload and map deal data":
+    - /url: /deal-intake-wizard
+    - img
+    - text: Deal Intake Upload and map deal data
+  - link "Diligence Hub Due diligence management":
+    - /url: /diligence-hub
+    - img
+    - text: Diligence Hub Due diligence management
+  - link "Valuation Workbench Multiple valuation methods":
+    - /url: /deal-valuation-workbench
+    - img
+    - text: Valuation Workbench Multiple valuation methods
+  - link "IC Pack & Approvals Investment committee workflows":
+    - /url: /ic-pack
+    - img
+    - text: IC Pack & Approvals Investment committee workflows
+  - link "Deal Comparison Compare multiple opportunities":
+    - /url: /deal-comparison-analysis
+    - img
+    - text: Deal Comparison Compare multiple opportunities
+  - button "Portfolio Operations Portfolio company management":
+    - img
+    - text: Portfolio Operations Portfolio company management
+  - button "Collapse section":
+    - img
+  - link "Portfolio Operations Hub Portfolio company management and KPIs":
+    - /url: /portfolio-operations-hub
+    - img
+    - text: Portfolio Operations Hub Portfolio company management and KPIs
+  - link "Integration Tracker Track post-acquisition progress":
+    - /url: /integration-milestone-tracker
+    - img
+    - text: Integration Tracker Track post-acquisition progress
+  - link "Exit Readiness Pack Exit preparation and CIM generation":
+    - /url: /exit-readiness-pack
+    - img
+    - text: Exit Readiness Pack Exit preparation and CIM generation
+  - link "Financial Models Build custom models":
+    - /url: /financial-model-builder
+    - img
+    - text: Financial Models Build custom models
+  - button "Fund Administration Fund operations and LP management":
+    - img
+    - text: Fund Administration Fund operations and LP management
+  - button "Collapse section":
+    - img
+  - link "Fund Administration NAV calculations, capital calls, and LP reporting":
+    - /url: /fund-administration
+    - img
+    - text: Fund Administration NAV calculations, capital calls, and LP reporting
+  - link "Fund Formation & Legal Legal entity management and fund formation":
+    - /url: /fund-formation
+    - img
+    - text: Fund Formation & Legal Legal entity management and fund formation
+  - link "Investor Relations LP portal, quarterly reporting, and relationship management":
+    - /url: /investor-relations
+    - img
+    - text: Investor Relations LP portal, quarterly reporting, and relationship management
+  - link "Risk Management Portfolio risk monitoring and compliance":
+    - /url: /risk-management
+    - img
+    - text: Risk Management Portfolio risk monitoring and compliance
+  - button "Intelligence & Analytics Market insights and reporting":
+    - img
+    - text: Intelligence & Analytics Market insights and reporting
+  - button "Collapse section":
+    - img
+  - link "Market Intelligence Industry trends, deal database, and competitive analysis":
+    - /url: /market-intelligence
+    - img
+    - text: Market Intelligence Industry trends, deal database, and competitive analysis
+  - link "Reports & Analytics Generate custom reports":
+    - /url: /reporting-analytics-hub
+    - img
+    - text: Reports & Analytics Generate custom reports
+  - link "Scenario Planning Monte Carlo simulations and financial modeling":
+    - /url: /scenario-planning
+    - img
+    - text: Scenario Planning Monte Carlo simulations and financial modeling
+  - link "Data Room Automation Automated data room generation and management":
+    - /url: /data-room-automation
+    - img
+    - text: Data Room Automation Automated data room generation and management
+  - button "Platform Tools System management and support":
+    - img
+    - text: Platform Tools System management and support
+  - button "Collapse section":
+    - img
+  - link "Service Provider Management Vendor database, performance tracking, and cost optimization":
+    - /url: /service-provider-management
+    - img
+    - text: Service Provider Management Vendor database, performance tracking, and cost optimization
+  - link "Audit & Version Control Track changes and compliance":
+    - /url: /audit-trail-version-control
+    - img
+    - text: Audit & Version Control Track changes and compliance
+- link "Settings":
+  - /url: /settings
+  - img
+  - text: Settings
+- link "Help & Support":
+  - /url: /help
+  - img
+  - text: Help & Support
+- main "Application main content":
+  - heading "Application main content" [level=1]
+  - document "Deal Intake document":
+    - heading "Deal Intake" [level=1]
+    - banner "Breadcrumb navigation":
+      - navigation "Breadcrumb":
+        - list:
+          - listitem:
+            - link "Dashboard":
+              - /url: "#"
+          - listitem:
+            - link "Deal Intake":
+              - /url: "#"
+    - heading "Deal Intake" [level=2]
+    - button "Go to previous step": Back
+    - button "Switch to professional non-linear flow": Professional Flow
+    - region "Deal intake quick actions":
+      - button "Deal Info":
+        - img
+        - text: Deal Info
+      - button "Upload Files":
+        - img
+        - text: Upload Files
+      - button "Due Diligence":
+        - img
+        - text: Due Diligence
+      - button "AI Analysis":
+        - img
+        - text: AI Analysis
+      - button "Map Data":
+        - img
+        - text: Map Data
+      - button "Validation":
+        - img
+        - text: Validation
+      - button "Review":
+        - img
+        - text: Review
+      - text: "Score: — Risk: —"
+    - region "Deal intake step content":
+      - img
+      - heading "Deal Information" [level=1]
+      - paragraph: Enter comprehensive information about the target acquisition to begin your deal evaluation process
+      - heading "Basic Information" [level=3]:
+        - img
+        - text: Basic Information
+      - text: Deal Name *
+      - textbox "Deal Name *": Test Deal
+      - text: Target Company *
+      - textbox "Target Company *": Test Company
+      - text: Location
+      - textbox "Location"
+      - text: Sector
+      - button "Sector" [expanded]:
+        - text: Select an option
+        - img
+      - combobox:
+        - option "Select..." [selected]
+        - option "Healthcare"
+        - option "Technology"
+        - option "Manufacturing"
+        - option "Retail"
+        - option "Financial Services"
+        - option "Real Estate"
+        - option "Energy"
+        - option "Consumer Goods"
+        - option "Other"
+      - listbox:
+        - option "Healthcare"
+        - option "Technology"
+        - option "Manufacturing"
+        - option "Retail"
+        - option "Financial Services"
+        - option "Real Estate"
+        - option "Energy"
+        - option "Consumer Goods"
+        - option "Other"
+      - text: Deal Type
+      - button "Deal Type":
+        - text: Select an option
+        - img
+      - combobox:
+        - option "Select..." [selected]
+        - option "Buyout"
+        - option "Growth Equity"
+        - option "Venture Capital"
+        - option "Distressed"
+        - option "Real Estate"
+        - option "Infrastructure"
+      - text: Priority
+      - button "Priority":
+        - text: Medium
+        - img
+      - combobox:
+        - option "Select..."
+        - option "Low"
+        - option "Medium" [selected]
+        - option "High"
+        - option "Urgent"
+      - heading "Financial Information" [level=3]:
+        - img
+        - text: Financial Information
+      - text: Deal Size (USD)
+      - spinbutton "Deal Size (USD)": "1000000"
+      - text: Expected IRR (%)
+      - spinbutton "Expected IRR (%)"
+      - text: Equity Contribution (USD)
+      - spinbutton "Equity Contribution (USD)"
+      - text: Debt Financing (USD)
+      - spinbutton "Debt Financing (USD)"
+      - text: Hold Period (Years)
+      - spinbutton "Hold Period (Years)"
+      - text: Expected Close Date
+      - textbox "Expected Close Date"
+      - heading "Additional Information" [level=3]:
+        - img
+        - text: Additional Information
+      - text: Current Status
+      - button "Current Status":
+        - text: Prospecting
+        - img
+      - combobox:
+        - option "Select..."
+        - option "Prospecting" [selected]
+        - option "IOI Submitted"
+        - option "LOI Signed"
+        - option "Due Diligence"
+        - option "Negotiation"
+        - option "Closing"
+      - text: Deal Source
+      - textbox "Deal Source": Direct Outreach
+      - text: Description
+      - textbox "Description": This is a test description that meets the minimum length requirement.
+    - region "Deal intake navigation":
+      - button "Previous step" [disabled]: Previous
+      - text: Step 1 of 7
+      - button "Next step": Next
+    - button "Save draft": Save
+    - button "Export deal": Export
+    - button "Share deal": Share
+```

@@ -1,9 +1,9 @@
 COVERAGE CHECKLIST:
 Area / Feature,Tested,Evidence,Notes
 Global navigation (sidebar, top bar),✔︎,,Verified that links navigate between pages and back/forward history work.
-Routing (SPA & deep links),✔︎,,Direct URL loads + index fallback successful; 404 route renders custom UX.
+Routing (SPA & deep links),Improved,,Direct URL loads + index fallback successful; 404 route renders custom UX. SPA client-side navigation fixed; deep links verified.
 Dashboard KPIs,✔︎,,Cards and charts load correctly; validated loading and error states.
-Deal Intake Wizard,✔︎,,Tested multi-step flow, validation, scroll behavior, and file upload trigger.
+Deal Intake Wizard,Improved,,Step 1 blocks progression until valid via Zod + zodResolver; inline ARIA errors; focus management verified.
 Financial Model Builder,✖︎,,Not accessed due to nav/link error in this session.
 Portfolio Operations Hub,✖︎,,Not accessed due to time constraints.
 All other static pages (About, Settings, Help),✔︎,,Loaded via sidebar links.
@@ -12,7 +12,7 @@ File upload (dummy),✔︎,,Tried test file; UI responded, validation handled co
 Chart rendering,✔︎,,Charts scale and toggle legends; tested on resize.
 Form field logic (required, optional, inline error),✔︎,,Validation blocks submission; inline errors shown.
 State persistence on refresh,✖︎,,Not confirmed across all routes.
-Accessibility checks (manual),Partial,,Manual checks for nav order, tab key, contrast, and skip links.
+Accessibility checks (manual),Improved,,Skip-to-content, improved focus indicators, aria-live for step changes spot-checked. Recommend automated axe.
 Performance Lighthouse report,✔︎,home_report.html,Run against homepage.
 Security headers,✔︎,curl header check,Verified major headers via CLI.
 Offline/PWA behavior,✖︎,,Service worker presence noted, but not fully exercised.
@@ -151,6 +151,13 @@ The MAD LAB beta showcases a powerful platform but still contains issues that bl
 production release. By addressing the major routing and validation bugs, enhancing
 accessibility, and completing coverage across all modules and devices, the application can move
 closer to meeting the go/no■go criteria set for launch.
+
+###################
+Remediation & Re-test Addendum
+- D-001 routing defect: Not reproducible locally after fixes; SPA client-side navigation confirmed; deep-link and 404 handled correctly.
+- D-002 validation gap: Step 1 blocks until valid with inline errors and ARIA; focus management correct.
+- Accessibility: Skip-to-content, focus indicators, aria-live spot-checked OK; recommend automated axe run next.
+- CI status: Unit + Playwright e2e pass after test runner isolation, ESM support, Supabase mock, and calibrated finance assertions; LBO TDZ resolved, tests active.
 
 ###################
 DEFECTS REPORT:

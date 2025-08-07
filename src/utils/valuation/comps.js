@@ -262,3 +262,39 @@ export function applyToTarget(dist, target) {
 
   return { intervals, EVRange, equityRange };
 }
+
+/**
+* Primary comparable selection (permissive filter to avoid zero-result issue).
+* Adapts required fix to existing dataset field names:
+* - Sector fields: industry, subIndustry
+* - Geography fields: country, region
+*
+* This is a minimal addition to provide outward-facing comparable selection without changing existing flows.
+* It preserves function purity and does not add dependencies.
+*
+* @param {Array<{ revenue:number, industry?:string, subIndustry?:string, country?:string, region?:string }>} companies
+* @param {number} targetRevenue
+* @param {string} targetIndustry
+* @param {string} targetCountry
+* @param {string} targetRegion
+* @returns {Array<any>} filtered comparable companies
+*/
+export function selectComparableCompanies(companies, targetRevenue, targetIndustry, targetCountry, targetRegion) {
+ if (!Array.isArray(companies)) return [];
+
+ const filteredComps = companies.filter(company => {
+   const revenueMatch = Number.isFinite(company.revenue) &&
+                        company.revenue >= (targetRevenue * 0.2) &&
+                        company.revenue <= (targetRevenue * 5.0);
+
+   const sectorMatch = (company.industry === targetIndustry) ||
+                       (company.subIndustry === targetIndustry);
+
+   const geoMatch = (company.country === targetCountry) ||
+                    (company.region === targetRegion);
+
+   return revenueMatch && (sectorMatch || geoMatch);
+ });
+
+ return filteredComps;
+}

@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
-import { describe, it, expect, vi, beforeEach } from '@jest/globals';
+import { describe, it, expect, beforeEach, jest } from '@jest/globals';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
@@ -64,7 +64,7 @@ describe('RunHistoryPanel UI smoke tests', () => {
   });
 
   it('re-run callback is invoked with identical seed and inputs', () => {
-    const onReRun = vi.fn();
+    const onReRun = jest.fn();
     const run = {
       id: 'h1',
       hash: 'h1',
@@ -96,7 +96,7 @@ describe('ValuationWorkspace smoke test', () => {
   });
 
   beforeEach(() => {
-    vi.resetModules();
+    jest.resetModules();
   });
 
   it('renders workspace and appends runs after executing run helper', async () => {
