@@ -101,7 +101,7 @@ export default function App() {
               <EntityProvider>
                 <BrowserRouter>
                   {/* Skip link for accessibility */}
-                  <a href="#main-content" className="skip-link">
+                  <a href="#main-content" className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
                     Skip to main content
                   </a>
                   {/* Ensure lazy routes are always wrapped in a Suspense boundary at the top level */}
