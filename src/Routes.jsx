@@ -11,9 +11,12 @@ import DashboardSkeleton from "./components/skeletons/DashboardSkeleton";
 import WizardSkeleton from "./components/skeletons/WizardSkeleton";
 import AITestPanel from './components/ai/AITestPanel.jsx';
 
-// Lazy loaded page components
-const AuthPage = lazy(() => import("./pages/auth"));
-const Dashboard = lazy(() => import("./pages/dashboard"));
+// Direct imports for critical components to avoid loading issues
+import AuthPage from "./pages/auth/index.jsx";
+/* Using Portfolio Operations Hub as dashboard landing */
+import PortfolioOperationsHub from "./pages/portfolio-operations-hub.jsx";
+
+// Lazy loaded page components (non-critical)
 const DealIntakeWizard = lazy(() => import("./pages/deal-intake-wizard"));
 const DealValuationWorkbench = lazy(() => import("./pages/deal-valuation-workbench"));
 const DealComparisonAnalysis = lazy(() => import("./pages/deal-comparison-analysis"));
@@ -32,7 +35,7 @@ const ProfilePage = lazy(() => import("./pages/profile"));
 const HelpPage = lazy(() => import("./pages/help"));
 const PipelineSourcingHub = lazy(() => import("./pages/pipeline-sourcing-hub"));
 const ExitReadinessPack = lazy(() => import("./pages/exit-readiness-pack.jsx"));
-const PortfolioOperationsHub = lazy(() => import("./pages/portfolio-operations-hub.jsx"));
+// NOTE: PortfolioOperationsHub is directly imported above to avoid duplication
 const FundAdministrationHub = lazy(() => import("./pages/fund-administration"));
 const InvestorRelationsCenter = lazy(() => import("./pages/investor-relations/index.jsx"));
 const MarketIntelligenceCenter = lazy(() => import("./pages/market-intelligence/index.jsx"));
@@ -125,11 +128,7 @@ function Routes() {
       <ScrollToTop />
       <RouterRoutes>
           {/* Public Routes */}
-          <Route path="/auth" element={
-            <LazyLoader>
-              <AuthPage />
-            </LazyLoader>
-          } />
+          <Route path="/auth" element={<AuthPage />} />
 
           {/* Protected Routes */}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
@@ -138,7 +137,7 @@ function Routes() {
             element={
               <ProtectedRoute>
                 <React.Suspense fallback={<DashboardSkeleton />}>
-                  <Dashboard />
+                  <PortfolioOperationsHub />
                 </React.Suspense>
               </ProtectedRoute>
             }

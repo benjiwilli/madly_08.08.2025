@@ -186,8 +186,8 @@ export default defineConfig({
     ]
   },
   server: {
-    // Align dev server and HMR with the actual origin used by the app (4173)
-    port: 4173,
+    // Align dev server port with package.json dev script
+    port: 3000,
     host: 'localhost',
     open: true,
     // Ensure Vite does not pick a random free port, which can break HMR client resolution
@@ -196,7 +196,7 @@ export default defineConfig({
     hmr: {
       protocol: 'ws',
       host: 'localhost',
-      port: 4173
+      port: 3000
     },
     watch: {
       usePolling: true,

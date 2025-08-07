@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        .debug-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { color: #16a34a; }
+        .error { color: #dc2626; }
+    </style>
+</head>
+<body>
+    <div class="debug-box">
+        <h1>Platform Debug Test</h1>
+        <p id="status" class="success">✅ Basic HTML rendering works</p>
+        <p id="js-test">⏳ Testing JavaScript...</p>
+        <p id="fetch-test">⏳ Testing API endpoints...</p>
+    </div>
+
+    <script>
+        // Test basic JavaScript
+        document.getElementById('js-test').innerHTML = '<span class="success">✅ JavaScript works</span>';
+        
+        // Test fetch to our dev server
+        fetch('/api/health')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('fetch-test').innerHTML = '<span class="success">✅ API endpoints accessible: ' + JSON.stringify(data) + '</span>';
+            })
+            .catch(error => {
+                document.getElementById('fetch-test').innerHTML = '<span class="error">❌ API fetch failed: ' + error.message + '</span>';
+            });
+    </script>
+</body>
+</html>

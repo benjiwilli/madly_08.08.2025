@@ -1,0 +1,163 @@
+# Page snapshot
+
+```yaml
+- link "Skip to main content":
+  - /url: "#main-content"
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - navigation "Primary":
+    - link "Go to Dashboard":
+      - /url: /dashboard
+      - img "MAD LAB logo"
+    - img
+    - combobox "Search or press / to focus"
+    - img
+    - text: K
+    - button "Create new item":
+      - img
+    - button "Notifications (2 unread)":
+      - img
+      - text: "2"
+    - button "Help and support":
+      - img
+    - button "User menu":
+      - img
+      - text: Demo User ADMIN
+      - img
+  - status
+- button "Collapse sidebar":
+  - img
+  - text: Collapse
+- navigation "Main navigation":
+  - link "Dashboard Portfolio overview and KPIs":
+    - /url: /dashboard
+    - img
+    - text: Dashboard Portfolio overview and KPIs
+  - link "Enhanced Features BETA Beta features and advanced capabilities":
+    - /url: /enhanced-features-hub
+    - img
+    - text: Enhanced Features BETA Beta features and advanced capabilities
+  - button "Deal Management Complete deal lifecycle workflow":
+    - img
+    - text: Deal Management Complete deal lifecycle workflow
+  - button "Collapse section":
+    - img
+  - link "Pipeline & Sourcing Hub Manage deal flow and prospects":
+    - /url: /pipeline-sourcing-hub
+    - img
+    - text: Pipeline & Sourcing Hub Manage deal flow and prospects
+  - link "Deal Intake Upload and map deal data":
+    - /url: /deal-intake-wizard
+    - img
+    - text: Deal Intake Upload and map deal data
+  - link "Diligence Hub Due diligence management":
+    - /url: /diligence-hub
+    - img
+    - text: Diligence Hub Due diligence management
+  - link "Valuation Workbench Multiple valuation methods":
+    - /url: /deal-valuation-workbench
+    - img
+    - text: Valuation Workbench Multiple valuation methods
+  - link "IC Pack & Approvals Investment committee workflows":
+    - /url: /ic-pack
+    - img
+    - text: IC Pack & Approvals Investment committee workflows
+  - link "Deal Comparison Compare multiple opportunities":
+    - /url: /deal-comparison-analysis
+    - img
+    - text: Deal Comparison Compare multiple opportunities
+  - button "Portfolio Operations Portfolio company management":
+    - img
+    - text: Portfolio Operations Portfolio company management
+  - button "Collapse section":
+    - img
+  - link "Portfolio Operations Hub Portfolio company management and KPIs":
+    - /url: /portfolio-operations-hub
+    - img
+    - text: Portfolio Operations Hub Portfolio company management and KPIs
+  - link "Integration Tracker Track post-acquisition progress":
+    - /url: /integration-milestone-tracker
+    - img
+    - text: Integration Tracker Track post-acquisition progress
+  - link "Exit Readiness Pack Exit preparation and CIM generation":
+    - /url: /exit-readiness-pack
+    - img
+    - text: Exit Readiness Pack Exit preparation and CIM generation
+  - link "Financial Models Build custom models":
+    - /url: /financial-model-builder
+    - img
+    - text: Financial Models Build custom models
+  - button "Fund Administration Fund operations and LP management":
+    - img
+    - text: Fund Administration Fund operations and LP management
+  - button "Collapse section":
+    - img
+  - link "Fund Administration NAV calculations, capital calls, and LP reporting":
+    - /url: /fund-administration
+    - img
+    - text: Fund Administration NAV calculations, capital calls, and LP reporting
+  - link "Fund Formation & Legal Legal entity management and fund formation":
+    - /url: /fund-formation
+    - img
+    - text: Fund Formation & Legal Legal entity management and fund formation
+  - link "Investor Relations LP portal, quarterly reporting, and relationship management":
+    - /url: /investor-relations
+    - img
+    - text: Investor Relations LP portal, quarterly reporting, and relationship management
+  - link "Risk Management Portfolio risk monitoring and compliance":
+    - /url: /risk-management
+    - img
+    - text: Risk Management Portfolio risk monitoring and compliance
+  - button "Intelligence & Analytics Market insights and reporting":
+    - img
+    - text: Intelligence & Analytics Market insights and reporting
+  - button "Collapse section":
+    - img
+  - link "Market Intelligence Industry trends, deal database, and competitive analysis":
+    - /url: /market-intelligence
+    - img
+    - text: Market Intelligence Industry trends, deal database, and competitive analysis
+  - link "Reports & Analytics Generate custom reports":
+    - /url: /reporting-analytics-hub
+    - img
+    - text: Reports & Analytics Generate custom reports
+  - link "Scenario Planning Monte Carlo simulations and financial modeling":
+    - /url: /scenario-planning
+    - img
+    - text: Scenario Planning Monte Carlo simulations and financial modeling
+  - link "Data Room Automation Automated data room generation and management":
+    - /url: /data-room-automation
+    - img
+    - text: Data Room Automation Automated data room generation and management
+  - button "Platform Tools System management and support":
+    - img
+    - text: Platform Tools System management and support
+  - button "Collapse section":
+    - img
+  - link "Service Provider Management Vendor database, performance tracking, and cost optimization":
+    - /url: /service-provider-management
+    - img
+    - text: Service Provider Management Vendor database, performance tracking, and cost optimization
+  - link "Audit & Version Control Track changes and compliance":
+    - /url: /audit-trail-version-control
+    - img
+    - text: Audit & Version Control Track changes and compliance
+- link "Settings":
+  - /url: /settings
+  - img
+  - text: Settings
+- link "Help & Support":
+  - /url: /help
+  - img
+  - text: Help & Support
+- main "Application main content":
+  - heading "Application main content" [level=1]
+- text: "[plugin:vite:react-babel] /Users/benjaminwilliams/madly_08.07.2025/src/pages/deal-valuation-workbench/index.jsx: Unexpected token, expected \",\" (960:21) 963 | <div className=\"p-4\"> /Users/benjaminwilliams/madly_08.07.2025/src/pages/deal-valuation-workbench/index.jsx:960:21 958| {activeTab === 'summary' && ( 959| {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */} 960| <div className=\"space-y-6 p-6\"> | ^ 961| {/* Sticky Key Metrics Header - Prominent positioning */} 962| <div className=\"sticky top-0 z-20 bg-card/95 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm\"> at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19) at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19) at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16) at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12) at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14) at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23) at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20) at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23) at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21) at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23) at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61) at JSXParserMixin.parseExprOpBaseRightExpr (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10981:34) at JSXParserMixin.parseExprOpRightExpr (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10976:21) at JSXParserMixin.parseExprOp (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10942:27) at JSXParserMixin.parseExprOp (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10948:21) at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10903:17) at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23) at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21) at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23) at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39 at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12) at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17) at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31) at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36) at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32) at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32) at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32) at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32) at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32) at JSXParserMixin.jsxParseElement (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4779:17) at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4789:19) at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23) at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21) at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23) at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61) at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23) at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23) at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21) at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39 at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12) at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17) at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17) at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11674:28) at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23) at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20) at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23) at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21) at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23) at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61) at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23 Click outside, press Esc key, or fix the code to dismiss. You can also disable this overlay by setting"
+- code: server.hmr.overlay
+- text: to
+- code: "false"
+- text: in
+- code: vite.config.js
+- text: .
+```

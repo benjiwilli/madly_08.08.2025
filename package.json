@@ -98,7 +98,7 @@
   },
   "scripts": {
     "start": "vite",
-    "dev": "vite",
+    "dev": "vite --host --port 3000",
     "build": "vite build",
     "preview": "vite preview",
     "analyze": "vite-bundle-analyzer --open=false --sourcemap=false --output artifacts/bundle/report.html dist",
@@ -135,7 +135,6 @@
     "build:prod": "vite build --config vite.config.prod.ts",
     "deploy:prod": "./scripts/deploy-production.sh",
     "deploy:check": "npm run test --if-present && npm run build && npm run test:smoke --if-present",
-    "analyze": "vite-bundle-analyzer --open=false --sourcemap=false --output artifacts/bundle/report.html dist",
     "health-check": "node scripts/health-check.js",
     "performance-check": "node scripts/performance-check.js",
     "error-check": "node scripts/error-check.js",

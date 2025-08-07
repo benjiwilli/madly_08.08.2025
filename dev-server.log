@@ -1,0 +1,1355 @@
+
+> madlab@0.1.0 dev
+> vite --host --port 3000
+
+[mock-api] /api/prospects mock endpoints active
+[dev-stubs] Health + logging endpoints active: /api/health, /api/database/health, /api/storage/health, /api/{logs,errors}, /health/error-log and HEAD /api/*/health
+
+  VITE v5.4.19  ready in 244 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: http://192.168.1.66:3000/
+
+warn - The safelist pattern `/^(group-hover|focus-within):.*/` doesn't match any Tailwind CSS classes.
+warn - Fix this pattern or remove it from your `safelist` configuration.
+warn - https://tailwindcss.com/docs/content-configuration#safelisting-classes
+
+warn - The safelist pattern `/^(group-hover|focus-within):.*/` doesn't match any Tailwind CSS classes.
+warn - Fix this pattern or remove it from your `safelist` configuration.
+warn - https://tailwindcss.com/docs/content-configuration#safelisting-classes
+
+warn - The safelist pattern `/^(group-hover|focus-within):.*/` doesn't match any Tailwind CSS classes.
+warn - Fix this pattern or remove it from your `safelist` configuration.
+warn - https://tailwindcss.com/docs/content-configuration#safelisting-classes
+10:47:57 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1294:20)
+
+  1292 |                     </div>
+  1293 |
+> 1294 |                     {/* Recommended widgets section */}
+       |                     ^
+  1295 |                     {recommendations.length > 0 && (
+  1296 |                       <>
+  1297 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1294:20
+  1292|                      </div>
+  1293|  
+  1294|                      {/* Recommended widgets section */}
+     |                      ^
+  1295|                      {recommendations.length > 0 && (
+  1296|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:48:49 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:48:57 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token (928:12)
+
+  926 |             // No hooks are declared here to ensure consistency with previous renders.
+  927 |             // Pure callbacks only; no hooks declared in this scope to avoid hook order mismatches
+> 928 |             const handleInteract = (id) => {
+      |             ^
+  929 |               trackWidgetInteraction(id, 'click');
+  930 |             };
+  931 |
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:928:12
+  926|              // No hooks are declared here to ensure consistency with previous renders.
+  927|              // Pure callbacks only; no hooks declared in this scope to avoid hook order mismatches
+  928|              const handleInteract = (id) => {
+     |              ^
+  929|                trackWidgetInteraction(id, 'click');
+  930|              };
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11442:16)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11674:28)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElement (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4779:17)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4789:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+10:49:05 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:49:08 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:49:22 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:49:24 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:49:40 PM [vite] hmr update /src/Routes.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+10:49:41 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:49:42 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:49:46 PM [vite] hmr update /src/Routes.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+10:49:47 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:49:47 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:49:51 PM [vite] hmr update /src/Routes.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+10:49:51 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:49:52 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:50:01 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:50:01 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:50:03 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:52:33 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:52:47 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:53:54 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:53:54 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1294:29)
+
+  1292 |                       ))}
+  1293 |                     </div>
+> 1294 |                             )}
+       |                              ^
+  1295 |
+  1296 |                     {/* Recommended widgets section */}
+  1297 |                     {recommendations.length > 0 && (
+10:53:56 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1294:29)
+
+  1292 |                       ))}
+  1293 |                     </div>
+> 1294 |                             )}
+       |                              ^
+  1295 |
+  1296 |                     {/* Recommended widgets section */}
+  1297 |                     {recommendations.length > 0 && (
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1294:29
+  1292|                        ))}
+  1293|                      </div>
+  1294|                              )}
+     |                               ^
+  1295|  
+  1296|                      {/* Recommended widgets section */}
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11238:14)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElement (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4779:17)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4789:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11674:28)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+10:54:03 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1294:29)
+
+  1292 |                       ))}
+  1293 |                     </div>
+> 1294 |                             )}
+       |                              ^
+  1295 |
+  1296 |                     {/* Recommended widgets section */}
+  1297 |                     {recommendations.length > 0 && (
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1294:29
+  1292|                        ))}
+  1293|                      </div>
+  1294|                              )}
+     |                               ^
+  1295|  
+  1296|                      {/* Recommended widgets section */}
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11238:14)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElement (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4779:17)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4789:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11674:28)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+10:54:21 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:54:21 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:54:21 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:54:41 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:54:41 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:54:42 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:54:52 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:54:52 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:54:54 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:55:00 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:55:00 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:55:04 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:57:06 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:57:06 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:57:07 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:57:08 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:57:08 PM [vite] Pre-transform error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+10:57:09 PM [vite] Internal server error: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx: Unexpected token, expected "," (1295:20)
+
+  1293 |                     </div>
+  1294 |
+> 1295 |                     {/* Recommended widgets section */}
+       |                     ^
+  1296 |                     {recommendations.length > 0 && (
+  1297 |                       <>
+  1298 |                         <div className="mt-12 pt-8 border-t border-border/50">
+  Plugin: vite:react-babel
+  File: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx:1295:20
+  1293|                      </div>
+  1294|  
+  1295|                      {/* Recommended widgets section */}
+     |                      ^
+  1296|                      {recommendations.length > 0 && (
+  1297|                        <>
+      at constructor (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:367:19)
+      at JSXParserMixin.raise (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6627:19)
+      at JSXParserMixin.unexpected (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6647:16)
+      at JSXParserMixin.expect (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:6927:12)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11660:14)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseFunctionBody (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12094:24)
+      at JSXParserMixin.parseArrowExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12076:10)
+      at JSXParserMixin.parseParenAndDistinguishExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11686:12)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11326:23)
+      at JSXParserMixin.parseExprAtom (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4794:20)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11076:23)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10795:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12494:17)
+      at JSXParserMixin.parseExprListItem (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12176:18)
+      at JSXParserMixin.parseCallExpressionArguments (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11247:22)
+      at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11181:29)
+      at JSXParserMixin.parseSubscript (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11115:19)
+      at JSXParserMixin.parseSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11089:19)
+      at JSXParserMixin.parseExprSubscripts (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11080:17)
+      at JSXParserMixin.parseUpdate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11061:21)
+      at JSXParserMixin.parseMaybeUnary (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:11041:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10894:61)
+      at JSXParserMixin.parseExprOps (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10899:23)
+      at JSXParserMixin.parseMaybeConditional (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10876:23)
+      at JSXParserMixin.parseMaybeAssign (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10826:21)
+      at JSXParserMixin.parseExpressionBase (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10779:23)
+      at /Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:39
+      at JSXParserMixin.allowInAnd (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:12427:12)
+      at JSXParserMixin.parseExpression (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:10775:17)
+      at JSXParserMixin.jsxParseExpressionContainer (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4662:31)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4741:36)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+      at JSXParserMixin.jsxParseElementAt (/Users/benjaminwilliams/madly_08.07.2025/node_modules/@babel/parser/lib/index.js:4728:32)
+10:57:13 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+10:57:13 PM [vite] Pre-transform error: Failed to load url /src/pages/dashboard/index.jsx (resolved id: /Users/benjaminwilliams/madly_08.07.2025/src/pages/dashboard/index.jsx) in /Users/benjaminwilliams/madly_08.07.2025/src/styles/tailwind.css. Does the file exist?
+11:04:27 PM [vite] hmr update /src/Routes.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+11:04:42 PM [vite] hmr update /src/Routes.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+11:08:50 PM [vite] page reload playwright-report/index.html
+11:08:50 PM [vite] page reload playwright-report/index.html
+11:09:03 PM [vite] page reload playwright-report/index.html
+11:11:23 PM [vite] page reload playwright-report/index.html
+11:11:23 PM [vite] page reload playwright-report/index.html
+11:12:57 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+11:13:31 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+11:14:45 PM [vite] page reload playwright-report/index.html
+11:14:45 PM [vite] page reload playwright-report/index.html
