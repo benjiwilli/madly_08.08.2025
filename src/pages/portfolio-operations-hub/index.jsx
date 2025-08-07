@@ -32,6 +32,7 @@ import {
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import QuickActionToolbar from '../../components/ui/QuickActionToolbar';
 import PageToolbar from '../../components/layout/PageToolbar';
+import Button from '../../components/ui/Button';
 
 // Enhanced Components
 import RiskManagementSuite from './components/RiskManagementSuite';
@@ -90,27 +91,27 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
   return (
     <div className="space-y-8">
       {/* Executive Overview */}
-      <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 border border-primary/20">
+      <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-8 border border-primary/20">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-2xl font-bold text-blue-900">Portfolio Command Center</h2>
+            <h2 className="text-2xl font-bold text-foreground">Portfolio Command Center</h2>
             <p className="text-primary">Real-time oversight of institutional portfolio operations</p>
           </div>
           <div className="flex items-center space-x-4">
             <select 
               value={selectedTimeRange} 
               onChange={(e) => setSelectedTimeRange(e.target.value)}
-              className="px-4 py-2 border border-blue-300 rounded-lg bg-white text-blue-900"
+              className="px-4 py-2 border border-border rounded-lg bg-background text-foreground"
             >
               <option value="QTD">Quarter to Date</option>
               <option value="YTD">Year to Date</option>
               <option value="TTM">Trailing 12 Months</option>
               <option value="ITD">Inception to Date</option>
             </select>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center space-x-2">
+            <Button variant="primary" size="sm" className="flex items-center space-x-2">
               <RefreshCw className="h-4 w-4" />
               <span>Refresh</span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -194,12 +195,13 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
                   <div className={`w-3 h-3 rounded-full ${getStatusColor(indicator.status)}`}></div>
                   <span className="font-medium text-foreground capitalize">{key}</span>
                 </div>
-                <button 
+                <Button 
+                  variant="ghost"
+                  size="xs"
                   onClick={() => onDrillDown?.(key)}
-                  className="text-primary hover:text-blue-800"
                 >
                   <Eye className="h-4 w-4" />
-                </button>
+                </Button>
               </div>
               
               <div className="space-y-2">
@@ -413,10 +415,10 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
               <option value="digital">Digital Transformation</option>
               <option value="esg">ESG & Sustainability</option>
             </select>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <Button variant="primary" size="sm">
               <Plus className="h-4 w-4 mr-2 inline" />
               New Initiative
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -613,7 +615,7 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
                     <div className="font-medium text-foreground">{sector.sector}</div>
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <span className="bg-primary/10 text-blue-800 px-2 py-1 rounded text-sm">
+                    <span className="bg-primary/10 text-primary px-2 py-1 rounded text-sm">
                       {sector.companies}
                     </span>
                   </td>
@@ -627,9 +629,9 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
                     {getTrendIcon(sector.trend)}
                   </td>
                   <td className="py-4 px-4 text-center">
-                    <button className="text-primary hover:text-blue-800 text-sm font-medium">
+                    <Button variant="ghost" size="xs" className="text-sm font-medium">
                       Analyze
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -871,9 +873,9 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
                   <div className="flex items-center space-x-3 mb-2">
                     <h4 className="text-lg font-semibold text-foreground">{initiative.title}</h4>
                     <span className={`px-2 py-1 rounded text-xs font-medium ${
-                      initiative.status === 'completed' ? 'bg-success/10 text-green-800' :
-                      initiative.status === 'ahead_of_schedule' ? 'bg-primary/10 text-blue-800' :
-                      'bg-warning/10 text-yellow-800'
+                      initiative.status === 'completed' ? 'bg-success/10 text-success' :
+                      initiative.status === 'ahead_of_schedule' ? 'bg-success/10 text-success' :
+                      'bg-warning/10 text-warning'
                     }`}>
                       {initiative.status.replace('_', ' ').toUpperCase()}
                     </span>
@@ -1094,14 +1096,14 @@ const PortfolioOperationsHub = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 flex flex-col items-center space-y-1 py-4 px-3 rounded-lg font-medium text-sm transition-all ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-lg'
+                    ? 'bg-primary text-primary-foreground shadow-lg'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                 }`}
               >
                 <tab.icon className="h-5 w-5" />
                 <span className="font-semibold">{tab.label}</span>
                 <span className={`text-xs text-center leading-tight ${
-                  activeTab === tab.id ? 'text-blue-100' : 'text-muted-foreground'
+                  activeTab === tab.id ? 'text-primary-foreground' : 'text-muted-foreground'
                 }`}>
                   {tab.description}
                 </span>

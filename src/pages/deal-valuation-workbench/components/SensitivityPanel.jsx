@@ -2,6 +2,9 @@ import React, { useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { oneWay, twoWay, tornado } from '../../../utils/valuation/sensitivity';
 import { createScenario, listScenarios, updateScenario, deleteScenario, getScenario, diff as diffScenarios } from '../../../utils/valuation/scenarioManager';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '../../../components/ui/Tabs';
+import Button from '../../../components/ui/Button';
+import Input from '../../../components/ui/Input';
 
 /**
  * Minimal integration of Scenario Manager + Sensitivity orchestrators.
@@ -53,43 +56,45 @@ function ScenarioToolbar({ baseParams, onLoadScenario }) {
         <option value="">Select scenario</option>
         {scenarios.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
       </select>
-      <label htmlFor="scenario-name-input" className="sr-only">Scenario name</label>
-      <input 
+      <Input 
         id="scenario-name-input"
-        className="border px-2 py-1 rounded" 
         placeholder="Scenario name" 
         value={name} 
         onChange={(e) => setName(e.target.value)}
         aria-label="Scenario name"
       />
-      <button 
-        className="px-2 py-1 bg-blue-600 text-white rounded" 
+      <Button 
+        variant="primary"
+        size="xs"
         onClick={handleSave}
         aria-label="Save scenario"
       >
         Save
-      </button>
-      <button 
-        className="px-2 py-1 bg-slate-600 text-white rounded" 
+      </Button>
+      <Button 
+        variant="secondary"
+        size="xs"
         onClick={handleLoad}
         aria-label="Load scenario"
       >
         Load
-      </button>
-      <button 
-        className="px-2 py-1 bg-amber-600 text-white rounded" 
+      </Button>
+      <Button 
+        variant="warning"
+        size="xs" 
         onClick={handleRename}
         aria-label="Rename scenario"
       >
         Rename
-      </button>
-      <button 
-        className="px-2 py-1 bg-red-600 text-white rounded" 
+      </Button>
+      <Button 
+        variant="destructive"
+        size="xs"
         onClick={handleDelete}
         aria-label="Delete scenario"
       >
         Delete
-      </button>
+      </Button>
     </div>
   );
 }
@@ -333,25 +338,13 @@ export default function SensitivityPanel({ baseParams, run }) {
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex border-b border-border dark:border-gray-700 mb-4">
-        {[
-          { id: 'one-way', label: 'One-Way' },
-          { id: 'two-way', label: 'Two-Way' },
-          { id: 'tornado', label: 'Tornado' }
-        ].map(tab => (
-          <button
-            key={tab.id}
-            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-              activeTab === tab.id
-                ? 'border-blue-500 text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-            onClick={() => setActiveTab(tab.id)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-4">
+        <TabsList>
+          <TabsTrigger value="one-way">One-Way</TabsTrigger>
+          <TabsTrigger value="two-way">Two-Way</TabsTrigger>
+          <TabsTrigger value="tornado">Tornado</TabsTrigger>
+        </TabsList>
+      </Tabs>
 
       {/* Tab Content */}
       <div className="flex-1 min-h-0">

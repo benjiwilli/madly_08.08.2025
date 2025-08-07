@@ -120,7 +120,7 @@ function ExecutiveSummaryWidget({ onInteract }) {
             <Award className="w-6 h-6 text-white" />
           </div>
           Executive Summary
-          <Badge variant="outline" className="ml-auto bg-success/5 text-success border-success/20">
+          <Badge variant="success" className="ml-auto">
             <div className="w-2 h-2 bg-success/50 rounded-full mr-1"></div>
             Live
           </Badge>
@@ -265,7 +265,7 @@ function MarketIntelligenceWidgetNew({ onInteract }) {
             <Globe className="w-6 h-6 text-white" />
           </div>
           Market Intelligence
-          <Badge variant="outline" className="ml-auto bg-indigo-50 text-indigo-700 border-indigo-200">
+          <Badge variant="secondary" className="ml-auto">
             <Brain className="w-3 h-3 mr-1" />
             AI-Powered
           </Badge>
@@ -294,7 +294,7 @@ function MarketIntelligenceWidgetNew({ onInteract }) {
             {marketData.sectorHotspots.map((sector, index) => (
               <div key={index} className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-700 rounded-lg">
                 <span className="text-sm font-medium">{sector}</span>
-                <Badge variant="outline" className="bg-success/5 text-success border-success/20">
+                <Badge variant="success">
                   <TrendingUp className="w-3 h-3 mr-1" />
                   Hot
                 </Badge>
@@ -694,13 +694,13 @@ export function RecentDealsWidget({ onInteract }) {
     }
   };
 
-  const getStatusColor = (status) => {
+  const getStatusVariant = (status) => {
     switch (status) {
-      case 'completed': return 'bg-success/10 text-green-800 dark:bg-green-900 dark:text-green-300';
-      case 'active': return 'bg-primary/10 text-blue-800 dark:bg-blue-900 dark:text-blue-300';
-      case 'pending': return 'bg-warning/10 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
-      case 'cancelled': return 'bg-destructive/10 text-red-800 dark:bg-red-900 dark:text-red-300';
-      default: return 'bg-muted text-foreground dark:bg-gray-900 dark:text-gray-300';
+      case 'completed': return 'success';
+      case 'active': return 'default';
+      case 'pending': return 'warning';
+      case 'cancelled': return 'destructive';
+      default: return 'outline';
     }
   };
 
@@ -776,7 +776,7 @@ export function RecentDealsWidget({ onInteract }) {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <h4 className="font-medium text-sm truncate">{deal.name}</h4>
-                    <Badge className={`text-xs ${getStatusColor(deal.status)}`}>
+                    <Badge variant={getStatusVariant(deal.status)} className="text-xs">
                       {deal.status}
                     </Badge>
                   </div>

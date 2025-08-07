@@ -7,14 +7,14 @@ import { formatCurrency, formatDate } from '../../../utils/formatters';
 const DealCard = ({ deal, onViewDeal, onEditDeal }) => {
   const getStatusColor = (status) => {
     switch (status) {
-      case 'prospecting': return 'bg-primary/10 text-blue-800';
-      case 'ioi_submitted': return 'bg-purple-100 text-purple-800';
-      case 'loi_signed': return 'bg-orange-100 text-orange-800';
-      case 'due_diligence': return 'bg-warning/10 text-yellow-800';
-      case 'ic_approved': return 'bg-success/10 text-green-800';
-      case 'closed': return 'bg-emerald-100 text-emerald-800';
-      case 'passed': return 'bg-muted text-foreground';
-      default: return 'bg-muted text-foreground';
+      case 'prospecting': return 'bg-primary/10 text-primary';
+      case 'ioi_submitted': return 'bg-info/10 text-info';
+      case 'loi_signed': return 'bg-warning/10 text-warning';
+      case 'due_diligence': return 'bg-warning/10 text-warning';
+      case 'ic_approved': return 'bg-success/10 text-success';
+      case 'closed': return 'bg-success/10 text-success';
+      case 'passed': return 'bg-muted text-muted-foreground';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 

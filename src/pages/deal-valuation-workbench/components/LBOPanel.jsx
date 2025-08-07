@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { runLBO } from "../../../utils/advancedValuationModels";
 import { toEnginePercent } from "../../../utils/valuation/units";
+import Button from "../../../components/ui/Button";
 
 // Lightweight inline bar chart for waterfall segments without external deps
 function MiniStackedBars({ periods, segments, colors }) {
@@ -464,12 +465,13 @@ export default function LBOPanel() {
               <TrancheEditor tranche={t} onChange={(patch) => updateTranche(idx, patch)} />
             </div>
           ))}
-          <button 
-            className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors" 
+          <Button 
+            variant="primary"
+            size="sm"
             onClick={addTranche}
           >
             Add Tranche
-          </button>
+          </Button>
         </div>
       </Section>
 

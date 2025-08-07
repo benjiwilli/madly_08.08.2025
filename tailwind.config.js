@@ -51,6 +51,18 @@ export default {
           DEFAULT: "rgb(var(--color-destructive))",
           foreground: "rgb(var(--color-destructive-foreground))",
         },
+        success: {
+          DEFAULT: "rgb(var(--color-success))",
+          foreground: "rgb(var(--color-success-foreground))",
+        },
+        warning: {
+          DEFAULT: "rgb(var(--color-warning))",
+          foreground: "rgb(var(--color-warning-foreground))",
+        },
+        info: {
+          DEFAULT: "rgb(var(--color-info))",
+          foreground: "rgb(var(--color-info-foreground))",
+        },
         
         // Legacy aliases for component compatibility
         card: {
