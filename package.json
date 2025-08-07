@@ -30,6 +30,7 @@
   "dependencies": {
     "@axe-core/react": "^4.10.2",
     "@dhiwise/component-tagger": "^1.0.10",
+    "@hookform/resolvers": "^5.2.1",
     "@radix-ui/react-slot": "^1.2.3",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
@@ -80,7 +81,7 @@
     "react-dom": "^18.2.0",
     "react-dropzone": "^14.3.8",
     "react-helmet": "^6.1.0",
-    "react-hook-form": "^7.55.0",
+    "react-hook-form": "^7.62.0",
     "react-router-dom": "6.0.2",
     "react-router-hash-link": "^2.4.3",
     "recharts": "^2.15.2",
@@ -92,14 +93,22 @@
     "tailwindcss-fluid-type": "^2.0.7",
     "three": "^0.160.1",
     "uuid": "^11.1.0",
-    "vite-plugin-pwa": "^1.0.2"
+    "vite-plugin-pwa": "^1.0.2",
+    "zod": "^4.0.15"
   },
   "scripts": {
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "jest --ci",
+    "test": "npm run test:unit",
+    "test:unit": "NODE_OPTIONS=--experimental-vm-modules jest --config=jest.config.mjs --runInBand",
+    "test:unit:watch": "NODE_OPTIONS=--experimental-vm-modules jest --config=jest.config.mjs --watch",
+    "test:e2e": "playwright test --config=playwright.config.mjs",
+    "test:e2e:netlify": "PLAYWRIGHT_BASE_URL=\"https://madlabxyz.netlify.app\" playwright test",
+    "test:e2e:mobile": "PLAYWRIGHT_BASE_URL=\"https://madlabxyz.netlify.app\" playwright test --project=\"iPhone 15\" --project=\"Pixel 7\"",
+    "test:e2e:all": "playwright test --project=chromium --project=firefox",
+    "test:ci": "npm run test:unit && npm run test:e2e",
     "test:ui": "vitest --ui",
     "test:openrouter": "node scripts/test-openrouter.js",
     "test:cerebras": "node scripts/test-cerebras.js",
@@ -118,7 +127,6 @@
     "lint:fix": "eslint . --ext js,jsx --fix",
     "format": "prettier --write src/**/*.{js,jsx,ts,tsx,json,css,md}",
     "format:check": "prettier --check src/**/*.{js,jsx,ts,tsx,json,css,md}",
-    "test:unit": "jest --testPathPattern=src/.*\\.test\\.(js|jsx|ts|tsx)$",
     "test:integration": "jest --testPathPattern=src/.*\\.integration\\.(js|jsx|ts|tsx)$",
     "test:smoke": "jest --testPathPattern=src/.*\\.smoke\\.(js|jsx|ts|tsx)$",
     "test:coverage": "jest --coverage",
@@ -134,7 +142,8 @@
     "type-check:watch": "tsc -p tsconfig.json --noEmit --watch",
     "db:migrate": "node scripts/migrate-database.js",
     "db:seed": "node scripts/seed-database.js",
-    "monitoring:start": "node scripts/start-monitoring.js"
+    "monitoring:start": "node scripts/start-monitoring.js",
+    "test:nightly": "npm run test:ci"
   },
   "eslintConfig": {
     "extends": [
@@ -165,6 +174,7 @@
     "@babel/core": "^7.28.0",
     "@babel/preset-env": "^7.28.0",
     "@babel/preset-react": "^7.27.1",
+    "@playwright/test": "^1.54.2",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/container-queries": "^0.1.1",
     "@tailwindcss/line-clamp": "^0.1.0",
@@ -184,6 +194,7 @@
     "@types/uuid": "^9.0.7",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "10.4.2",
+    "axe-core": "^4.10.3",
     "babel-jest": "^30.0.5",
     "babel-plugin-transform-import-meta": "^2.3.3",
     "concurrently": "^8.2.2",
@@ -194,6 +205,7 @@
     "eslint-plugin-react": "^7.34.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "jest": "^29.7.0",
+    "jest-axe": "^9.0.0",
     "jest-environment-jsdom": "^29.7.0",
     "lighthouse": "^12.8.0",
     "nodemon": "^3.1.7",

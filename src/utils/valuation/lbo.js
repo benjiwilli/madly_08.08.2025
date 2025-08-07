@@ -15,6 +15,11 @@
 
 import { num, clamp } from "./units";
 
+// Precision tolerances
+const EPSILON = 0.01;
+const PERCENTAGE_EPSILON = 0.0001;
+const RATIO_EPSILON = 0.001;
+
 /**
  * Main LBO entry point.
  * @param {Object} inputs
@@ -175,24 +180,48 @@ export function lbo(inputs) {
     let availableCash = cash + operatingCash - mandatoryThisPeriod;
     waterfall.MandatoryDebt[p] = mandatoryThisPeriod;
 
-    // 6) Revolver draw to maintain minCash
+    // 6) Revolver cash management to maintain minimum cash
     if (revConfig && revConfig.revolver && revolver) {
-      const need = minCash - availableCash;
-      if (need > 0) {
-        const prev = p === 0 ? 0 : revolver.endBal[p - 1];
-        const draw = Math.min(need, num(revConfig.revolver.max, 0) - prev);
+      const rvr = revConfig.revolver;
+      const prev = p === 0 ? 0 : revolver.endBal[p - 1];
+      revolver.begBal[p] = prev;
+
+      const revolverCapacity = num(rvr.max, 0);
+      const minimumCash = minCash;
+
+      // availableCash is already computed as cash + operatingCash - mandatoryThisPeriod
+      // Apply fix:
+      const cashDeficit = Math.max(0, minimumCash - availableCash);
+
+      if (cashDeficit > 0) {
+        // Draw to reach minimum cash, bounded by capacity
+        const capacityRemaining = Math.max(0, revolverCapacity - prev);
+        const draw = Math.min(cashDeficit, capacityRemaining);
         if (draw > 0) {
-          availableCash += draw;
           revolver.draws[p] = draw;
-          revolver.begBal[p] = prev;
+          revolver.paydowns[p] = revolver.paydowns[p] || 0;
+          availableCash = minimumCash;
           revolver.endBal[p] = prev + draw;
         } else {
+          // No capacity to draw; keep balances unchanged
           revolver.draws[p] = 0;
+          revolver.paydowns[p] = revolver.paydowns[p] || 0;
           revolver.endBal[p] = prev;
         }
       } else {
-        revolver.draws[p] = 0;
-        revolver.endBal[p] = revolver.begBal[p];
+        // Excess cash above minimum; sweep to revolver up to outstanding balance
+        const excessCash = availableCash - minimumCash;
+        const sweepAmount = Math.min(Math.max(0, excessCash), prev);
+        if (sweepAmount > 0) {
+          revolver.paydowns[p] = (revolver.paydowns[p] || 0) + sweepAmount;
+          revolver.draws[p] = 0;
+          revolver.endBal[p] = prev - sweepAmount;
+          availableCash = availableCash - sweepAmount;
+        } else {
+          revolver.draws[p] = 0;
+          revolver.paydowns[p] = revolver.paydowns[p] || 0;
+          revolver.endBal[p] = prev;
+        }
       }
     }
 
@@ -200,6 +229,13 @@ export function lbo(inputs) {
     let optionalPool = Math.max(0, availableCash - minCash);
     if (sweep && optionalPool > 0) {
       // Apply enhanced cash sweep mechanics
+      // Use a safe leverage proxy during period computations to avoid TDZ.
+      const currentLeverageForSweep = (function () {
+        const netDebt = totalEndDebtAt(p) - endingCash[p];
+        const e = Math.max(0.000001, ebitdaArr[p] || 0);
+        return netDebt / e;
+      })();
+
       const sweepResults = executeEnhancedCashSweep({
         optionalPool,
         trancheState,
@@ -208,7 +244,7 @@ export function lbo(inputs) {
         revolver,
         revConfig,
         period: p,
-        leverage: leverage[p] || 0,
+        leverage: currentLeverageForSweep,
         covenantLimits: { maxLeverage: maxLevArr[p], minInterestCoverage: minICArr[p] }
       });
       
