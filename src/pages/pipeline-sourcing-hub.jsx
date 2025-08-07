@@ -40,7 +40,7 @@ import { cn } from "../utils/cn";
 import prospectsApi from '../services/prospectsApi';
 import { PIPELINE_STAGE_CONFIG } from '../models/PipelineModels';
 import pipelineSourcingService from '../services/pipelineSourcingService';
-import { workflowEngine } from '../services/workflow/workflowEngine';
+import workflowEngine from '../services/workflow/workflowEngine';
 import { mlAnalyticsEngine } from '../services/analytics/mlAnalyticsEngine';
 import { integrationHub } from '../services/integrations/integrationHub';
 import DealSourcingIntegration from './pipeline-sourcing-hub/components/DealSourcingIntegration';
@@ -475,7 +475,7 @@ const CreateProspectModal = React.memo(({ isOpen, onClose, onCreated }) => {
           <div className="flex items-center justify-end gap-2 pt-2">
             <button type="button" onClick={onClose} className="px-3 py-2 rounded-md border border-border dark:border-gray-700">Cancel</button>
             <button type="submit" className="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60">
-              {submitting ? 'Creating…' : 'Create Prospect'}
+              Create Prospect
             </button>
           </div>
         </form>
@@ -521,6 +521,9 @@ function PipelineSourcingHub() {
 
   // Enhanced state management
   const [prospects, setProspects] = useState([]);
+  // Workflows state used by loadWorkflows effect
+  const [workflows, setWorkflows] = useState([]);
+  const [activeWorkflows, setActiveWorkflows] = useState([]);
   const [filteredProspects, setFilteredProspects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

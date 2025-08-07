@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
-import { describe, it, expect, beforeEach, jest } from '@jest/globals';
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
@@ -8,10 +8,24 @@ import ValuationWorkspace from '../components/ValuationWorkspace.jsx';
 import RunHistoryPanel from '../components/RunHistoryPanel.jsx';
 import { diffRuns } from '../../../utils/valuation/modelRun';
 
-// Mock timers where needed
-jest.useFakeTimers().setSystemTime(new Date('2025-08-01T12:00:00.000Z'));
+// Mock the advanced valuation models at the top level
+jest.mock('../../../utils/advancedValuationModels', () => {
+  const actual = jest.requireActual('../../../utils/advancedValuationModels');
+  return {
+    ...actual,
+    runLBOEngine: jest.fn(() => ({ outputs: { irr: 0.12 } })),
+  };
+});
 
 describe('RunHistoryPanel UI smoke tests', () => {
+  beforeEach(() => {
+    // Mock timers where needed
+    jest.useFakeTimers().setSystemTime(new Date('2025-08-01T12:00:00.000Z'));
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
   it('renders empty state and shows no runs message', () => {
     render(<RunHistoryPanel runs={[]} />);
     expect(screen.getByText(/Run History/i)).toBeInTheDocument();
@@ -86,15 +100,6 @@ describe('RunHistoryPanel UI smoke tests', () => {
 });
 
 describe('ValuationWorkspace smoke test', () => {
-  // Mock runLBOEngine path by mocking the module
-  jest.mock('../../../utils/advancedValuationModels', () => {
-    const actual = jest.requireActual('../../../utils/advancedValuationModels');
-    return {
-      ...actual,
-      runLBOEngine: jest.fn(() => ({ outputs: { irr: 0.12 } })),
-    };
-  });
-
   beforeEach(() => {
     jest.resetModules();
   });

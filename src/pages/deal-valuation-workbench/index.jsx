@@ -956,7 +956,6 @@ const DealValuationWorkbench = () => {
               <div className="flex flex-col space-y-6">
               {/* Summary tab content */}
               {activeTab === 'summary' && (
-                {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
                 <div className="space-y-6 p-6">
                   {/* Sticky Key Metrics Header - Prominent positioning */}
                   <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm">
@@ -1050,7 +1049,6 @@ const DealValuationWorkbench = () => {
                               Save Run
                             </button>
                             {modelHistory.length > 0 && (
-                              {/* Phase C: touch target ≥40px and focus-visible */}
                               <button
                                 className="inline-flex items-center justify-center rounded-2xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ring-offset-2 bg-secondary text-foreground hover:bg-secondary/80 h-10 px-4 text-xs min-w-10 min-h-10"
                                 aria-label="Clear run history"

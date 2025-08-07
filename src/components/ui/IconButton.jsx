@@ -4,7 +4,7 @@ import { cn } from '../../utils/cn';
 /**
  * Reusable icon button component with proper hit areas and accessibility
  */
-export function IconButton({
+function IconButton({
   icon: Icon,
   onClick,
   label,
@@ -50,3 +50,6 @@ export function IconButton({
     </button>
   );
 }
+
+export default IconButton;
+export { IconButton };

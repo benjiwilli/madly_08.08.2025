@@ -7,7 +7,9 @@ export default {
     "/node_modules/",
     "<rootDir>/e2e-tests/",
     "playwright\\.(spec|test)\\.(ts|js)$",
-    "\\.e2e\\.(ts|js)$"
+    "\\.e2e\\.(ts|js)$",
+    "<rootDir>/tests/accessibility/.*\\.(spec|test)\\.(ts|js)$",
+    "<rootDir>/tests/.*\\.a11y\\.spec\\.(ts|js)$"
   ],
   transform: {
     "^.+\\.(js|jsx|ts|tsx)$": ["babel-jest", {
@@ -34,7 +36,8 @@ export default {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
     "^(\\.{1,2}/.*)\\.js$": "$1",
-    "^#supabaseMock$": "<rootDir>/tests/__mocks__/supabaseClient.mock.js"
+    "^#supabaseMock$": "<rootDir>/tests/__mocks__/supabaseClient.mock.js",
+    "\\.(css|less|scss|sass)$": "identity-obj-proxy"
   },
   clearMocks: true,
   resetMocks: true,

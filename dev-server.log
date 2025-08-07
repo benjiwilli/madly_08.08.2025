@@ -1353,3 +1353,19 @@ warn - https://tailwindcss.com/docs/content-configuration#safelisting-classes
 11:13:31 PM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
 11:14:45 PM [vite] page reload playwright-report/index.html
 11:14:45 PM [vite] page reload playwright-report/index.html
+7:13:36 AM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+7:13:52 AM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+7:26:32 AM [vite] hmr update /src/components/ui/IconButton.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+7:26:37 AM [vite] hmr update /src/components/ui/IconButton.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+7:27:09 AM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+7:27:35 AM [vite] hmr update /src/styles/tailwind.css, /src/styles/globals.css, /src/Routes.jsx
+7:30:20 AM [vite] page reload src/pages/deal-valuation-workbench/__tests__/runHistory_ui.test.jsx
+7:30:24 AM [vite] page reload src/pages/deal-valuation-workbench/__tests__/runHistory_ui.test.jsx
+7:31:00 AM [vite] page reload src/utils/ai-ml.js
+7:31:31 AM [vite] page reload src/pages/deal-valuation-workbench/__tests__/runHistory_ui.test.jsx
+7:31:36 AM [vite] page reload src/pages/deal-valuation-workbench/__tests__/runHistory_ui.test.jsx
+7:32:12 AM [vite] hmr update /src/App.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+7:32:28 AM [vite] hmr update /src/App.jsx, /src/styles/tailwind.css, /src/styles/globals.css
+7:33:30 AM [vite] page reload src/utils/ai-ml.js
+7:33:35 AM [vite] page reload src/utils/ai-ml.js
+7:33:55 AM [vite] page reload src/utils/ai-ml.js

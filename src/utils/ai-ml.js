@@ -1,6 +1,7 @@
 // AI/ML Utilities for CPP DealLab
 // Enhanced with OpenRouter integration for advanced AI capabilities
 
+import React from 'react';
 import openRouterService from '../services/openRouterService.js';
 
 // Initialize OpenRouter service on module load
@@ -480,6 +481,72 @@ export const rankQuickActions = async (actions, userBehavior = {}) => {
     console.error('Error ranking quick actions:', error);
     return actions;
   }
+};
+
+// Adaptive model update for learning from user behavior
+export const adaptiveModelUpdate = async (modelData, feedback) => {
+  try {
+    const isOpenRouterAvailable = await initializeOpenRouter();
+    
+    if (isOpenRouterAvailable) {
+      // Use AI to analyze feedback and update model
+      const updatedModel = await openRouterService.generateAnalysis(
+        { modelData, feedback },
+        'model_update'
+      );
+      return updatedModel;
+    }
+    
+    // Fallback: simple scoring adjustment
+    return {
+      ...modelData,
+      lastUpdated: new Date().toISOString(),
+      feedback: feedback
+    };
+  } catch (error) {
+    console.error('Error updating adaptive model:', error);
+    return modelData;
+  }
+};
+
+
+// Create ML hooks for React components
+export const createMLHooks = () => {
+  const useDealScoring = (dealData) => {
+    const [score, setScore] = React.useState(null);
+    const [loading, setLoading] = React.useState(false);
+    
+    React.useEffect(() => {
+      if (!dealData) return;
+      
+      setLoading(true);
+      computeDealScore(dealData)
+        .then(setScore)
+        .catch(console.error)
+        .finally(() => setLoading(false));
+    }, [dealData]);
+    
+    return { score, loading };
+  };
+  
+  const useTimelineRisk = (projectData) => {
+    const [risk, setRisk] = React.useState(null);
+    const [loading, setLoading] = React.useState(false);
+    
+    React.useEffect(() => {
+      if (!projectData) return;
+      
+      setLoading(true);
+      predictTimelineRisk(projectData)
+        .then(setRisk)
+        .catch(console.error)
+        .finally(() => setLoading(false));
+    }, [projectData]);
+    
+    return { risk, loading };
+  };
+  
+  return { useDealScoring, useTimelineRisk };
 };
 
 // Initialize on module load
