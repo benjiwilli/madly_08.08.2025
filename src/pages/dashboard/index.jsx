@@ -1,66 +1,55 @@
 import React, { useMemo, useState, useEffect, useCallback } from "react";
+// Phase D: This page uses React.lazy and Suspense for SmartDataStories and RealTimeCollaborationPanel to keep initial bundle slim.
 import { useNavigate } from "react-router-dom";
 import AdaptiveDashboardOrchestrator from "./components/AdaptiveDashboardOrchestrator";
 import { SmartWidgetCatalog } from "./components/SmartWidgetCatalog";
 import { useUserPrefs } from "../../contexts/UserPrefsContext.js";
 import { useToast } from "../../components/shims/index.jsx";
+import "./dashboard.tokens.css";
 import {
   Button,
   QuickActionsPanel,
-  FloatingQuickActions,
   RealSearchModal,
   ExportReportModal,
   Badge
 } from "../../components/ui";
+// Phase B: replaced local icon-only button with components/ui/IconButton
+// Phase B: replaced local popover shim with components/ui/Popover
+import IconButton from "../../components/ui/IconButton.tsx";
+import Popover from "../../components/ui/Popover.tsx";
 import PageToolbar from "../../components/layout/PageToolbar.jsx";
 import Breadcrumb from "../../components/ui/Breadcrumb.jsx";
-import QuickActionToolbar from "../../components/ui/QuickActionToolbar.jsx";
+// Dashboard P0 simplification: unified shortcuts; removed redundant quick-action surfaces
 import { createRealWidget } from "./components/RealWidgets";
 import { quickActionsHandler } from "../../utils/quickActionsService.js";
-/* Popover shim is not present in /components/ui; use inline lightweight popover via shims */
-const Popover = ({ isOpen, onClose, anchorElement, content }) => {
-  if (!isOpen || !anchorElement) return null;
-  const rect = anchorElement.getBoundingClientRect?.() || { top: 0, left: 0, width: 0, height: 0 };
-  const style = {
-    position: 'fixed',
-    top: rect.top - 8,
-    left: rect.left - 280, // place to the left of anchor
-    zIndex: 60,
-    maxWidth: 260
-  };
-  return (
-    <div role="tooltip" aria-live="polite">
-      <div
-        style={style}
-        className="p-3 bg-card/95 backdrop-blur border border-border/60 rounded-lg shadow-lg text-sm text-foreground"
-        onMouseLeave={onClose}
-        onBlur={onClose}
-      >
-        {String(content || '')}
-      </div>
-    </div>
-  );
-};
+/**
+ * Phase B: replaced local popover shim with components/ui/Popover
+ * The inline Popover shim has been removed in favor of the shared Popover component.
+ */
 import { CommandPalette } from "../../components/CommandPalette.jsx";
+
+// Dashboard P3: main landmark provided by app shell (see App shell) – do not set role="main" here
+// Dashboard P3: semantic H2 for major section; card titles rendered here use H3
+// Dashboard P3: chart a11y via aria-describedby summary; touch targets ≥40px; icon-only buttons aria-label
 
 // New Dashboard Enhancement Components
 import DashboardPersonalization from "./components/DashboardPersonalization";
 import InteractiveWidgetBuilder from "./components/InteractiveWidgetBuilder";
-import SmartDataStories from "./components/SmartDataStories";
-import RealTimeCollaborationPanel from "./components/RealTimeCollaborationPanel";
+// Phase D: code-split heavy chart section via React.lazy
+const SmartDataStories = React.lazy(() => import("./components/SmartDataStories.jsx"));
+// Phase D: code-split collaboration panel (potentially heavy dependencies)
+const RealTimeCollaborationPanel = React.lazy(() => import("./components/RealTimeCollaborationPanel.jsx"));
 
-import { 
+// Phase D: centralize icon imports to avoid multi-source bloat
+import {
   Eye,
   Shield,
   Activity,
   DollarSign,
   BarChart3,
-  Globe,
   Zap,
-  Clock,
   Target,
   Award,
-  Percent,
   Settings,
   Wifi,
   Lock,
@@ -71,7 +60,7 @@ import {
   TrendingUpDown,
   AlertTriangle,
   RefreshCw
-} from "lucide-react";
+} from "../../components/ui/icons";
 
 /**
  * Enterprise-grade KPI utilities with advanced formatting and validation
@@ -190,8 +179,9 @@ const Widget = React.memo(({ id, onInteract }) => {
   const label = map[id] || id;
 
   return (
-    <div className="bg-card border border-border rounded-xl shadow-sm">
-      <div className="rhythm-card">
+    <div className="bg-white/95 dark:bg-slate-900/95 border border-border rounded-2xl shadow-sm">
+      {/* Dashboard P0 spacing normalization: cards p-4, rounded-2xl; flat surface */}
+      <div className="rhythm-card p-4">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-sm font-medium">{label}</h3>
           <Button size="sm" variant="outline" onClick={() => onInteract?.(id)}>
@@ -225,7 +215,8 @@ const MetricCard = React.memo(({ tone = "blue", label, value, delta, ariaLabel }
 
   return (
     <div
-      className={`bg-gradient-to-br ${toneClasses[tone]} p-4 rounded-lg border`}
+      className={`group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500`}
+      // Dashboard P2: widget chrome simplified; focus-within outline on card
       role="region"
       aria-label={ariaLabel || label}
     >
@@ -257,7 +248,10 @@ export default function Dashboard() {
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
-  // Popover state for explanation-on-hover
+  /**
+   * Phase B: Popover state for explanation-on-hover
+   * Keep state but route rendering through shared Popover primitive at the bottom of file.
+   */
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [popoverContent, setPopoverContent] = useState('');
   const [popoverAnchor, setPopoverAnchor] = useState(null);
@@ -369,8 +363,9 @@ export default function Dashboard() {
   // Instead of returning early (which can re-mount siblings in different orders), render a stable shell
   // and show skeleton/error placeholders inside. This prevents hook order mismatches in child trees.
   const renderLoading = (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="status" aria-live="polite">
-      <div className="max-w-7xl mx-auto padding-rhythm-lg">
+    <div className="min-h-screen bg-background" role="status" aria-live="polite">
+      <div className="max-w-7xl mx-auto p-6">
+        {/* Dashboard P0 spacing normalization: sections p-6, cards p-4, gap-6, rounded-2xl; removed gradients/backdrop-blur */}
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
@@ -384,8 +379,9 @@ export default function Dashboard() {
 
   // Error state
   const renderError = (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="alert" aria-live="assertive">
-      <div className="max-w-7xl mx-auto padding-rhythm-lg">
+    <div className="min-h-screen bg-background" role="alert" aria-live="assertive">
+      <div className="max-w-7xl mx-auto p-6">
+        {/* Dashboard P0 spacing normalization: sections p-6, cards p-4, gap-6, rounded-2xl; removed gradients/backdrop-blur */}
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -703,6 +699,7 @@ export default function Dashboard() {
   );
 
   // Normalized keyboard shortcuts (avoid fragile includes checks)
+  // Dashboard P0 simplification: unified shortcuts; removed duplicate global listener below.
   useEffect(() => {
     const keyMap = {
       n: 'create-deal',
@@ -720,10 +717,22 @@ export default function Dashboard() {
     const handleKeyDown = (event) => {
       const tag = (event.target?.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || event.target?.isContentEditable) return;
+
       const isMac = navigator.platform.toUpperCase().includes('MAC');
       const meta = isMac ? event.metaKey : event.ctrlKey;
       if (!meta) return;
+
       const key = String(event.key || '').toLowerCase();
+
+      // Escape closes any open modals/palette if handled here
+      if (key === 'escape') {
+        // Close known dashboard overlays if open
+        if (commandPaletteOpen) setCommandPaletteOpen(false);
+        if (searchModalOpen) setSearchModalOpen(false);
+        if (exportModalOpen) setExportModalOpen(false);
+        return;
+      }
+
       const actionId = keyMap[key];
       if (!actionId) return;
       const action = allQuickActions.find(a => a.id === actionId);
@@ -735,7 +744,7 @@ export default function Dashboard() {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [allQuickActions, trackEvent]);
+  }, [allQuickActions, trackEvent, commandPaletteOpen, searchModalOpen, exportModalOpen]);
 
 
 
@@ -743,65 +752,46 @@ export default function Dashboard() {
 
   // Replace alert usage in test buttons with console logs
   // Within Test Insights and Test Patterns buttons, swap alert(...) for console.debug(...)
-  // Keyboard shortcuts for Quick Actions
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      // Only handle shortcuts when not typing in input fields
-      if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
-        return;
-      }
-
-      const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-      const cmdKey = isMac ? event.metaKey : event.ctrlKey;
-
-      if (cmdKey) {
-        const action = allQuickActions.find(a => a.shortcut.includes(event.key.toUpperCase()));
-        if (action && action.action) {
-          event.preventDefault();
-          action.action();
-          trackEvent("quick_action_keyboard", { actionId: action.id, shortcut: action.shortcut });
-        }
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [allQuickActions, trackEvent]);
+  // Dashboard P0 simplification: unified shortcuts; removed duplicate global keydown listener.
 
 
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" id="main-content">
-      <div className="max-w-7xl mx-auto padding-rhythm-lg">
-        <header className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
-            <div className="relative">
-              <Activity className="w-8 h-8 text-primary" />
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-success rounded-full animate-pulse shadow-sm" aria-hidden="true">
-                <div className="w-1.5 h-1.5 bg-white rounded-full mx-auto mt-[3px]"></div>
-              </div>
-            </div>
-          </div>
-          <h1 id="dashboard-title" className="text-3xl font-bold text-foreground mb-3">Executive Command Center</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Real-time portfolio analytics, deal intelligence, and institutional-grade risk management for
-            <span className="font-semibold text-foreground"> {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })} AUM</span>
-            {" "}across <span className="font-semibold text-foreground">{usageStats?.kpis?.portfolioCompanies}</span> portfolio companies
-          </p>
-          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mt-3" role="status" aria-live="polite">
-            <Badge variant="outline" className="bg-success/5 text-success border-success/20">
-              <span className="w-2 h-2 bg-success rounded-full mr-2 inline-block" aria-hidden="true"></span>
-              Live Data
-            </Badge>
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
-              <Globe className="w-3 h-3 mr-1" aria-hidden="true" />
-              Global Operations
-            </Badge>
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
-              <Shield className="w-3 h-3 mr-1" aria-hidden="true" />
-              SOC 2 Compliant
-            </Badge>
+    <div className="dashboard-root min-h-screen bg-background" id="main-content">
+      {/* Dashboard P3: main landmark provided by app shell (if applicable) or applied here */}
+      <div className="max-w-7xl mx-auto p-6">
+        {/* Dashboard P1: header simplification (H1 + two actions); excess badges/animations removed per redesign. */}
+        <header className="flex items-center justify-between p-6 pb-0 mb-6">
+          <h1 id="dashboard-title" className="text-3xl font-bold text-foreground">Executive Command Center</h1>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Create widget"
+              className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-lg bg-indigo-600 text-white px-4 py-2 hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              onClick={() => {
+                // Preserve any existing quick action by invoking the command palette for widget creation
+                const action = allQuickActions.find(a => a.id === 'command-palette');
+                if (action?.action) action.action();
+              }}
+            >
+              <span className="mr-2">New Widget</span>
+              <span className="inline-flex items-center justify-center text-[11px] font-medium px-1.5 py-0.5 rounded bg-white/15">
+                ⌘K
+              </span>
+            </button>
+            <button
+              type="button"
+              aria-label="Open personalization"
+              className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-lg px-4 py-2 text-slate-700 bg-slate-100 hover:bg-slate-200 dark:text-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              onClick={() => {
+                // Scroll to personalization section to reuse existing component/handlers
+                const el = document.querySelector('[data-section="dashboard-personalization"]');
+                if (el?.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              Personalize
+            </button>
           </div>
         </header>
 
@@ -830,12 +820,16 @@ export default function Dashboard() {
         {error ? renderError : isLoading ? renderLoading : null}
 
         {/* Enhanced Real-Time Metrics Dashboard */}
-        <section aria-labelledby="summary-metrics-heading">
-          <h2 id="summary-metrics-heading" className="sr-only">Enterprise performance metrics</h2>
-          <div className="mb-8 bg-gradient-to-r from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
-            <div className="padding-rhythm-xl">
+        <section aria-labelledby="summary-metrics-heading" className="p-6">
+          {/* Dashboard P0 spacing normalization: section container p-6 */}
+            {/* Dashboard P3: semantic H2 for major section */}
+            <h2 id="summary-metrics-heading" className="text-2xl font-semibold text-foreground mb-4">Summary Metrics</h2>
+          <div className="mb-8 bg-white/95 dark:bg-slate-900/95 border border-border/50 rounded-2xl shadow-sm overflow-hidden">
+            <div className="p-4">
+              {/* Dashboard P0 spacing normalization: card p-4, rounded-2xl, shadow-sm; removed gradients/backdrop-blur */}
               {/* Primary Executive Metrics */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 grid-rhythm-sm mb-6" data-testid="kpi-grid">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6" data-testid="kpi-grid">
+                {/* Dashboard P0 spacing normalization: KPI grid gap-6; grid-cols 1→2→4 */}
                 <MetricCard
                   tone="blue"
                   label="Assets Under Management"
@@ -868,6 +862,7 @@ export default function Dashboard() {
 
               {/* Real-Time Operations Bar */}
               <div className="flex flex-wrap items-center justify-between gap-6 p-4 bg-muted/30 rounded-2xl border border-border/30">
+                {/* Retain subtle surface; already rounded-2xl and p-4 */}
                 <div className="flex flex-wrap items-center gap-8 text-sm">
                   <div className="flex items-center gap-3">
                     <div className="relative">
@@ -913,8 +908,10 @@ export default function Dashboard() {
 
         {/* Orchestrator and widgets */}
         {!error && !isLoading && (
-        <section aria-labelledby="orchestrator-heading">
-          <h2 id="orchestrator-heading" className="sr-only">Orchestrator and widgets</h2>
+        <section aria-labelledby="orchestrator-heading" className="p-6">
+          {/* Dashboard P0 spacing normalization: section container p-6 */}
+          {/* Dashboard P3: semantic H2 for major section */}
+          <h2 id="orchestrator-heading" className="text-2xl font-semibold text-foreground mb-4">Analytics & Intelligence</h2>
           {/* The orchestrator renders complex widget layouts and quick actions */}
           <div aria-live="polite">
 
@@ -974,9 +971,12 @@ export default function Dashboard() {
               onRearrange(next);
             };
 
+            // Wrap entire render-prop return in a single parent to avoid adjacent JSX
             return (
-              <div className="space-y-8">
-                <div className="flex items-center justify-between p-6 bg-card/40 backdrop-blur-sm border border-border/30 rounded-2xl">
+              <>
+                <div className="space-y-8">
+                <div className="flex items-center justify-between p-4 bg-card/40 border border-border/30 rounded-2xl shadow-sm">
+                  {/* Dashboard P0 normalization: card p-4, rounded-2xl, shadow-sm; removed backdrop-blur */}
                   <div className="flex items-center gap-4">
                     <Button 
                       variant="outline" 
@@ -1001,11 +1001,15 @@ export default function Dashboard() {
                   )}
                 </div>
 
-                <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden" aria-labelledby="quick-actions-heading">
-                  <div className="bg-gradient-to-r from-primary/5 via-primary/3 to-primary/5 p-8 lg:p-10">
-                    <div className="mb-8">
+                {/* Dashboard P2: widget chrome simplified; actions on hover/focus-within; focus-visible and w-10 h-10 hit targets. */}
+                <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 overflow-hidden lg:col-span-4 text-slate-600 dark:text-slate-300" aria-labelledby="quick-actions-heading">
+                  <div className="">
+                    {/* Dashboard P0 normalization: flat surface, p-4; removed gradients/backdrop-blur; rounded-2xl, shadow-sm */}
+                    <div className="mb-6">
+                      {/* Dashboard P3: semantic H2 for major section (Institutional Workflows is a major section) */}
                       <h2 id="quick-actions-heading" className="text-2xl font-semibold text-foreground mb-3 flex items-center gap-3">
-                        <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/10 rounded-xl shadow-soft">
+                        <div className="p-3 bg-primary/10 rounded-2xl shadow-sm">
+                          {/* Dashboard P0 normalization: remove gradient, use rounded-2xl, shadow-sm */}
                           <Zap className="w-6 h-6 text-primary" />
                         </div>
                         Institutional Workflows
@@ -1041,12 +1045,16 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden" aria-labelledby="dashboard-widgets-heading">
-                  <div className="bg-gradient-to-r from-primary/5 via-primary/3 to-primary/5 p-8 lg:p-10">
+                {/* Dashboard P2: widget chrome simplified; actions on hover/focus-within; focus-visible and w-10 h-10 hit targets. */}
+                <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 overflow-hidden lg:col-span-8" aria-labelledby="dashboard-widgets-heading">
+                  <div className="">
+                    {/* Dashboard P0 normalization: flat surface, p-4; removed gradients/backdrop-blur; rounded-2xl, shadow-sm */}
                     <div className="flex items-center justify-between mb-10">
                       <div>
-                        <h2 id="dashboard-widgets-heading" className="text-3xl font-semibold text-foreground leading-tight flex items-center gap-4 mb-3">
-                          <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/10 rounded-xl shadow-soft">
+                        {/* Dashboard P3: semantic H2 for major section */}
+                        <h2 id="dashboard-widgets-heading" className="text-2xl font-semibold text-foreground leading-tight flex items-center gap-4 mb-3">
+                          <div className="p-3 bg-primary/10 rounded-2xl shadow-sm">
+                            {/* Dashboard P0 normalization: remove gradient, use rounded-2xl, shadow-sm */}
                             <Activity className="w-8 h-8 text-primary" />
                           </div>
                           <div>
@@ -1091,20 +1099,24 @@ export default function Dashboard() {
                             });
                             onRearrange(next);
                           }}
-                          className="h-12 px-6 rounded-xl border-border/50 bg-background/50 hover:bg-muted/50 transition-all duration-200 shadow-soft"
+                          className="h-12 px-6 rounded-2xl border-border/50 bg-background/50 hover:bg-muted/50 transition-all duration-200 shadow-sm"
                         >
                           <Settings className="w-4 h-4 mr-2" />
                           Personalize Layout
                         </Button>
                       </div>
                     </div>
-                    <div className="grid grid-cols-12 gap-8">
+                    {/* Dashboard P1: Analytics prominence (SmartDataStories lg:col-span-8) and Workflows de-emphasis (lg:col-span-4, subdued text tone). */}
+                    <div className="grid grid-cols-12 lg:grid-cols-12 gap-6">
                       {/* Enhanced KPI Overview */}
                       <div className="col-span-12 lg:col-span-6">
-                        <div className="bg-gradient-to-br from-card via-card/95 to-card/90 border border-border/50 rounded-2xl shadow-soft p-6 hover:shadow-medium transition-all duration-200" aria-labelledby="kpi-overview-heading">
+                        {/* Dashboard P2: widget chrome simplified; actions on hover/focus-within; focus-visible and w-10 h-10 hit targets. */}
+                        <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 transition-all duration-200" aria-labelledby="kpi-overview-heading">
+                          {/* Dashboard P0 normalization: card p-4, rounded-2xl, shadow-sm; removed gradients */}
                           <div className="flex items-center justify-between mb-6">
+                            {/* Dashboard P3: card title H3 */}
                             <h3 id="kpi-overview-heading" className="text-xl font-semibold flex items-center gap-3">
-                              <div className="p-2 bg-primary/10 rounded-lg" aria-hidden="true">
+                              <div className="p-2 bg-primary/10 rounded-2xl" aria-hidden="true">
                                 <BarChart3 className="w-5 h-5 text-primary" />
                               </div>
                               Executive Dashboard
@@ -1116,66 +1128,73 @@ export default function Dashboard() {
                               </Badge>
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-primary/5 to-primary/10">
-                              <div className="flex items-center gap-2 text-xs text-primary mb-2">
-                                <DollarSign className="w-3 h-3" />
-                                Assets Under Management
+                          {/* Dashboard P3: chart a11y via aria-describedby summary */}
+                          <figure aria-describedby="kpi-overview-desc">
+                            <div className="grid grid-cols-2 gap-6">
+                              {/* Dashboard P0 normalization: grid gap-6 */}
+                              <div className="p-4 rounded-2xl border bg-white/95 dark:bg-slate-900/95">
+                                <div className="flex items-center gap-2 text-xs text-primary mb-2">
+                                  <DollarSign className="w-3 h-3" />
+                                  Assets Under Management
+                                </div>
+                                <div className="text-2xl font-bold text-foreground" aria-describedby="kpi-aum-desc">
+                                  {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })}
+                                </div>
+                                <div className="text-xs text-muted-foreground mt-1">
+                                  {usageStats?.kpis?.portfolioCompanies} portfolio companies
+                                </div>
+                                <span id="kpi-aum-desc" className="sr-only">Total assets under management</span>
                               </div>
-                              <div className="text-2xl font-bold text-foreground" aria-describedby="kpi-aum-desc">
-                                {kpiFormat.currency(usageStats?.kpis?.portfolioValue, { abbreviated: true })}
+                              <div className="p-4 rounded-2xl border bg-white/95 dark:bg-slate-900/95">
+                                <div className="flex items-center gap-2 text-xs text-success mb-2">
+                                  <Award className="w-3 h-3" />
+                                  Net IRR
+                                </div>
+                                <div className="text-2xl font-bold text-foreground" aria-describedby="kpi-irr-desc">
+                                  {kpiFormat.percent(usageStats?.kpis?.irr)}
+                                </div>
+                                <div className="text-xs text-muted-foreground mt-1">
+                                  {usageStats?.kpis?.moic}x MOIC
+                                </div>
+                                <span id="kpi-irr-desc" className="sr-only">Internal Rate of Return</span>
                               </div>
-                              <div className="text-xs text-muted-foreground mt-1">
-                                {usageStats?.kpis?.portfolioCompanies} portfolio companies
+                              <div className="p-4 rounded-2xl border bg-white/95 dark:bg-slate-900/95">
+                                <div className="flex items-center gap-2 text-xs text-primary mb-2">
+                                  <TrendingUpDown className="w-3 h-3" />
+                                  Active Pipeline
+                                </div>
+                                <div className="text-2xl font-bold text-foreground">
+                                  {kpiFormat.currency(usageStats?.kpis?.pipelineValue, { abbreviated: true })}
+                                </div>
+                                <div className="text-xs text-muted-foreground mt-1">
+                                  {usageStats?.kpis?.dealSourcing?.prospects} prospects
+                                </div>
                               </div>
-                              <span id="kpi-aum-desc" className="sr-only">Total assets under management</span>
+                              <div className="p-4 rounded-2xl border bg-white/95 dark:bg-slate-900/95">
+                                <div className="flex items-center gap-2 text-xs text-warning mb-2">
+                                  <Gauge className="w-3 h-3" />
+                                  Win Rate
+                                </div>
+                                <div className="text-2xl font-bold text-foreground">
+                                  {kpiFormat.percent(usageStats?.kpis?.winRateFraction)}
+                                </div>
+                                <div className="text-xs text-muted-foreground mt-1">
+                                  {usageStats?.kpis?.closedDeals} closed deals
+                                </div>
+                              </div>
                             </div>
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-success/5 to-success/10">
-                              <div className="flex items-center gap-2 text-xs text-success mb-2">
-                                <Award className="w-3 h-3" />
-                                Net IRR
-                              </div>
-                              <div className="text-2xl font-bold text-foreground" aria-describedby="kpi-irr-desc">
-                                {kpiFormat.percent(usageStats?.kpis?.irr)}
-                              </div>
-                              <div className="text-xs text-muted-foreground mt-1">
-                                {usageStats?.kpis?.moic}x MOIC
-                              </div>
-                              <span id="kpi-irr-desc" className="sr-only">Internal Rate of Return</span>
-                            </div>
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-primary/5 to-primary/10">
-                               <div className="flex items-center gap-2 text-xs text-primary mb-2">
-                                <TrendingUpDown className="w-3 h-3" />
-                                Active Pipeline
-                              </div>
-                              <div className="text-2xl font-bold text-foreground">
-                                {kpiFormat.currency(usageStats?.kpis?.pipelineValue, { abbreviated: true })}
-                              </div>
-                              <div className="text-xs text-muted-foreground mt-1">
-                                {usageStats?.kpis?.dealSourcing?.prospects} prospects
-                              </div>
-                            </div>
-                            <div className="p-4 rounded-xl border bg-gradient-to-br from-warning/5 to-warning/10">
-                              <div className="flex items-center gap-2 text-xs text-warning mb-2">
-                                <Gauge className="w-3 h-3" />
-                                Win Rate
-                              </div>
-                              <div className="text-2xl font-bold text-foreground">
-                                {kpiFormat.percent(usageStats?.kpis?.winRateFraction)}
-                              </div>
-                              <div className="text-xs text-muted-foreground mt-1">
-                                {usageStats?.kpis?.closedDeals} closed deals
-                              </div>
-                            </div>
-                          </div>
-                          <div className="mt-6 p-4 bg-muted/30 rounded-xl">
+                            <p id="kpi-overview-desc" className="sr-only">
+                              Overview of primary KPIs with current values and direction of change; details available in each card.
+                            </p>
+                          </figure>
+                          <div className="mt-6 p-4 bg-muted/30 rounded-2xl">
                             <div className="flex items-center justify-between text-sm">
                               <span className="text-muted-foreground">ESG Compliance Score</span>
                               <span className="font-semibold text-success">{usageStats?.kpis?.esgScore}/100</span>
                             </div>
                             <div className="w-full bg-muted rounded-full h-2 mt-2">
                               <div 
-                                className="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full transition-all duration-300" 
+                                className="bg-green-600 h-2 rounded-full transition-all duration-300"
                                 style={{ width: `${usageStats?.kpis?.esgScore}%` }}
                               ></div>
                             </div>
@@ -1191,169 +1210,189 @@ export default function Dashboard() {
                       </div>
 
                       {orderedWidgets.map((id) => (
-                        <div key={id} className="col-span-12 lg:col-span-6 relative group">
-                          {/* Widget chrome with action controls */}
-                          <div className="absolute top-3 right-3 z-10 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <button
-                              type="button"
-                              aria-label={`Remove ${id} from dashboard`}
-                              title="Remove widget"
-                              className="inline-flex items-center justify-center rounded-lg p-1 h-8 w-8 text-xs hover:bg-secondary/60 focus-visible:outline-none focus-visible:[box-shadow:0_0_0_2px_rgba(var(--color-ring),1)]"
-                              onClick={() => {
-                                const next = (state.layout || []).filter(w => w.id !== id);
-                                if (typeof saveLayout === 'function') {
-                                  saveLayout(next);
-                                  trackEvent?.('dashboard_widget_removed', { widgetId: id });
-                                  showSuccess('Widget removed from dashboard');
-                                } else {
-                                  console.debug('[Dashboard] saveLayout unavailable, skipping persist');
-                                }
-                              }}
-                            >
-                              {/* simple "x" icon using SVG to avoid extra deps */}
-                              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                              </svg>
-                            </button>
-                            {recommendations?.[0]?.id && (
-                              <button
-                                type="button"
-                                aria-label={`Replace ${id} with ${recommendations[0].id}`}
-                                title={`Replace with ${recommendations[0].id}`}
-                                className="inline-flex items-center justify-center rounded-lg px-2 h-8 text-xs hover:bg-secondary/60 focus-visible:outline-none focus-visible:[box-shadow:0_0_0_2px_rgba(var(--color-ring),1)]"
+                        <div key={id} className="col-span-12 lg:col-span-6 relative">
+                          {/* Dashboard P2: widget chrome simplified; actions on hover/focus-within; focus-visible and w-10 h-10 hit targets. */}
+                          <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 relative">
+                            {/* Actions (hidden at rest; visible on hover/focus-within) */}
+                            <div className="absolute top-3 right-3 z-10 flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100">
+                              {/* Dashboard P3: touch target ≥40px; icon-only button with aria-label; svg aria-hidden */}
+                              {/* Phase B: replaced local icon-only button with components/ui/IconButton */}
+                              <IconButton
+                                ariaLabel="Remove widget"
+                                title="Remove widget"
                                 onClick={() => {
-                                  const rec = recommendations[0];
-                                  const current = state.layout || [];
-                                  const idx = current.findIndex(w => w.id === id);
-                                  if (idx === -1) return;
-                                  const next = [...current];
-                                  const prev = next[idx];
-                                  next[idx] = { ...prev, id: rec.id, hidden: false };
+                                  const next = (state.layout || []).filter(w => w.id !== id);
                                   if (typeof saveLayout === 'function') {
                                     saveLayout(next);
-                                    trackEvent?.('dashboard_widget_replaced', { from: id, to: rec.id });
-                                    showSuccess(`Replaced "${id}" with "${rec.id}"`);
+                                    trackEvent?.('dashboard_widget_removed', { widgetId: id });
+                                    showSuccess('Widget removed from dashboard');
+                                  } else {
+                                    console.debug('[Dashboard] saveLayout unavailable, skipping persist');
                                   }
                                 }}
                               >
-                                Replace
-                              </button>
+                                {/* simple "x" icon using SVG to avoid extra deps */}
+                                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                  <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                                </svg>
+                              </IconButton>
+                            {recommendations?.[0]?.id && (
+                              <>
+                                {/* Phase B: replaced local icon-only button with components/ui/IconButton */}
+                                <IconButton
+                                  ariaLabel="Replace widget"
+                                  title={`Replace with ${recommendations[0].id}`}
+                                  onClick={() => {
+                                    const rec = recommendations[0];
+                                    const current = state.layout || [];
+                                    const idx = current.findIndex(w => w.id === id);
+                                    if (idx === -1) return;
+                                    const next = [...current];
+                                    const prev = next[idx];
+                                    next[idx] = { ...prev, id: rec.id, hidden: false };
+                                    if (typeof saveLayout === 'function') {
+                                      saveLayout(next);
+                                      trackEvent?.('dashboard_widget_replaced', { from: id, to: rec.id });
+                                      showSuccess(`Replaced "${id}" with "${rec.id}"`);
+                                    }
+                                  }}
+                                >
+                                  {/* preserve textual label inside the button as before */}
+                                  <span className="text-sm">Replace</span>
+                                </IconButton>
+                              </>
                             )}
-                          </div>
+                            {/* Widget body */}
+                            <div className="transition-all duration-200">
+                              <Widget id={id} onInteract={handleInteract} />
+                            </div>
 
-                          <div className="transition-all duration-200 hover:scale-[1.02] hover:shadow-medium">
-                            <Widget id={id} onInteract={handleInteract} />
+                            {/* Explanation action (icon-only, hidden at rest) */}
+                            {/* Dashboard P3: ensure trigger is a button; keyboard reachable and focus-visible */}
+                            <div
+                              aria-label={`Explain recommendation for ${id}`}
+                              className="absolute top-4 right-14 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100"
+                              onMouseEnter={(e) => handleExplainEnter(id, e)}
+                              onMouseLeave={handleExplainLeave}
+                              onFocus={(e) => handleExplainEnter(id, e)}
+                              onBlur={handleExplainLeave}
+                              role="group"
+                            >
+                              {/* Phase B: replaced local icon-only button with components/ui/IconButton */}
+                              <IconButton
+                                ariaLabel="Explain recommendation"
+                                onClick={(e) => handleExplainEnter(id, e)}
+                                title="Explain recommendation"
+                                className=""
+                              >
+                                <Eye size={16} aria-hidden="true" className="text-muted-foreground hover:text-primary transition-colors duration-200" />
+                              </IconButton>
+                            </div>
                           </div>
-
-                          {/* Explanation tooltip */}
-                          <div
-                            aria-label={`Explain recommendation for ${id}`}
-                            className="absolute top-4 right-14 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                            onMouseEnter={(e) => handleExplainEnter(id, e)}
-                            onMouseLeave={handleExplainLeave}
-                            onFocus={(e) => handleExplainEnter(id, e)}
-                            onBlur={handleExplainLeave}
-                            role="button"
-                            tabIndex={0}
-                          >
-                              <div className="p-2 bg-card/90 backdrop-blur-sm rounded-lg shadow-soft border border-border/50" aria-hidden="true">
-                                <Eye size={16} className="text-muted-foreground hover:text-primary transition-colors duration-200" />
-                              </div>
-                          </div>
-                        </div>
                       ))}
                     </div>
 
                     {/* Recommended widgets section */}
                     {recommendations.length > 0 && (
-                      <div className="mt-12 pt-8 border-t border-border/50">
-                        <div className="flex items-center justify-between mb-8">
-                          <div>
-                            <h3 className="text-lg font-semibold text-foreground leading-tight">Recommended Widgets</h3>
-                            <p className="text-sm text-muted-foreground mt-1">AI-suggested additions for your workflow</p>
-                          </div>
-                          {recommendationsAI?.prioritizedWidgets?.length > 0 && (
-                            <div className="text-xs text-muted-foreground bg-muted/50 px-3 py-2 rounded-lg">
-                              <span className="font-medium">AI prioritized:</span>{" "}
-                              {recommendationsAI.prioritizedWidgets.slice(0, 5).map((w, index) => (
-                                <span key={`${w.id}-${index}`} className="font-mono">
-                                  {index > 0 ? ", " : ""}{w.id}
-                                </span>
-                              ))}
+                      <>
+                        <div className="mt-12 pt-8 border-t border-border/50">
+                          {/* Section remains inside card; spacing normalized above */}
+                          <div className="flex items-center justify-between mb-8">
+                            <div>
+                              <h3 className="text-lg font-semibold text-foreground leading-tight">Recommended Widgets</h3>
+                              <p className="text-sm text-muted-foreground mt-1">AI-suggested additions for your workflow</p>
                             </div>
-                          )}
-                        </div>
-                        <div className="grid grid-cols-12 gap-8">
-                          {recommendations.map((r) => (
-                            <div key={r.id} className="col-span-12 lg:col-span-6">
-                              <div className="relative group border-2 border-dashed border-primary/30 rounded-2xl bg-primary/5 dark:bg-primary/10 hover:border-primary/50 hover:bg-primary/10 dark:hover:bg-primary/20 transition-all duration-200">
-                                <div className="p-1">
-                                  <Widget id={r.id} onInteract={handleInteract} />
-                                </div>
-                                <div className="absolute -top-3 left-4 px-3 py-1 text-xs bg-primary text-white rounded-full shadow-soft font-medium" aria-label="Recommended widget">
-                                  Recommended
-                                </div>
-                                {/* Explanation tooltip */}
-                                <div
-                                  className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                                  aria-label={`Explain recommendation for ${r.id}`}
-                                  onMouseEnter={(e) => handleExplainEnter(r.id, e)}
-                                  onMouseLeave={handleExplainLeave}
-                                  onFocus={(e) => handleExplainEnter(r.id, e)}
-                                  onBlur={handleExplainLeave}
-                                  role="button"
-                                  tabIndex={0}
-                                >
-                                  <div className="p-2 bg-card/90 backdrop-blur-sm rounded-lg shadow-soft border border-border/50" aria-hidden="true">
-                                    <Eye size={16} className="text-muted-foreground hover:text-primary transition-colors duration-200" aria-hidden="true" />
+                            {recommendationsAI?.prioritizedWidgets?.length > 0 && (
+                              <div className="text-xs text-muted-foreground bg-muted/50 px-3 py-2 rounded-lg" role="note" aria-live="polite">
+                                <span className="font-medium">AI prioritized:</span>{" "}
+                                {recommendationsAI.prioritizedWidgets.slice(0, 5).map((w, index) => (
+                                  <span key={`${w.id}-${index}`} className="font-mono">
+                                    {index > 0 ? ", " : ""}{w.id}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-12 gap-6">
+                            {/* Dashboard P0 normalization: grid gap-6 */}
+                            {recommendations.map((r) => (
+                              <div key={r.id} className="col-span-12 lg:col-span-6">
+                                {/* Dashboard P2: widget chrome simplified; actions on hover/focus-within; focus-visible and w-10 h-10 hit targets. */}
+                                <div className="relative group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 transition-all duration-200">
+                                  <div className="">
+                                    {/* Dashboard P0 normalization: card p-4; flat surface; subtle border/shadow */}
+                                    <Widget id={r.id} onInteract={handleInteract} />
+                                  </div>
+                                  <div className="absolute -top-3 left-4 px-3 py-1 text-xs bg-primary text-white rounded-2xl shadow-sm font-medium" aria-label="Recommended widget">
+                                    {/* Dashboard P0 normalization: rounded-2xl, shadow-sm */}
+                                    Recommended
+                                  </div>
+                                  {/* Explanation tooltip */}
+                                  <div
+                                    className="absolute top-4 right-4 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100"
+                                    aria-label={`Explain recommendation for ${r.id}`}
+                                    onMouseEnter={(e) => handleExplainEnter(r.id, e)}
+                                    onMouseLeave={handleExplainLeave}
+                                    onFocus={(e) => handleExplainEnter(r.id, e)}
+                                    onBlur={handleExplainLeave}
+                                    role="group"
+                                  >
+                                    {/* Phase B: replaced local icon-only button with components/ui/IconButton */}
+                                    <IconButton
+                                      ariaLabel="Explain recommendation"
+                                      onClick={(e) => handleExplainEnter(r.id, e)}
+                                      title="Explain recommendation"
+                                    >
+                                      <Eye size={16} aria-hidden="true" className="text-muted-foreground hover:text-primary transition-colors duration-200" />
+                                    </IconButton>
+                                  </div>
+                                  <div className="p-4 pt-2">
+                                    <Button
+                                      size="sm"
+                                      variant="default"
+                                      onClick={() => {
+                                        const current = Array.isArray(state.layout) ? [...state.layout] : [];
+                                        // prevent duplicates
+                                        if (current.some(w => w.id === r.id && !w.hidden)) {
+                                          showToast?.({ title: 'Already added', description: 'This widget is already on your dashboard.' });
+                                          return;
+                                        }
+                                        const at = current.length;
+                                        current.push({
+                                          id: r.id,
+                                          x: (at % 2) * 6,
+                                          y: Math.floor(at / 2) * 4,
+                                          w: 6,
+                                          h: 4,
+                                          hidden: false,
+                                        });
+                                        if (typeof saveLayout === 'function') {
+                                          saveLayout(current);
+                                          trackEvent?.("add_recommended_widget", { widgetId: r.id });
+                                          showSuccess?.('Widget added to dashboard');
+                                        } else {
+                                          console.debug('[Dashboard] saveLayout unavailable, skipping persist');
+                                        }
+                                      }}
+                                      className="w-full hover:scale-105 transition-transform duration-200"
+                                    >
+                                      Add to Dashboard
+                                    </Button>
                                   </div>
                                 </div>
-                                <div className="p-4 pt-2">
-                                  <Button
-                                    size="sm"
-                                    variant="default"
-                                    onClick={() => {
-                                      const current = Array.isArray(state.layout) ? [...state.layout] : [];
-                                      // prevent duplicates
-                                      if (current.some(w => w.id === r.id && !w.hidden)) {
-                                        showToast?.({ title: 'Already added', description: 'This widget is already on your dashboard.' });
-                                        return;
-                                      }
-                                      const at = current.length;
-                                      current.push({
-                                        id: r.id,
-                                        x: (at % 2) * 6,
-                                        y: Math.floor(at / 2) * 4,
-                                        w: 6,
-                                        h: 4,
-                                        hidden: false,
-                                      });
-                                      if (typeof saveLayout === 'function') {
-                                        saveLayout(current);
-                                        trackEvent?.("add_recommended_widget", { widgetId: r.id });
-                                        showSuccess?.('Widget added to dashboard');
-                                      } else {
-                                        console.debug('[Dashboard] saveLayout unavailable, skipping persist');
-                                      }
-                                    }}
-                                    className="w-full hover:scale-105 transition-transform duration-200"
-                                  >
-                                    Add to Dashboard
-                                  </Button>
-                                </div>
                               </div>
-                            </div>
-                          ))}
+                            ))}
+                          </div>
                         </div>
-                      </div>
+                      </>
                     )}
                   </div>
                 </div>
-              </div>
+              </>
             );
           }}
         </AdaptiveDashboardOrchestrator>
-          </div>
+        </div>
         </section>
         )}
         </main>
@@ -1361,10 +1400,13 @@ export default function Dashboard() {
         {/* Enhanced Dashboard UX Components */}
         <div className="mt-12 space-y-8">
           {/* Dashboard Personalization & Widget Builder Row */}
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
-              <div className="p-6">
-                <DashboardPersonalization 
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Dashboard P0 normalization: grid gap-6 */}
+            {/* Dashboard P2: Command Palette is the primary personalization entry; removed floating personalization UI in page shell. */}
+            <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 overflow-hidden" data-section="dashboard-personalization">
+              <div className="">
+                {/* Dashboard P2: widget chrome simplified wrapper for embedded personalization component */}
+                <DashboardPersonalization
                   onLayoutSave={(layout) => {
                     showSuccess('Dashboard layout saved successfully');
                     trackEvent?.('dashboard_personalization_save', { layoutType: layout.type });
@@ -1377,9 +1419,10 @@ export default function Dashboard() {
               </div>
             </div>
             
-            <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
-              <div className="p-6">
-                <InteractiveWidgetBuilder 
+            <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 overflow-hidden lg:col-span-4 text-slate-600 dark:text-slate-300">
+              <div className="">
+                {/* Dashboard P2: widget chrome simplified wrapper */}
+                <InteractiveWidgetBuilder
                   onWidgetCreate={(widget) => {
                     showSuccess(`Custom widget "${widget.title}" created successfully`);
                     trackEvent?.('custom_widget_create', { 
@@ -1396,70 +1439,68 @@ export default function Dashboard() {
           </div>
 
           {/* Smart Data Stories */}
-          <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
-            <SmartDataStories 
-              data={{
-                portfolioValue: usageStats?.kpis?.portfolioValue,
-                quarterlyGrowth: usageStats?.kpis?.quarterlyGrowth,
-                activeDeals: usageStats?.kpis?.activeDeals || 23,
-                growthData: [
-                  { period: 'Q1', value: 7200 },
-                  { period: 'Q2', value: 7800 },
-                  { period: 'Q3', value: 8100 },
-                  { period: 'Q4', value: 8500 }
-                ],
-                dealMetrics: {
-                  closed: usageStats?.kpis?.closedDeals,
-                  lost: usageStats?.kpis?.lostDeals,
-                  avgDealSize: usageStats?.kpis?.avgDealSize,
-                  winRate: usageStats?.kpis?.winRateFraction
-                }
-              }}
-              storyTemplate="portfolio-performance"
-              autoPlay={false}
-              onStoryComplete={() => {
-                showSuccess('Story presentation completed');
-                trackEvent?.('data_story_complete', { template: 'portfolio-performance' });
-              }}
-            />
+          {/* Dashboard P1: Analytics prominence (SmartDataStories lg:col-span-8) and Workflows de-emphasis (lg:col-span-4, subdued text tone). */}
+          <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 overflow-hidden lg:col-span-8">
+            {/* Dashboard P2: widget chrome simplified wrapper */}
+            {/* Phase D: wrap in Suspense to avoid layout shift; fallback null preserves current UX */}
+            <React.Suspense fallback={null}>
+              <SmartDataStories
+                data={{
+                  portfolioValue: usageStats?.kpis?.portfolioValue,
+                  quarterlyGrowth: usageStats?.kpis?.quarterlyGrowth,
+                  activeDeals: usageStats?.kpis?.activeDeals || 23,
+                  growthData: [
+                    { period: 'Q1', value: 7200 },
+                    { period: 'Q2', value: 7800 },
+                    { period: 'Q3', value: 8100 },
+                    { period: 'Q4', value: 8500 }
+                  ],
+                  dealMetrics: {
+                    closed: usageStats?.kpis?.closedDeals,
+                    lost: usageStats?.kpis?.lostDeals,
+                    avgDealSize: usageStats?.kpis?.avgDealSize,
+                    winRate: usageStats?.kpis?.winRateFraction
+                  }
+                }}
+                storyTemplate="portfolio-performance"
+                autoPlay={false}
+                onStoryComplete={() => {
+                  showSuccess('Story presentation completed');
+                  trackEvent?.('data_story_complete', { template: 'portfolio-performance' });
+                }}
+              />
+            </React.Suspense>
           </div>
 
           {/* Real-time Collaboration Panel */}
-          <div className="bg-gradient-to-br from-card/90 via-card/80 to-card/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-subtle overflow-hidden">
-            <RealTimeCollaborationPanel 
-              teamMembers={[]}
-              currentUser={{ id: 'current-user', name: 'You' }}
-              showNotifications={true}
-              onMemberAction={(action, member) => {
-                trackEvent?.('collaboration_action', { action, targetUserId: member.id });
-              }}
-              onVideoCall={(member) => {
-                showSuccess(`Starting video call with ${member.name}`);
-                trackEvent?.('collaboration_video_call', { targetUserId: member.id });
-              }}
-              onMessageSend={(member, message) => {
-                showSuccess(`Message sent to ${member.name}`);
-                trackEvent?.('collaboration_message_send', { 
-                  targetUserId: member.id,
-                  messageLength: message.length 
-                });
-              }}
-            />
+          <div className="group rounded-2xl p-4 shadow-sm bg-white/95 dark:bg-slate-900/95 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-500 overflow-hidden lg:col-span-8">
+            {/* Dashboard P2: widget chrome simplified wrapper */}
+            {/* Phase D: wrap in Suspense to avoid layout shift; fallback null preserves current UX */}
+            <React.Suspense fallback={null}>
+              <RealTimeCollaborationPanel
+                teamMembers={[]}
+                currentUser={{ id: 'current-user', name: 'You' }}
+                showNotifications={true}
+                onMemberAction={(action, member) => {
+                  trackEvent?.('collaboration_action', { action, targetUserId: member.id });
+                }}
+                onVideoCall={(member) => {
+                  showSuccess(`Starting video call with ${member.name}`);
+                  trackEvent?.('collaboration_video_call', { targetUserId: member.id });
+                }}
+                onMessageSend={(member, message) => {
+                  showSuccess(`Message sent to ${member.name}`);
+                  trackEvent?.('collaboration_message_send', {
+                    targetUserId: member.id,
+                    messageLength: message.length
+                  });
+                }}
+              />
+            </React.Suspense>
           </div>
         </div>
       </div>
-      <FloatingQuickActions
-        actions={allQuickActions}
-        onActionClick={(action) => {
-          trackEvent("quick_action_floating", { actionId: action.id });
-          if (action.action) {
-            action.action();
-          }
-        }}
-        aria-label="Open quick actions"
-        buttonAriaLabel="Open quick actions"
-        closeAriaLabel="Close quick actions"
-      />
+      {/* Dashboard P0 simplification: removed redundant FloatingQuickActions surface */}
       {/* Command Palette */}
       <CommandPalette
         open={commandPaletteOpen}
@@ -1505,84 +1546,25 @@ export default function Dashboard() {
         }}
       />
 
-      {/* Why? Explanation Popover */}
-      <Popover
-        isOpen={popoverOpen}
-        onClose={() => setPopoverOpen(false)}
-        anchorElement={popoverAnchor}
-        content={popoverContent}
-      />
+      {/* Phase B: replaced local popover shim with components/ui/Popover */}
+      <div style={{ position: "fixed", top: 0, left: 0, zIndex: 60, pointerEvents: "none" }}>
+        {popoverOpen && popoverAnchor ? (
+          <Popover
+            open={popoverOpen}
+            onOpenChange={(v) => !v && setPopoverOpen(false)}
+            trigger={
+              // We do not render the trigger visually here because original shim used hover anchorElement.
+              // Keep an inert placeholder; Popover requires a trigger, but here we use a hidden stub.
+              <button type="button" style={{ width: 0, height: 0, opacity: 0, pointerEvents: "none" }} aria-label="hidden-popover-trigger" />
+            }
+            className="max-w-[260px]"
+          >
+            {String(popoverContent || "")}
+          </Popover>
+        ) : null}
+      </div>
 
-      {/* Enhanced Quick Action Toolbar */}
-      <QuickActionToolbar
-        actions={[
-          { 
-            key: 'new-investment', 
-            label: 'New Investment', 
-            icon: 'Plus', 
-            onClick: () => goTo('/deal-intake-wizard'), 
-            ariaLabel: 'Initiate new investment opportunity',
-            priority: 'high'
-          },
-          { 
-            key: 'portfolio-analytics', 
-            label: 'Portfolio Analytics', 
-            icon: 'BarChart3', 
-            onClick: () => goTo('/portfolio-analytics'), 
-            ariaLabel: 'Open advanced portfolio analytics',
-            priority: 'high'
-          },
-          { 
-            key: 'risk-monitor', 
-            label: 'Risk Monitor', 
-            icon: 'Shield', 
-            onClick: () => goTo('/risk-management'), 
-            ariaLabel: 'Open risk monitoring dashboard',
-            priority: 'high'
-          },
-          { 
-            key: 'market-intel', 
-            label: 'Market Intelligence', 
-            icon: 'TrendingUp', 
-            onClick: () => goTo('/market-intelligence'), 
-            ariaLabel: 'Open market intelligence center',
-            priority: 'medium'
-          },
-          { 
-            key: 'global-search', 
-            label: 'Global Search', 
-            icon: 'Search', 
-            onClick: () => setSearchModalOpen(true), 
-            ariaLabel: 'Open enterprise global search',
-            priority: 'medium'
-          },
-          { 
-            key: 'export-reports', 
-            label: 'Executive Reports', 
-            icon: 'Download', 
-            onClick: () => setExportModalOpen(true), 
-            ariaLabel: 'Generate executive reports',
-            priority: 'medium'
-          },
-          { 
-            key: 'compliance', 
-            label: 'Compliance', 
-            icon: 'CheckCircle2', 
-            onClick: () => goTo('/compliance-dashboard'), 
-            ariaLabel: 'Open compliance monitoring',
-            priority: 'low'
-          },
-          { 
-            key: 'team-performance', 
-            label: 'Team Analytics', 
-            icon: 'Users', 
-            onClick: () => goTo('/team-analytics'), 
-            ariaLabel: 'View team performance analytics',
-            priority: 'low'
-          }
-        ]}
-        aria-label="Executive quick action toolbar"
-      />
+      {/* Dashboard P0 simplification: removed redundant QuickActionToolbar surface */}
     </div>
   );
 }

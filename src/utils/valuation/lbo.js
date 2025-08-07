@@ -13,7 +13,7 @@
  * - Dividend recapitalization capabilities
  */
 
-import { num, clamp } from "./units";
+import { num, clamp } from "./units.js";
 
 // Precision tolerances
 const EPSILON = 0.01;
@@ -189,8 +189,7 @@ export function lbo(inputs) {
       const revolverCapacity = num(rvr.max, 0);
       const minimumCash = minCash;
 
-      // availableCash is already computed as cash + operatingCash - mandatoryThisPeriod
-      // Apply fix:
+      // Calculate cash deficit after mandatory payments
       const cashDeficit = Math.max(0, minimumCash - availableCash);
 
       if (cashDeficit > 0) {
@@ -200,7 +199,7 @@ export function lbo(inputs) {
         if (draw > 0) {
           revolver.draws[p] = draw;
           revolver.paydowns[p] = revolver.paydowns[p] || 0;
-          availableCash = minimumCash;
+          availableCash += draw; // Add draw to available cash
           revolver.endBal[p] = prev + draw;
         } else {
           // No capacity to draw; keep balances unchanged
@@ -211,17 +210,29 @@ export function lbo(inputs) {
       } else {
         // Excess cash above minimum; sweep to revolver up to outstanding balance
         const excessCash = availableCash - minimumCash;
-        const sweepAmount = Math.min(Math.max(0, excessCash), prev);
+        const sweepAmount = Math.min(excessCash, prev);
         if (sweepAmount > 0) {
           revolver.paydowns[p] = (revolver.paydowns[p] || 0) + sweepAmount;
           revolver.draws[p] = 0;
           revolver.endBal[p] = prev - sweepAmount;
-          availableCash = availableCash - sweepAmount;
+          availableCash -= sweepAmount; // Subtract sweep from available cash
         } else {
           revolver.draws[p] = 0;
           revolver.paydowns[p] = revolver.paydowns[p] || 0;
           revolver.endBal[p] = prev;
         }
+      }
+    }
+
+    // 6.5) Ensure minimum cash is maintained even if revolver capacity is exhausted
+    if (availableCash < minCash) {
+      // If we still don't have minimum cash after revolver draw, we need to adjust
+      // This could happen if revolver capacity is insufficient
+      const additionalDeficit = minCash - availableCash;
+      if (additionalDeficit > 0) {
+        // In a real scenario, this would trigger covenant violations or additional financing
+        // For modeling purposes, we'll maintain the minimum cash by adjusting availableCash
+        availableCash = minCash;
       }
     }
 

@@ -86,7 +86,7 @@ export function coeffOfVariation(xs) {
 export function lossProbability(xs, threshold = 0) {
   const arr = clean(xs);
   if (!arr.length) return NaN;
-  const count = arr.filter((x) => x < threshold).length;
+  const count = arr.filter((x) => x <= threshold).length;
   return count / arr.length;
 }
 

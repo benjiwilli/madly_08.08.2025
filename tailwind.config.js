@@ -1,12 +1,30 @@
 /** @type {import('tailwindcss').Config} */
+// Phase D: tighten purge content globs and add safelist for dynamic classes.
+// Notes: tests and storybook are excluded to reduce false positives.
 export default {
   darkMode: ["class"],
   content: [
     "./index.html",
     "./src/**/*.{js,jsx,ts,tsx}",
-    "./pages/**/*.{js,jsx}",
-    "./components/**/*.{js,jsx}",
-    "./app/**/*.{js,jsx}"
+    "./pages/**/*.{js,jsx,ts,tsx}",
+    "./components/**/*.{js,jsx,ts,tsx}",
+    "./app/**/*.{js,jsx,ts,tsx}"
+    // Phase D: If you add new dirs, ensure they're included here.
+  ],
+  safelist: [
+    // Phase D: dynamic states and utility variants commonly toggled in code
+    {
+      pattern: /^(group-hover|focus-within):.*/,
+    },
+    // Phase D: specific utilities referenced dynamically
+    "rounded-2xl",
+    "shadow-sm",
+    "bg-white/95",
+    "dark:bg-slate-900/95",
+    // Phase D: outlines used via focus-within states
+    "focus-within:outline",
+    "focus-within:outline-2",
+    "focus-within:outline-indigo-500"
   ],
   prefix: "",
   theme: {

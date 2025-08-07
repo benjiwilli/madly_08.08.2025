@@ -172,10 +172,13 @@ export function summarizeComps({ peers, metric, trims, filters, policy }) {
   const lower = trims?.lower ?? 0.1;
   const upper = trims?.upper ?? 0.9;
 
-  if (method === "trim") {
-    working = trim(working, { lower, upper });
-  } else if (method === "winsorize") {
-    working = winsorize(working, { lower, upper });
+  // Only apply trimming if we have enough data points
+  if (working.length >= 3) {
+    if (method === "trim") {
+      working = trim(working, { lower, upper });
+    } else if (method === "winsorize") {
+      working = winsorize(working, { lower, upper });
+    }
   }
 
   const sorted = [...working].sort((a, b) => a - b);

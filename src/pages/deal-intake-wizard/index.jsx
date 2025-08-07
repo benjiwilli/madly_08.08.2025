@@ -24,7 +24,7 @@ import DiligenceChecklist from '../../components/diligence/DiligenceChecklist';
 import DocumentTracker from '../../components/diligence/DocumentTracker';
 import { auditService } from '../../services/auditService';
 import { dataLineageService } from '../../services/dataLineageService';
-import { 
+import {
   recognizeFinancialPatterns,
   predictDealOutcome,
   advancedDealScoring,
@@ -35,19 +35,12 @@ import {
 import marketDataService from '../../utils/marketDataService';
 import advancedAIInsightsService from '../../utils/advancedAIInsights';
 import { dealIntakeApi } from '../../services/dealIntakeApi';
-import { 
-  Upload, 
-  FileSpreadsheet, 
-  CheckCircle, 
-  Brain,
-  Eye,
-  BarChart3,
-  DollarSign,
-  Building,
-  FileText,
-  Info,
-  AlertTriangle
-} from 'lucide-react';
+/* Phase D: centralize icon imports to avoid multi-source bloat */
+import { Upload, FileSpreadsheet, CheckCircle, Brain, Eye, BarChart3, DollarSign, Building, FileText, Info, AlertTriangle } from "../../components/ui/icons";
+// Phase C: import canonical dashboard tokens for focus-visible and spacing tokens
+import '../dashboard/dashboard.tokens.css';
+// Phase C: icon-only button a11y primitive
+import IconButton from '../../components/ui/IconButton';
 
 export function DealIntakeWizard() {
   // Remove conditional hook usage; show non-hook error UI via state flags
@@ -543,24 +536,28 @@ export function DealIntakeWizard() {
           <div className="space-y-6">
             <div className="text-center mb-12">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
-                <Building className="w-8 h-8 text-primary" />
+                <Building className="w-8 h-8 text-primary" aria-hidden="true" />
               </div>
-              <h1 className="text-3xl font-bold text-foreground mb-3">Deal Information</h1>
+              {/* Phase C: semantic H1/H2/H3 - H1 appears once at page top; use H2 here */}
+              <h2 className="text-3xl font-bold text-foreground mb-3">Deal Information</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Enter comprehensive information about the target acquisition to begin your deal evaluation process</p>
             </div>
             
             {/* Basic Information */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-8">
-              <CardHeader className="pb-6">
+            {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+            <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl mb-8">
+              <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-primary/10 rounded-lg">
-                    <Building className="w-5 h-5 text-primary" />
+                    <Building className="w-5 h-5 text-primary" aria-hidden="true" />
                   </div>
-                  Basic Information
+                  <h3 className="text-xl font-semibold">Basic Information</h3>
+                  {/* Phase C: semantic H1/H2/H3 */}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="pt-0">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <CardContent className="pt-0 p-4">
+                {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
                     <label htmlFor="deal-name" className="block text-sm font-semibold text-foreground mb-3">
                       Deal Name *
@@ -685,7 +682,8 @@ export function DealIntakeWizard() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="pt-0">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
                     <label htmlFor="deal-size" className="block text-sm font-semibold text-foreground mb-3">
                       Deal Size (USD) *
@@ -787,16 +785,18 @@ export function DealIntakeWizard() {
             </Card>
 
             {/* Additional Information */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
-              <CardHeader className="pb-6">
+            {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+            <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl">
+              <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-primary/10 rounded-lg">
-                    <FileText className="w-5 h-5 text-primary" />
+                    <FileText className="w-5 h-5 text-primary" aria-hidden="true" />
                   </div>
-                  Additional Information
+                  <h3 className="text-xl font-semibold">Additional Information</h3>
+                  {/* Phase C: semantic H1/H2/H3 */}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="pt-0">
+              <CardContent className="pt-0 p-4">
                 <div className="space-y-6">
                   <div className="space-y-3">
                     <label htmlFor="current-status" className="block text-sm font-semibold text-foreground mb-3">
@@ -867,9 +867,10 @@ export function DealIntakeWizard() {
           <div className="space-y-6">
             <div className="text-center mb-12">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-accent/10 rounded-2xl mb-4">
-                <Upload className="w-8 h-8 text-accent" />
+                <Upload className="w-8 h-8 text-accent" aria-hidden="true" />
               </div>
-              <h1 className="text-3xl font-bold text-foreground mb-3">Financial Data Upload</h1>
+              {/* Phase C: semantic H1/H2/H3 */}
+              <h2 className="text-3xl font-bold text-foreground mb-3">Financial Data Upload</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Upload comprehensive financial documents for AI-powered analysis and intelligent data extraction</p>
             </div>
             
@@ -981,24 +982,28 @@ export function DealIntakeWizard() {
           <div className="space-y-6">
             <div className="text-center mb-12">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
-                <CheckCircle className="w-8 h-8 text-primary" />
+                <CheckCircle className="w-8 h-8 text-primary" aria-hidden="true" />
               </div>
-              <h1 className="text-3xl font-bold text-foreground mb-3">Due Diligence Planning</h1>
+              {/* Phase C: semantic H1/H2/H3 */}
+              <h2 className="text-3xl font-bold text-foreground mb-3">Due Diligence Planning</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Set up comprehensive diligence checklists and document tracking for thorough evaluation</p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Diligence Checklist */}
-              <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
-                <CardHeader className="pb-6">
+              {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+              <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl">
+                <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                     <div className="p-2 bg-primary/10 rounded-lg">
-                      <CheckCircle className="w-5 h-5 text-primary" />
+                      <CheckCircle className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
-                    Diligence Checklist
+                    <h3 className="text-xl font-semibold">Diligence Checklist</h3>
+                    {/* Phase C: semantic H1/H2/H3 */}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="pt-0">
+                <CardContent className="pt-0 p-4">
                   <DiligenceChecklist
                     dealId={dealData.id}
                     onUpdate={handleDiligenceUpdate}
@@ -1008,16 +1013,18 @@ export function DealIntakeWizard() {
               </Card>
 
               {/* Document Tracker */}
-              <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
-                <CardHeader className="pb-6">
+              {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+              <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl">
+                <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                     <div className="p-2 bg-accent/10 rounded-lg">
-                      <Upload className="w-5 h-5 text-accent" />
+                      <Upload className="w-5 h-5 text-accent" aria-hidden="true" />
                     </div>
-                    Document Repository
+                    <h3 className="text-xl font-semibold">Document Repository</h3>
+                    {/* Phase C: semantic H1/H2/H3 */}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="pt-0">
+                <CardContent className="pt-0 p-4">
                   <DocumentTracker
                     dealId={dealData.id}
                     onUpdate={handleDiligenceUpdate}
@@ -1028,16 +1035,18 @@ export function DealIntakeWizard() {
             </div>
 
             {/* Diligence Summary */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
-              <CardHeader className="pb-6">
+            {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+            <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl">
+              <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-primary/10 rounded-lg">
-                    <Info className="w-5 h-5 text-primary" />
+                    <Info className="w-5 h-5 text-primary" aria-hidden="true" />
                   </div>
-                  Diligence Summary
+                  <h3 className="text-xl font-semibold">Diligence Summary</h3>
+                  {/* Phase C: semantic H1/H2/H3 */}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="pt-0">
+              <CardContent className="pt-0 p-4">
                 <div className="text-sm text-muted-foreground leading-relaxed">
                   Due diligence planning helps ensure comprehensive evaluation of the target company.
                   The checklist and document tracker will guide your team through the critical areas
@@ -1053,23 +1062,26 @@ export function DealIntakeWizard() {
           <div className="space-y-6">
             <div className="text-center mb-12">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
-                <Brain className="w-8 h-8 text-primary" />
+                <Brain className="w-8 h-8 text-primary" aria-hidden="true" />
               </div>
-              <h1 className="text-3xl font-bold text-foreground mb-3">AI-Powered Analysis</h1>
+              {/* Phase C: semantic H1/H2/H3 */}
+              <h2 className="text-3xl font-bold text-foreground mb-3">AI-Powered Analysis</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Our advanced AI is extracting insights and analyzing your financial data with precision</p>
             </div>
 
             {processingStatus === 'processing' && (
-              <Card className="border-0 shadow-lg bg-gradient-to-br from-purple-50/80 to-blue-50/80 backdrop-blur-sm">
-                <CardHeader className="pb-6">
+              {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+              <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl">
+                <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                     <div className="p-2 bg-primary/10 rounded-lg">
-                      <Brain className="w-5 h-5 text-primary animate-pulse" />
+                      <Brain className="w-5 h-5 text-primary animate-pulse" aria-hidden="true" />
                     </div>
-                    AI Processing in Progress
+                    <h3 className="text-xl font-semibold">AI Processing in Progress</h3>
+                    {/* Phase C: semantic H1/H2/H3 */}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="pt-0">
+                <CardContent className="pt-0 p-4">
                   <div className="space-y-4">
                     <div className="flex items-center gap-4 p-4 bg-white/60 rounded-lg">
                       <div className="flex gap-1">
@@ -1279,24 +1291,27 @@ export function DealIntakeWizard() {
           <div className="space-y-6">
             <div className="text-center mb-12">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-amber-500/10 rounded-2xl mb-4">
-                <AlertTriangle className="w-8 h-8 text-amber-600" />
+                <AlertTriangle className="w-8 h-8 text-amber-600" aria-hidden="true" />
               </div>
-              <h1 className="text-3xl font-bold text-foreground mb-3">Data Validation</h1>
+              {/* Phase C: semantic H1/H2/H3 */}
+              <h2 className="text-3xl font-bold text-foreground mb-3">Data Validation</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Comprehensive validation checks to ensure data quality and completeness</p>
             </div>
 
             {/* Validation Controls */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-6">
-              <CardHeader className="pb-6">
+            {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+            <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl mb-6">
+              <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-amber-500/10 rounded-lg">
-                    <AlertTriangle className="w-5 h-5 text-amber-600" />
+                    <AlertTriangle className="w-5 h-5 text-amber-600" aria-hidden="true" />
                   </div>
-                  Validation Controls
+                  <h3 className="text-xl font-semibold">Validation Controls</h3>
+                  {/* Phase C: semantic H1/H2/H3 */}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="pt-0">
-                <div className="flex items-center gap-4">
+              <CardContent className="pt-0 p-4">
+                <div className="flex items-center gap-6">
                   <Button
                     onClick={performValidation}
                     disabled={processingStatus === 'processing'}
@@ -1344,23 +1359,26 @@ export function DealIntakeWizard() {
           <div className="space-y-6">
             <div className="text-center mb-12">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
-                <Eye className="w-8 h-8 text-primary" />
+                <Eye className="w-8 h-8 text-primary" aria-hidden="true" />
               </div>
-              <h1 className="text-3xl font-bold text-foreground mb-3">Review & Submit</h1>
+              {/* Phase C: semantic H1/H2/H3 */}
+              <h2 className="text-3xl font-bold text-foreground mb-3">Review & Submit</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Review your comprehensive deal information before final submission</p>
             </div>
             
             {/* Deal Summary */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-8">
-              <CardHeader className="pb-6">
+            {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+            <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl mb-8">
+              <CardHeader className="pb-4">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-primary/10 rounded-lg">
-                    <Eye className="w-5 h-5 text-primary" />
+                    <Eye className="w-5 h-5 text-primary" aria-hidden="true" />
                   </div>
-                  Deal Summary
+                  <h3 className="text-xl font-semibold">Deal Summary</h3>
+                  {/* Phase C: semantic H1/H2/H3 */}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="pt-0">
+              <CardContent className="pt-0 p-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                   <div className="p-4 bg-muted/30 rounded-lg">
                     <span className="font-semibold text-muted-foreground text-xs uppercase tracking-wide">Deal Name</span>
@@ -1423,16 +1441,18 @@ export function DealIntakeWizard() {
 
             {/* Financial Files */}
             {financialFiles?.length > 0 && (
-              <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-8">
-                <CardHeader className="pb-6">
+              // Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl
+              <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl mb-8">
+                <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                     <div className="p-2 bg-accent/10 rounded-lg">
-                      <FileSpreadsheet className="w-5 h-5 text-accent" />
+                      <FileSpreadsheet className="w-5 h-5 text-accent" aria-hidden="true" />
                     </div>
-                    Financial Files ({financialFiles?.length})
+                    <h3 className="text-xl font-semibold">Financial Files ({financialFiles?.length})</h3>
+                    {/* Phase C: semantic H1/H2/H3 */}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="pt-0">
+                <CardContent className="pt-0 p-4">
                   <div className="space-y-3">
                     {financialFiles?.map((file, index) => (
                       <div key={index} className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
@@ -1452,16 +1472,18 @@ export function DealIntakeWizard() {
 
             {/* AI Insights Summary */}
             {aiInsights?.length > 0 && (
-              <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-8">
-                <CardHeader className="pb-6">
+              // Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl
+              <Card className="border-0 shadow-sm bg-white/95 dark:bg-slate-900/95 rounded-2xl mb-8">
+                <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                     <div className="p-2 bg-primary/10 rounded-lg">
-                      <Brain className="w-5 h-5 text-primary" />
+                      <Brain className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
-                    AI Insights ({aiInsights?.length})
+                    <h3 className="text-xl font-semibold">AI Insights ({aiInsights?.length})</h3>
+                    {/* Phase C: semantic H1/H2/H3 */}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="pt-0">
+                <CardContent className="pt-0 p-4">
                   <div className="space-y-4">
                     {aiInsights?.slice(0, 3).map((insight, index) => (
                       <div key={index} className="flex items-start gap-4 p-4 bg-gradient-to-r from-muted/40 to-muted/20 rounded-lg border border-border/30">
@@ -1588,12 +1610,13 @@ export function DealIntakeWizard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="document" aria-label="Deal Intake document">
+    // Phase C: ensure dashboard-root scope so focus-visible tokens apply
+    <div className="dashboard-root min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="document" aria-label="Deal Intake document">
       <div className="max-w-7xl mx-auto padding-rhythm-lg">
         {/* Live region for screen reader announcements */}
         <div id="sr-live-region" className="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-        {/* Page title for accessibility */}
+        {/* Phase C: semantic H1/H2/H3 - Single page H1 visible for a11y */}
         <h1 className="sr-only">Deal Intake</h1>
         {/* Session timeout modal */}
         <SessionTimeoutModal
@@ -1603,7 +1626,8 @@ export function DealIntakeWizard() {
           onLogout={() => window.location.href = '/login'}
         />
 
-        <div className="mb-4" role="banner" aria-label="Breadcrumb navigation">
+        {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+        <div className="mb-4 p-6" role="banner" aria-label="Breadcrumb navigation">
           <Breadcrumb items={[
             { label: 'Dashboard', href: '/' },
             { label: 'Deal Intake', href: '/deal-intake-wizard' }
@@ -1643,15 +1667,17 @@ export function DealIntakeWizard() {
         />
 
         {/* Enhanced Top Bar Quick Actions with Full Functionality */}
-        <div className="mb-6" role="region" aria-label="Deal intake quick actions">
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card/60 px-6 py-3">
-            <div className="flex items-center gap-3">
+        {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+        <div className="mb-6 p-6" role="region" aria-label="Deal intake quick actions">
+          <div className="flex items-center justify-between gap-6 rounded-2xl border border-border bg-card/60 px-6 py-4 shadow-sm">
+            <div className="flex items-center gap-6">
               {quickActions.map((action) => {
                 const reached = currentStep >= action.targetStep;
                 const isActive = currentStep === action.targetStep;
                 const IconComponent = action.icon;
                 
                 return (
+                  {/* Phase C: touch target ≥40px and focus-visible */}
                   <button
                     key={action.id}
                     type="button"
@@ -1663,7 +1689,7 @@ export function DealIntakeWizard() {
                       }
                     }}
                     aria-label={`${action.label}`}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring/20 ${
+                    className={`inline-flex items-center gap-2 px-4 py-2 min-w-10 min-h-10 rounded-2xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/20 ${
                       isActive
                         ? 'bg-primary text-primary-foreground shadow-md'
                         : reached
@@ -1671,10 +1697,10 @@ export function DealIntakeWizard() {
                         : 'bg-muted/50 text-muted-foreground hover:bg-muted/70'
                     }`}
                   >
-                    <IconComponent className="w-4 h-4" />
+                    <IconComponent className="w-4 h-4" aria-hidden="true" />
                     <span>{action.label}</span>
                     {reached && currentStep > action.targetStep && (
-                      <CheckCircle className="w-3 h-3 ml-1" />
+                      <CheckCircle className="w-3 h-3 ml-1" aria-hidden="true" />
                     )}
                   </button>
                 );
@@ -1684,7 +1710,10 @@ export function DealIntakeWizard() {
             <div className="flex items-center gap-3">
               {/* Functional Action Buttons */}
               {currentStep >= 4 && (
-                <button
+                // Phase C: replaced local icon-only button with components/ui/IconButton
+                <IconButton
+                  ariaLabel="Re-run AI analysis"
+                  title="Re-run AI analysis"
                   onClick={async () => {
                     if (financialFiles.length === 0) {
                       mockToast.warning('Please upload files first');
@@ -1693,16 +1722,18 @@ export function DealIntakeWizard() {
                     mockToast.info('Re-running AI analysis...');
                     await performAIExtraction(financialFiles);
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium bg-primary/10 text-primary hover:bg-purple-500/20 transition-colors"
-                  aria-label="Re-run AI analysis"
+                  variant="subtle"
+                  className="w-10 h-10 min-w-10 min-h-10 bg-primary/10 text-primary hover:bg-purple-500/20 rounded-2xl"
                 >
-                  <Brain className="w-3 h-3" />
-                  Re-analyze
-                </button>
+                  <Brain className="w-4 h-4" aria-hidden="true" />
+                </IconButton>
               )}
               
               {currentStep >= 5 && extractedData && Object.keys(extractedData).length > 0 && (
-                <button
+                // Phase C: replaced local icon-only button with components/ui/IconButton
+                <IconButton
+                  ariaLabel="Update data mapping"
+                  title="Update data mapping"
                   onClick={async () => {
                     mockToast.info('Updating data mapping...');
                     try {
@@ -1714,23 +1745,24 @@ export function DealIntakeWizard() {
                       mockToast.error('Mapping update failed');
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium bg-primary/10 text-primary hover:bg-primary/50/20 transition-colors"
-                  aria-label="Update data mapping"
+                  variant="subtle"
+                  className="w-10 h-10 min-w-10 min-h-10 bg-primary/10 text-primary hover:bg-primary/20 rounded-2xl"
                 >
-                  <BarChart3 className="w-3 h-3" />
-                  Re-map
-                </button>
+                  <BarChart3 className="w-4 h-4" aria-hidden="true" />
+                </IconButton>
               )}
               
               {currentStep >= 6 && (
-                <button
+                // Phase C: replaced local icon-only button with components/ui/IconButton
+                <IconButton
+                  ariaLabel="Re-run validation"
+                  title="Re-run validation"
                   onClick={performValidation}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 transition-colors"
-                  aria-label="Re-run validation"
+                  variant="subtle"
+                  className="w-10 h-10 min-w-10 min-h-10 bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 rounded-2xl"
                 >
-                  <AlertTriangle className="w-3 h-3" />
-                  Re-validate
-                </button>
+                  <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+                </IconButton>
               )}
               
               {/* Status Indicators */}
@@ -1811,7 +1843,8 @@ export function DealIntakeWizard() {
         )}
         
         {/* Step Content wrapped in surface */}
-        <div className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-3xl p-8 lg:p-10 shadow-subtle" role="region" aria-label="Deal intake step content">
+        {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+        <div className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 lg:p-6 shadow-sm" role="region" aria-label="Deal intake step content">
           {useNonLinearFlow ? (
             <NonLinearDealFlow
               dealData={{
@@ -1832,6 +1865,7 @@ export function DealIntakeWizard() {
         
         {/* Navigation */}
         {currentStep <= 7 && currentStep !== 8 && (
+          {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
           <div className="flex justify-between items-center mt-12 p-6 bg-card/40 backdrop-blur-sm border border-border/30 rounded-2xl" role="region" aria-label="Deal intake navigation">
             <Button
               variant="outline"

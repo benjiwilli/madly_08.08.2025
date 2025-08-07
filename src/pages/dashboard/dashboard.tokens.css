@@ -1,0 +1,114 @@
+:root {
+  /* Neutrals */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #0b1220;
+
+  /* Brand and statuses */
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-success-600: #059669;
+  --color-warning-600: #d97706;
+  --color-danger-600: #dc2626;
+
+  /* Semantic text */
+  --text-on-light: #0b1220;
+  --text-on-dark: #ffffff;
+  --text-on-brand: #ffffff;
+  --text-subtle: #475569;
+
+  /* Surfaces */
+  --surface-app: var(--color-neutral-50);
+  --surface-card: var(--color-neutral-0);
+  --surface-elevated: var(--color-neutral-0);
+  --surface-inverse: var(--color-neutral-900);
+
+  /* Badges/Chips (AA with paired text tokens) */
+  --chip-brand-bg: var(--color-brand-600);     /* text: --text-on-brand */
+  --chip-success-bg: var(--color-success-600); /* text: --text-on-dark */
+  --chip-warning-bg: var(--color-warning-600); /* text: --text-on-dark */
+  --chip-danger-bg: var(--color-danger-600);   /* text: --text-on-dark */
+  --chip-neutral-bg: var(--color-neutral-200); /* text: --text-on-light */
+
+  /* Typography scale and weights */
+  --font-family-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
+  --font-size-h1: 1.875rem;  /* 30 */
+  --line-height-h1: 2.25rem; /* 36 */
+  --font-size-h2: 1.5rem;    /* 24 */
+  --line-height-h2: 2rem;    /* 32 */
+  --font-size-h3: 1.25rem;   /* 20 */
+  --line-height-h3: 1.75rem; /* 28 */
+  --font-size-body: 0.9375rem;  /* 15 */
+  --line-height-body: 1.5rem;   /* 24 */
+  --font-size-caption: 0.8125rem; /* 13 */
+  --line-height-caption: 1.25rem; /* 20 */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing (compact) */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 cards p-4 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 sections p-6, grid gap-6 */
+  --space-8: 2rem;     /* 32 */
+
+  /* Radius and elevation */
+  --radius-lg: 1rem; /* rounded-2xl */
+  --elevation-subtle: 0 1px 2px rgba(2, 6, 23, 0.06), 0 1px 1px rgba(2, 6, 23, 0.04);
+
+  /* Focus-visible */
+  --focus-color: #2563eb;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
+[data-theme="dark"] {
+  --color-neutral-0: #0b1220;
+  --color-neutral-50: #0f172a;
+  --color-neutral-100: #111827;
+  --color-neutral-200: #1f2937;
+  --color-neutral-300: #334155;
+  --color-neutral-600: #94a3b8;
+  --color-neutral-700: #a3b2c5;
+  --color-neutral-800: #cbd5e1;
+  --color-neutral-900: #e5e7eb;
+
+  --surface-app: var(--color-neutral-50);
+  --surface-card: #0f172a;
+  --surface-elevated: #111827;
+  --surface-inverse: #e5e7eb;
+
+  /* Chip contrast */
+  --chip-brand-bg: var(--color-brand-700);
+  --chip-success-bg: #0a9a73;
+  --chip-warning-bg: #b45309;
+  --chip-danger-bg: #ef4444;
+  --chip-neutral-bg: #334155;
+
+  --text-on-light: #e5e7eb;
+  --text-on-dark: #ffffff;
+  --text-on-brand: #ffffff;
+  --text-subtle: #94a3b8;
+
+  --elevation-subtle: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.25);
+
+  --focus-color: #60a5fa; /* lighter ring on dark */
+}
+
+/* Scoped focus-visible rule for dashboard */
+.dashboard-root :is(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: var(--focus-width, 2px) solid var(--focus-color, #2563eb);
+  outline-offset: var(--focus-offset, 2px);
+  border-radius: var(--radius-lg, 1rem);
+}

@@ -101,6 +101,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "analyze": "vite-bundle-analyzer --open=false --sourcemap=false --output artifacts/bundle/report.html dist",
+    "bundle-size": "node ./scripts/size-budget.mjs",
     "test": "npm run test:unit",
     "test:unit": "NODE_OPTIONS=--experimental-vm-modules jest --config=jest.config.mjs --runInBand",
     "test:unit:watch": "NODE_OPTIONS=--experimental-vm-modules jest --config=jest.config.mjs --watch",
@@ -221,5 +223,9 @@
   "engines": {
     "node": ">=18 <21",
     "npm": ">=9"
-  }
+  },
+  "x-notes": [
+    "Phase D: bundle analysis (opt-in, Vite)",
+    "Phase D: size budget gate (non-failing by default; set ENFORCE_BUDGET=true to fail CI)"
+  ]
 }

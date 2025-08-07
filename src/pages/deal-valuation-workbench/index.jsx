@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { Breadcrumb, QuickActionToolbar } from '../../components/ui';
+// Phase D: centralize icon imports when needed; DVW predominantly uses SVG or UI-provided icons.
+// If adding lucide icons here in future, import from "../../components/ui/icons".
 import DealNavigationSidebar from './components/DealNavigationSidebar';
 import ValuationWorkspace from './components/ValuationWorkspace';
 import SensitivityPanel from './components/SensitivityPanel';
@@ -16,6 +18,11 @@ import { calculateDynamicWorkingCapital } from '../../finance/working-capital/dy
 import { validateFinancialModel } from '../../finance/validation/statisticalValidationFramework';
 import PageScaffold from '../../components/layout/PageScaffold';
 import PageToolbar from '../../components/layout/PageToolbar';
+// Phase C: import canonical dashboard tokens
+import '../dashboard/dashboard.tokens.css';
+// Phase C: icon-only button a11y primitive
+import IconButton from '../../components/ui/IconButton';
+/* Phase D: centralize icon imports if used directly in this file (DVW mostly uses SVGs and UI components, so minimal here) */
 
 // Defensive shims to keep the page rendering in demo/offline mode
 const safeNumber = (v, fallback = 0) => {
@@ -870,16 +877,20 @@ const DealValuationWorkbench = () => {
 
   return (
     <MarketDataProvider config={{ updateInterval: 300000 }}>
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+      {/* Phase C: ensure dashboard-root scope */}
+      <div className="dashboard-root min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
         <div className="max-w-7xl mx-auto padding-rhythm-lg">
           {/* Page Header */}
-          <header className="text-center mb-12">
+          {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+          <header className="text-center mb-12 p-6">
+            {/* Phase C: semantic H1/H2/H3 - keep single H1 at top */}
             <h1 id="page-heading" className="sr-only">Deal Valuation Workbench</h1>
             <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4" aria-hidden="true">
               <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
+            {/* Phase C: semantic H1/H2/H3 */}
             <h2 className="text-3xl font-bold text-foreground mb-3" aria-level={2} role="heading">Deal Valuation Workbench</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Institutional-grade financial modeling with enhanced risk analytics and validation</p>
             <div className="flex items-center justify-center gap-4 mt-4">
@@ -905,7 +916,8 @@ const DealValuationWorkbench = () => {
           <main id="main-content" role="main" aria-labelledby="page-heading">
             <PageScaffold
               header={
-                    <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-subtle mb-8">
+                    // Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl
+                    <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm mb-8">
                   <PageToolbar
                     title="Deal Valuation Workbench"
                     aria-label="Deal Valuation Workbench toolbar"
@@ -935,7 +947,7 @@ const DealValuationWorkbench = () => {
                     ]}
                     rightNode={<QuickActionToolbar context="deal-valuation" aria-label="Quick actions" />}
                   />
-                  <div className="px-6 py-2">
+                  <div className="px-6 py-4">
                     <Breadcrumb items={breadcrumbItems} />
                   </div>
                 </div>
@@ -944,19 +956,21 @@ const DealValuationWorkbench = () => {
               <div className="flex flex-col space-y-6">
               {/* Summary tab content */}
               {activeTab === 'summary' && (
-                <div className="space-y-6">
+                {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+                <div className="space-y-6 p-6">
                   {/* Sticky Key Metrics Header - Prominent positioning */}
-                  <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle">
+                  <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm">
                     <div className="p-4">
                       <QuickStatsBar deal={modelData} />
                     </div>
                   </div>
 
                   {/* Main content grid - Consistent 3-column layout */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 h-full min-h-[600px]">
+                  {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full min-h-[600px]">
                     {/* Deal Navigation Sidebar - 3 columns on large screens */}
                     <div className="col-span-1 lg:col-span-3">
-                      <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle h-full">
+                      <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm h-full">
                         <div className="p-4">
                           <DealNavigationSidebar
                             selectedDeal={selectedDeal}
@@ -970,7 +984,7 @@ const DealValuationWorkbench = () => {
 
                     {/* Main Valuation Workspace - 6 columns on large screens */}
                     <div className="col-span-1 lg:col-span-6">
-                      <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle h-full">
+                      <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm h-full">
                         <div className="p-4 lg:p-6">
                           <ValuationWorkspace
                             selectedScenario={selectedScenario}
@@ -990,9 +1004,10 @@ const DealValuationWorkbench = () => {
                         modelData={modelData}
                       />
                       {/* Run History panel */}
-                      <div className="mt-6 bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle">
+                      <div className="mt-6 bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm">
                         <div className="p-4">
-                          <h2 className="text-base font-semibold text-foreground">Run History</h2>
+                          {/* Phase C: semantic H1/H2/H3 */}
+                          <h3 className="text-base font-semibold text-foreground">Run History</h3>
                           <p className="text-xs text-muted-foreground mb-3">Previous analysis results</p>
                           {modelHistory.length === 0 ? (
                             <div className="text-sm text-muted-foreground">No runs yet.</div>
@@ -1006,24 +1021,28 @@ const DealValuationWorkbench = () => {
                                       Scenario: {m.scenario} • EV: {Math.round(m?.modelData?.calculations?.dcf?.enterpriseValue || 0).toLocaleString()}
                                     </div>
                                   </div>
-                                  <button
-                                    className="text-xs px-2 py-1 rounded bg-primary text-white hover:bg-primary/90"
-                                    aria-label="Load run"
+                                  {/* Phase C: replaced local icon-only button with components/ui/IconButton */}
+                                  <IconButton
+                                    ariaLabel="Load run"
+                                    title="Load run"
                                     onClick={() => {
-                                      // Load overrides and scenario from a saved run
                                       if (m.overrides) setOverrides(m.overrides);
                                       if (m.scenario) setSelectedScenario(m.scenario);
                                     }}
+                                    className="w-10 h-10 min-w-10 min-h-10 bg-primary text-white hover:bg-primary/90 rounded-2xl"
                                   >
-                                    Load
-                                  </button>
+                                    <svg className="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                                      <path d="M12 5v14m-7-7h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                    </svg>
+                                  </IconButton>
                                 </div>
                               ))}
                             </div>
                           )}
                           <div className="mt-3 flex gap-2">
+                            {/* Phase C: touch target ≥40px and focus-visible */}
                             <button
-                              className="inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 h-8 px-3 text-xs"
+                              className="inline-flex items-center justify-center rounded-2xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 h-10 px-4 text-xs min-w-10 min-h-10"
                               aria-label="Save run"
                               title="Save run"
                               onClick={saveModelState}
@@ -1031,8 +1050,9 @@ const DealValuationWorkbench = () => {
                               Save Run
                             </button>
                             {modelHistory.length > 0 && (
+                              {/* Phase C: touch target ≥40px and focus-visible */}
                               <button
-                                className="inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ring-offset-2 bg-secondary text-foreground hover:bg-secondary/80 h-8 px-3 text-xs"
+                                className="inline-flex items-center justify-center rounded-2xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ring-offset-2 bg-secondary text-foreground hover:bg-secondary/80 h-10 px-4 text-xs min-w-10 min-h-10"
                                 aria-label="Clear run history"
                                 title="Clear run history"
                                 onClick={() => {
@@ -1053,9 +1073,10 @@ const DealValuationWorkbench = () => {
 
               {/* Institutional Suite tab content - Full-screen command center */}
               {activeTab === 'institutional' && (
+                // Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl
                 <div className="space-y-0 -m-8">
-                  <InstitutionalCommandCenter 
-                    modelData={modelData} 
+                  <InstitutionalCommandCenter
+                    modelData={modelData}
                     onUpdate={handleModelChange}
                   />
                 </div>
@@ -1127,6 +1148,7 @@ const DealValuationWorkbench = () => {
                       {/* Valuation Assumptions */}
                       <div>
                         <h3 className="section-label mb-4">Valuation Assumptions</h3>
+                        {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                           <div className="space-y-2">
                             <label htmlFor="wacc" className="block text-sm font-medium text-foreground">
@@ -1181,6 +1203,7 @@ const DealValuationWorkbench = () => {
           {/* Scenarios tab content - Enhanced comparison layout */}
           {activeTab === 'scenarios' && (
             <div className="flex-1 rhythm-section">
+              {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
               <div className="grid grid-cols-12 gap-6 lg:gap-8 h-full">
                 {/* Deal Navigation with Scenario Focus */}
                 <div className="col-span-12 lg:col-span-4">

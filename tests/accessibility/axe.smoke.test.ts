@@ -59,7 +59,7 @@ describe("Accessibility smoke (gated)", () => {
   });
 
   itMaybe("Dashboard shell has no serious/critical axe violations", async () => {
-    const { container } = renderWithRouter(<Dashboard />);
+    const { container } = renderWithRouter(React.createElement(Dashboard));
 
     // Ensure the page renders key landmark/content
     await screen.findByRole("heading", { name: /Executive Command Center/i });
