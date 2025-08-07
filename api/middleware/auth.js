@@ -1,4 +1,3 @@
-import jwt from 'jsonwebtoken';
 import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(
@@ -76,7 +75,7 @@ export const authMiddleware = async (req, res, next) => {
         isActive: profile.is_active
       };
 
-      // Set tenant ID in header for downstream middleware
+      // Do not trust inbound x-tenant-id; prefer verified user context
       req.headers['x-tenant-id'] = profile.tenant_id;
 
       next();

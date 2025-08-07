@@ -1,3 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+logs/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.local
+**/cerebras-config.js
 .DS_Store
 node_modules
 .idea

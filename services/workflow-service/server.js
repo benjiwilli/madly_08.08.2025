@@ -60,18 +60,18 @@ class ScalableWorkflowEngine extends EventEmitter {
         WHERE ws.id = $1 AND wi.tenant_id = $2
       `;
 
-      const stepResult = await connectionManager.executeQuery(
+      const stepQueryResult = await connectionManager.executeQuery(
         tenantId,
         stepQuery,
         [stepId, tenantId],
         { type: 'read' }
       );
 
-      if (stepResult.rows.length === 0) {
+      if (stepQueryResult.rows.length === 0) {
         throw new Error('Workflow step not found');
       }
 
-      const step = stepResult.rows[0];
+      const step = stepQueryResult.rows[0];
       const workflowDefinition = step.definition;
 
       // Update step status to running

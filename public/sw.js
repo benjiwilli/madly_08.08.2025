@@ -105,8 +105,14 @@ self.addEventListener('fetch', (event) => {
       // Static assets - serve from cache first
       event.respondWith(cacheFirst(request, STATIC_CACHE));
     } else if (url.pathname.startsWith('/api/')) {
-      // API requests - network first with cache fallback
-      event.respondWith(networkFirst(request, DYNAMIC_CACHE));
+      // Do not cache API responses when Authorization header is present
+      const hasAuth = request.headers.get('authorization');
+      if (hasAuth) {
+        event.respondWith(fetch(request));
+      } else {
+        // API requests - network first with cache fallback
+        event.respondWith(networkFirst(request, DYNAMIC_CACHE));
+      }
     } else {
       // Other pages - network first with cache fallback
       event.respondWith(networkFirst(request, DYNAMIC_CACHE));

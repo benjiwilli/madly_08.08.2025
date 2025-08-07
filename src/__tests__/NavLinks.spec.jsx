@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
+import Sidebar from '../components/ui/Sidebar';
 // Mock the router hooks
 const mockNavigate = jest.fn();
 const mockLocation = { pathname: '/dashboard' };
@@ -10,7 +11,6 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
   useLocation: () => mockLocation,
 }));
-import Sidebar from '../components/ui/Sidebar';
 
 
 

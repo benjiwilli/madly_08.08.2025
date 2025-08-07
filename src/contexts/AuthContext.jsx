@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from "react";
 import authService from "../utils/authService";
 
 const AuthContext = createContext();
@@ -18,29 +18,30 @@ export function AuthProvider({ children }) {
         setLoading(true);
         setAuthError(null);
 
-        // DEMO MODE: Auto-login demo user
-        const demoUser = {
-          id: 'demo-user-id',
-          email: 'demo@cppdeallab.com',
-          user_metadata: {
-            full_name: 'Demo User'
-          }
-        };
-
-        const demoProfile = {
-          id: 'demo-user-id',
-          full_name: 'Demo User',
-          email: 'demo@cppdeallab.com',
-          role: 'admin',
-          avatar_url: null,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString()
-        };
-
-        setUser(demoUser);
-        setUserProfile(demoProfile);
-        
-        console.log('🚀 DEMO MODE: Auto-logged in demo user');
+        // DEMO MODE: Auto-login demo user if explicitly enabled
+        const demoEnabled = (
+          import.meta?.env?.VITE_DEMO_MODE === 'true' ||
+          process?.env?.VITE_DEMO_MODE === 'true'
+        );
+        if (demoEnabled) {
+          const demoUser = {
+            id: 'demo-user-id',
+            email: 'demo@cppdeallab.com',
+            user_metadata: { full_name: 'Demo User' }
+          };
+          const demoProfile = {
+            id: 'demo-user-id',
+            full_name: 'Demo User',
+            email: 'demo@cppdeallab.com',
+            role: 'admin',
+            avatar_url: null,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          };
+          setUser(demoUser);
+          setUserProfile(demoProfile);
+          console.log('🚀 DEMO MODE: Auto-logged in demo user');
+        }
       } catch (error) {
         if (isMounted) {
           setAuthError("Failed to initialize authentication");
@@ -91,7 +92,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Sign in function
-  const signIn = async (email, password) => {
+  const signIn = useCallback(async (email, password) => {
     try {
       if (import.meta.env?.DEV) {
       console.log('🔐 AuthContext signIn called with:', { email });
@@ -118,10 +119,10 @@ export function AuthProvider({ children }) {
       console.error("❌ Sign in error:", error);
       return { success: false, error: errorMsg };
     }
-  };
+  }, []);
 
   // Sign up function
-  const signUp = async (email, password, userData = {}) => {
+  const signUp = useCallback(async (email, password, userData = {}) => {
     try {
       setAuthError(null);
       const result = await authService?.signUp(email, password, userData);
@@ -138,10 +139,10 @@ export function AuthProvider({ children }) {
       console.log("Sign up error:", error);
       return { success: false, error: errorMsg };
     }
-  };
+  }, []);
 
   // Sign out function
-  const signOut = async () => {
+  const signOut = useCallback(async () => {
     try {
       setAuthError(null);
       const result = await authService?.signOut();
@@ -158,10 +159,10 @@ export function AuthProvider({ children }) {
       console.log("Sign out error:", error);
       return { success: false, error: errorMsg };
     }
-  };
+  }, []);
 
   // Update profile function
-  const updateProfile = async (updates) => {
+  const updateProfile = useCallback(async (updates) => {
     try {
       setAuthError(null);
 
@@ -187,10 +188,10 @@ export function AuthProvider({ children }) {
       console.log("Update profile error:", error);
       return { success: false, error: errorMsg };
     }
-  };
+  }, []);
 
   // Reset password function
-  const resetPassword = async (email) => {
+  const resetPassword = useCallback(async (email) => {
     try {
       setAuthError(null);
       const result = await authService?.resetPassword(email);
@@ -208,9 +209,11 @@ export function AuthProvider({ children }) {
       console.log("Reset password error:", error);
       return { success: false, error: errorMsg };
     }
-  };
+  }, []);
 
-  const value = {
+  const clearError = useCallback(() => setAuthError(null), []);
+
+  const value = useMemo(() => ({
     user,
     userProfile,
     loading,
@@ -220,8 +223,8 @@ export function AuthProvider({ children }) {
     signOut,
     updateProfile,
     resetPassword,
-    clearError: () => setAuthError(null),
-  };
+    clearError,
+  }), [user, userProfile, loading, authError, signIn, signUp, signOut, updateProfile, resetPassword, clearError]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

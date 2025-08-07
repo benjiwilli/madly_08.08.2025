@@ -7,11 +7,11 @@ export const tenantMiddleware = async (req, res, next) => {
       return next();
     }
 
-    // Get tenant ID from various sources
-    const tenantId = req.headers['x-tenant-id'] || 
+    // Determine tenant ID (prefer verified user context)
+    const tenantId = req.user?.tenantId ||
+                    req.headers['x-tenant-id'] || 
                     req.query.tenantId || 
-                    req.body?.tenantId ||
-                    req.user?.tenantId;
+                    req.body?.tenantId;
 
     if (!tenantId) {
       return res.status(400).json({

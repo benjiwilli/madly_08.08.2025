@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
 
 const ThemeContext = createContext();
 
@@ -82,18 +82,18 @@ export const ThemeProvider = ({ children }) => {
     }
   }, []);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     // Cycle through: light -> dark -> system -> light
     setTheme(prev => (prev === 'light' ? 'dark' : prev === 'dark' ? 'system' : 'light'));
-  };
+  }, []);
 
-  const setThemeMode = (newTheme) => {
+  const setThemeMode = useCallback((newTheme) => {
     // newTheme should be 'light' | 'dark' | 'system'
     if (newTheme === 'light' || newTheme === 'dark' || newTheme === 'system') {
       setTheme(newTheme);
       localStorage.setItem('madlab-theme', newTheme);
     }
-  };
+  }, []);
 
   const effectiveTheme = theme === 'system' ? systemTheme : theme;
   const isDark = effectiveTheme === 'dark';
@@ -109,14 +109,14 @@ export const ThemeProvider = ({ children }) => {
     return () => window.removeEventListener('toggle-theme', handleThemeToggle);
   }, []);
 
-  const value = {
+  const value = useMemo(() => ({
     theme,
     systemTheme,
     isDark,
     isSystem,
     toggleTheme,
     setThemeMode,
-  };
+  }), [theme, systemTheme, isDark, isSystem, toggleTheme, setThemeMode]);
 
   return (
     <ThemeContext.Provider value={value}>

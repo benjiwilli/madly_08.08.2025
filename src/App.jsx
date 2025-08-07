@@ -14,6 +14,13 @@ import { EntityProvider } from './contexts/EntityContext';
 import './styles/accessibility-fixes.css';
 import './utils/devEnvironmentHelper.js'; // Initialize development helpers
 
+// Runtime accessibility checking in development
+if (process.env.NODE_ENV === 'development') {
+  import('@axe-core/react').then((axe) => {
+    axe.default(React, document, 1000);
+  }).catch(console.error);
+}
+
 export default function App() {
   // Initialize services on app load
   useEffect(() => {

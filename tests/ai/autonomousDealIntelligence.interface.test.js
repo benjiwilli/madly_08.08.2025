@@ -9,6 +9,8 @@
  */
 
 /* eslint-disable import/no-extraneous-dependencies */
+import { autonomousDealIntelligence } from '../../src/ai/autonomousDealIntelligence.js';
+
 /**
  * Converted to CJS-style jest.mock to guarantee hoisting before module evaluation.
  * This prevents ESM import.meta paths from being executed during tests.
@@ -78,11 +80,6 @@ jest.mock('../../src/ai/competitiveIntelligence.js', () => ({
  * Require the SUT AFTER mocks so that src/services/multiTenantDatabase.js resolves to our mock
  * and never reaches src/utils/supabase.js (import.meta).
  */
-jest.isolateModules(() => {
-  // inside isolateModules, require will evaluate with mocks applied
-});
-const { autonomousDealIntelligence } = require('../../src/ai/autonomousDealIntelligence.js');
-
 // Patch unimplemented helper methods on the singleton for test stability
 // These helpers are referenced by prepareDealFeatures/optimizeMarketTiming paths.
 if (typeof autonomousDealIntelligence.getSimilarDealsSuccessRate !== 'function') {

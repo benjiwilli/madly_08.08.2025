@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:4173",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure"
@@ -21,8 +21,8 @@ export default defineConfig({
     { name: "Pixel 7", use: { ...devices["Pixel 7"] ?? devices["Pixel 5"] } }
   ],
   webServer: process.env.PW_START_SERVER === "1" ? {
-    command: "npm run start",
-    port: 3000,
+    command: "npm run preview -- --port 4173 --strictPort --host",
+    port: 4173,
     timeout: 120000,
     reuseExistingServer: !process.env.CI
   } : undefined

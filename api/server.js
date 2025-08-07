@@ -6,9 +6,6 @@ import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createProxyMiddleware } from 'http-proxy-middleware';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 import { connectionManager } from '../src/infrastructure/database/ConnectionManager.js';
 import { cacheManager } from '../src/infrastructure/cache/CacheManager.js';
 
@@ -28,9 +25,14 @@ import { validationMiddleware } from './middleware/validation.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { requestLogger } from './middleware/logger.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 class MadLabServer {
   constructor() {
     this.app = express();
+    // Hide Express signature
+    this.app.disable('x-powered-by');
     this.port = process.env.PORT || 3001;
     this.setupMiddleware();
     this.setupRoutes();
@@ -87,9 +89,9 @@ class MadLabServer {
     // Request logging
     this.app.use(requestLogger);
 
-    // Custom middleware
-    this.app.use('/api/', tenantMiddleware);
+    // Custom middleware (auth first, then tenant)
     this.app.use('/api/', authMiddleware);
+    this.app.use('/api/', tenantMiddleware);
   }
 
   setupRoutes() {

@@ -49,6 +49,8 @@ class APIGateway {
   }
 
   setupMiddleware() {
+    // Hide framework header
+    this.app.disable('x-powered-by');
     this.app.use(express.json({ limit: '10mb' }));
     this.app.use(express.urlencoded({ extended: true }));
 
@@ -141,6 +143,16 @@ class APIGateway {
         return next();
       }
 
+      // Require configured JWT secret
+      if (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'your-secret-key') {
+        console.error('JWT secret not configured. Set JWT_SECRET in the environment.');
+        return res.status(500).json({
+          error: 'Server Misconfiguration',
+          message: 'JWT secret is not configured',
+          requestId: req.requestId
+        });
+      }
+
       const authHeader = req.headers.authorization;
       
       if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -154,7 +166,10 @@ class APIGateway {
       const token = authHeader.substring(7);
 
       // Verify JWT token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+      const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+        clockTolerance: 5,
+        algorithms: ['HS256', 'HS512']
+      });
       
       // Get user and tenant info from cache or database
       const userInfo = await this.getUserInfo(decoded.sub);

@@ -141,18 +141,94 @@ export default defineConfig({
         'pdf-parse'
       ],
       output: {
-        manualChunks: {
-          // Core React bundle
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'ui-vendor': ['@radix-ui/react-slot', 'lucide-react', 'framer-motion'],
-          'data-vendor': ['@supabase/supabase-js', 'axios', 'd3', 'recharts'],
-          'form-vendor': ['react-hook-form', 'react-dropzone'],
-          'table-vendor': ['@tanstack/react-table'],
-          'utils-vendor': ['date-fns', 'clsx', 'tailwind-merge'],
-          'pdf-vendor': ['html2canvas', 'jspdf'],
-          'redux-vendor': ['@reduxjs/toolkit', 'redux'],
-          // 3D and immersive features (lazy loaded to reduce initial bundle)
-          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
+        manualChunks: (id) => {
+          // Vendor chunks - split large libraries
+          if (id.includes('node_modules')) {
+            // React ecosystem
+            if (id.includes('react') || id.includes('react-dom')) {
+              return 'react-vendor';
+            }
+            if (id.includes('react-router')) {
+              return 'router-vendor';
+            }
+            // UI libraries
+            if (id.includes('lucide-react')) {
+              return 'icons-vendor';
+            }
+            if (id.includes('framer-motion')) {
+              return 'animation-vendor';
+            }
+            if (id.includes('@radix-ui')) {
+              return 'ui-vendor';
+            }
+            // Data handling
+            if (id.includes('supabase') || id.includes('axios')) {
+              return 'http-vendor';
+            }
+            if (id.includes('d3') || id.includes('recharts')) {
+              return 'charts-vendor';
+            }
+            if (id.includes('@tanstack/react-table')) {
+              return 'table-vendor';
+            }
+            // Form handling
+            if (id.includes('react-hook-form') || id.includes('react-dropzone')) {
+              return 'form-vendor';
+            }
+            // PDF and document handling
+            if (id.includes('html2canvas') || id.includes('jspdf') || id.includes('pdf-parse')) {
+              return 'pdf-vendor';
+            }
+            // 3D libraries (heavy, lazy loaded)
+            if (id.includes('three') || id.includes('@react-three/')) {
+              return 'three-vendor';
+            }
+            // State management
+            if (id.includes('redux') || id.includes('@reduxjs/toolkit')) {
+              return 'redux-vendor';
+            }
+            // Utilities
+            if (id.includes('date-fns') || id.includes('clsx') || id.includes('tailwind-merge') || id.includes('uuid')) {
+              return 'utils-vendor';
+            }
+            // Crypto and security
+            if (id.includes('crypto-js') || id.includes('jsonwebtoken')) {
+              return 'crypto-vendor';
+            }
+            // Math and calculations
+            if (id.includes('mathjs')) {
+              return 'math-vendor';
+            }
+            // Catch-all for remaining node_modules
+            return 'vendor';
+          }
+          
+          // Application code splitting by feature
+          if (id.includes('src/pages/')) {
+            const match = id.match(/src\/pages\/([^\/]+)/);
+            if (match) {
+              const pageName = match[1];
+              // Group related pages
+              if (['deal-valuation-workbench', 'portfolio-operations', 'pipeline-sourcing'].includes(pageName)) {
+                return 'financial-pages';
+              }
+              if (['dashboard', 'fund-formation', 'exit-readiness'].includes(pageName)) {
+                return 'core-pages';
+              }
+              return `page-${pageName}`;
+            }
+          }
+          
+          // Utility modules
+          if (id.includes('src/utils/valuation/')) {
+            return 'valuation-engine';
+          }
+          if (id.includes('src/utils/analytics') || id.includes('src/utils/recommendations')) {
+            return 'analytics-engine';
+          }
+          if (id.includes('src/ai/') || id.includes('src/services/openRouter')) {
+            return 'ai-services';
+          }
         },
         // Optimize chunk filenames for better caching
         chunkFileNames: 'assets/js/[name]-[hash].js',
@@ -169,7 +245,7 @@ export default defineConfig({
         },
       },
     },
-    chunkSizeWarningLimit: 800, // Reduced from 1000 to enforce smaller chunks
+    chunkSizeWarningLimit: 500, // More aggressive chunk size limits for better performance
   },
   optimizeDeps: {
     include: [

@@ -1,6 +1,14 @@
 import { cleanup } from '@testing-library/react';
 import { jest, afterEach, beforeEach } from '@jest/globals';
 
+// Setup navigator polyfill for tests
+if (!global.navigator) {
+  global.navigator = {
+    hardwareConcurrency: 4,
+    userAgent: 'test'
+  };
+}
+
 // Cleanup after each test
 afterEach(() => {
   cleanup();

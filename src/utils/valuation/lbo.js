@@ -256,7 +256,8 @@ export function lbo(inputs) {
         revConfig,
         period: p,
         leverage: currentLeverageForSweep,
-        covenantLimits: { maxLeverage: maxLevArr[p], minInterestCoverage: minICArr[p] }
+        covenantLimits: { maxLeverage: maxLevArr[p], minInterestCoverage: minICArr[p] },
+        ebitdaArr
       });
       
       optionalPool = sweepResults.remainingCash;
@@ -571,7 +572,8 @@ function executeEnhancedCashSweep({
   revConfig,
   period,
   leverage,
-  covenantLimits
+  covenantLimits,
+  ebitdaArr
 }) {
   let remainingCash = optionalPool;
   let totalRepaid = 0;
