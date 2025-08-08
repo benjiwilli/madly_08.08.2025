@@ -1,5 +1,6 @@
 // components/ui/Select.jsx - Shadcn style Select
 import React, { useState } from "react";
+import PropTypes from "prop-types";
 import { ChevronDown, Check, Search, X } from "lucide-react";
 import { cn } from "../../utils/cn";
 import Button from "./Button";
@@ -192,7 +193,6 @@ const Select = React.forwardRef(({
                             </div>
                         )}
 
-                        {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role */}
                         <div className="py-1 max-h-60 overflow-auto" role="listbox">
                             {filteredOptions?.length === 0 ? (
                                 <div className="px-3 py-2 text-sm text-muted-foreground">
@@ -200,7 +200,6 @@ const Select = React.forwardRef(({
                                 </div>
                             ) : (
                                 filteredOptions?.map((option) => (
-                                    /* eslint-disable-next-line jsx-a11y/prefer-tag-over-role */
                                     <div
                                         key={option?.value}
                                         role="option"
@@ -252,3 +251,40 @@ const Select = React.forwardRef(({
 Select.displayName = "Select";
 
 export default Select;
+
+// PropTypes to improve DX and reduce warnings in tests
+Select.propTypes = {
+    className: PropTypes.string,
+    options: PropTypes.arrayOf(
+        PropTypes.shape({
+            value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.bool, PropTypes.object]),
+            label: PropTypes.string.isRequired,
+            description: PropTypes.string,
+            disabled: PropTypes.bool,
+        })
+    ),
+    value: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.number,
+        PropTypes.arrayOf(PropTypes.oneOfType([PropTypes.string, PropTypes.number]))
+    ]),
+    defaultValue: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.number,
+        PropTypes.arrayOf(PropTypes.oneOfType([PropTypes.string, PropTypes.number]))
+    ]),
+    placeholder: PropTypes.string,
+    multiple: PropTypes.bool,
+    disabled: PropTypes.bool,
+    required: PropTypes.bool,
+    label: PropTypes.string,
+    description: PropTypes.string,
+    error: PropTypes.string,
+    searchable: PropTypes.bool,
+    clearable: PropTypes.bool,
+    loading: PropTypes.bool,
+    id: PropTypes.string,
+    name: PropTypes.string,
+    onChange: PropTypes.func,
+    onOpenChange: PropTypes.func,
+};

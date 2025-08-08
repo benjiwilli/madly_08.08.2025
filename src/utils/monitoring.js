@@ -279,6 +279,19 @@ export const analytics = {
 export const healthMonitoring = {
   // Check application health
   checkHealth: async () => {
+    // In development or when explicitly disabled, short-circuit with a healthy stub
+  const skip = (typeof import.meta !== 'undefined' && (import.meta.env?.DEV === true || import.meta.env?.VITE_SKIP_HEALTHCHECKS === 'true'));
+    if (skip) {
+      if (import.meta.env?.DEV) {
+        console.warn('🧪 Dev mode: healthMonitoring.checkHealth skipped');
+      }
+      return {
+        api: { status: 'healthy', simulated: true, responseTime: Date.now() },
+        database: { status: 'healthy', simulated: true, responseTime: Date.now() },
+        storage: { status: 'healthy', simulated: true, responseTime: Date.now() },
+        timestamp: Date.now()
+      };
+    }
     const healthChecks = {
       api: await checkApiHealth(),
       database: await checkDatabaseHealth(),
@@ -299,19 +312,22 @@ export const healthMonitoring = {
   // Monitor application metrics
   getMetrics: () => {
     if (typeof window !== 'undefined') {
+      const nav = performance.getEntriesByType?.('navigation')?.[0];
+      const timing = nav ? {
+        loadTime: nav.loadEventEnd - nav.startTime,
+        domReady: nav.domContentLoadedEventEnd - nav.startTime,
+        redirect: (nav.redirectEnd || 0) - (nav.redirectStart || 0),
+        dns: (nav.domainLookupEnd || 0) - (nav.domainLookupStart || 0),
+        tcp: (nav.connectEnd || 0) - (nav.connectStart || 0)
+      } : null;
+
       return {
         memory: performance.memory ? {
           used: performance.memory.usedJSHeapSize,
           total: performance.memory.totalJSHeapSize,
           limit: performance.memory.jsHeapSizeLimit
         } : null,
-        timing: performance.timing ? {
-          loadTime: performance.timing.loadEventEnd - performance.timing.loadEventStart,
-          domReady: performance.timing.domContentLoadedEventEnd - performance.timing.domContentLoadedEventStart,
-          redirect: performance.timing.redirectEnd - performance.timing.redirectStart,
-          dns: performance.timing.domainLookupEnd - performance.timing.domainLookupStart,
-          tcp: performance.timing.connectEnd - performance.timing.connectStart
-        } : null,
+        timing,
         timestamp: Date.now()
       };
     }
@@ -339,6 +355,11 @@ async function checkApiHealth() {
 }
 
 async function checkDatabaseHealth() {
+  // Skip in dev or when disabled via env flag
+  const skip = (typeof import.meta !== 'undefined' && (import.meta.env?.DEV === true || import.meta.env?.VITE_SKIP_HEALTHCHECKS === 'true'));
+  if (skip) {
+    return { status: 'healthy', simulated: true, responseTime: Date.now() };
+  }
   try {
     // This would check Supabase connection
     const response = await fetch('/api/database/health', { timeout: 5000 });
@@ -356,6 +377,11 @@ async function checkDatabaseHealth() {
 }
 
 async function checkStorageHealth() {
+  // Skip in dev or when disabled via env flag
+  const skip = (typeof import.meta !== 'undefined' && (import.meta.env?.DEV === true || import.meta.env?.VITE_SKIP_HEALTHCHECKS === 'true'));
+  if (skip) {
+    return { status: 'healthy', simulated: true, responseTime: Date.now() };
+  }
   try {
     // This would check Supabase Storage
     const response = await fetch('/api/storage/health', { timeout: 5000 });
@@ -969,9 +995,14 @@ export const initializeMonitoring = (config) => {
   }
   
   // Periodic health checks
-  setInterval(() => {
-    healthMonitoring.checkHealth();
-  }, 5 * 60 * 1000); // Every 5 minutes
+  const skipHealth = (typeof import.meta !== 'undefined' && (import.meta.env?.DEV === true || import.meta.env?.VITE_SKIP_HEALTHCHECKS === 'true'));
+  if (!skipHealth) {
+    setInterval(() => {
+      healthMonitoring.checkHealth();
+    }, 5 * 60 * 1000); // Every 5 minutes
+  } else if (import.meta.env?.DEV) {
+    console.warn('🧪 Dev mode: periodic health checks disabled');
+  }
   
   // Periodic metrics collection
   setInterval(() => {

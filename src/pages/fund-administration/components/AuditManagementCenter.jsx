@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { Progress } from '../../../components/ui';
 import { motion } from 'framer-motion';
 import {
   FileText,
@@ -404,12 +405,7 @@ const AuditManagementCenter = () => {
                             <span className="text-sm text-muted-foreground">Overall Progress</span>
                             <span className="text-sm font-medium text-foreground">{program.completion}%</span>
                           </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div
-                              className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                              style={{ width: `${program.completion}%` }}
-                            />
-                          </div>
+                          <Progress value={program.completion} ariaLabel="Overall audit progress" />
                         </div>
                         <div className="text-sm text-muted-foreground">
                           Documents: {program.documentsSubmitted}/{program.documentsRequired}
@@ -468,12 +464,7 @@ const AuditManagementCenter = () => {
                   <span className="text-sm text-muted-foreground">Completion Rate</span>
                   <span className="text-sm font-medium text-foreground">{category.completionRate}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div
-                    className="bg-green-600 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${category.completionRate}%` }}
-                  />
-                </div>
+                <Progress value={category.completionRate} color="success" ariaLabel={`Completion rate for ${category.name}`} />
               </div>
               <div className="space-y-2">
                 <p className="text-sm text-muted-foreground">Subcategories:</p>

@@ -1,6 +1,11 @@
 import React, { useState, useCallback, Suspense, lazy } from 'react';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import QuickActionToolbar from '../../components/ui/QuickActionToolbar';
+import Button from '../../components/ui/Button';
+import PageScaffold from '../../components/layout/PageScaffold';
+import PageToolbar from '../../components/layout/PageToolbar';
+import { Badge } from '../../components/ui/Badge';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
 import ReportTemplateLibrary from './components/ReportTemplateLibrary';
 import ReportCanvas from './components/ReportCanvas';
 import DataSourcePanel from './components/DataSourcePanel';
@@ -13,12 +18,6 @@ const InteractiveAnalyticsDashboard = lazy(() => import('../../components/analyt
 const InteractiveDashboardBuilder = lazy(() => import('../../components/analytics/InteractiveDashboardBuilder'));
 const DataConnectivityHub = lazy(() => import('../../components/analytics/DataConnectivityHub'));
 const AdvancedFilterDrillDown = lazy(() => import('../../components/analytics/AdvancedFilterDrillDown'));
-
-import Button from '../../components/ui/Button';
-import PageScaffold from '../../components/layout/PageScaffold';
-import PageToolbar from '../../components/layout/PageToolbar';
-import { Badge } from '../../components/ui/Badge';
-import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
 
 const ReportingAnalyticsHub = () => {
   const [selectedTemplate, setSelectedTemplate] = useState(null);
@@ -75,14 +74,7 @@ const ReportingAnalyticsHub = () => {
     console.log('Removing chart:', chartId);
   }, []);
 
-  const handleSaveReport = useCallback(() => {
-    if (currentReport) {
-      // Here you would typically save to backend
-      console.log('Saving report:', currentReport);
-      // Show success notification
-      alert('Report saved successfully!');
-    }
-  }, [currentReport]);
+  // Save handler will be wired when persistence is added
 
   const handleExportReport = useCallback((exportConfig) => {
     console.log('Exporting report with config:', exportConfig);
@@ -205,21 +197,19 @@ const ReportingAnalyticsHub = () => {
               </div>
               <div className="rhythm-card p-0">
                 {!isLeftPanelCollapsed && (
-                  <>
-                    <div className="h-[600px] md:h-[calc(100vh-300px)] overflow-auto">
-                      {leftPanelView === 'templates' ? (
-                        <ReportTemplateLibrary
-                          onSelectTemplate={handleSelectTemplate}
-                          selectedTemplate={selectedTemplate}
-                        />
-                      ) : (
-                        <SavedReportsLibrary
-                          onSelectReport={handleSelectReport}
-                          selectedReport={selectedReport}
-                        />
-                      )}
-                    </div>
-                  </>
+                  <div className="h-[600px] md:h-[calc(100vh-300px)] overflow-auto">
+                    {leftPanelView === 'templates' ? (
+                      <ReportTemplateLibrary
+                        onSelectTemplate={handleSelectTemplate}
+                        selectedTemplate={selectedTemplate}
+                      />
+                    ) : (
+                      <SavedReportsLibrary
+                        onSelectReport={handleSelectReport}
+                        selectedReport={selectedReport}
+                      />
+                    )}
+                  </div>
                 )}
                 {isLeftPanelCollapsed && (
                   <div className="flex items-center justify-center py-8 text-muted-foreground">

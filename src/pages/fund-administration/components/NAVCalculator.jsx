@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { CompactTable, Progress } from '../../../components/ui';
+import { CompactTable } from '../../../components/ui';
 import { motion } from 'framer-motion';
 import {
   Calculator,
@@ -170,7 +170,7 @@ const NAVCalculator = () => {
           initial={{ scale: 0.95 }}
           animate={{ scale: 1 }}
           exit={{ scale: 0.95 }}
-          className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-auto"
+          className="surface rounded-xl max-w-2xl w-full max-h-[90vh] overflow-auto"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="p-6 border-b border-border">

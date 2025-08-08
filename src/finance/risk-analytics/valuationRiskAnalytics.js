@@ -19,7 +19,7 @@ export function analyzeDCFRisk({
   stressScenarios = [],
   policy
 }) {
-  const p = makePolicy(policy);
+  makePolicy(policy);
   
   // Define default correlation matrix for key DCF variables
   const defaultCorrelationMatrix = [
@@ -199,7 +199,7 @@ export function analyzeLBORisk({
   stressScenarios = [],
   policy
 }) {
-  const p = makePolicy(policy);
+  makePolicy(policy);
   
   // LBO-specific correlation matrix
   const defaultCorrelationMatrix = [
@@ -314,30 +314,30 @@ export function analyzeLBORisk({
       description: "Extended recession with EBITDA decline",
       parameters: {
         ebitdaGrowth: -0.15,
-        exitMultiple: params.exitMultiple * 0.6,
-        interestRate: params.interestRate + 0.03
+  exitMultiple: (baseParams.exitMultiple || 8.0) * 0.6,
+  interestRate: (baseParams.interestRate || 0.08) + 0.03
       }
     },
     {
       name: "Multiple Compression",
       description: "Sector-wide multiple compression at exit",
       parameters: {
-        exitMultiple: params.exitMultiple * 0.7
+  exitMultiple: (baseParams.exitMultiple || 8.0) * 0.7
       }
     },
     {
       name: "High Leverage Stress",
       description: "Increased leverage with covenant pressure",
       parameters: {
-        leverageRatio: params.leverageRatio * 1.3,
-        ebitdaGrowth: params.ebitdaGrowth - 0.05
+  leverageRatio: (baseParams.leverageRatio || 5.0) * 1.3,
+  ebitdaGrowth: (baseParams.ebitdaGrowth || 0.08) - 0.05
       }
     },
     {
       name: "Interest Rate Spike",
       description: "Sharp increase in financing costs",
       parameters: {
-        interestRate: params.interestRate + 0.05
+  interestRate: (baseParams.interestRate || 0.08) + 0.05
       }
     },
     ...stressScenarios
@@ -411,7 +411,7 @@ export function calculateRiskAdjustedMetrics(riskAnalysisResult) {
     throw new Error("Required valuation metrics not found in risk analysis result");
   }
   
-  const enterpriseValue = analytics['Enterprise Value'];
+  // enterpriseValue available if needed: const enterpriseValue = analytics['Enterprise Value'];
   const equityValue = analytics['Equity Value'] || analytics['Enterprise Value'];
   
   // Calculate risk-adjusted NPV using certainty equivalent approach
@@ -475,9 +475,4 @@ function erf(x) {
   return sign * y;
 }
 
-export default {
-  analyzeDCFRisk,
-  analyzeLBORisk,
-  generateSectorCorrelationMatrix,
-  calculateRiskAdjustedMetrics
-};
+// Named exports already declared above

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
+import { Progress } from '../../../components/ui';
 import { 
   Shield, 
   AlertTriangle, 
@@ -195,12 +196,7 @@ export default function EnterpriseRiskPlatform() {
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-2xl font-bold">{Math.round(riskData.riskAppetite.utilization * 100)}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full" 
-                    style={{ width: `${riskData.riskAppetite.utilization * 100}%` }}
-                  ></div>
-                </div>
+                  <Progress value={Math.round(riskData.riskAppetite.utilization * 100)} ariaLabel="Risk appetite utilization" />
               </div>
               <Target className="w-8 h-8 text-primary" />
             </div>

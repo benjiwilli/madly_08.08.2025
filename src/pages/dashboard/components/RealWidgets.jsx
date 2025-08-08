@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Progress } from '../../../components/ui';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
@@ -341,10 +342,10 @@ function DealPipelineWidget({ onInteract }) {
   ];
   
   return (
-    <Card className="bg-gradient-to-br from-purple-50 via-white to-purple-50 dark:from-purple-900/20 dark:via-slate-800 dark:to-purple-900/20 border-purple-200 dark:border-purple-700/50 shadow-xl">
+    <Card className="surface border border-border shadow-subtle">
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-3 text-xl">
-          <div className="p-2 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-soft">
+          <div className="p-2 bg-primary rounded-lg shadow-soft">
             <TrendingUpDown className="w-6 h-6 text-white" />
           </div>
           Deal Pipeline
@@ -352,13 +353,13 @@ function DealPipelineWidget({ onInteract }) {
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
-          <div className="p-3 bg-gradient-to-br from-purple-50 to-purple-100/50 rounded-lg">
+          <div className="p-3 surface rounded-lg">
             <div className="text-sm text-primary mb-1">Total Pipeline</div>
             <div className="text-xl font-bold text-purple-900">
               ${(kpiData.activePipeline / 1e9).toFixed(1)}B
             </div>
           </div>
-          <div className="p-3 bg-gradient-to-br from-orange-50 to-orange-100/50 rounded-lg">
+          <div className="p-3 surface rounded-lg">
             <div className="text-sm text-warning mb-1">Win Rate</div>
             <div className="text-xl font-bold text-orange-900">{kpiData.winRate}%</div>
           </div>
@@ -373,11 +374,12 @@ function DealPipelineWidget({ onInteract }) {
               </div>
               <div className="text-right">
                 <div className="text-sm font-semibold">${(stage.value / 1e9).toFixed(1)}B</div>
-                <div className="w-16 bg-slate-200 dark:bg-slate-600 rounded-full h-1 mt-1">
-                  <div 
-                    className="bg-purple-500 h-1 rounded-full transition-all duration-300" 
-                    style={{ width: `${(stage.count / pipelineStages[0].count) * 100}%` }}
-                  ></div>
+                <div className="w-16 mt-1">
+                  <Progress
+                    value={(stage.count / pipelineStages[0].count) * 100}
+                    size="sm"
+                    ariaLabel={`${stage.name} stage proportion`}
+                  />
                 </div>
               </div>
             </div>
@@ -398,8 +400,8 @@ function DealPipelineWidget({ onInteract }) {
             } catch {
               window.location.href = '/pipeline-sourcing-hub';
             }
-          }} 
-          className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
+          }}
+          className="w-full"
         >
           <Target className="w-4 h-4 mr-2" />
           Manage Pipeline
@@ -970,14 +972,10 @@ export function PipelineFunnelWidget({ onInteract }) {
                     {stage.count} deals
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                    style={{ 
-                      width: `${pipelineData.totalValue > 0 ? (stage.value / pipelineData.totalValue) * 100 : 0}%` 
-                    }}
-                  />
-                </div>
+                <Progress
+                  value={pipelineData.totalValue > 0 ? (stage.value / pipelineData.totalValue) * 100 : 0}
+                  ariaLabel={`${stage.name} stage proportion`}
+                />
                 <div className="flex items-center justify-between mt-1">
                   <span className="text-xs text-muted-foreground">
                     {formatCurrency(stage.value)}

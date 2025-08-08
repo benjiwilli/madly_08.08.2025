@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
+import { Progress } from '../ui';
 import { supabase } from '../../utils/supabase';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card';
 import { Badge } from '../ui/Badge';
@@ -373,11 +374,11 @@ const AdvancedAnalytics = () => {
                     {(analyticsData.benchmarks.performance - 100).toFixed(1)}%
                   </Badge>
                 </div>
-                <div className="mt-2 bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${Math.min(analyticsData.benchmarks.performance, 200)}%` }}
-                  ></div>
+                <div className="mt-2">
+                  <Progress 
+                    value={Math.min(analyticsData.benchmarks.performance, 200)} 
+                    ariaLabel="Performance vs Industry"
+                  />
                 </div>
               </div>
             </div>

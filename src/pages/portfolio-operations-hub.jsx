@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 
 // Layout Components
-import { Breadcrumb, QuickActionToolbar, MetricCard, AlertRow, CompactTable } from '../components/ui';
+import { Breadcrumb, QuickActionToolbar, MetricCard, AlertRow, CompactTable, Progress } from '../components/ui';
 import PageToolbar from '../components/layout/PageToolbar';
 import Modal from '../components/ui/Modal';
 import MedispaPortfolioDashboard from '../components/medispa/MedispaPortfolioDashboard';
@@ -1496,12 +1496,7 @@ const PortfolioInitiativesView = ({ initiatives, companies, formatCurrency, form
                   <span className="text-sm font-medium text-foreground">Progress</span>
                   <span className="text-sm text-foreground">{initiative.progress_percentage}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${initiative.progress_percentage}%` }}
-                  ></div>
-                </div>
+                <Progress value={initiative.progress_percentage} ariaLabel={`Progress for ${initiative.title}`} />
               </div>
 
               {/* Financial Metrics */}
@@ -1680,18 +1675,13 @@ const ValueCreationView = ({ opportunities, companies, formatCurrency, formatPer
                 </div>
 
                 {/* Progress Bar for In-Progress Opportunities */}
-                {opportunity.status === 'in_progress' && (
+        {opportunity.status === 'in_progress' && (
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-medium text-foreground">Implementation Progress</span>
                       <span className="text-sm text-foreground">{opportunity.getImplementationProgress()}%</span>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                        style={{ width: `${opportunity.getImplementationProgress()}%` }}
-                      ></div>
-                    </div>
+          <Progress value={opportunity.getImplementationProgress()} ariaLabel={`Implementation progress for ${opportunity.title}`} />
                   </div>
                 )}
 

@@ -170,7 +170,7 @@ const AdvancedScenarioPlanner = ({ isOpen, onClose, gridData, assumptions, onSce
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-xl w-[95%] max-w-7xl h-[90%] flex flex-col">
+      <div className="surface rounded-lg shadow-xl w-[95%] max-w-7xl h-[90%] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div className="flex items-center gap-3">

@@ -8,7 +8,7 @@ import DOMPurify from 'dompurify';
 // Input validation patterns
 export const validationPatterns = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-  phone: /^\+?[\d\s\-\(\)]{10,}$/,
+  phone: /^\+?[\d\s\-()]{10,}$/,
   url: /^https?:\/\/[^\s/$.?#].[^\s]*$/i,
   password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
   uuid: /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
@@ -203,7 +203,8 @@ export const sanitization = {
   phone: (value) => {
     if (!value) return value;
     
-    return value.replace(/[^\d\s\-\(\)\+]/g, '');
+    // Allow digits, whitespace, hyphen, parentheses, and plus
+    return value.replace(/[^\d\s\-()+]/g, '');
   },
 
   // Sanitize currency

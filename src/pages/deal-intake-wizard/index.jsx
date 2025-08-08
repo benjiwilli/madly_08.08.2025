@@ -528,7 +528,6 @@ export function DealIntakeWizard() {
       setProcessingStatus('processing');
       const extracted = {};
       for (const f of files) {
-        // eslint-disable-next-line no-await-in-loop
         const data = await parseFinancialFile(f);
         extracted[f.name] = data;
       }

@@ -1,4 +1,6 @@
 import React, { useMemo, useState, useEffect } from "react";
+import PropTypes from "prop-types";
+import { CompactTable } from "./ui";
 
 /**
  * CompsSummaryPanel
@@ -199,41 +201,33 @@ export default function CompsSummaryPanel({ peers = [], metric = "EV/Revenue", s
                     <div className="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Q3</div>
                     <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">{res.q3}</div>
                   </div>
-                  <div className="p-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-xl shadow-subtle">
+                  <div className="p-4 surface rounded-xl shadow-subtle">
                     <div className="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Trimmed Mean</div>
                     <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">{res.trimmedMean}</div>
                   </div>
-                  <div className="p-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-xl shadow-subtle">
+                  <div className="p-4 surface rounded-xl shadow-subtle">
                     <div className="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Mean</div>
                     <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">{res.mean}</div>
                   </div>
-                  <div className="p-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-xl shadow-subtle">
+                  <div className="p-4 surface rounded-xl shadow-subtle">
                     <div className="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Std Dev</div>
                     <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">{res.std}</div>
                   </div>
                 </div>
 
-                <div className="bg-gray-50/50 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden">
-                  <table className="min-w-full">
-                    <thead>
-                      <tr className="bg-gray-100/50 dark:bg-gray-700/50">
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide">
-                          Included Peers
-                        </th>
-                        <th className="px-4 py-3 text-right text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide">
-                          Multiple
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {res.usedPeers.map((p, i) => (
-                        <tr key={p.id + "-" + i} className="border-t border-gray-200/50 dark:border-gray-700/50 hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors duration-200">
-                          <td className="px-4 py-3 text-sm text-gray-900 dark:text-white">{p.id}</td>
-                          <td className="px-4 py-3 text-sm text-gray-900 dark:text-white text-right font-mono">{p.multiple}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                <div className="rounded-xl overflow-hidden">
+                  <CompactTable
+                    className="surface"
+                    caption="Included peers and multiples"
+                    ariaLabel="Included peers and multiples"
+                    columns={[
+                      { key: 'id', header: 'Included Peers' },
+                      { key: 'multiple', header: 'Multiple', render: (v) => (
+                        <div className="text-right font-mono">{v}</div>
+                      ) }
+                    ]}
+                    rows={res.usedPeers}
+                  />
                 </div>
 
                 <div className="text-xs text-gray-500 dark:text-gray-400 bg-gray-50/30 dark:bg-gray-800/30 px-3 py-2 rounded-lg">
@@ -247,3 +241,15 @@ export default function CompsSummaryPanel({ peers = [], metric = "EV/Revenue", s
     </div>
   );
 }
+
+CompsSummaryPanel.propTypes = {
+  peers: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      multiple: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+    })
+  ),
+  metric: PropTypes.string,
+  sector: PropTypes.oneOfType([PropTypes.string, PropTypes.oneOf([null])]),
+  className: PropTypes.string
+};

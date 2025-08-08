@@ -1,6 +1,7 @@
 // Mobile-Optimized Data Tables & Lists for CPP DealLab
 import React, { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/Card';
+import { Progress } from '../ui';
 import Button from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { 
@@ -184,14 +185,9 @@ const MobileDealCard = ({ deal, isSelected, onSelect, onAction }) => {
           <Badge className={getStatusColor(deal.status)}>
             {deal.status}
           </Badge>
-          <div className="text-right">
+          <div className="text-right w-24">
             <p className="text-xs text-gray-500">Progress</p>
-            <div className="w-16 bg-gray-200 rounded-full h-2">
-              <div 
-                className="bg-blue-600 h-2 rounded-full" 
-                style={{ width: `${deal.progress || 0}%` }}
-              />
-            </div>
+            <Progress value={deal.progress || 0} ariaLabel={`Progress for ${deal.name}`} />
           </div>
         </div>
 

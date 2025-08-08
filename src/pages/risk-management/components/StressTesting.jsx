@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Progress } from '../../../components/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
@@ -367,12 +368,7 @@ export default function StressTesting() {
                   <span className="text-sm font-medium">Running stress test...</span>
                   <span className="text-sm text-muted-foreground">{progress}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
+                <Progress value={progress} ariaLabel="Stress test progress" />
               </div>
             )}
           </div>
@@ -519,12 +515,7 @@ export default function StressTesting() {
                         <span className="font-bold text-destructive">{sector.loss}%</span>
                       </div>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-red-600 h-2 rounded-full" 
-                        style={{ width: `${sector.contribution}%` }}
-                      />
-                    </div>
+                    <Progress value={sector.contribution} color="destructive" ariaLabel={`${sector.sector} contribution`} />
                     <p className="text-xs text-muted-foreground">
                       Contribution to total loss: {sector.contribution}%
                     </p>

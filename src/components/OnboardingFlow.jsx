@@ -11,9 +11,10 @@ import {
   Users,
   BarChart3,
   Zap,
-  ArrowRight,
   SkipForward,
+  ArrowRight,
 } from 'lucide-react';
+import { Progress } from './ui';
 
 const OnboardingFlow = ({ onComplete, onSkip }) => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -169,14 +170,10 @@ const OnboardingFlow = ({ onComplete, onSkip }) => {
               {Math.round(((currentStep + 1) / steps.length) * 100)}% Complete
             </span>
           </div>
-          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-            <motion.div
-              className="bg-blue-600 h-2 rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
-              transition={{ duration: 0.3 }}
-            />
-          </div>
+          <Progress
+            value={Math.round(((currentStep + 1) / steps.length) * 100)}
+            ariaLabel="Onboarding progress"
+          />
         </div>
 
         {/* Step Navigation */}

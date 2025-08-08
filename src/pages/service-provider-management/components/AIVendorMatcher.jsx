@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Progress } from '../../../components/ui';
 import { Sparkles, SlidersHorizontal, Users, Filter, CheckCircle, XCircle, ArrowRight, Search } from 'lucide-react';
 
 const Pill = ({ children, color = 'blue' }) => (
@@ -7,7 +8,7 @@ const Pill = ({ children, color = 'blue' }) => (
 
 const ScoreBar = ({ score }) => (
   <div className="w-full bg-gray-200 rounded-full h-2">
-    <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${Math.min(score, 100)}%` }} />
+  <Progress value={Math.min(score, 100)} ariaLabel={`Match score ${Math.min(score,100)} percent`} />
   </div>
 );
 

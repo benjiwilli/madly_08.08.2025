@@ -5,7 +5,18 @@ class PerformanceMonitor {
     this.metrics = new Map();
     this.alerts = new Map();
     this.observers = new Map();
-    this.thresholds = {
+  this.isDev = (typeof import.meta !== 'undefined' && import.meta?.env?.DEV === true);
+    // In dev, use more permissive thresholds to reduce noise
+    this.thresholds = this.isDev ? {
+      FCP: 3500,
+      LCP: 6000,
+      FID: 150,
+      CLS: 0.2,
+      TTFB: 900,
+      memoryUsage: 150 * 1024 * 1024,
+      renderTime: 24,
+      bundleSize: 8 * 1024 * 1024
+    } : {
       FCP: 2500, // First Contentful Paint
       LCP: 4000, // Largest Contentful Paint
       FID: 100,  // First Input Delay
@@ -45,7 +56,7 @@ class PerformanceMonitor {
         lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
         this.observers.set('lcp', lcpObserver);
       } catch (e) {
-        console.warn('LCP observer not supported');
+        // No-op: observer not supported in this browser
       }
 
       // First Input Delay
@@ -59,7 +70,7 @@ class PerformanceMonitor {
         fidObserver.observe({ entryTypes: ['first-input'] });
         this.observers.set('fid', fidObserver);
       } catch (e) {
-        console.warn('FID observer not supported');
+        // No-op: observer not supported in this browser
       }
 
       // Cumulative Layout Shift
@@ -76,7 +87,7 @@ class PerformanceMonitor {
         clsObserver.observe({ entryTypes: ['layout-shift'] });
         this.observers.set('cls', clsObserver);
       } catch (e) {
-        console.warn('CLS observer not supported');
+        // No-op: observer not supported in this browser
       }
 
       // Navigation timing
@@ -91,7 +102,7 @@ class PerformanceMonitor {
         navObserver.observe({ entryTypes: ['navigation'] });
         this.observers.set('navigation', navObserver);
       } catch (e) {
-        console.warn('Navigation observer not supported');
+        // No-op: observer not supported in this browser
       }
     }
   }
@@ -194,7 +205,8 @@ class PerformanceMonitor {
       
       this.recordMetric('bundleSize', totalSize);
       
-      if (totalSize > this.thresholds.bundleSize) {
+  // Suppress LARGE_BUNDLE alerts in dev; still record the metric
+  if (!this.isDev && totalSize > this.thresholds.bundleSize) {
         this.triggerAlert('LARGE_BUNDLE', {
           size: totalSize,
           threshold: this.thresholds.bundleSize
@@ -289,9 +301,18 @@ class PerformanceMonitor {
       }
     });
     
-    // Log to console in development
-    if (import.meta.env?.DEV) {
-      console.warn(`⚠️ Performance Alert [${type}]:`, data);
+    // Log to console in development (summarized per type per minute to reduce noise)
+    if (this.isDev) {
+      const lastKey = `lastLog_${type}`;
+      const last = this.metrics.get(lastKey) || 0;
+      const now = Date.now();
+      // Reduce frequency and suppress some noisy alerts in dev
+      const suppressed = ['LOW_FPS', 'SLOW_RESOURCES'];
+      if (suppressed.includes(type)) return;
+      if (now - last > 120000) {
+        console.warn(`⚠️ Performance Alert [${type}] (summary):`, data);
+        this.metrics.set(lastKey, now);
+      }
     }
     
     // Send to error tracking

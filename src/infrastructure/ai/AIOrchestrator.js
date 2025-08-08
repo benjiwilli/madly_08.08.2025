@@ -218,7 +218,7 @@ class AIOrchestrator extends EventEmitter {
 
         const result = await this.executeProviderRequest(providerName, request, context);
         
-        const attemptDuration = Date.now() - attemptStart;
+  const attemptDuration = Date.now() - attemptStart;
         attempts.push({
           provider: providerName,
           success: true,

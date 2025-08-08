@@ -1,0 +1,116 @@
+{
+    "extends": [
+        "react-app",
+        "react-app/jest",
+        "eslint:recommended"
+    ],
+    "rules": {
+        "react-hooks/exhaustive-deps": "error",
+        "react-hooks/rules-of-hooks": "error",
+        "no-unused-vars": [
+            "warn",
+            {
+                "vars": "all",
+                "args": "after-used",
+                "ignoreRestSiblings": true,
+                "argsIgnorePattern": "^_"
+            }
+        ],
+        "import/no-anonymous-default-export": "warn",
+        "import/no-unused-modules": "warn",
+        "no-console": [
+            "warn",
+            {
+                "allow": [
+                    "warn",
+                    "error"
+                ]
+            }
+        ],
+        "no-debugger": "error",
+        "no-alert": "error",
+        "jsx-a11y/heading-has-content": "error",
+        "jsx-a11y/no-noninteractive-element-interactions": "error",
+        "jsx-a11y/click-events-have-key-events": "error",
+        "no-eval": "error",
+        "no-implied-eval": "error",
+        "no-new-func": "error",
+        "prefer-const": "warn",
+        "no-var": "error",
+        "object-shorthand": "warn",
+        "default-case": "warn",
+        "consistent-return": "warn",
+        "no-mixed-operators": "warn",
+        "no-unsafe-optional-chaining": "warn",
+        "no-case-declarations": "warn",
+        "no-empty": [
+            "warn",
+            {
+                "allowEmptyCatch": true
+            }
+        ],
+        "no-inner-declarations": [
+            "warn",
+            "both"
+        ],
+        "no-dupe-class-members": "warn",
+        "no-unreachable": "warn"
+    },
+    "overrides": [
+        {
+            "files": [
+                "**/__tests__/**",
+                "**/*.spec.js",
+                "**/*.spec.jsx",
+                "e2e-tests/**"
+            ],
+            "rules": {
+                "testing-library/prefer-screen-queries": "off",
+                "testing-library/no-wait-for-multiple-assertions": "off",
+                "testing-library/no-node-access": "off",
+                "jest/no-conditional-expect": "off"
+            }
+        }
+    ],
+    "ignorePatterns": [
+        "dist/**",
+        "build/**",
+        "node_modules/**",
+        "coverage/**",
+        "artifacts/**",
+        "*.config.js",
+        "*.config.ts",
+        "src/pages/diligence-hub/index-backup.jsx"
+    ],
+    "env": {
+        "browser": true,
+        "es2022": true,
+        "node": true,
+        "jest": true
+    },
+    "parserOptions": {
+        "ecmaVersion": 2022,
+        "sourceType": "module",
+        "ecmaFeatures": {
+            "jsx": true
+        }
+    },
+    "settings": {
+        "react": {
+            "version": "detect"
+        },
+        "import/resolver": {
+            "node": {
+                "paths": [
+                    "src"
+                ],
+                "extensions": [
+                    ".js",
+                    ".jsx",
+                    ".ts",
+                    ".tsx"
+                ]
+            }
+        }
+    }
+}

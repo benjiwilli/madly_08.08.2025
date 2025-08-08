@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { Progress } from '../../../components/ui';
 import PropTypes from 'prop-types';
 
 const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
@@ -227,13 +228,8 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
           </div>
           
           {/* Progress Bar */}
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="bg-blue-600 h-2 rounded-full transition-all duration-1000"
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-          <div className="flex justify-between text-sm text-muted-foreground mt-2">
+          <Progress value={progress} ariaLabel={`Demo progress: ${Math.round(progress)} percent`} />
+          <div className="flex justify-between text-sm text-muted-foreground mt-2" aria-live="polite">
             <span>Step {currentStep + 1} of {demoSteps.length}</span>
             <span>{Math.round(progress)}% Complete</span>
           </div>

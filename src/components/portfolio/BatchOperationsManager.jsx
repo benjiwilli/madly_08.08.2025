@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Progress } from '../ui';
 import { DataClassificationHeader } from '../security/DataClassificationBadge';
 import { auditService } from '../../services/auditService';
 import { rbacService } from '../../services/rbacService';
@@ -533,12 +534,10 @@ const BatchOperationsManager = ({
               <span>Progress: {operationProgress.completed} / {operationProgress.total}</span>
               <span>{Math.round((operationProgress.completed / operationProgress.total) * 100)}%</span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div 
-                className="bg-blue-600 h-2 rounded-full transition-all"
-                style={{ width: `${(operationProgress.completed / operationProgress.total) * 100}%` }}
-              />
-            </div>
+            <Progress
+              value={Math.round((operationProgress.completed / operationProgress.total) * 100)}
+              ariaLabel="Batch operation progress"
+            />
           </div>
 
           {operationProgress.currentDeal && (

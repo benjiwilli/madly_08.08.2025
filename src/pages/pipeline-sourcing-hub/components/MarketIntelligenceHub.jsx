@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { TrendingUp, BarChart3, Activity, Globe, FileBarChart2, RefreshCw } from 'lucide-react';
+import { TrendingUp, BarChart3, Activity, Globe, RefreshCw } from 'lucide-react';
 import { cn } from '../../../utils/cn';
 
 // Real-time Market Intelligence scaffold for institutional-grade sourcing
@@ -17,7 +17,7 @@ export default function MarketIntelligenceHub({
   const [transactions, setTransactions] = useState([]);
   const [benchmarks, setBenchmarks] = useState([]);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const [t, tx, comps] = await Promise.all([
@@ -45,14 +45,13 @@ export default function MarketIntelligenceHub({
       setTrends(null);
       setTransactions([]);
       setBenchmarks([]);
-      // eslint-disable-next-line no-console
       console.error('MarketIntelligenceHub: failed to load', e);
     } finally {
       setLoading(false);
     }
-  };
+  }, [fetchComparables, fetchSectorTrends, fetchTransactions, horizon, sector]);
 
-  useEffect(() => { load(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [sector, horizon]);
+  useEffect(() => { load(); }, [load]);
 
   return (
     <div className="space-y-6">
@@ -115,8 +114,8 @@ export default function MarketIntelligenceHub({
               <BarChart3 className="w-4 h-4 text-primary" />
             </div>
             <div className="divide-y divide-gray-200 dark:divide-gray-700">
-              {benchmarks.map((b, idx) => (
-                <div key={idx} className="px-6 py-3 text-sm flex items-center justify-between">
+              {benchmarks.map((b) => (
+                <div key={`${b.metric}-${b.unit}`} className="px-6 py-3 text-sm flex items-center justify-between">
                   <div className="text-foreground dark:text-gray-200">{b.metric}</div>
                   <div className="font-medium">{b.value}{b.unit}</div>
                 </div>
@@ -164,3 +163,11 @@ function KpiCard({ title, icon: Icon, value, suffix = '', tone = 'blue' }) {
     </div>
   );
 }
+
+KpiCard.propTypes = {
+  title: PropTypes.string.isRequired,
+  icon: PropTypes.elementType.isRequired,
+  value: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+  suffix: PropTypes.string,
+  tone: PropTypes.oneOf(['blue', 'green', 'purple'])
+};

@@ -26,6 +26,17 @@ describe('Multi-Tenant Isolation Tests', () => {
     await cleanupTestData();
   });
 
+  // Resolver helper with access to tenant1 in this scope
+  const resolveTenantFromDomain = async (domain) => {
+    if (domain.includes('tenant1')) {
+      return { tenantId: tenant1?.id ?? null, isCustomDomain: false };
+    }
+    if (domain === 'deals.company.com') {
+      return { tenantId: tenant1?.id ?? null, isCustomDomain: true };
+    }
+    return { tenantId: null };
+  };
+
   describe('Database Isolation', () => {
     test('should isolate tenant data in queries', async () => {
       // Set tenant context for user1
@@ -384,16 +395,7 @@ async function setCustomDomain(tenantId, domain) {
     });
 }
 
-async function resolveTenantFromDomain(domain) {
-  // For tests, return the tenant1.id discovered during setup when domain includes 'tenant1'
-  if (domain.includes('tenant1')) {
-    return { tenantId: tenant1.id, isCustomDomain: false };
-  }
-  if (domain === 'deals.company.com') {
-    return { tenantId: tenant1.id, isCustomDomain: true };
-  }
-  return { tenantId: null };
-}
+// (resolver moved into describe scope above)
 
 async function cleanupTestData() {
   // Clean up test data

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { Card } from '../../ui/Card';
 import { Badge } from '../../ui/Badge';
+import { Progress } from '../../ui';
 import Button from '../../ui/Button';
 
 /**
@@ -397,12 +398,11 @@ const LiquidityManagement = ({
                 </div>
               </div>
               <div className="mt-2">
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-green-500 h-2 rounded-full transition-all duration-500"
-                    style={{ width: `${(sector.deployed / sector.allocated) * 100}%` }}
-                  />
-                </div>
+                <Progress
+                  value={(sector.deployed / sector.allocated) * 100}
+                  color="success"
+                  ariaLabel={`Deployment progress for ${sector.sector}`}
+                />
               </div>
             </div>
           ))}

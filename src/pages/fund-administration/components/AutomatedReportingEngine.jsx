@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { Progress } from '../../../components/ui';
 import { motion } from 'framer-motion';
 import {
   FileText,
@@ -701,19 +702,17 @@ const AutomatedReportingEngine = () => {
       </motion.div>
 
       {/* Generation Progress Modal */}
-      {isGenerating && selectedReport && (
+    {isGenerating && selectedReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
           <div className="absolute inset-0 bg-black/50" />
-          <div className="relative bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+      <div className="relative surface rounded-xl shadow-xl w-full max-w-md p-6">
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-4">
                 <Zap className="w-8 h-8 text-primary animate-pulse" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Generating Report</h3>
               <p className="text-muted-foreground mb-4">Creating {selectedReport.name}...</p>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div className="bg-blue-600 h-2 rounded-full animate-pulse" style={{ width: '60%' }}></div>
-              </div>
+        <Progress value={60} ariaLabel="Report generation progress" />
               <p className="text-sm text-muted-foreground mt-2">This usually takes 2-3 minutes</p>
             </div>
           </div>

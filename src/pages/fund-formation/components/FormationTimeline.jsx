@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
+import { Progress } from '../../../components/ui';
 import { Badge } from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
 
@@ -193,11 +194,8 @@ const FormationTimeline = ({ timelineData, fundDetails }) => {
                     <div className="text-sm text-muted-foreground">
                       {progress}% Complete
                     </div>
-                    <div className="w-32 bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                        style={{ width: `${progress}%` }}
-                      />
+                    <div className="w-32">
+                      <Progress value={progress} ariaLabel={`${phase.name} completion`} />
                     </div>
                   </div>
                 </CardTitle>

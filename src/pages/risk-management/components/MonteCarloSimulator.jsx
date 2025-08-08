@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Progress } from '../../../components/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
@@ -316,12 +317,10 @@ export default function MonteCarloSimulator() {
                   <span className="text-sm text-muted-foreground">{percentile}th Percentile</span>
                   <span className="font-medium">{formatCurrency(value)}</span>
                   <div className="w-32 ml-4">
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-600 h-2 rounded-full"
-                        style={{ width: `${(value / simulationData.results.portfolioValue.max) * 100}%` }}
-                      ></div>
-                    </div>
+                    <Progress
+                      value={(value / simulationData.results.portfolioValue.max) * 100}
+                      ariaLabel={`${percentile}th percentile value proportion`}
+                    />
                   </div>
                 </div>
               ))}

@@ -11,7 +11,7 @@ const SessionTimeoutModal = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
-      <div className="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4 border-l-4 border-red-500">
+      <div className="surface rounded-lg shadow-xl p-6 max-w-md w-full mx-4 border-l-4 border-red-500">
         <div className="flex items-center mb-4">
           <AlertTriangle className="h-6 w-6 text-red-500 mr-3" />
           <h2 className="text-lg font-semibold text-gray-900">

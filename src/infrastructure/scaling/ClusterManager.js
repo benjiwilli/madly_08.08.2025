@@ -318,9 +318,9 @@ class ClusterManager extends EventEmitter {
 
     const metrics = {
       loadAverage: {
-        1min: loadAvg[0],
-        5min: loadAvg[1],
-        15min: loadAvg[2],
+        '1min': loadAvg[0],
+        '5min': loadAvg[1],
+        '15min': loadAvg[2],
         normalized: loadAvg[0] / cpuCount // Load per CPU
       },
       memory: {

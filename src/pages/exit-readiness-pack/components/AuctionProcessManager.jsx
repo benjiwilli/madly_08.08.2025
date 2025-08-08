@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Gavel, Users, Calendar, FileText, TrendingUp, Clock, Award, AlertCircle, CheckCircle2, Eye, MessageSquare, Star } from 'lucide-react';
+import React, { useState } from 'react';
+import { Gavel, Users, Calendar, FileText, TrendingUp, Clock, Award, AlertCircle, CheckCircle2, Eye, MessageSquare, Star, Building } from 'lucide-react';
 
 /**
  * Auction Process Manager
@@ -11,7 +11,7 @@ export default function AuctionProcessManager({
   onAuctionUpdate, 
   intelligenceEnabled = true 
 }) {
-  const [auctionPhase, setAuctionPhase] = useState('preparation');
+  // const [auctionPhase, setAuctionPhase] = useState('preparation');
   const [selectedBidder, setSelectedBidder] = useState(null);
   const [viewMode, setViewMode] = useState('overview');
 

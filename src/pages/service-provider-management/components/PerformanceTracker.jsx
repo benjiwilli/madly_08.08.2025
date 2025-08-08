@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Progress } from '../../../components/ui';
 import { motion } from 'framer-motion';
 import {
   TrendingUp,
@@ -202,12 +203,7 @@ const PerformanceTracker = () => {
       <div className="grid grid-cols-4 gap-3">
         {Object.entries(provider.metrics).map(([key, value]) => (
           <div key={key} className="text-center">
-            <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
-              <div
-                className="bg-blue-600 h-2 rounded-full"
-                style={{ width: `${value}%` }}
-              />
-            </div>
+            <Progress value={value} ariaLabel={`${key} metric`} />
             <p className="text-xs text-muted-foreground capitalize">{key}</p>
             <p className="text-sm font-medium">{value}%</p>
           </div>

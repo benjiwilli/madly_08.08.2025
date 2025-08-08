@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { Progress } from '../components/ui';
 import { 
   FolderOpen, 
   Shield, 
@@ -498,12 +499,7 @@ const DataRoomsView = ({
                     {dataRoom.completion_percentage}%
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${dataRoom.completion_percentage}%` }}
-                  ></div>
-                </div>
+                  <Progress value={dataRoom.completion_percentage} ariaLabel={`Progress for ${dataRoom.name}`} />
               </div>
 
               {/* Metrics */}

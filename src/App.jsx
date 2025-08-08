@@ -116,7 +116,9 @@ export default function App() {
                     {/* Ensure lazy routes are always wrapped in a Suspense boundary at the top level */}
                     <React.Suspense fallback={<div className="p-6">Loading application...</div>}>
                       <ErrorBoundary>
-                        <Routes />
+                        <main id="main-content" role="main">
+                          <Routes />
+                        </main>
                       </ErrorBoundary>
                     </React.Suspense>
                   </BrowserRouter>

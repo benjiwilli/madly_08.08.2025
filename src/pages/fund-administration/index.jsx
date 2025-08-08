@@ -4,7 +4,7 @@
  * Core features: Capital accounts, NAV calculations, LP reporting, cash flow management
  */
 
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, lazy } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calculator,
@@ -18,16 +18,24 @@ import {
   Upload,
   Settings,
   CheckCircle,
-  Clock,
   ArrowUpRight,
-  ArrowDownRight
+  ArrowDownRight,
+  AlertTriangle
 } from 'lucide-react';
 import PropTypes from 'prop-types';
 
-import { Breadcrumb, QuickActionToolbar, MetricCard, AlertRow, CompactTable } from '../../components/ui';
+import { Breadcrumb, QuickActionToolbar, MetricCard, AlertRow } from '../../components/ui';
 import PageToolbar from '../../components/layout/PageToolbar';
 // Layout Components
 import PageScaffold from '../../components/layout/PageScaffold';
+// Legacy Components (for backward compatibility)
+import NAVCalculator from './components/NAVCalculator';
+import LPReporting from './components/LPReporting';
+import CashFlowManager from './components/CashFlowManager';
+import ComplianceTracker from './components/ComplianceTracker';
+import WaterfallDistributor from './components/WaterfallDistributor';
+
+// (AlertTriangle moved into main lucide-react import above)
 
 // Institutional-Grade Feature Components (lazy-loaded when tab is active)
 const AdvancedNAVEngine = lazy(() => import('./components/AdvancedNAVEngine'));
@@ -41,17 +49,176 @@ const AuditManagementCenter = lazy(() => import('./components/AuditManagementCen
 const TaxAdministrationEngine = lazy(() => import('./components/TaxAdministrationEngine'));
 const OperationalRiskMonitor = lazy(() => import('./components/OperationalRiskMonitor'));
 
-// Legacy Components (for backward compatibility)
-import NAVCalculator from './components/NAVCalculator';
-import LPReporting from './components/LPReporting';
-import CashFlowManager from './components/CashFlowManager';
-import ComplianceTracker from './components/ComplianceTracker';
-import WaterfallDistributor from './components/WaterfallDistributor';
+function Modal({ title, onClose, children, width = 'max-w-2xl' }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" aria-modal="true" aria-label={title}>
+      <button
+        type="button"
+        className="absolute inset-0 bg-black/50"
+        onClick={onClose}
+        aria-label="Close"
+      />
+      <div className={`relative bg-white rounded-xl shadow-xl w-full ${width}`}> 
+        <div className="px-6 py-4 border-b flex items-center justify-between">
+          <h3 className="text-lg font-semibold">{title}</h3>
+          <button onClick={onClose} className="text-gray-400 hover:text-muted-foreground" aria-label="Close modal">×</button>
+        </div>
+        <div className="p-6">{children}</div>
+      </div>
+    </div>
+  );
+}
+Modal.propTypes = {
+  title: PropTypes.string.isRequired,
+  onClose: PropTypes.func.isRequired,
+  children: PropTypes.node,
+  width: PropTypes.string,
+};
 
-import { 
-  AlertTriangle, 
-  Calendar
-} from 'lucide-react';
+function OverviewDashboard({ quickStats, recentActivity, upcomingTasks, setShowCapitalCall, setShowDistribution, setShowNavCalc, handleCalculateNAV, setShowLpReport, setShowCompliance, setShowSettings }) {
+  const trendClass = (trend) => {
+    if (trend === 'up') return 'text-success';
+    if (trend === 'down') return 'text-destructive';
+    return 'text-muted-foreground';
+  };
+  const statColorClass = (color) => {
+    const map = {
+      green: 'bg-green-50 text-green-600',
+      blue: 'bg-blue-50 text-blue-600',
+      purple: 'bg-purple-50 text-purple-600',
+      orange: 'bg-orange-50 text-orange-600',
+      teal: 'bg-teal-50 text-teal-600',
+      gray: 'bg-gray-50 text-gray-600'
+    };
+    return map[color] || map.gray;
+  };
+  const activityColor = (type) => {
+    if (type === 'distribution') return 'success';
+    if (type === 'capital_call') return 'info';
+    if (type === 'nav_calculation') return 'info';
+    return 'warning';
+  };
+  const priorityColor = (priority) => {
+    if (priority === 'high') return 'warning';
+    if (priority === 'medium') return 'info';
+    return 'success';
+  };
+  return (
+    <div className="space-y-6">
+      {/* Quick Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {quickStats.map((stat, index) => (
+          <motion.div
+            key={stat.title}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            className="bg-white rounded-xl shadow-sm border border-border p-6"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
+                <p className="text-2xl font-bold text-foreground mt-1">{stat.value}</p>
+                <div className={`flex items-center mt-2 text-sm ${trendClass(stat.trend)}`}>
+                  {stat.trend === 'up' && <ArrowUpRight size={16} className="mr-1" />}
+                  {stat.trend === 'down' && <ArrowDownRight size={16} className="mr-1" />}
+                  <span>{stat.change}</span>
+                </div>
+              </div>
+              <div className={`p-3 rounded-lg ${statColorClass(stat.color)}`}>
+                <stat.icon size={24} />
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Recent Activity */}
+        <div className="lg:col-span-2 surface rounded-xl">
+          <div className="p-6 border-b border-border">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-foreground">Recent Activity</h3>
+              <button className="text-primary hover:text-primary text-sm font-medium">
+                View All
+              </button>
+            </div>
+          </div>
+          <div className="p-6">
+            <div className="space-y-2">
+              {recentActivity.map((activity) => (
+                <AlertRow
+                  key={activity.id}
+                  color={activityColor(activity.type)}
+                  title={activity.description}
+                  meta={new Date(activity.date).toLocaleDateString()}
+                  trailing={<span className="text-xs text-muted-foreground">{activity.amount}</span>}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Upcoming Tasks */}
+        <div className="surface rounded-xl">
+          <div className="p-6 border-b border-border">
+            <h3 className="text-lg font-semibold text-foreground">Upcoming Tasks</h3>
+          </div>
+          <div className="p-6">
+            <div className="space-y-2">
+              {upcomingTasks.map((task) => (
+                <AlertRow
+                  key={task.id}
+                  color={priorityColor(task.priority)}
+                  title={task.task}
+                  meta={`Due ${task.dueDate} • ${task.assignee}`}
+                  trailing={<span className="text-xs capitalize text-muted-foreground">{task.priority}</span>}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <h3 className="text-lg font-semibold text-foreground mb-4">Quick Actions</h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {[
+            { label: 'New Capital Call', icon: Upload, color: 'blue', onClick: ()=> setShowCapitalCall(true) },
+            { label: 'Process Distribution', icon: Download, color: 'green', onClick: ()=> setShowDistribution(true) },
+            { label: 'Calculate NAV', icon: Calculator, color: 'purple', onClick: ()=> { setShowNavCalc(true); handleCalculateNAV(); } },
+            { label: 'Generate LP Report', icon: FileText, color: 'orange', onClick: ()=> setShowLpReport(true) },
+            { label: 'Compliance Check', icon: CheckCircle, color: 'teal', onClick: ()=> setShowCompliance(true) },
+            { label: 'Fund Settings', icon: Settings, color: 'gray', onClick: ()=> setShowSettings(true) }
+          ].map((action) => (
+            <button
+              key={action.label}
+              onClick={action.onClick}
+              className={`p-4 rounded-lg border-2 border-dashed border-border hover:border-${action.color}-400 hover:bg-${action.color}-50 transition-colors group`}
+            >
+              <action.icon size={24} className={`mx-auto mb-2 text-gray-400 group-hover:text-${action.color}-600`} />
+              <p className="text-sm font-medium text-muted-foreground group-hover:text-foreground">{action.label}</p>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+OverviewDashboard.propTypes = {
+  quickStats: PropTypes.array.isRequired,
+  recentActivity: PropTypes.array.isRequired,
+  upcomingTasks: PropTypes.array.isRequired,
+  setShowCapitalCall: PropTypes.func.isRequired,
+  setShowDistribution: PropTypes.func.isRequired,
+  setShowNavCalc: PropTypes.func.isRequired,
+  handleCalculateNAV: PropTypes.func.isRequired,
+  setShowLpReport: PropTypes.func.isRequired,
+  setShowCompliance: PropTypes.func.isRequired,
+  setShowSettings: PropTypes.func.isRequired,
+};
 
 function FundAdministrationHub() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -219,180 +386,9 @@ function FundAdministrationHub() {
     setNavResult({ base, marketMove, navMillions: calc });
   };
 
-  // Modal primitive
-  const Modal = ({ title, onClose, children, width = 'max-w-2xl' }) => (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div
-        className="absolute inset-0 bg-black/50"
-        role="button"
-        tabIndex={0}
-        onClick={onClose}
-        onKeyDown={(e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') onClose(); }}
-        aria-label="Close"
-      />
-      <div className={`relative bg-white rounded-xl shadow-xl w-full ${width}`}>
-        <div className="px-6 py-4 border-b flex items-center justify-between">
-          <h3 className="text-lg font-semibold">{title}</h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-muted-foreground" aria-label="Close modal">×</button>
-        </div>
-        <div className="p-6">{children}</div>
-      </div>
-    </div>
-  );
-  Modal.propTypes = {
-    title: PropTypes.string.isRequired,
-    onClose: PropTypes.func.isRequired,
-    children: PropTypes.node,
-    width: PropTypes.string,
-  };
-
-  // Helper fns to avoid nested ternaries
-  const statColorClass = (color) => {
-    switch (color) {
-      case 'green': return 'bg-success/10 text-success';
-      case 'blue': return 'bg-primary/10 text-primary';
-      case 'purple': return 'bg-purple-100 text-primary';
-      default: return 'bg-muted text-muted-foreground';
-    }
-  };
-  const activityColorClass = (type) => {
-    switch (type) {
-      case 'capital_call': return 'bg-primary/10 text-primary';
-      case 'distribution': return 'bg-success/10 text-success';
-      case 'nav_calculation': return 'bg-purple-100 text-primary';
-      default: return 'bg-orange-100 text-warning';
-    }
-  };
-  const taskPriorityClass = (priority) => {
-    switch (priority) {
-      case 'high': return 'bg-destructive/10 text-red-800';
-      case 'medium': return 'bg-warning/10 text-yellow-800';
-      default: return 'bg-success/10 text-green-800';
-    }
-  };
-
-  // Extracted OverviewDashboard to top-level to satisfy lint rule about inner components
-  const OverviewDashboard = ({ quickStats, recentActivity, upcomingTasks, setShowCapitalCall, setShowDistribution, setShowNavCalc, handleCalculateNAV, setShowLpReport, setShowCompliance, setShowSettings }) => (
-    <div className="space-y-6">
-      {/* Quick Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {quickStats.map((stat, index) => (
-          <motion.div
-            key={stat.title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className="bg-white rounded-xl shadow-sm border border-border p-6"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
-                <p className="text-2xl font-bold text-foreground mt-1">{stat.value}</p>
-                <div className={`flex items-center mt-2 text-sm ${stat.trend === 'up' ? 'text-success' : stat.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'}`}>
-                  {stat.trend === 'up' && <ArrowUpRight size={16} className="mr-1" />}
-                  {stat.trend === 'down' && <ArrowDownRight size={16} className="mr-1" />}
-                  <span>{stat.change}</span>
-                </div>
-              </div>
-              <div className={`p-3 rounded-lg ${statColorClass(stat.color)}`}>
-                <stat.icon size={24} />
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent Activity */}
-        <div className="lg:col-span-2 surface rounded-xl">
-          <div className="p-6 border-b border-border">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-foreground">Recent Activity</h3>
-              <button className="text-primary hover:text-primary text-sm font-medium">
-                View All
-              </button>
-            </div>
-          </div>
-          <div className="p-6">
-            <div className="space-y-2">
-              {recentActivity.map((activity) => (
-                <AlertRow
-                  key={activity.id}
-                  color={activity.type === 'distribution' ? 'success' : activity.type === 'capital_call' ? 'info' : activity.type === 'nav_calculation' ? 'info' : 'warning'}
-                  title={activity.description}
-                  meta={new Date(activity.date).toLocaleDateString()}
-                  trailing={<span className="text-xs text-muted-foreground">{activity.amount}</span>}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Upcoming Tasks */}
-        <div className="surface rounded-xl">
-          <div className="p-6 border-b border-border">
-            <h3 className="text-lg font-semibold text-foreground">Upcoming Tasks</h3>
-          </div>
-          <div className="p-6">
-            <div className="space-y-2">
-              {upcomingTasks.map((task) => (
-                <AlertRow
-                  key={task.id}
-                  color={task.priority === 'high' ? 'warning' : task.priority === 'medium' ? 'info' : 'success'}
-                  title={task.task}
-                  meta={`Due ${task.dueDate} • ${task.assignee}`}
-                  trailing={<span className="text-xs capitalize text-muted-foreground">{task.priority}</span>}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {[
-            { label: 'New Capital Call', icon: Upload, color: 'blue', onClick: ()=> setShowCapitalCall(true) },
-            { label: 'Process Distribution', icon: Download, color: 'green', onClick: ()=> setShowDistribution(true) },
-            { label: 'Calculate NAV', icon: Calculator, color: 'purple', onClick: ()=> { setShowNavCalc(true); handleCalculateNAV(); } },
-            { label: 'Generate LP Report', icon: FileText, color: 'orange', onClick: ()=> setShowLpReport(true) },
-            { label: 'Compliance Check', icon: CheckCircle, color: 'teal', onClick: ()=> setShowCompliance(true) },
-            { label: 'Fund Settings', icon: Settings, color: 'gray', onClick: ()=> setShowSettings(true) }
-          ].map((action) => (
-            <button
-              key={action.label}
-              onClick={action.onClick}
-              className={`p-4 rounded-lg border-2 border-dashed border-border hover:border-${action.color}-400 hover:bg-${action.color}-50 transition-colors group`}
-            >
-              <action.icon size={24} className={`mx-auto mb-2 text-gray-400 group-hover:text-${action.color}-600`} />
-              <p className="text-sm font-medium text-muted-foreground group-hover:text-foreground">{action.label}</p>
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-
+  // Active tab renderer
   const renderActiveTab = () => {
     switch (activeTab) {
-      case 'overview':
-        return (
-          <OverviewDashboard 
-            quickStats={quickStats}
-            recentActivity={recentActivity}
-            upcomingTasks={upcomingTasks}
-            setShowCapitalCall={setShowCapitalCall}
-            setShowDistribution={setShowDistribution}
-            setShowNavCalc={setShowNavCalc}
-            handleCalculateNAV={handleCalculateNAV}
-            setShowLpReport={setShowLpReport}
-            setShowCompliance={setShowCompliance}
-            setShowSettings={setShowSettings}
-          />
-        );
       // Institutional-Grade Components
       case 'advanced-nav':
         return <AdvancedNAVEngine />;
@@ -414,7 +410,7 @@ function FundAdministrationHub() {
         return <TaxAdministrationEngine />;
       case 'operational-risk':
         return <OperationalRiskMonitor />;
-      
+
       // Legacy Components (for backward compatibility)
       case 'nav-calculation':
         return <NAVCalculator />;
@@ -426,10 +422,10 @@ function FundAdministrationHub() {
         return <WaterfallDistributor />;
       case 'compliance':
         return <ComplianceTracker />;
-      
+
       default:
         return (
-          <OverviewDashboard 
+          <OverviewDashboard
             quickStats={quickStats}
             recentActivity={recentActivity}
             upcomingTasks={upcomingTasks}
@@ -520,14 +516,14 @@ function FundAdministrationHub() {
       {/* Modals for Quick Actions */}
       {showCapitalCall && (
         <Modal title="New Capital Call" onClose={()=> setShowCapitalCall(false)}>
-          <form className="space-y-4" onSubmit={(e)=>{ e.preventDefault(); setShowCapitalCall(false); }}>
+      <form className="space-y-4" onSubmit={(e)=>{ e.preventDefault(); setShowCapitalCall(false); }}>
             <div>
-              <label className="block text-sm font-medium mb-1">Call Amount (USD)</label>
-              <input type="number" className="w-full border rounded px-3 py-2" required min={0} step={100000} />
+        <label htmlFor="capital-call-amount" className="block text-sm font-medium mb-1">Call Amount (USD)</label>
+        <input id="capital-call-amount" type="number" className="w-full border rounded px-3 py-2" required min={0} step={100000} />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Due Date</label>
-              <input type="date" className="w-full border rounded px-3 py-2" required />
+        <label htmlFor="capital-call-due" className="block text-sm font-medium mb-1">Due Date</label>
+        <input id="capital-call-due" type="date" className="w-full border rounded px-3 py-2" required />
             </div>
             <div className="flex justify-end gap-2">
               <button type="button" className="px-4 py-2 border rounded" onClick={()=> setShowCapitalCall(false)}>Cancel</button>
@@ -539,14 +535,14 @@ function FundAdministrationHub() {
 
       {showDistribution && (
         <Modal title="Process Distribution" onClose={()=> setShowDistribution(false)}>
-          <form className="space-y-4" onSubmit={(e)=>{ e.preventDefault(); setShowDistribution(false); }}>
+      <form className="space-y-4" onSubmit={(e)=>{ e.preventDefault(); setShowDistribution(false); }}>
             <div>
-              <label className="block text-sm font-medium mb-1">Distribution Amount (USD)</label>
-              <input type="number" className="w-full border rounded px-3 py-2" required min={0} step={100000} />
+        <label htmlFor="distribution-amount" className="block text-sm font-medium mb-1">Distribution Amount (USD)</label>
+        <input id="distribution-amount" type="number" className="w-full border rounded px-3 py-2" required min={0} step={100000} />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Distribution Date</label>
-              <input type="date" className="w-full border rounded px-3 py-2" required />
+        <label htmlFor="distribution-date" className="block text-sm font-medium mb-1">Distribution Date</label>
+        <input id="distribution-date" type="date" className="w-full border rounded px-3 py-2" required />
             </div>
             <div className="flex justify-end gap-2">
               <button type="button" className="px-4 py-2 border rounded" onClick={()=> setShowDistribution(false)}>Cancel</button>
@@ -601,12 +597,12 @@ function FundAdministrationHub() {
         <Modal title="Fund Settings" onClose={()=> setShowSettings(false)}>
           <div className="space-y-4 text-sm">
             <div>
-              <label className="block text-sm font-medium mb-1">Fund Name</label>
-              <input className="w-full border rounded px-3 py-2" defaultValue="CPP Fund I" />
+              <label htmlFor="fund-name" className="block text-sm font-medium mb-1">Fund Name</label>
+              <input id="fund-name" className="w-full border rounded px-3 py-2" defaultValue="CPP Fund I" />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Reporting Currency</label>
-              <select className="w-full border rounded px-3 py-2" defaultValue="USD">
+              <label htmlFor="reporting-currency" className="block text-sm font-medium mb-1">Reporting Currency</label>
+              <select id="reporting-currency" className="w-full border rounded px-3 py-2" defaultValue="USD">
                 <option>USD</option><option>EUR</option><option>GBP</option>
               </select>
             </div>

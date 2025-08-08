@@ -54,6 +54,7 @@ import {
 
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Badge } from '../ui/Badge';
+import { Progress } from '../ui';
 import Button from '../ui/Button';
 import EnhancedDecisionSupport from '../../ai/enhancedDecisionSupport';
 
@@ -254,10 +255,11 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
                   {Math.round((component.score || 0) * 100)}
                 </div>
                 <div className="text-xs text-gray-600 capitalize">{key.replace('_', ' ')}</div>
-                <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
-                  <div 
-                    className="bg-blue-500 h-1.5 rounded-full" 
-                    style={{ width: `${(component.score || 0) * 100}%` }}
+                <div className="w-full mt-1">
+                  <Progress
+                    value={(component.score || 0) * 100}
+                    size="sm"
+                    ariaLabel={`${key.replace('_', ' ')} score breakdown`}
                   />
                 </div>
               </div>
@@ -446,10 +448,10 @@ const AIDecisionDashboard = ({ dealId, dealData, onDecisionUpdate, isRealTime = 
                     >
                       <Minus className="w-3 h-3" />
                     </button>
-                    <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                      <div 
-                        className="bg-blue-500 h-2 rounded-full" 
-                        style={{ width: `${weight * 100}%` }}
+                    <div className="flex-1">
+                      <Progress
+                        value={weight * 100}
+                        ariaLabel={`${category.replace('_',' ')} weight`}
                       />
                     </div>
                     <button

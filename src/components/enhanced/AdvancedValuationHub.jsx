@@ -41,6 +41,7 @@ import {
   Maximize2,
   Minimize2
 } from 'lucide-react';
+import { Progress } from '../ui';
 
 import AdvancedDCFEngine from '../../utils/valuation/advancedDCFEngine.js';
 import InstitutionalLBOEngine from '../../utils/valuation/institutionalLBOEngine.js';
@@ -380,12 +381,9 @@ const AdvancedValuationHub = ({
 
       {/* Progress Bar */}
       {isCalculating && (
-        <div className="progress-bar">
-          <div 
-            className="progress-fill" 
-            style={{ width: `${calculationProgress}%` }}
-          />
-          <span className="progress-text">{calculationProgress}%</span>
+        <div className="mt-2">
+          <Progress value={calculationProgress} ariaLabel="Calculation progress" />
+          <div className="text-xs text-muted-foreground mt-1">{calculationProgress}%</div>
         </div>
       )}
 

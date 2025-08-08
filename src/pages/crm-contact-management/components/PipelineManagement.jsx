@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { Progress } from '../../../components/ui';
 import {
   Target,
   TrendingUp,
@@ -514,12 +515,7 @@ const PipelineManagement = () => {
               </div>
               <div className="text-sm text-primary">Quarterly Target</div>
               <div className="mt-2">
-                <div className="w-full bg-blue-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full"
-                    style={{ width: `${pipelineData.metrics.qtdProgress * 100}%` }}
-                  />
-                </div>
+                <Progress value={pipelineData.metrics.qtdProgress * 100} ariaLabel="Quarter-to-date progress" />
                 <div className="text-xs text-primary mt-1">
                   {(pipelineData.metrics.qtdProgress * 100).toFixed(0)}% complete
                 </div>

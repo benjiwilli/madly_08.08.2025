@@ -33,7 +33,8 @@ export const validationSchemas = {
       required: false,
       validator: (value) => {
         if (!value) return { isValid: true };
-        return /^\+?[\d\s\-\(\)]{10,}$/.test(value) 
+  // Allow optional +, digits, whitespace, hyphens, and parentheses (no escapes needed inside [...])
+  return /^\+?[\d\s\-()]{10,}$/.test(value) 
           ? { isValid: true } 
           : { isValid: false, error: 'Invalid phone number format' };
       },

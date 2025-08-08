@@ -54,7 +54,6 @@ export default function ExitTimeline({
         if (Array.isArray(parsed)) setMilestones(parsed);
       }
     } catch {}
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
   // expose changes

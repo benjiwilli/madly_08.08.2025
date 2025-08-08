@@ -27,6 +27,7 @@ import {
 import Breadcrumb from '../components/ui/Breadcrumb';
 import QuickActionToolbar from '../components/ui/QuickActionToolbar';
 import PageToolbar from '../components/layout/PageToolbar';
+import { Progress } from '../components/ui';
 
 import { scenarioService } from '../services/scenarioService';
 import { SCENARIO_TYPE_CONFIG } from '../models/ScenarioModels';
@@ -674,12 +675,10 @@ const ScenariosView = ({
                         {Math.round((simulationStatus.progress || 0) * 100)}%
                       </span>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                        style={{ width: `${(simulationStatus.progress || 0) * 100}%` }}
-                      ></div>
-                    </div>
+                    <Progress
+                      value={Math.round((simulationStatus.progress || 0) * 100)}
+                      ariaLabel={`Simulation progress for ${scenario.name}`}
+                    />
                   </div>
                 )}
 
@@ -891,12 +890,10 @@ const SimulationsView = ({ scenarios, activeSimulations, formatExecutionTime }) 
                         {Math.round((simulationStatus.progress || 0) * 100)}%
                       </span>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                        style={{ width: `${(simulationStatus.progress || 0) * 100}%` }}
-                      ></div>
-                    </div>
+                    <Progress
+                      value={Math.round((simulationStatus.progress || 0) * 100)}
+                      ariaLabel={`Simulation progress for ${scenario.name}`}
+                    />
                     <div className="flex items-center justify-between text-sm text-muted-foreground">
                       <span>
                         Started: {new Date(simulationStatus.startTime).toLocaleTimeString()}

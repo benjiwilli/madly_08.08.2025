@@ -12,10 +12,7 @@ export default {
     // Phase D: If you add new dirs, ensure they're included here.
   ],
   safelist: [
-    // Phase D: dynamic states and utility variants commonly toggled in code
-    {
-      pattern: /^(group-hover|focus-within):.*/,
-    },
+  // Note: Removed broad variant safelist pattern to avoid Tailwind warnings
     // Phase D: specific utilities referenced dynamically
     "rounded-2xl",
     "shadow-sm",

@@ -8,7 +8,6 @@
  * Note: We avoid deep model correctness here (no real ML). This is contract + safety coverage.
  */
 
-/* eslint-disable import/no-extraneous-dependencies */
 import { autonomousDealIntelligence } from '../../src/ai/autonomousDealIntelligence.js';
 
 /**

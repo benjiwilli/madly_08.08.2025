@@ -587,7 +587,6 @@ const AdvancedMilestoneTimeline = ({
                   const label = `gantt_${zoom}_${visibleStart.toISOString().slice(0,10)}_${visibleEnd.toISOString().slice(0,10)}.png`;
                   a.href = url; a.download = label; a.click();
                 } catch (err) {
-                  // eslint-disable-next-line no-console
                   console.error('PNG export failed', err);
                 }
               }}

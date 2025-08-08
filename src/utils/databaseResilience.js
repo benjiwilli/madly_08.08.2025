@@ -1,6 +1,10 @@
 // Database connection resilience and reliability utilities
 class DatabaseResilience {
   constructor() {
+    // In development, optionally skip periodic health checks to avoid noisy console output
+    this.skipHealthChecks = Boolean(
+      (typeof import.meta !== 'undefined' && (import.meta.env?.VITE_SKIP_DB_HEALTHCHECK === 'true' || import.meta.env?.DEV === true))
+    );
     this.connectionState = {
       isConnected: false,
       lastConnected: null,
@@ -31,7 +35,12 @@ class DatabaseResilience {
   // Initialize database resilience monitoring
   init(supabaseClient) {
     this.client = supabaseClient;
-    this.startHealthCheck();
+    if (!this.skipHealthChecks) {
+      this.startHealthCheck();
+    } else {
+      // Dev note: health checks skipped in development to reduce console noise
+      try { console.log('🧪 Dev mode: DB health checks skipped'); } catch {}
+    }
     this.setupConnectionMonitoring();
     console.log('🛡️ Database resilience initialized');
   }
@@ -59,6 +68,7 @@ class DatabaseResilience {
 
   // Start health check monitoring
   startHealthCheck() {
+    if (this.skipHealthChecks) return;
     if (this.healthCheck.interval) {
       clearInterval(this.healthCheck.interval);
     }
@@ -70,13 +80,13 @@ class DatabaseResilience {
 
   // Perform database health check
   async performHealthCheck() {
-    if (!this.client || this.circuitBreaker.isOpen) {
+  if (this.skipHealthChecks || !this.client || this.circuitBreaker.isOpen) {
       return false;
     }
 
     try {
       // Simple health check query
-      const { data, error } = await this.client
+  const { error } = await this.client
         .from('health_check')
         .select('count')
         .limit(1);
@@ -114,6 +124,7 @@ class DatabaseResilience {
 
   // Handle health check failure
   handleHealthCheckFailure(error) {
+  if (this.skipHealthChecks) return; // avoid logging when checks are disabled
     this.connectionState.isConnected = false;
     this.connectionState.lastError = error;
     this.connectionState.retryCount++;

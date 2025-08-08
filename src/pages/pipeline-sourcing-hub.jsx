@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import PropTypes from 'prop-types';
 import { 
   Plus, 
   Search, 
@@ -9,16 +10,11 @@ import {
   BarChart3,
   Database,
   UserCheck,
-  Building2,
-  DollarSign,
   Clock,
-  Star,
   Shield,
   Zap,
   Brain,
   Activity,
-  Filter,
-  Download,
   Settings,
   AlertTriangle,
   CheckCircle2,
@@ -29,23 +25,18 @@ import {
   RefreshCw,
   X,
   Save,
-  Play,
-  Edit3,
-  FilterX,
-  SortAsc,
-  SortDesc,
   Stethoscope
 } from 'lucide-react';
 import { cn } from "../utils/cn";
 import prospectsApi from '../services/prospectsApi';
 import { PIPELINE_STAGE_CONFIG } from '../models/PipelineModels';
-import pipelineSourcingService from '../services/pipelineSourcingService';
 import workflowEngine from '../services/workflow/workflowEngine';
 import { mlAnalyticsEngine } from '../services/analytics/mlAnalyticsEngine';
 import { integrationHub } from '../services/integrations/integrationHub';
 import DealSourcingIntegration from './pipeline-sourcing-hub/components/DealSourcingIntegration';
 import { DealOriginationEngine, MarketIntelligenceHub } from './pipeline-sourcing-hub/components';
 import MedispaDealSourcing from '../components/medispa/MedispaDealSourcing';
+import { Progress, CompactTable } from '../components/ui';
 
 // Performance-optimized Create Workflow Modal
 const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
@@ -94,7 +85,7 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
     if (formData.stages.length <= 1) return;
     const newStages = formData.stages.filter((_, i) => i !== index);
     setFormData(prev => ({ ...prev, stages: newStages }));
-  }, [formData.stages.length]);
+  }, [formData.stages]);
 
   const validateForm = () => {
     const newErrors = {};
@@ -209,13 +200,14 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
           {/* Basic Information */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
+              <label htmlFor="workflow-name" className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
                 Workflow Name *
               </label>
               <input
                 type="text"
                 value={formData.name}
                 onChange={(e) => handleChange('name', e.target.value)}
+                id="workflow-name"
                 className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                   errors.name ? 'border-red-500' : 'border-border dark:border-gray-600'
                 } bg-white dark:bg-gray-700 text-foreground dark:text-white`}
@@ -225,12 +217,13 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
+              <label htmlFor="workflow-category" className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
                 Category
               </label>
               <select
                 value={formData.category}
                 onChange={(e) => handleChange('category', e.target.value)}
+                id="workflow-category"
                 className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-foreground dark:text-white"
               >
                 <option value="deal_management">Deal Management</option>
@@ -244,12 +237,13 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
+            <label htmlFor="workflow-description" className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
               Description *
             </label>
             <textarea
               value={formData.description}
               onChange={(e) => handleChange('description', e.target.value)}
+              id="workflow-description"
               rows={3}
               className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                 errors.description ? 'border-red-500' : 'border-border dark:border-gray-600'
@@ -308,13 +302,14 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">
+                      <label htmlFor={`stage-name-${index}`} className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">
                         Stage Name *
                       </label>
                       <input
                         type="text"
                         value={stage.name}
                         onChange={(e) => handleStageChange(index, 'name', e.target.value)}
+                        id={`stage-name-${index}`}
                         className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                           errors[`stage_${index}_name`] ? 'border-red-500' : 'border-border dark:border-gray-600'
                         } bg-white dark:bg-gray-700 text-foreground dark:text-white`}
@@ -326,7 +321,7 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
                     </div>
                     
                     <div>
-                      <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">
+                      <label htmlFor={`stage-duration-${index}`} className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">
                         Duration (days) *
                       </label>
                       <input
@@ -334,6 +329,7 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
                         min="1"
                         value={stage.duration}
                         onChange={(e) => handleStageChange(index, 'duration', parseInt(e.target.value) || 1)}
+                        id={`stage-duration-${index}`}
                         className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                           errors[`stage_${index}_duration`] ? 'border-red-500' : 'border-border dark:border-gray-600'
                         } bg-white dark:bg-gray-700 text-foreground dark:text-white`}
@@ -345,13 +341,14 @@ const CreateWorkflowModal = React.memo(({ isOpen, onClose, onCreated }) => {
                   </div>
                   
                   <div className="mt-3">
-                    <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">
+                    <label htmlFor={`stage-description-${index}`} className="block text-sm font-medium text-foreground dark:text-gray-300 mb-1">
                       Description
                     </label>
                     <input
                       type="text"
                       value={stage.description}
                       onChange={(e) => handleStageChange(index, 'description', e.target.value)}
+                      id={`stage-description-${index}`}
                       className="w-full px-3 py-2 border border-border dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-foreground dark:text-white"
                       placeholder="Describe what happens in this stage"
                     />
@@ -444,32 +441,37 @@ const CreateProspectModal = React.memo(({ isOpen, onClose, onCreated }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <button
+        type="button"
+        className="absolute inset-0 bg-black/40"
+        onClick={onClose}
+        aria-label="Close modal"
+      />
       <div className="relative bg-white dark:bg-gray-900 border border-border dark:border-gray-700 rounded-xl w-full max-w-lg p-6 shadow-xl">
         <h3 className="text-lg font-semibold text-foreground mb-4">Create Prospect</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm mb-1">Company Name</label>
-            <input name="company" value={formData.company} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="Acme Corp" />
+            <label htmlFor="company" className="block text-sm mb-1">Company Name</label>
+            <input id="company" name="company" value={formData.company} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="Acme Corp" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm mb-1">Email</label>
-              <input name="email" value={formData.email} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="alex@goldriver.com" />
+              <label htmlFor="email" className="block text-sm mb-1">Email</label>
+              <input id="email" name="email" value={formData.email} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="alex@goldriver.com" />
             </div>
             <div>
-              <label className="block text-sm mb-1">Phone</label>
-              <input name="phone" value={formData.phone} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="555-0112" />
+              <label htmlFor="phone" className="block text-sm mb-1">Phone</label>
+              <input id="phone" name="phone" value={formData.phone} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="555-0112" />
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm mb-1">Source</label>
-              <input name="source" value={formData.source} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="Crunchbase" />
+              <label htmlFor="source" className="block text-sm mb-1">Source</label>
+              <input id="source" name="source" value={formData.source} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="Crunchbase" />
             </div>
             <div>
-              <label className="block text-sm mb-1">Notes</label>
-              <textarea name="notes" value={formData.notes} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="Add any additional notes" />
+              <label htmlFor="notes" className="block text-sm mb-1">Notes</label>
+              <textarea id="notes" name="notes" value={formData.notes} onChange={handleChange} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" placeholder="Add any additional notes" />
             </div>
           </div>
           <div className="flex items-center justify-end gap-2 pt-2">
@@ -488,23 +490,20 @@ CreateProspectModal.displayName = 'CreateProspectModal';
 
 // Performance-optimized MetricCard
 const MetricCard = React.memo(({ tone = "blue", label, value, delta, ariaLabel }) => {
-  const toneClasses = useMemo(() => ({
-    blue: "from-blue-50 to-blue-100 dark:from-blue-950/50 dark:to-blue-900/50 border-primary/20 dark:border-blue-800",
-    yellow: "from-yellow-50 to-yellow-100 dark:from-yellow-950/50 dark:to-yellow-900/50 border-warning/20 dark:border-yellow-800",
-    green: "from-green-50 to-green-100 dark:from-green-950/50 dark:to-green-900/50 border-success/20 dark:border-green-800",
-    purple: "from-purple-50 to-purple-100 dark:from-purple-950/50 dark:to-purple-900/50 border-purple-200 dark:border-purple-800",
+  // subtle tone accents for icon/text; avoids gradients and backdrop blur
+  const toneAccent = useMemo(() => ({
+    blue: "text-primary",
+    yellow: "text-yellow-600 dark:text-yellow-300",
+    green: "text-green-600 dark:text-green-300",
+    purple: "text-purple-600 dark:text-purple-300",
   }), []);
 
   return (
-    <div
-      className={`bg-gradient-to-br ${toneClasses[tone]} p-4 rounded-lg border`}
-      role="region"
-      aria-label={ariaLabel || label}
-    >
+    <section className="surface p-4 rounded-lg shadow-subtle" aria-label={ariaLabel || label}>
       <div className="text-sm text-muted-foreground">{label}</div>
-      <div className="mt-1 text-2xl font-semibold text-foreground">{value}</div>
+      <div className={cn("mt-1 text-2xl font-semibold text-foreground", toneAccent[tone])}>{value}</div>
       {delta && <div className="mt-1 text-xs text-muted-foreground">{delta}</div>}
-    </div>
+    </section>
   );
 });
 
@@ -521,12 +520,7 @@ function PipelineSourcingHub() {
 
   // Enhanced state management
   const [prospects, setProspects] = useState([]);
-  // Workflows state used by loadWorkflows effect
-  const [workflows, setWorkflows] = useState([]);
-  const [activeWorkflows, setActiveWorkflows] = useState([]);
-  const [filteredProspects, setFilteredProspects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
     stage: 'all',
     source: 'all',
@@ -534,12 +528,10 @@ function PipelineSourcingHub() {
     assignee: 'all',
     search: ''
   });
-  const [sortConfig, setSortConfig] = useState({
+  const [sortConfig] = useState({
     field: 'created_at',
     direction: 'desc'
   });
-  const [selectedProspects, setSelectedProspects] = useState([]);
-  const [bulkActions, setBulkActions] = useState([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showWorkflowModal, setShowWorkflowModal] = useState(false);
   const [activeTab, setActiveTab] = useState('pipeline');
@@ -596,55 +588,27 @@ function PipelineSourcingHub() {
   // Enhanced filter handling
   const handleFilterChange = useCallback((key, value) => {
     setFilters(prev => ({ ...prev, [key]: value }));
-    setSelectedProspects([]); // Clear selection when filters change
   }, []);
 
-  // Enhanced sorting
-  const handleSort = useCallback((field) => {
-    setSortConfig(prev => ({
-      field,
-      direction: prev.field === field && prev.direction === 'asc' ? 'desc' : 'asc'
-    }));
-  }, []);
-
-  // Enhanced bulk actions
-  const handleBulkAction = useCallback(async (action) => {
-    if (selectedProspects.length === 0) return;
-    
-    try {
-      switch (action) {
-        case 'move_to_next_stage':
-          await pipelineSourcingService.moveProspectsToNextStage(selectedProspects);
-          break;
-        case 'assign_to_me':
-          await pipelineSourcingService.assignProspects(selectedProspects, 'current_user');
-          break;
-        case 'export':
-          await pipelineSourcingService.exportProspects(selectedProspects);
-          break;
-        default:
-          break;
-      }
-      
-      // Refresh data
-      loadProspects();
-      setSelectedProspects([]);
-    } catch (error) {
-      console.error('Bulk action failed:', error);
-    }
-  }, [selectedProspects]);
+  // Sorting handler reserved for future use
+  // const handleSort = useCallback((field) => {
+  //   setSortConfig(prev => ({
+  //     field,
+  //     direction: prev.field === field && prev.direction === 'asc' ? 'desc' : 'asc'
+  //   }));
+  // }, []);
 
   // Enhanced data loading
   const loadProspects = useCallback(async () => {
     setLoading(true);
-    setError(null);
+  // reset any previous errors in real implementation
     
     try {
       const data = await prospectsApi.getProspects();
       setProspects(data.prospects);
       setMetrics(data.metrics);
     } catch (err) {
-      setError(err.message);
+      console.error('Failed to load prospects', err);
     } finally {
       setLoading(false);
     }
@@ -668,91 +632,7 @@ function PipelineSourcingHub() {
     return { stage_distribution };
   }, []);
 
-  // Define loadWorkflows before using it in effects to avoid TDZ errors
-  const loadWorkflows = useCallback(async () => {
-    try {
-      // Load workflow templates and active workflows (support both namespaced and flat engines)
-      const getDefs = workflowEngine?.definitions?.list
-        ? (filters) => workflowEngine.definitions.list(filters)
-        : workflowEngine?.getWorkflowDefinitions
-        ? (filters) => workflowEngine.getWorkflowDefinitions(filters)
-        : null;
-
-      const getInstances = workflowEngine?.instances?.list
-        ? (filters) => workflowEngine.instances.list(filters)
-        : workflowEngine?.getWorkflowInstances
-        ? (filters) => workflowEngine.getWorkflowInstances(filters)
-        : null;
-
-      let templates = [];
-      let activeWorkflows = [];
-
-      if (getDefs && getInstances) {
-        [templates, activeWorkflows] = await Promise.all([
-          getDefs({ isTemplate: true }),
-          getInstances({ status: 'active' })
-        ]);
-      } else {
-        // Engine doesn't expose list APIs in this environment; fall back to mock data
-        console.warn('workflowEngine list APIs not available, using mock workflow data');
-        templates = [
-          {
-            id: 'growth_capital_workflow',
-            name: 'Growth Capital Investment Process',
-            description: 'Standard workflow for growth capital investments',
-            definition: { stages: new Array(9).fill(0), metadata: { estimatedDuration: 45 } }
-          },
-          {
-            id: 'buyout_workflow',
-            name: 'Buyout Investment Process',
-            description: 'Standard workflow for buyout investments',
-            definition: { stages: new Array(8).fill(0), metadata: { estimatedDuration: 60 } }
-          }
-        ];
-        activeWorkflows = [
-          {
-            id: 'wf_001',
-            deal_name: 'TechFlow Solutions',
-            workflow_name: 'Growth Capital Investment Process',
-            current_stage: 'Investment Committee',
-            progress: 67,
-            sla_status: 'on_track',
-            assignee: 'Sarah Johnson',
-            days_in_stage: 3
-          },
-          {
-            id: 'wf_002',
-            deal_name: 'HealthAnalytics Pro',
-            workflow_name: 'Buyout Investment Process',
-            current_stage: 'Due Diligence',
-            progress: 45,
-            sla_status: 'at_risk',
-            assignee: 'Michael Chen',
-            days_in_stage: 12
-          }
-        ];
-      }
-
-      setWorkflows(templates || []);
-      setActiveWorkflows(activeWorkflows || []);
-    } catch (error) {
-      console.error('Failed to load workflows:', error);
-      // Also provide a fallback on error to avoid blank UI
-      setWorkflows([
-        {
-          id: 'fallback_growth',
-          name: 'Growth Capital Investment Process',
-          description: 'Fallback workflow template',
-          definition: { stages: new Array(6).fill(0), metadata: { estimatedDuration: 30 } }
-        }
-      ]);
-      setActiveWorkflows([]);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadWorkflows();
-  }, [loadWorkflows]);
+  // Workflows are managed in WorkflowManagementView
 
   // Load analytics on mount and whenever tab becomes active or prospects change
   useEffect(() => {
@@ -781,7 +661,7 @@ function PipelineSourcingHub() {
     if (activeTab === 'analytics' || analytics == null) {
       loadAnalytics();
     }
-  }, [activeTab, prospects, buildFallbackAnalytics]);
+  }, [activeTab, prospects, buildFallbackAnalytics, analytics]);
 
   const handleCreateProspect = () => {
     setShowCreateModal(true);
@@ -792,9 +672,6 @@ function PipelineSourcingHub() {
   };
 
   const handleWorkflowCreated = (workflow) => {
-    // Refresh workflows list
-    loadWorkflows();
-    // Show success message or notification
     console.log('Workflow created:', workflow);
   };
 
@@ -838,7 +715,7 @@ function PipelineSourcingHub() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <div className="min-h-screen surface">
       <div className="max-w-7xl mx-auto padding-rhythm-lg">
         <header className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
@@ -885,7 +762,7 @@ function PipelineSourcingHub() {
 
         {/* Key Metrics */}
         {metrics && (
-          <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl shadow-subtle p-6">
+          <div className="surface rounded-xl shadow-subtle p-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <MetricCard
                 tone="blue"
@@ -1024,11 +901,9 @@ export default PipelineSourcingHub;
 // Enhanced Pipeline View Component with ML Scoring and Advanced Features
 function EnhancedPipelineView({ prospects, onFilterChange, filters, enterpriseFeatures }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [sortBy, setSortBy] = useState('lead_score');
-  const [sortOrder, setSortOrder] = useState('desc');
-  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
-  const [bulkSelection, setBulkSelection] = useState([]);
-  const [mlInsights, setMlInsights] = useState(new Map());
+  // Fixed sorting for list (can be wired to UI later)
+  const sortBy = 'lead_score';
+  const sortOrder = 'desc';
 
   // Enhanced filtering with ML insights
   const filteredProspects = useMemo(() => {
@@ -1043,39 +918,29 @@ function EnhancedPipelineView({ prospects, onFilterChange, filters, enterpriseFe
       return matchesSearch && matchesAiScore && matchesValue && matchesDaysInStage;
     });
 
-    // Sort prospects
-    filtered.sort((a, b) => {
+  // Sort prospects
+  filtered.sort((a, b) => {
       let valueA = a[sortBy] || 0;
       let valueB = b[sortBy] || 0;
-      
       if (sortBy === 'company_name') {
-        valueA = valueA.toLowerCase();
-        valueB = valueB.toLowerCase();
+        valueA = String(valueA).toLowerCase();
+        valueB = String(valueB).toLowerCase();
       }
-      
       if (sortOrder === 'asc') {
-        return valueA < valueB ? -1 : valueA > valueB ? 1 : 0;
-      } else {
-        return valueA > valueB ? -1 : valueA < valueB ? 1 : 0;
+        if (valueA < valueB) return -1;
+        if (valueA > valueB) return 1;
+        return 0;
       }
+      if (valueA > valueB) return -1;
+      if (valueA < valueB) return 1;
+      return 0;
     });
 
     return filtered;
-  }, [prospects, searchTerm, filters, sortBy, sortOrder]);
+  }, [prospects, searchTerm, filters]);
 
   // Load ML insights for prospects
-  useEffect(() => {
-    if (enterpriseFeatures.mlScoring) {
-      filteredProspects.forEach(async (prospect) => {
-        try {
-          const insights = await mlAnalyticsEngine.generateLeadScore(prospect, 'current_user');
-          setMlInsights(prev => new Map(prev.set(prospect.id, insights)));
-        } catch (error) {
-          console.error('Failed to load ML insights for prospect:', prospect.id);
-        }
-      });
-    }
-  }, [filteredProspects, enterpriseFeatures.mlScoring]);
+  // ML insights fetch omitted for now
 
   return (
     <div className="space-y-6">
@@ -1083,7 +948,7 @@ function EnhancedPipelineView({ prospects, onFilterChange, filters, enterpriseFe
       <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
+      <label htmlFor="prospect-search" className="block text-sm font-medium text-foreground dark:text-gray-300 mb-2">
               Search
             </label>
             <div className="relative">
@@ -1092,6 +957,7 @@ function EnhancedPipelineView({ prospects, onFilterChange, filters, enterpriseFe
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+        id="prospect-search"
                 placeholder="Search companies..."
                 className="w-full pl-10 pr-4 py-2 border border-border dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:text-white"
               />
@@ -1227,11 +1093,8 @@ function ProspectCard({ prospect }) {
             <div>
               <p className="text-sm text-muted-foreground dark:text-gray-400">Lead Score</p>
               <div className="flex items-center gap-2">
-                <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                  <div
-                    className="h-2 rounded-full bg-indigo-600"
-                    style={{ width: `${prospect.lead_score}%` }}
-                  />
+                <div className="w-40">
+                  <Progress value={prospect.lead_score} ariaLabel="Lead score" />
                 </div>
                 <span className="text-sm font-medium text-foreground dark:text-white">
                   {prospect.lead_score}
@@ -1267,6 +1130,55 @@ function ProspectCard({ prospect }) {
     </div>
   );
 }
+
+// PropTypes
+CreateWorkflowModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onCreated: PropTypes.func.isRequired,
+};
+
+CreateProspectModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onCreated: PropTypes.func.isRequired,
+};
+
+MetricCard.propTypes = {
+  tone: PropTypes.oneOf(['blue', 'yellow', 'green', 'purple']),
+  label: PropTypes.string.isRequired,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  delta: PropTypes.string,
+  ariaLabel: PropTypes.string,
+};
+
+EnhancedPipelineView.propTypes = {
+  prospects: PropTypes.array.isRequired,
+  onFilterChange: PropTypes.func.isRequired,
+  filters: PropTypes.object.isRequired,
+  enterpriseFeatures: PropTypes.object,
+};
+
+ProspectCard.propTypes = {
+  prospect: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    company_name: PropTypes.string,
+    sector: PropTypes.string,
+    subsector: PropTypes.string,
+    estimated_value: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    currency: PropTypes.string,
+    lead_score: PropTypes.number,
+    stage: PropTypes.string,
+    hot_lead: PropTypes.bool,
+    is_hot_lead: PropTypes.bool,
+    days_in_stage: PropTypes.number,
+  }).isRequired,
+};
+
+WorkflowManagementView.propTypes = {
+  onCreateWorkflow: PropTypes.func,
+  onWorkflowCreated: PropTypes.func,
+};
 
 // AI Sourcing View Component with Deal Discovery
 function AISourcingView() {
@@ -1481,12 +1393,7 @@ function WorkflowManagementView({ onCreateWorkflow, onWorkflowCreated }) {
                       <span>Progress</span>
                       <span>{workflow.progress}%</span>
                     </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                      <div 
-                        className="bg-indigo-600 h-2 rounded-full" 
-                        style={{ width: `${workflow.progress}%` }}
-                      />
-                    </div>
+                    <Progress value={workflow.progress} ariaLabel={`Workflow progress for ${workflow.dealName}`} />
                   </div>
                 </div>
                 
@@ -1611,15 +1518,19 @@ function IntegrationsView() {
                     <h4 className="font-medium text-foreground dark:text-white">
                       {connector.name}
                     </h4>
-                    <span className={`px-2 py-1 text-xs rounded-full ${
-                      connector.status === 'connected'
-                        ? 'bg-success/10 text-green-800 dark:bg-green-900 dark:text-green-200'
-                        : connector.status === 'failed'
-                        ? 'bg-destructive/10 text-red-800 dark:bg-red-900 dark:text-red-200'
-                        : 'bg-muted text-foreground dark:bg-gray-700 dark:text-gray-200'
-                    }`}>
-                      {connector.status}
-                    </span>
+                    {(() => {
+                      let statusClass = 'bg-muted text-foreground dark:bg-gray-700 dark:text-gray-200';
+                      if (connector.status === 'connected') {
+                        statusClass = 'bg-success/10 text-green-800 dark:bg-green-900 dark:text-green-200';
+                      } else if (connector.status === 'failed') {
+                        statusClass = 'bg-destructive/10 text-red-800 dark:bg-red-900 dark:text-red-200';
+                      }
+                      return (
+                        <span className={`px-2 py-1 text-xs rounded-full ${statusClass}`}>
+                          {connector.status}
+                        </span>
+                      );
+                    })()}
                     {connector.healthStatus && (
                       <span className={`px-2 py-1 text-xs rounded-full ${
                         connector.healthStatus === 'healthy'
@@ -1656,15 +1567,10 @@ function IntegrationsView() {
                         <span>Rate Limit Usage</span>
                         <span>{connector.rateLimit.used}/{connector.rateLimit.limit}</span>
                       </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                        <div 
-                          className={`h-2 rounded-full ${
-                            (connector.rateLimit.used / connector.rateLimit.limit) > 0.8 
-                              ? 'bg-destructive/50' : 'bg-success/50'
-                          }`}
-                          style={{ width: `${(connector.rateLimit.used / connector.rateLimit.limit) * 100}%` }}
-                        />
-                      </div>
+                      <Progress
+                        value={(connector.rateLimit.used / connector.rateLimit.limit) * 100}
+                        ariaLabel={`Rate limit usage for ${connector.name}`}
+                      />
                     </div>
                   )}
                 </div>
@@ -1748,7 +1654,7 @@ function EnhancedAnalyticsView({ analytics }) {
             
             return (
               <div key={stage} className="flex items-center justify-between">
-                <div className="flex items-center gap-3" role="group" aria-label="Prospect badges">
+                <div className="flex items-center gap-3" aria-label="Prospect badges">
                   <div
                     className="w-3 h-3 rounded-full"
                     style={{ backgroundColor: config?.color }}
@@ -1778,7 +1684,7 @@ function EnhancedAnalyticsView({ analytics }) {
       </div>
 
       {/* ML Model Performance */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" role="region" aria-labelledby="metric-total-pipeline">
+  <section className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" aria-label="ML Model Performance">
         <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">
           ML Model Performance
         </h3>
@@ -1809,11 +1715,11 @@ function EnhancedAnalyticsView({ analytics }) {
             </div>
           ))}
         </div>
-      </div>
+  </section>
 
       {/* Market Trends */}
-      {marketTrends && (
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" role="region" aria-labelledby="metric-active-prospects">
+    {marketTrends && (
+      <section className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" aria-label="Market Trend Analysis">
           <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">
             Market Trend Analysis - {marketTrends.sector}
           </h3>
@@ -1837,15 +1743,21 @@ function EnhancedAnalyticsView({ analytics }) {
               <div className="text-sm text-muted-foreground dark:text-gray-400">Key Drivers</div>
             </div>
           </div>
-        </div>
+  </section>
       )}
     </div>
   );
 }
 
+EnhancedAnalyticsView.propTypes = {
+  analytics: PropTypes.shape({
+    stage_distribution: PropTypes.objectOf(PropTypes.number).isRequired,
+  }).isRequired,
+};
+
 // Compliance View Component
 function ComplianceView() {
-  const [complianceStatus, setComplianceStatus] = useState({
+  const [complianceStatus] = useState({
     soc2: { status: 'compliant', lastAudit: '2024-01-15', nextAudit: '2024-07-15' },
     iso27001: { status: 'in_progress', progress: 78, completion: '2024-03-01' },
     gdpr: { status: 'compliant', dataRequests: 12, breaches: 0 },
@@ -1861,7 +1773,7 @@ function ComplianceView() {
     <div className="space-y-6">
       {/* Compliance Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" role="region" aria-labelledby="metric-qualified-leads">
+          <section className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" aria-label="SOC 2 Status">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground dark:text-gray-400">SOC 2 Type II</p>
@@ -1870,23 +1782,20 @@ function ComplianceView() {
             </div>
             <Shield className="w-8 h-8 text-success" />
           </div>
-        </div>
+        </section>
         
-          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" role="region" aria-labelledby="metric-avg-lead-score">
+          <section className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700" aria-label="ISO 27001 Progress">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground dark:text-gray-400">ISO 27001</p>
               <p className="text-lg font-semibold text-primary">In Progress</p>
-              <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mt-2">
-                <div 
-                  className="bg-blue-600 h-2 rounded-full" 
-                  style={{ width: `${complianceStatus.iso27001.progress}%` }}
-                />
+              <div className="mt-2">
+                <Progress value={complianceStatus.iso27001.progress} ariaLabel="ISO 27001 progress" />
               </div>
             </div>
             <FileText className="w-8 h-8 text-primary" />
           </div>
-        </div>
+        </section>
         
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
           <div className="flex items-center justify-between">
@@ -1986,224 +1895,7 @@ function ComplianceView() {
   );
 }
 
-// Sourcing View Component
-function SourcingView() {
-  const [signalStats, setSignalStats] = useState(null);
-  const [connectors, setConnectors] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Load signal integration data
-    const loadSignalData = async () => {
-      try {
-        // Mock loading signal integration service
-        // In production, this would import and use signalIntegrationService
-        const mockStats = {
-          total_signals: 1247,
-          prospects_created: 45,
-          prospects_updated: 123,
-          source_breakdown: {
-            crunchbase: 421,
-            zoominfo: 532,
-            internal: 294,
-            pitchbook: 0
-          }
-        };
-
-        const mockConnectors = [
-          { id: 'crunchbase', name: 'Crunchbase', enabled: true, status: 'connected' },
-          { id: 'zoominfo', name: 'ZoomInfo', enabled: true, status: 'connected' },
-          { id: 'pitchbook', name: 'PitchBook', enabled: false, status: 'not_configured' },
-          { id: 'internal', name: 'Internal Signals', enabled: true, status: 'active' }
-        ];
-
-        setSignalStats(mockStats);
-        setConnectors(mockConnectors);
-      } catch (error) {
-        console.error('Error loading signal data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadSignalData();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-6">
-      {/* Signal Ingestion Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">Total Signals</p>
-              <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
-                {signalStats?.total_signals?.toLocaleString()}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-primary/10 dark:bg-blue-900/20 rounded-lg flex items-center justify-center">
-              <Database className="w-6 h-6 text-primary dark:text-blue-400" />
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">New Prospects</p>
-              <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
-                {signalStats?.prospects_created}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-success/10 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
-              <UserCheck className="w-6 h-6 text-success dark:text-green-400" />
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">Updated Prospects</p>
-              <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
-                {signalStats?.prospects_updated}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-primary dark:text-purple-400" />
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">Active Sources</p>
-              <p className="text-2xl font-bold text-foreground dark:text-white mt-1">
-                {connectors?.filter(c => c.enabled).length}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/20 rounded-lg flex items-center justify-center">
-              <Target className="w-6 h-6 text-warning dark:text-orange-400" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Data Source Connectors */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-border dark:border-gray-700 overflow-hidden">
-        <div className="px-6 py-4 border-b border-border dark:border-gray-700">
-          <h3 className="text-lg font-medium text-foreground dark:text-white">
-            Signal Integration Sources
-          </h3>
-          <p className="text-sm text-muted-foreground dark:text-gray-400 mt-1">
-            Configure and monitor external data source integrations
-          </p>
-        </div>
-
-        <div className="divide-y divide-gray-200 dark:divide-gray-700">
-          {connectors.map((connector) => (
-            <div key={connector.id} className="px-6 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className={cn(
-                  'w-3 h-3 rounded-full',
-                  connector.status === 'connected' && 'bg-success/50',
-                  connector.status === 'active' && 'bg-primary/50',
-                  connector.status === 'not_configured' && 'bg-gray-400'
-                )} />
-                <div>
-                  <h4 className="text-sm font-medium text-foreground dark:text-white">
-                    {connector.name}
-                  </h4>
-                  <p className="text-sm text-muted-foreground dark:text-gray-400 capitalize">
-                    {connector.status.replace('_', ' ')}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                {signalStats?.source_breakdown[connector.id] && (
-                  <span className="text-sm text-muted-foreground dark:text-gray-400">
-                    {signalStats.source_breakdown[connector.id].toLocaleString()} signals
-                  </span>
-                )}
-                <button
-                  className={cn(
-                    'px-3 py-1 rounded-lg text-sm font-medium transition-colors',
-                    connector.enabled
-                      ? 'bg-success/10 text-green-800 dark:bg-green-900/20 dark:text-green-400'
-                      : 'bg-muted text-foreground dark:bg-gray-700 dark:text-gray-300'
-                  )}
-                >
-                  {connector.enabled ? 'Enabled' : 'Disabled'}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Signal Processing Queue */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
-        <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">
-          Recent Signal Activity
-        </h3>
-        
-        <div className="space-y-3">
-          {[
-            { company: 'TechCorp Solutions', signal: 'Series B Funding', source: 'Crunchbase', time: '2 minutes ago', score: 85 },
-            { company: 'GrowthSoft Inc', signal: 'Executive Hire', source: 'ZoomInfo', time: '15 minutes ago', score: 72 },
-            { company: 'InnovateTech Systems', signal: 'Website Activity', source: 'Internal', time: '32 minutes ago', score: 65 },
-            { company: 'ScaleSoft LLC', signal: 'Technology Adoption', source: 'ZoomInfo', time: '1 hour ago', score: 78 }
-          ].map((signal, index) => (
-            <div key={index} className="flex items-center justify-between p-3 bg-muted/50 dark:bg-gray-700/50 rounded-lg">
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-primary/50 rounded-full" />
-                <div>
-                  <p className="text-sm font-medium text-foreground dark:text-white">
-                    {signal.company}
-                  </p>
-                  <p className="text-xs text-muted-foreground dark:text-gray-400">
-                    {signal.signal} • {signal.source}
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground dark:text-gray-400">Score:</span>
-                  <span className="text-sm font-medium text-foreground dark:text-white">
-                    {signal.score}
-                  </span>
-                </div>
-                <span className="text-xs text-muted-foreground dark:text-gray-400">
-                  {signal.time}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-4 flex justify-center">
-          <a
-            href="/reporting-analytics-hub#signal-activity"
-            className="text-sm text-primary dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300"
-          >
-            View All Signal Activity →
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
+// SourcingView removed; consolidated into AISourcingView above
 
 // Relationships View Component
 // hoisted mocks to avoid recreating on each render and to satisfy exhaustive-deps
@@ -2373,53 +2065,37 @@ function RelationshipsView() {
           <h3 className="text-lg font-medium text-foreground dark:text-white">Contacts</h3>
           <span className="text-sm text-muted-foreground dark:text-gray-400">{filtered.length} shown</span>
         </div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-muted/50 dark:bg-gray-800/50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Name</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Role</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Firm</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Owner</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Strength</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Last Touch</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-              {filtered.map((c)=> (
-                <tr key={c.id} className="hover:bg-muted/50 dark:hover:bg-gray-700/40">
-                  <td className="px-6 py-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-foreground dark:text-gray-300">
-                        {c.name.split(' ').map(s=>s[0]).join('')}
-                      </div>
-                      <div>
-                        <div className="text-sm font-medium text-foreground dark:text-white">{c.name}</div>
-                        <div className="text-xs text-muted-foreground">{c.email}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-3 text-sm text-foreground dark:text-gray-300">{c.role}</td>
-                  <td className="px-6 py-3 text-sm text-foreground dark:text-gray-300">{c.firm}</td>
-                  <td className="px-6 py-3 text-sm text-foreground dark:text-gray-300">{c.owner}</td>
-                  <td className="px-6 py-3">
-                    <div className="flex items-center gap-2">
-                      <div className="flex-1 w-32 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                        <div className="h-2 rounded-full bg-indigo-600" style={{ width: `${c.strength}%` }} />
-                      </div>
-                      <span className="text-sm text-foreground dark:text-gray-200 w-8 text-right">{c.strength}</span>
-                    </div>
-                  </td>
-                  <td className="px-6 py-3 text-sm text-foreground dark:text-gray-300">{c.last_touch}</td>
-                </tr>
-              ))}
-              {filtered.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-sm text-muted-foreground dark:text-gray-400">No contacts match your filters.</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+        <div className="px-2 py-2">
+          <CompactTable
+            ariaLabel="Contacts table"
+            caption="Contacts"
+            columns={[
+              { key: 'name', header: 'Name', render: (_, c) => (
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-foreground dark:text-gray-300">
+                    {c.name.split(' ').map(s=>s[0]).join('')}
+                  </div>
+                  <div>
+                    <div className="text-sm font-medium text-foreground dark:text-white">{c.name}</div>
+                    <div className="text-xs text-muted-foreground">{c.email}</div>
+                  </div>
+                </div>
+              ) },
+              { key: 'role', header: 'Role' },
+              { key: 'firm', header: 'Firm' },
+              { key: 'owner', header: 'Owner' },
+              { key: 'strength', header: 'Strength', render: (v) => (
+                <div className="flex items-center gap-2">
+                  <div className="w-32">
+                    <Progress value={v} ariaLabel="Relationship strength" />
+                  </div>
+                  <span className="text-sm text-foreground dark:text-gray-200 w-8 text-right">{v}</span>
+                </div>
+              ) },
+              { key: 'last_touch', header: 'Last Touch' },
+            ]}
+            rows={filtered}
+          />
         </div>
       </div>
 
@@ -2432,7 +2108,12 @@ function RelationshipsView() {
             const roleAvg = contacts.filter(c=>c.role===r).reduce((s,c)=>s+c.strength,0);
             const roleCount = contacts.filter(c=>c.role===r).length || 1;
             const score = Math.round(roleAvg/roleCount);
-            const color = score >= 75 ? 'bg-success/50' : score >= 50 ? 'bg-warning/50' : 'bg-destructive/50';
+            let color = 'bg-destructive/50';
+            if (score >= 75) {
+              color = 'bg-success/50';
+            } else if (score >= 50) {
+              color = 'bg-warning/50';
+            }
             return (
               <div key={r} className="p-4 rounded-lg border border-border dark:border-gray-700">
                 <div className="text-sm text-foreground dark:text-gray-300 mb-2">{r}</div>
@@ -2447,42 +2128,42 @@ function RelationshipsView() {
       {/* Add Contact Modal */}
       {showAdd && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/40" onClick={()=>setShowAdd(false)} />
+          <button type="button" className="absolute inset-0 bg-black/40" aria-label="Close add contact modal" onClick={()=>setShowAdd(false)} />
           <div className="relative bg-white dark:bg-gray-900 border border-border dark:border-gray-700 rounded-xl w-full max-w-lg p-6 shadow-xl">
             <h3 className="text-lg font-semibold text-foreground mb-4">Add Contact</h3>
             <form onSubmit={onCreate} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm mb-1">Name</label>
-                  <input value={form.name} onChange={(e)=>setForm({...form, name:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
+                  <label htmlFor="contact-name" className="block text-sm mb-1">Name</label>
+                  <input id="contact-name" value={form.name} onChange={(e)=>setForm({...form, name:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
                 </div>
                 <div>
-                  <label className="block text-sm mb-1">Role</label>
-                  <select value={form.role} onChange={(e)=>setForm({...form, role:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800">
+                  <label htmlFor="contact-role" className="block text-sm mb-1">Role</label>
+                  <select id="contact-role" value={form.role} onChange={(e)=>setForm({...form, role:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800">
                     <option>Banker</option>
                     <option>Founder</option>
                     <option>Investor</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm mb-1">Firm</label>
-                  <input value={form.firm} onChange={(e)=>setForm({...form, firm:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
+                  <label htmlFor="contact-firm" className="block text-sm mb-1">Firm</label>
+                  <input id="contact-firm" value={form.firm} onChange={(e)=>setForm({...form, firm:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
                 </div>
                 <div>
-                  <label className="block text-sm mb-1">Owner</label>
-                  <input value={form.owner} onChange={(e)=>setForm({...form, owner:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
+                  <label htmlFor="contact-owner" className="block text-sm mb-1">Owner</label>
+                  <input id="contact-owner" value={form.owner} onChange={(e)=>setForm({...form, owner:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
                 </div>
                 <div>
-                  <label className="block text-sm mb-1">Email</label>
-                  <input type="email" value={form.email} onChange={(e)=>setForm({...form, email:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
+                  <label htmlFor="contact-email" className="block text-sm mb-1">Email</label>
+                  <input id="contact-email" type="email" value={form.email} onChange={(e)=>setForm({...form, email:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
                 </div>
                 <div>
-                  <label className="block text-sm mb-1">Phone</label>
-                  <input value={form.phone} onChange={(e)=>setForm({...form, phone:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
+                  <label htmlFor="contact-phone" className="block text-sm mb-1">Phone</label>
+                  <input id="contact-phone" value={form.phone} onChange={(e)=>setForm({...form, phone:e.target.value})} className="w-full px-3 py-2 rounded-md border border-border dark:border-gray-700 dark:bg-gray-800" />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-sm mb-1">Relationship Strength</label>
-                  <input type="range" min={0} max={100} value={form.strength} onChange={(e)=>setForm({...form, strength:e.target.value})} className="w-full" />
+                  <label htmlFor="contact-strength" className="block text-sm mb-1">Relationship Strength</label>
+                  <input id="contact-strength" type="range" min={0} max={100} value={form.strength} onChange={(e)=>setForm({...form, strength:e.target.value})} className="w-full" />
                 </div>
               </div>
               <div className="flex justify-end gap-2">
@@ -2497,60 +2178,4 @@ function RelationshipsView() {
   );
 }
 
-// Analytics View Component
-function AnalyticsView({ analytics }) {
-  if (!analytics) {
-    return (
-      <div className="text-center py-12">
-        <BarChart3 className="mx-auto h-12 w-12 text-gray-400" />
-        <h3 className="mt-2 text-lg font-medium text-foreground dark:text-white">Loading Analytics</h3>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-6">
-      {/* Stage Distribution */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-border dark:border-gray-700">
-        <h3 className="text-lg font-medium text-foreground dark:text-white mb-4">
-          Pipeline Stage Distribution
-        </h3>
-        <div className="space-y-3">
-          {Object.entries(analytics.stage_distribution).map(([stage, count]) => {
-            const config = PIPELINE_STAGE_CONFIG[stage];
-            const total = Object.values(analytics.stage_distribution).reduce((sum, c) => sum + c, 0);
-            const percentage = total > 0 ? (count / total) * 100 : 0;
-            
-            return (
-              <div key={stage} className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-3 h-3 rounded-full"
-                    style={{ backgroundColor: config?.color }}
-                  />
-                  <span className="text-sm font-medium text-foreground dark:text-white">
-                    {config?.name}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                    <div
-                      className="h-2 rounded-full"
-                      style={{ 
-                        backgroundColor: config?.color,
-                        width: `${percentage}%`
-                      }}
-                    />
-                  </div>
-                  <span className="text-sm text-muted-foreground dark:text-gray-400 w-8 text-right">
-                    {count}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
+// AnalyticsView removed; using EnhancedAnalyticsView instead

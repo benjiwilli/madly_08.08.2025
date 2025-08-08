@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
+import { Progress, CompactTable } from '../components/ui';
 import Button from '../components/ui/Button';
 import PageScaffold from '../components/PageScaffold';
 import PageToolbar from '../components/ui/PageToolbar';
@@ -404,12 +405,10 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
                   <span className="text-muted-foreground">Contributed Capital</span>
                   <span className="font-medium">{formatCurrency(totalContributed)}</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full" 
-                    style={{ width: `${(totalContributed / fund.total_commitments) * 100}%` }}
-                  ></div>
-                </div>
+                <Progress 
+                  value={(totalContributed / fund.total_commitments) * 100} 
+                  ariaLabel="Contributed capital progress"
+                />
               </div>
               
               <div>
@@ -417,12 +416,11 @@ const FundOverviewView = ({ fund, formatCurrency, formatPercentage, formatMultip
                   <span className="text-muted-foreground">Distributed Capital</span>
                   <span className="font-medium">{formatCurrency(totalDistributed)}</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-green-600 h-2 rounded-full" 
-                    style={{ width: `${(totalDistributed / totalContributed) * 100}%` }}
-                  ></div>
-                </div>
+                <Progress 
+                  value={(totalDistributed / totalContributed) * 100} 
+                  color="success"
+                  ariaLabel="Distributed capital progress"
+                />
               </div>
 
               <div className="pt-4 border-t border-border">
@@ -509,51 +507,30 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full table-auto">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Call #</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Date</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Amount</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Purpose</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {/* Sample capital calls */}
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4">12</td>
-                  <td className="py-3 px-4">Jan 15, 2025</td>
-                  <td className="py-3 px-4 font-medium">{formatCurrency(15000000)}</td>
-                  <td className="py-3 px-4">TechCorp Acquisition</td>
-                  <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning/10 text-yellow-800">
-                      Pending
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <Button size="sm" variant="ghost">View</Button>
-                  </td>
-                </tr>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4">11</td>
-                  <td className="py-3 px-4">Dec 1, 2024</td>
-                  <td className="py-3 px-4 font-medium">{formatCurrency(12000000)}</td>
-                  <td className="py-3 px-4">Management Fees Q4</td>
-                  <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
-                      Completed
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <Button size="sm" variant="ghost">View</Button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <CompactTable
+            ariaLabel="Capital calls"
+            caption="Recent capital calls"
+            columns={[
+              { key: 'call', header: 'Call #'},
+              { key: 'date', header: 'Date' },
+              { key: 'amount', header: 'Amount', render: (v) => <span className="font-medium">{formatCurrency(v)}</span> },
+              { key: 'purpose', header: 'Purpose' },
+              { key: 'status', header: 'Status', render: (v) => (
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${v === 'Completed' ? 'bg-success/10 text-green-800' : 'bg-warning/10 text-yellow-800'}`}>
+                  {v}
+                </span>
+              ) },
+              { key: 'actions', header: '', render: () => (
+                <div className="text-right">
+                  <Button size="sm" variant="ghost">View</Button>
+                </div>
+              ) },
+            ]}
+            rows={[
+              { id: '12', call: 12, date: 'Jan 15, 2025', amount: 15000000, purpose: 'TechCorp Acquisition', status: 'Pending' },
+              { id: '11', call: 11, date: 'Dec 1, 2024', amount: 12000000, purpose: 'Management Fees Q4', status: 'Completed' },
+            ]}
+          />
         </CardContent>
       </Card>
 
@@ -572,51 +549,30 @@ const CapitalManagementView = ({ fund, formatCurrency, formatPercentage }) => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full table-auto">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Date</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Amount</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Source</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Type</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {/* Sample distributions */}
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4">Jan 8, 2025</td>
-                  <td className="py-3 px-4 font-medium">{formatCurrency(8500000)}</td>
-                  <td className="py-3 px-4">RetailCorp Exit</td>
-                  <td className="py-3 px-4">Capital Gain</td>
-                  <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
-                      Completed
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <Button size="sm" variant="ghost">View</Button>
-                  </td>
-                </tr>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4">Dec 15, 2024</td>
-                  <td className="py-3 px-4 font-medium">{formatCurrency(3200000)}</td>
-                  <td className="py-3 px-4">HealthTech Dividend</td>
-                  <td className="py-3 px-4">Income</td>
-                  <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
-                      Completed
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <Button size="sm" variant="ghost">View</Button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <CompactTable
+            ariaLabel="Distributions"
+            caption="Recent distributions"
+            columns={[
+              { key: 'date', header: 'Date' },
+              { key: 'amount', header: 'Amount', render: (v) => <span className="font-medium">{formatCurrency(v)}</span> },
+              { key: 'source', header: 'Source' },
+              { key: 'type', header: 'Type' },
+              { key: 'status', header: 'Status', render: (v) => (
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${v === 'Completed' ? 'bg-success/10 text-green-800' : 'bg-warning/10 text-yellow-800'}`}>
+                  {v}
+                </span>
+              ) },
+              { key: 'actions', header: '', render: () => (
+                <div className="text-right">
+                  <Button size="sm" variant="ghost">View</Button>
+                </div>
+              ) },
+            ]}
+            rows={[
+              { id: 'd1', date: 'Jan 8, 2025', amount: 8500000, source: 'RetailCorp Exit', type: 'Capital Gain', status: 'Completed' },
+              { id: 'd2', date: 'Dec 15, 2024', amount: 3200000, source: 'HealthTech Dividend', type: 'Income', status: 'Completed' },
+            ]}
+          />
         </CardContent>
       </Card>
 
@@ -749,54 +705,39 @@ const LPManagementView = ({ fund, formatCurrency, formatPercentage, formatMultip
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full table-auto">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Investor</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Type</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Commitment</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Contributed</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Distributed</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">NAV</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">TVPI</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fund.capital_accounts.map(account => (
-                  <tr key={account.id} className="border-b border-gray-100">
-                    <td className="py-3 px-4">
-                      <div>
-                        <div className="font-medium text-foreground">{account.investor_name}</div>
-                        <div className="text-sm text-muted-foreground">{account.investor_id}</div>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-blue-800">
-                        {account.investor_type.toUpperCase()}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 font-medium">{formatCurrency(account.commitment_amount)}</td>
-                    <td className="py-3 px-4">{formatCurrency(account.getTotalContributions())}</td>
-                    <td className="py-3 px-4">{formatCurrency(account.getTotalDistributions())}</td>
-                    <td className="py-3 px-4">{formatCurrency(account.getCurrentNAV())}</td>
-                    <td className="py-3 px-4 font-medium">{formatMultiple(account.calculateTVPI())}</td>
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center space-x-2 justify-end">
-                        <Button size="sm" variant="ghost">
-                          <Eye className="w-4 h-4" />
-                        </Button>
-                        <Button size="sm" variant="ghost">
-                          <FileText className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <CompactTable
+            ariaLabel="Limited Partner directory"
+            caption="LP directory"
+            columns={[
+              { key: 'investor', header: 'Investor', render: (_, r) => (
+                <div>
+                  <div className="font-medium text-foreground">{r.investor_name}</div>
+                  <div className="text-sm text-muted-foreground">{r.investor_id}</div>
+                </div>
+              ) },
+              { key: 'investor_type', header: 'Type', render: (v) => (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-blue-800">
+                  {String(v).toUpperCase()}
+                </span>
+              ) },
+              { key: 'commitment_amount', header: 'Commitment', render: (v) => <span className="font-medium">{formatCurrency(v)}</span> },
+              { key: 'contributed', header: 'Contributed', render: (v, r) => formatCurrency(r.getTotalContributions()) },
+              { key: 'distributed', header: 'Distributed', render: (v, r) => formatCurrency(r.getTotalDistributions()) },
+              { key: 'nav', header: 'NAV', render: (v, r) => formatCurrency(r.getCurrentNAV()) },
+              { key: 'tvpi', header: 'TVPI', render: (v, r) => <span className="font-medium">{formatMultiple(r.calculateTVPI())}</span> },
+              { key: 'actions', header: '', render: () => (
+                <div className="flex items-center space-x-2 justify-end">
+                  <Button size="sm" variant="ghost">
+                    <Eye className="w-4 h-4" />
+                  </Button>
+                  <Button size="sm" variant="ghost">
+                    <FileText className="w-4 h-4" />
+                  </Button>
+                </div>
+              ) },
+            ]}
+            rows={fund.capital_accounts.map(a => ({ ...a, id: a.id }))}
+          />
         </CardContent>
       </Card>
     </div>
@@ -913,51 +854,31 @@ const LPReportingView = ({ fund, formatCurrency, formatPercentage }) => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full table-auto">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Period</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Generated</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Recipients</th>
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-medium">Q4 2024</td>
-                  <td className="py-3 px-4">Jan 15, 2025</td>
-                  <td className="py-3 px-4">{fund.capital_accounts.length} LPs</td>
-                  <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
-                      Distributed
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <Button size="sm" variant="ghost">
-                      <Download className="w-4 h-4" />
-                    </Button>
-                  </td>
-                </tr>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-medium">Q3 2024</td>
-                  <td className="py-3 px-4">Oct 15, 2024</td>
-                  <td className="py-3 px-4">{fund.capital_accounts.length} LPs</td>
-                  <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
-                      Distributed
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <Button size="sm" variant="ghost">
-                      <Download className="w-4 h-4" />
-                    </Button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <CompactTable
+            ariaLabel="Recent LP reports"
+            caption="Recent reports"
+            columns={[
+              { key: 'period', header: 'Period', render: (v) => <span className="font-medium">{v}</span> },
+              { key: 'generated', header: 'Generated' },
+              { key: 'recipients', header: 'Recipients' },
+              { key: 'status', header: 'Status', render: (v) => (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-green-800">
+                  {v}
+                </span>
+              ) },
+              { key: 'actions', header: '', render: () => (
+                <div className="text-right">
+                  <Button size="sm" variant="ghost">
+                    <Download className="w-4 h-4" />
+                  </Button>
+                </div>
+              ) },
+            ]}
+            rows={[
+              { id: 'r1', period: 'Q4 2024', generated: 'Jan 15, 2025', recipients: `${fund.capital_accounts.length} LPs`, status: 'Distributed' },
+              { id: 'r2', period: 'Q3 2024', generated: 'Oct 15, 2024', recipients: `${fund.capital_accounts.length} LPs`, status: 'Distributed' },
+            ]}
+          />
         </CardContent>
       </Card>
     </div>

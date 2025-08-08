@@ -2,7 +2,6 @@ import { cleanup } from '@testing-library/react';
 import { jest, afterEach, beforeEach } from '@jest/globals';
 // Ensure jest is available as a global for tests that reference it directly
 // without importing from @jest/globals
-// eslint-disable-next-line no-undef
 global.jest = global.jest || jest;
 
 // Setup navigator polyfill for tests
@@ -53,7 +52,11 @@ if (typeof expect !== 'undefined' && typeof expect.extend === 'function') {
       const pass = expectedValue === undefined ? actual !== null : actual === String(expectedValue);
       return {
         pass,
-        message: () => `expected element${pass ? ' not' : ''} to have attribute ${name} ${expectedValue === undefined ? '' : `= ${expectedValue}`}, actual: ${actual}`
+        message: () => {
+          const valuePart = expectedValue === undefined ? '' : '= ' + String(expectedValue);
+          const notPart = pass ? ' not' : '';
+          return `expected element${notPart} to have attribute ${name} ${valuePart}, actual: ${actual}`;
+        }
       };
     }
   });

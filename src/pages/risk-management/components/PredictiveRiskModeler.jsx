@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Progress } from '../../../components/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
@@ -462,12 +463,7 @@ export default function PredictiveRiskModeler() {
                   </div>
                 </div>
                 <div className="mt-3">
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className="bg-blue-600 h-2 rounded-full" 
-                      style={{ width: `${scenario.probability * 100}%` }}
-                    ></div>
-                  </div>
+                  <Progress value={Math.round(scenario.probability * 100)} ariaLabel={`Probability for ${scenario.name}`} />
                 </div>
               </div>
             ))}
@@ -517,15 +513,11 @@ export default function PredictiveRiskModeler() {
                       </div>
                     </div>
                     <div className="mt-3">
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div 
-                          className={`h-2 rounded-full ${
-                            alert.severity === 'HIGH' ? 'bg-red-600' : 
-                            alert.severity === 'MEDIUM' ? 'bg-yellow-600' : 'bg-green-600'
-                          }`}
-                          style={{ width: `${alert.probability * 100}%` }}
-                        ></div>
-                      </div>
+                      <Progress
+                        value={Math.round(alert.probability * 100)}
+                        color={alert.severity === 'HIGH' ? 'destructive' : alert.severity === 'MEDIUM' ? 'warning' : 'success'}
+                        ariaLabel={`${alert.type} probability`}
+                      />
                     </div>
                   </div>
                   <div className="flex items-center gap-2 ml-4">
@@ -598,12 +590,7 @@ export default function PredictiveRiskModeler() {
                     <span>{feature.feature}</span>
                     <span className="font-medium">{Math.round(feature.importance * 100)}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className="bg-blue-600 h-2 rounded-full" 
-                      style={{ width: `${feature.importance * 100}%` }}
-                    ></div>
-                  </div>
+                  <Progress value={Math.round(feature.importance * 100)} ariaLabel={`Importance for ${feature.feature}`} />
                 </div>
               ))}
             </div>

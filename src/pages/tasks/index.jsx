@@ -428,7 +428,6 @@ export default function SmartTaskManager() {
 
   useEffect(() => {
     trackEvent("tasks_manager_opened", { ts: Date.now() });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
