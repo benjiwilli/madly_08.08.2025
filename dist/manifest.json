@@ -1,0 +1,195 @@
+{
+  "name": "CPP DealLab",
+  "short_name": "CPP DealLab",
+  "description": "Comprehensive deal management and financial modeling platform for private equity and M&A professionals",
+  "version": "1.0.0",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#3B82F6",
+  "background_color": "#FFFFFF",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/madlab.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your deal dashboard",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "/assets/images/madlab.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "New Deal",
+      "short_name": "New Deal",
+      "description": "Create a new deal",
+      "url": "/deals/new",
+      "icons": [
+        {
+          "src": "/assets/images/madlab.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "short_name": "Analytics",
+      "description": "View analytics and reports",
+      "url": "/analytics",
+      "icons": [
+        {
+          "src": "/assets/images/madlab.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Models",
+      "short_name": "Models",
+      "description": "Financial modeling workbench",
+      "url": "/models",
+      "icons": [
+        {
+          "src": "/assets/images/madlab.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/images/madlab.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "CPP DealLab Desktop Dashboard"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "handle_links": "preferred",
+  "protocol_handlers": [
+    {
+      "protocol": "web+deallab",
+      "url": "/deals/%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/upload",
+      "accept": {
+        "application/pdf": [".pdf"],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+        "application/vnd.ms-excel": [".xls"],
+        "text/csv": [".csv"],
+        "application/json": [".json"]
+      }
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "application/pdf",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/vnd.ms-excel",
+            "text/csv",
+            "application/json"
+          ]
+        }
+      ]
+    }
+  },
+  "permissions": [
+    "notifications",
+    "background-sync",
+    "periodic-background-sync"
+  ],
+  "background": {
+    "service_worker": "/sw.js",
+    "type": "module"
+  },
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "window_controls_overlay": {
+    "title_bar_area_color": "#3B82F6",
+    "title_bar_area_height": 32
+  },
+  "scope_extensions": [
+    {
+      "origin": "https://api.madlab.com"
+    }
+  ],
+  "capture_links": "existing-client-navigate",
+  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
+  "id": "madlab-pwa",
+  "fingerprinting": {
+    "algorithm": "sha256",
+    "hash": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6"
+  },
+  "prefetch": [
+    "/dashboard",
+    "/deals",
+    "/analytics",
+    "/models"
+  ],
+  "offline_enabled": true,
+  "features": [
+    "Cross Platform",
+    "fast",
+    "simple",
+    "Deal Management",
+    "Financial Modeling",
+    "Analytics",
+    "Real-time Collaboration",
+    "Mobile Optimized"
+  ],
+  "developer": {
+    "name": "CPP DealLab Team",
+    "url": "https://madlab.com"
+  },
+  "support_url": "https://support.madlab.com",
+  "privacy_policy_url": "https://madlab.com/privacy",
+  "terms_of_service_url": "https://madlab.com/terms"
+}

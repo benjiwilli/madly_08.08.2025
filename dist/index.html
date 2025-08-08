@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Private Equity & M&A Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3B82F6" />
+  <meta name="description" content="Comprehensive platform for private equity and M&A deal management" />
+  <meta name="keywords" content="private equity, M&A, deal management, financial modeling, analytics" />
+  <meta name="author" content="CPP DealLab" />
+  
+  <!-- PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CPP DealLab" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  
+  <!-- PWA Icons -->
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="manifest" href="/manifest.json" />
+  
+  <!-- Preconnect to external domains -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- Security Headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <!-- X-Frame-Options must be sent as an HTTP header. Use CSP frame-ancestors for client-side control -->
+  <!-- Removed invalid meta http-equiv="X-Frame-Options" -->
+  <!-- X-XSS-Protection is obsolete in modern browsers; managed by frameworks and CSP -->
+  <!-- Removed legacy X-XSS-Protection meta -->
+  <script>
+    // Dev-only safety: aggressively unregister any Service Workers on localhost to prevent HMR/socket interference.
+    (function () {
+      try {
+        var isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (isLocalhost && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            if (regs && regs.length) {
+              console.log('🧹 Dev safety: unregistering existing Service Workers on localhost', regs.length);
+              regs.forEach(function (r) { r.unregister(); });
+              // Also clear any caches created by previous SW to avoid stale assets
+              if (window.caches && caches.keys) {
+                caches.keys().then(function (keys) {
+                  keys.forEach(function (k) { caches.delete(k); });
+                });
+              }
+            }
+          }).catch(function (e) {
+            console.warn('SW cleanup failed', e);
+          });
+        }
+      } catch (e) {
+        console.warn('SW cleanup guard error', e);
+      }
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/js/index-C5Q7yg4I.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/js/crypto-vendor-6SweTiUa.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/redux-vendor-DjMjAQeN.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/vendor-CYuZ4Rju.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/react-vendor-CkwzODOM.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/http-vendor-CGezHyns.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/ai-services-DwhuoFz6.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/utils-vendor-DdzzgJdA.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/core-pages-DCtNejzV.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/valuation-engine-DDRmd6In.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/analytics-engine-CKVYLoyL.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/charts-vendor-DhK2obgU.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/financial-pages-Cw8fHGqR.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-audit-trail-version-control-DINGl7fc.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-auth-DqOJ4BOT.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-data-room-automation.jsx-_HAghRe5.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-deal-intake-wizard-BD9GJzLc.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-settings-DlLYBYPc.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-portfolio-operations-hub.jsx-C0B0YIis.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-exit-readiness-pack-C5fy2oBJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-diligence-hub-Den8R0PT.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-exit-readiness-pack.jsx-C1rJlSLe.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/animation-vendor-CcRJdpUk.js">
+  <link rel="modulepreload" crossorigin href="/assets/js/page-fund-administration-BwwHLrb4.js">
+  <link rel="stylesheet" crossorigin href="/assets/css/core-pages-CfW4YQ68.css">
+  <link rel="stylesheet" crossorigin href="/assets/css/index-0fPnokuV.css">
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div class="dhiwise-code" id="root"></div>
+  
+  <!-- Service Worker Registration -->
+  <script>
+    // Register SW only in production builds. In dev, we already unregister above to protect HMR/WebSocket.
+    (function () {
+      try {
+        var isProd = !(
+          location.hostname === 'localhost' ||
+          location.hostname === '127.0.0.1' ||
+          location.port === '4014'
+        );
+        if (isProd && 'serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js')
+              .then(function (registration) {
+                console.log('✅ Service Worker registered successfully:', registration.scope);
+              })
+              .catch(function (err) {
+                console.warn('SW registration failed:', err);
+              });
+          });
+        } else {
+          console.log('🧪 Dev mode detected: skipping Service Worker registration');
+        }
+      } catch (e) {
+        console.warn('SW registration guard error', e);
+      }
+    })();
+  </script>
+</body>
+
+</html>

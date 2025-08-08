@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>CPP DealLab - Health Check</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .status {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .info {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .metric {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .metric-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 0.25rem;
+        }
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .phase-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status">✅</div>
+        <div class="title">
+            CPP DealLab is Healthy
+            <span class="phase-badge">Phase 5 Ready</span>
+        </div>
+        <div class="info">
+            All systems operational • Production deployment successful
+        </div>
+        
+        <div class="metrics">
+            <div class="metric">
+                <div class="metric-label">Status</div>
+                <div class="metric-value">Online</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Version</div>
+                <div class="metric-value">1.0.0</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Environment</div>
+                <div class="metric-value">Production</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Features</div>
+                <div class="metric-value">Phase 5 Active</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">3D Support</div>
+                <div class="metric-value" id="webgl-support">Checking...</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">VR Support</div>
+                <div class="metric-value" id="vr-support">Checking...</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Last Updated</div>
+                <div class="metric-value" id="timestamp"></div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Response Time</div>
+                <div class="metric-value" id="response-time">< 100ms</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Check WebGL support
+        try {
+            const canvas = document.createElement('canvas');
+            const webglSupported = !!(window.WebGLRenderingContext && canvas.getContext('webgl'));
+            document.getElementById('webgl-support').textContent = webglSupported ? 'Available' : 'Not Available';
+        } catch (e) {
+            document.getElementById('webgl-support').textContent = 'Not Available';
+        }
+        
+        // Check VR support
+        if (navigator.xr) {
+            navigator.xr.isSessionSupported('immersive-vr').then((supported) => {
+                document.getElementById('vr-support').textContent = supported ? 'Available' : 'Not Available';
+            }).catch(() => {
+                document.getElementById('vr-support').textContent = 'Not Available';
+            });
+        } else {
+            document.getElementById('vr-support').textContent = 'Not Available';
+        }
+        
+        // Measure and display response time
+        const startTime = performance.now();
+        window.addEventListener('load', () => {
+            const loadTime = Math.round(performance.now() - startTime);
+            document.getElementById('response-time').textContent = `${loadTime}ms`;
+        });
+    </script>
+</body>
+</html>
