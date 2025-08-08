@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
+import { CompactTable } from '../../../components/ui';
 import { DollarSign, Scale, TrendingUp } from 'lucide-react';
 
 export default function ValuationIntelligenceHub({ sector }) {
@@ -18,38 +19,18 @@ export default function ValuationIntelligenceHub({ sector }) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="overflow-x-auto border rounded-lg">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Metric</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Sector Avg</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">P25</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">P75</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Trend</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {multiples.map(m => (
-                <tr key={m.metric} className="hover:bg-muted/50">
-                  <td className="px-4 py-3 text-sm font-medium text-foreground">{m.metric}</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{m.sectorAvg}x</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{m.p25}x</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{m.p75}x</td>
-                  <td className="px-4 py-3 text-sm">
-                    <span className={`px-2 py-0.5 rounded ${
-                      m.trend === 'up' ? 'bg-success/10 text-green-800' :
-                      m.trend === 'down' ? 'bg-destructive/10 text-red-800' :
-                      'bg-muted text-foreground'
-                    }`}>
-                      {m.trend.toUpperCase()}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <CompactTable
+          columns={[
+            { header: 'Metric', key: 'metric' },
+            { header: 'Sector Avg', key: 'sectorAvg', render: (v) => `${v}x` },
+            { header: 'P25', key: 'p25', render: (v) => `${v}x` },
+            { header: 'P75', key: 'p75', render: (v) => `${v}x` },
+            { header: 'Trend', key: 'trend', render: (v) => (
+              <span className={`px-2 py-0.5 rounded ${v === 'up' ? 'bg-success/10 text-green-800' : v === 'down' ? 'bg-destructive/10 text-red-800' : 'bg-muted text-foreground'}`}>{String(v).toUpperCase()}</span>
+            ) },
+          ]}
+          rows={multiples}
+        />
         <div className="mt-4 text-sm text-muted-foreground flex items-center">
           <DollarSign className="h-4 w-4 mr-2 text-emerald-600" />
           Real-time benchmarking of valuation bands with percentile context and directional signals.

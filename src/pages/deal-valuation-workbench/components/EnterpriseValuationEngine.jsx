@@ -250,7 +250,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
     <div className="space-y-8">
       {/* DCF Results Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-primary mb-1">Enterprise Value</div>
           <div className="text-2xl font-bold text-blue-900">
             ${(calculateDCF.enterpriseValue / 1000).toFixed(1)}B
@@ -260,7 +260,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-success/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-success mb-1">Equity Value</div>
           <div className="text-2xl font-bold text-green-900">
             ${(calculateDCF.equityValue / 1000).toFixed(1)}B
@@ -270,7 +270,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-primary mb-1">Terminal Value</div>
           <div className="text-2xl font-bold text-purple-900">
             ${(calculateDCF.terminalValue / 1000).toFixed(1)}B
@@ -280,7 +280,7 @@ const EnterpriseDCFEngine = ({ modelData, onUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-warning mb-1">WACC</div>
           <div className="text-2xl font-bold text-orange-900">
             {(calculateDCF.waccResult.wacc * 100).toFixed(1)}%

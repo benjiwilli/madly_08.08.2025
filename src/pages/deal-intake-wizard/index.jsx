@@ -7,7 +7,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useDeals } from '../../hooks/useDeals';
 import { useToast } from '../../components/ui/Toast';
 import { useSessionSecurity } from '../../hooks/useSessionSecurity';
-import { Button, Breadcrumb, QuickActionToolbar, Card, CardContent, CardHeader, CardTitle, Badge } from '../../components/ui';
+import { Button, Breadcrumb, QuickActionToolbar, Card, CardContent, CardHeader, CardTitle, Badge, MetricCard, AlertRow } from '../../components/ui';
 import PageToolbar from '../../components/layout/PageToolbar';
 import Input from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
@@ -646,7 +646,7 @@ export function DealIntakeWizard() {
                       onChange={handleDealDataChange}
                       placeholder="e.g., Beverly Hills Aesthetics Acquisition"
                       required
-                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                       className={`h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
                         !dealData?.name || dealData.name.trim().length < 2 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
                       }`}
                       aria-describedby={(!dealData?.name || dealData.name.trim().length < 2) ? 'deal-name-error' : undefined}
@@ -669,7 +669,7 @@ export function DealIntakeWizard() {
                       onChange={handleDealDataChange}
                       placeholder="e.g., Beverly Hills Medical Spa"
                       required
-                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                       className={`h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
                         !dealData?.target_company || dealData.target_company.trim().length < 2 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
                       }`}
                       aria-describedby={(!dealData?.target_company || dealData.target_company.trim().length < 2) ? 'target-company-error' : undefined}
@@ -691,7 +691,7 @@ export function DealIntakeWizard() {
                       value={dealData?.location}
                       onChange={handleDealDataChange}
                       placeholder="e.g., Beverly Hills, CA"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                       className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
 
@@ -705,7 +705,7 @@ export function DealIntakeWizard() {
                       value={dealData?.sector}
                       onChange={(value) => handleDealDataChange({ target: { name: 'sector', value } })}
                       options={sectorOptions}
-                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                       className={`h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
                         !dealData?.sector || dealData.sector.trim().length === 0 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
                       }`}
                       aria-describedby={(!dealData?.sector || dealData.sector.trim().length === 0) ? 'sector-error' : undefined}
@@ -727,7 +727,7 @@ export function DealIntakeWizard() {
                       value={dealData?.deal_type}
                       onChange={(value) => handleDealDataChange({ target: { name: 'deal_type', value } })}
                       options={dealTypeOptions}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                       className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
 
@@ -741,7 +741,7 @@ export function DealIntakeWizard() {
                       value={dealData?.priority}
                       onChange={(value) => handleDealDataChange({ target: { name: 'priority', value } })}
                       options={priorityOptions}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                       className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -749,7 +749,7 @@ export function DealIntakeWizard() {
             </Card>
 
             {/* Financial Information */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-8">
+            <Card className="border-0 shadow-sm rounded-2xl mb-8">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-accent/10 rounded-lg">
@@ -772,7 +772,7 @@ export function DealIntakeWizard() {
                       value={dealData?.deal_size_usd}
                       onChange={handleDealDataChange}
                       placeholder="15000000"
-                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                      className={`h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
                         !dealData?.deal_size_usd || dealData.deal_size_usd.trim().length === 0 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
                       }`}
                       aria-describedby={(!dealData?.deal_size_usd || dealData.deal_size_usd.trim().length === 0) ? 'deal-size-error' : undefined}
@@ -795,7 +795,7 @@ export function DealIntakeWizard() {
                       value={dealData?.expected_irr}
                       onChange={handleDealDataChange}
                       placeholder="25"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
 
@@ -810,7 +810,7 @@ export function DealIntakeWizard() {
                       value={dealData?.equity_contribution}
                       onChange={handleDealDataChange}
                       placeholder="6000000"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
 
@@ -825,7 +825,7 @@ export function DealIntakeWizard() {
                       value={dealData?.debt_financing}
                       onChange={handleDealDataChange}
                       placeholder="9000000"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
 
@@ -840,7 +840,7 @@ export function DealIntakeWizard() {
                       value={dealData?.hold_period}
                       onChange={handleDealDataChange}
                       placeholder="5"
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
 
@@ -854,7 +854,7 @@ export function DealIntakeWizard() {
                       type="date"
                       value={dealData?.expected_close_date}
                       onChange={handleDealDataChange}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -885,7 +885,7 @@ export function DealIntakeWizard() {
                       value={dealData?.status}
                       onChange={(value) => handleDealDataChange({ target: { name: 'status', value } })}
                       options={statusOptions}
-                      className="h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      className="h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200"
                     />
                   </div>
 
@@ -899,7 +899,7 @@ export function DealIntakeWizard() {
                       value={dealData?.source}
                       onChange={handleDealDataChange}
                       placeholder="e.g., Investment Bank, Direct Outreach, Referral"
-                      className={`h-12 rounded-lg border-border/50 bg-background/50 backdrop-blur-sm focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
+                      className={`h-12 rounded-lg border-border/50 bg-background focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 ${
                         !dealData?.source || dealData.source.trim().length === 0 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
                       }`}
                       aria-describedby={(!dealData?.source || dealData.source.trim().length === 0) ? 'source-error' : undefined}
@@ -921,7 +921,7 @@ export function DealIntakeWizard() {
                       value={dealData?.description}
                       onChange={handleDealDataChange}
                       rows={4}
-                      className={`w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 backdrop-blur-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none ${
+                      className={`w-full px-4 py-3 rounded-lg border border-border/50 bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none ${
                         !dealData?.description || dealData.description.trim().length < 10 ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
                       }`}
                       placeholder="Brief description of the target company and opportunity..."
@@ -978,7 +978,7 @@ export function DealIntakeWizard() {
               </Card>
             )}
             
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-8">
+            <Card className="border-0 shadow-sm rounded-2xl mb-8">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-accent/10 rounded-lg">
@@ -1001,7 +1001,7 @@ export function DealIntakeWizard() {
             </Card>
 
             {/* Upload Guidelines - Enhanced */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
+            <Card className="border-0 shadow-sm rounded-2xl">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-primary/10 rounded-lg">
@@ -1193,8 +1193,8 @@ export function DealIntakeWizard() {
                         <span>Processing {financialFiles.length} file{financialFiles.length !== 1 ? 's' : ''}</span>
                         <span>AI Engine: GPT-4 Financial Analysis</span>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                        <div className="bg-gradient-to-r from-primary to-purple-600 h-2 rounded-full animate-pulse" style={{width: '75%'}}></div>
+                      <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
+                        <div className="bg-primary h-2 rounded-full animate-pulse" style={{width: '75%'}}></div>
                       </div>
                     </div>
                   </div>
@@ -1237,7 +1237,7 @@ export function DealIntakeWizard() {
             )}
 
             {processingStatus === 'idle' && financialFiles.length > 0 && (
-              <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm">
+            <Card className="border-0 shadow-sm rounded-2xl">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     <Brain className="w-5 h-5 text-primary" />
@@ -1251,7 +1251,7 @@ export function DealIntakeWizard() {
                   </p>
                   <Button
                     onClick={() => performAIExtraction(financialFiles)}
-                    className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                    className="bg-primary hover:bg-primary/90"
                   >
                     <Brain className="w-4 h-4 mr-2" />
                     Start AI Analysis
@@ -1301,7 +1301,7 @@ export function DealIntakeWizard() {
             </div>
 
             {/* Mapping Controls */}
-            <Card className="border-0 shadow-subtle bg-card/80 backdrop-blur-sm mb-6">
+            <Card className="border-0 shadow-sm rounded-2xl mb-6">
               <CardHeader className="pb-6">
                 <CardTitle className="flex items-center gap-3 text-xl font-semibold">
                   <div className="p-2 bg-primary/10 rounded-lg">
@@ -1565,18 +1565,18 @@ export function DealIntakeWizard() {
                 <CardContent className="pt-0 p-4">
                   <div className="space-y-4">
                     {aiInsights?.slice(0, 3).map((insight, index) => (
-                      <div key={index} className="flex items-start gap-4 p-4 bg-gradient-to-r from-muted/40 to-muted/20 rounded-lg border border-border/30">
-                        <div className={`w-3 h-3 rounded-full mt-2 flex-shrink-0 ${
-                          insight.impact === 'positive' ? 'bg-success/50' : 'bg-destructive/50'
-                        }`}></div>
-                        <div className="flex-1">
-                          <h4 className="font-semibold text-foreground mb-1">{insight.title}</h4>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{insight.description}</p>
-                        </div>
-                        <Badge variant={insight.impact === 'positive' ? 'default' : 'destructive'} className="text-xs">
-                          {insight.impact}
-                        </Badge>
-                      </div>
+                      <AlertRow
+                        key={index}
+                        color={insight.impact === 'positive' ? 'success' : 'destructive'}
+                        title={insight.title}
+                        meta={insight.description}
+                        trailing={
+                          <Badge variant={insight.impact === 'positive' ? 'default' : 'destructive'} className="text-xs">
+                            {insight.impact}
+                          </Badge>
+                        }
+                        className="border border-border/30 rounded-lg"
+                      />
                     ))}
                   </div>
                 </CardContent>
@@ -1603,7 +1603,7 @@ export function DealIntakeWizard() {
         return (
           <div className="text-center space-y-8 max-w-2xl mx-auto">
             <div className="relative">
-              <div className="w-24 h-24 bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-24 h-24 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <CheckCircle className="w-12 h-12 text-success" />
               </div>
               <div className="absolute -top-2 -right-2 w-6 h-6 bg-success/50 rounded-full animate-pulse"></div>
@@ -1690,7 +1690,7 @@ export function DealIntakeWizard() {
 
   return (
     // Phase C: ensure dashboard-root scope so focus-visible tokens apply
-    <div className="dashboard-root min-h-screen bg-gradient-to-br from-background via-background to-muted/20" role="document" aria-label="Deal Intake document">
+    <div className="dashboard-root min-h-screen bg-background" role="document" aria-label="Deal Intake document">
       <div className="max-w-7xl mx-auto padding-rhythm-lg">
         {/* Live region for screen reader announcements */}
         <div id="sr-live-region" className="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -1745,10 +1745,24 @@ export function DealIntakeWizard() {
           className="rounded-md"
         />
 
+        {/* KPI band */}
+        <div className="mb-6">
+          <div className="surface">
+            <div className="rhythm-card">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <MetricCard label="Quality Score" value={`${dataQualityScore}%`} />
+                <MetricCard label="Completion" value={`${completionProgress}%`} />
+                <MetricCard label="Files" value={String(financialFiles.length)} />
+                <MetricCard label="Step" value={`${currentStep}/7`} />
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Enhanced Top Bar Quick Actions with Full Functionality */}
         {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
         <div className="mb-6 p-6" role="region" aria-label="Deal intake quick actions">
-          <div className="flex items-center justify-between gap-6 rounded-2xl border border-border bg-card/60 px-6 py-4 shadow-sm">
+          <div className="flex items-center justify-between gap-6 rounded-2xl surface px-6 py-4 shadow-sm">
             <div className="flex items-center gap-6">
               {quickActions.map((action) => {
                 const reached = currentStep >= action.targetStep;
@@ -1861,9 +1875,9 @@ export function DealIntakeWizard() {
 
         {/* Enhanced Progress Steps - now interactive and keyboard accessible */}
         {/* Hiding the duplicate horizontal step navigation to remove extra bar */}
-        {false && currentStep <= 7 && (
+            {false && currentStep <= 7 && (
           <div className="mb-12" role="region" aria-label="Deal intake progress">
-            <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-6 shadow-subtle">
+            <div className="surface rounded-2xl p-6 shadow-subtle">
               <nav aria-label="Deal intake steps" className="flex items-center justify-between">
                 {steps.map((step, index) => {
                   const reached = currentStep >= step.id;
@@ -1908,11 +1922,11 @@ export function DealIntakeWizard() {
                       </div>
                       {index < steps.length - 1 && (
                         <div className="flex-1 mx-4 mt-7">
-                          <div className={`h-0.5 rounded-full transition-all duration-500 ${
-                            currentStep > step.id 
-                              ? 'bg-gradient-to-r from-primary to-accent' 
-                              : 'bg-border/50'
-                          }`} />
+                       <div className={`h-0.5 rounded-full transition-all duration-500 ${
+                         currentStep > step.id 
+                               ? 'bg-primary' 
+                               : 'bg-border/50'
+                           }`} />
                         </div>
                       )}
                     </div>
@@ -1925,7 +1939,7 @@ export function DealIntakeWizard() {
         
         {/* Step Content wrapped in surface */}
         {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
-        <div className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 lg:p-6 shadow-sm" role="region" aria-label="Deal intake step content">
+        <div className="surface rounded-2xl p-6 lg:p-6 shadow-sm" role="region" aria-label="Deal intake step content">
           {useNonLinearFlow ? (
             <NonLinearDealFlow
               dealData={{
@@ -1948,7 +1962,7 @@ export function DealIntakeWizard() {
         {currentStep <= 7 && currentStep !== 8 && (
           <>
             {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
-            <div className="flex justify-between items-center mt-12 p-6 bg-card/40 backdrop-blur-sm border border-border/30 rounded-2xl" role="region" aria-label="Deal intake navigation">
+            <div className="flex justify-between items-center mt-12 p-6 surface rounded-2xl" role="region" aria-label="Deal intake navigation">
             <Button
               variant="outline"
               onClick={() => setCurrentStep((s) => Math.max(1, s - 1))}

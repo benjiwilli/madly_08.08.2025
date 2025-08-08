@@ -305,7 +305,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
     <div className="space-y-8">
       {/* Market Intelligence Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-primary mb-1">Market Sentiment</div>
           <div className="text-2xl font-bold text-blue-900">{aiInsights.marketSentiment}</div>
           <div className="text-xs text-blue-500 mt-1">
@@ -313,7 +313,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-success/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-success mb-1">Deal Environment</div>
           <div className="text-2xl font-bold text-green-900">
             {marketConditionsImpact.recommendation}
@@ -323,7 +323,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-primary mb-1">Industry Growth</div>
           <div className="text-2xl font-bold text-purple-900">
             {(industryAnalysis.growthRate * 100).toFixed(1)}%
@@ -333,7 +333,7 @@ const MarketIntelligenceHub = ({ modelData, onInsightUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-warning mb-1">Peer EV/EBITDA</div>
           <div className="text-2xl font-bold text-orange-900">
             {comparableAnalysis.peerMetrics.avgEvEbitda.toFixed(1)}x

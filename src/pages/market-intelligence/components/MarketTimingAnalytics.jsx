@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
+import { CompactTable } from '../../../components/ui';
 import { Clock, LineChart, Calendar, AlertCircle } from 'lucide-react';
 
 export default function MarketTimingAnalytics({ sector, timeframe }) {
@@ -33,35 +34,18 @@ export default function MarketTimingAnalytics({ sector, timeframe }) {
                 Interpretation: Higher score indicates more favorable closing conditions over selected horizon.
               </div>
             </div>
-            <div className="mt-4 overflow-x-auto border rounded-lg">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Signal</th>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Score</th>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Impact</th>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Detail</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {signals.map(s => (
-                    <tr key={s.name} className="hover:bg-muted/50">
-                      <td className="px-4 py-3 text-sm font-medium text-foreground">{s.name}</td>
-                      <td className="px-4 py-3 text-sm text-foreground">{(s.score * 100).toFixed(0)}</td>
-                      <td className="px-4 py-3 text-sm">
-                        <span className={`px-2 py-0.5 rounded ${
-                          s.impact === 'high' ? 'bg-success/10 text-green-800' :
-                          s.impact === 'medium' ? 'bg-warning/10 text-yellow-800' :
-                          'bg-muted text-foreground'
-                        }`}>
-                          {s.impact.toUpperCase()}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 text-sm text-foreground">{s.detail}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="mt-4">
+              <CompactTable
+                columns={[
+                  { header: 'Signal', key: 'name' },
+                  { header: 'Score', key: 'score', render: (v) => (Number(v) * 100).toFixed(0) },
+                  { header: 'Impact', key: 'impact', render: (v) => (
+                    <span className={`px-2 py-0.5 rounded ${v === 'high' ? 'bg-success/10 text-green-800' : v === 'medium' ? 'bg-warning/10 text-yellow-800' : 'bg-muted text-foreground'}`}>{String(v).toUpperCase()}</span>
+                  ) },
+                  { header: 'Detail', key: 'detail' },
+                ]}
+                rows={signals}
+              />
             </div>
           </div>
           <div className="space-y-3">

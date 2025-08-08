@@ -318,7 +318,7 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
     <div className="space-y-8">
       {/* LBO Summary Dashboard */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-success/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-success mb-1">Target IRR</div>
           <div className="text-2xl font-bold text-green-900">
             {(lboModel.returns.irr * 100).toFixed(1)}%
@@ -328,7 +328,7 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-primary mb-1">MOIC</div>
           <div className="text-2xl font-bold text-blue-900">
             {lboModel.returns.moic.toFixed(1)}x
@@ -338,7 +338,7 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-primary mb-1">Entry Multiple</div>
           <div className="text-2xl font-bold text-purple-900">
             {(lboSettings.entryValuation / (operationalProjections.revenue[0] * operationalProjections.ebitdaMargin[0])).toFixed(1)}x
@@ -348,7 +348,7 @@ const EnterpriseLBOSuite = ({ modelData, onLBOUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-warning mb-1">Exit Multiple</div>
           <div className="text-2xl font-bold text-orange-900">
             {exitAssumptions.exitMultiple.toFixed(1)}x

@@ -7,7 +7,10 @@ const mockNavigate = jest.fn();
 const mockLocation = { pathname: '/dashboard' };
 
 jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
+  __esModule: true,
+  // Avoid requireActual in ESM; provide only used members
+  BrowserRouter: ({ children }) => children,
+  Link: ({ children, to, ...props }) => <a href={to} {...props}>{children}</a>,
   useNavigate: () => mockNavigate,
   useLocation: () => mockLocation,
 }));
@@ -63,5 +66,21 @@ describe('Navigation Links', () => {
         expect(href).not.toMatch(/^https?:\/\//);
       }
     });
+  });
+
+  it('collapses sidebar by default on small screens', () => {
+    const originalInnerWidth = global.innerWidth;
+    Object.defineProperty(global, 'innerWidth', { writable: true, configurable: true, value: 600 });
+
+    render(
+      <BrowserRouter>
+        <Sidebar />
+      </BrowserRouter>
+    );
+
+    const container = screen.getByLabelText('Main navigation')?.parentElement;
+    expect(container?.className).toMatch(/w-16/);
+
+    Object.defineProperty(global, 'innerWidth', { writable: true, configurable: true, value: originalInnerWidth });
   });
 }); 

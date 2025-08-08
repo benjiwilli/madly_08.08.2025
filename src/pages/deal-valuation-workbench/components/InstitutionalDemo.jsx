@@ -167,26 +167,26 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
 
   if (!isRunning && currentStep === 0) {
     return (
-      <div className="bg-gradient-to-br from-blue-600 to-purple-700 text-white rounded-xl p-8 text-center">
+      <div className="surface rounded-xl p-8 text-center">
         <div className="mb-6">
-          <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-2xl">🚀</span>
           </div>
-          <h2 className="text-2xl font-bold mb-2">Institutional Suite Demo</h2>
-          <p className="text-blue-100">
+          <h2 className="text-2xl font-bold mb-2 text-foreground">Institutional Suite Demo</h2>
+          <p className="text-muted-foreground">
             Experience enterprise-grade financial modeling capabilities in action
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
           {demoSteps.map((step, index) => (
-            <div key={index} className="bg-white/10 rounded-lg p-4 text-left">
-              <h3 className="font-semibold mb-2">{step.title}</h3>
-              <p className="text-sm text-blue-100 mb-3">{step.description}</p>
+            <div key={index} className="bg-muted/50 rounded-lg p-4 text-left">
+              <h3 className="font-semibold mb-2 text-foreground">{step.title}</h3>
+              <p className="text-sm text-muted-foreground mb-3">{step.description}</p>
               <ul className="text-xs space-y-1">
                 {step.highlights.map((highlight, i) => (
                   <li key={i} className="flex items-center">
-                    <div className="w-1 h-1 bg-blue-300 rounded-full mr-2"></div>
+                    <div className="w-1 h-1 bg-primary/40 rounded-full mr-2"></div>
                     {highlight}
                   </li>
                 ))}
@@ -197,7 +197,7 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
 
         <button
           onClick={startDemo}
-          className="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary/5 transition-colors"
+          className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:opacity-90 transition-colors"
         >
           Start Interactive Demo
         </button>
@@ -210,7 +210,7 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
     const progress = ((currentStep + 1) / demoSteps.length) * 100;
 
     return (
-      <div className="bg-white rounded-xl border border-border p-8">
+      <div className="surface rounded-xl p-8">
         {/* Demo Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
@@ -265,9 +265,9 @@ const InstitutionalDemo = ({ onStartDemo, onEndDemo }) => {
           </div>
 
           {/* Component Preview */}
-          <div className="bg-gradient-to-r from-gray-100 to-gray-200 rounded-lg p-8 text-center">
+          <div className="surface rounded-lg p-8 text-center">
             <div className="animate-pulse">
-              <div className="w-full h-40 bg-white rounded-lg shadow-sm flex items-center justify-center">
+              <div className="w-full h-40 bg-background rounded-lg border border-border flex items-center justify-center">
                 <div className="text-center">
                   <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">

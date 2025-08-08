@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { MetricCard, AlertRow } from '../../components/ui';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import QuickActionToolbar from '../../components/ui/QuickActionToolbar';
 import PageToolbar from '../../components/layout/PageToolbar';
@@ -357,6 +358,22 @@ const IntegrationMilestoneTracker = () => {
 
         {viewMode === 'dashboard' ? (
           <div className="surface rounded-lg p-6">
+            {/* KPI band */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <MetricCard label="Active Integrations" value={String(dashboardData.activeIntegrations)} />
+              <MetricCard label="Completed Milestones" value={String(dashboardData.completedMilestones)} />
+              <MetricCard label="At-Risk" value={String(dashboardData.atRiskMilestones)} />
+              <MetricCard label="Avg Completion" value={`${dashboardData.avgCompletion}%`} />
+            </div>
+            {/* Recent Activity as AlertRow */}
+            <div className="mb-6">
+              <div className="text-sm font-semibold mb-2">Recent Activity</div>
+              <div className="space-y-2">
+                {dashboardData.recentActivity.map((a) => (
+                  <AlertRow key={a.id} color={a.type === 'completed' ? 'success' : a.type === 'at-risk' ? 'warning' : 'info'} title={`${a.title} — ${a.company}`} meta={a.description} />
+                ))}
+              </div>
+            </div>
             <IntegrationDashboard dashboardData={dashboardData} />
           </div>
         ) : (

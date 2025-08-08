@@ -145,7 +145,7 @@ function QuickStatsBar({ deal = {}, rightContent = null }) {
         {/* Financial Metrics - Horizontal layout for better prominence */}
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
           {/* Enterprise Value */}
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950/50 dark:to-blue-900/50 p-4 rounded-lg border border-primary/20 dark:border-blue-800">
+          <div className="surface p-4 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <Icon name="DollarSign" size={14} className="text-primary" />
               <span className="text-xs font-medium text-primary dark:text-blue-300 uppercase tracking-wide">
@@ -158,7 +158,7 @@ function QuickStatsBar({ deal = {}, rightContent = null }) {
           </div>
           
           {/* Equity Value */}
-          <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950/50 dark:to-green-900/50 p-4 rounded-lg border border-success/20 dark:border-green-800">
+          <div className="surface p-4 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <Icon name="Target" size={14} className="text-success" />
               <span className="text-xs font-medium text-success dark:text-green-300 uppercase tracking-wide">
@@ -171,7 +171,7 @@ function QuickStatsBar({ deal = {}, rightContent = null }) {
           </div>
           
           {/* EBITDA */}
-          <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950/50 dark:to-purple-900/50 p-4 rounded-lg border border-purple-200 dark:border-purple-800">
+          <div className="surface p-4 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <Icon name="TrendingUp" size={14} className="text-primary" />
               <span className="text-xs font-medium text-purple-700 dark:text-purple-300 uppercase tracking-wide">
@@ -184,7 +184,7 @@ function QuickStatsBar({ deal = {}, rightContent = null }) {
           </div>
           
           {/* Multiple */}
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-950/50 dark:to-orange-900/50 p-4 rounded-lg border border-orange-200 dark:border-orange-800">
+          <div className="surface p-4 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <Icon name="Calculator" size={14} className="text-warning" />
               <span className="text-xs font-medium text-orange-700 dark:text-orange-300 uppercase tracking-wide">
@@ -197,7 +197,7 @@ function QuickStatsBar({ deal = {}, rightContent = null }) {
           </div>
           
           {/* EBITDA Margin */}
-          <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-950/50 dark:to-indigo-900/50 p-4 rounded-lg border border-indigo-200 dark:border-indigo-800">
+          <div className="surface p-4 rounded-lg">
             <div className="flex items-center gap-2 mb-2">
               <Icon name="Percent" size={14} className="text-primary" />
               <span className="text-xs font-medium text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">

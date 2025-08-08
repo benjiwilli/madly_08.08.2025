@@ -10,7 +10,7 @@ const EnhancedAnalyticsPanel = ({
 
   if (!riskAnalysis && !validationResults && !workingCapitalAnalysis) {
     return (
-      <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-6">
+  <div className="surface rounded-xl p-6">
         <div className="flex items-center justify-center h-32">
           <div className="text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-2"></div>
@@ -22,7 +22,7 @@ const EnhancedAnalyticsPanel = ({
   }
 
   return (
-    <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl">
+  <div className="surface rounded-xl">
       {/* Tab Navigation */}
       <div className="border-b border-border/50">
         <div className="flex space-x-1 p-1">

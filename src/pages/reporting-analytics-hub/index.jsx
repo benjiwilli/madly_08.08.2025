@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, Suspense, lazy } from 'react';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import QuickActionToolbar from '../../components/ui/QuickActionToolbar';
 import ReportTemplateLibrary from './components/ReportTemplateLibrary';
@@ -7,20 +7,12 @@ import DataSourcePanel from './components/DataSourcePanel';
 import SavedReportsLibrary from './components/SavedReportsLibrary';
 import ReportExportDialog from './components/ReportExportDialog';
 
-// Enhanced Analytics Components
-import AdvancedAnalytics from '../../components/analytics/AdvancedAnalytics';
-import InteractiveAnalyticsDashboard from '../../components/analytics/InteractiveAnalyticsDashboard';
-import InteractiveDashboardBuilder from '../../components/analytics/InteractiveDashboardBuilder';
-import DataConnectivityHub from '../../components/analytics/DataConnectivityHub';
-import AdvancedFilterDrillDown from '../../components/analytics/AdvancedFilterDrillDown';
-import { 
-  WaterfallChart, 
-  BridgeChart, 
-  TornadoChart, 
-  RiskReturnChart, 
-  ValueCreationChart,
-  FinancialPerformanceDashboard 
-} from '../../components/charts/AdvancedFinancialCharts';
+// Defer heavy analytics modules until the relevant tab is active
+const AdvancedAnalytics = lazy(() => import('../../components/analytics/AdvancedAnalytics'));
+const InteractiveAnalyticsDashboard = lazy(() => import('../../components/analytics/InteractiveAnalyticsDashboard'));
+const InteractiveDashboardBuilder = lazy(() => import('../../components/analytics/InteractiveDashboardBuilder'));
+const DataConnectivityHub = lazy(() => import('../../components/analytics/DataConnectivityHub'));
+const AdvancedFilterDrillDown = lazy(() => import('../../components/analytics/AdvancedFilterDrillDown'));
 
 import Button from '../../components/ui/Button';
 import PageScaffold from '../../components/layout/PageScaffold';
@@ -33,8 +25,9 @@ const ReportingAnalyticsHub = () => {
   const [selectedReport, setSelectedReport] = useState(null);
   const [activeFilters, setActiveFilters] = useState({});
   const [leftPanelView, setLeftPanelView] = useState('templates'); // 'templates' or 'saved'
-  const [isLeftPanelCollapsed, setIsLeftPanelCollapsed] = useState(false);
-  const [isRightPanelCollapsed, setIsRightPanelCollapsed] = useState(false);
+  // Start collapsed by default so canvas dominates (can be toggled open)
+  const [isLeftPanelCollapsed, setIsLeftPanelCollapsed] = useState(true);
+  const [isRightPanelCollapsed, setIsRightPanelCollapsed] = useState(true);
   const [exportDialogOpen, setExportDialogOpen] = useState(false);
   const [currentReport, setCurrentReport] = useState(null);
   
@@ -155,6 +148,7 @@ const ReportingAnalyticsHub = () => {
               { key: 'export', label: 'Export', icon: 'Download', onClick: handleOpenExportDialog },
             ]}
             secondaryActions={[
+              { key: 'add-chart', label: 'Add Chart', icon: 'BarChart3', onClick: () => handleAddChart({ type: 'line' }) },
               { key: 'share', label: 'Share', icon: 'Share2', onClick: () => alert('Share link copied') },
               { key: 'filters', label: 'Filters', icon: 'Filter', onClick: () => alert('Open global filters') },
             ]}
@@ -174,7 +168,7 @@ const ReportingAnalyticsHub = () => {
       {activeView === 'reports' && (
         <div className="grid grid-cols-12 gap-6">
           {/* Left Panel - Templates/Saved Reports */}
-          <div className={`col-span-12 md:col-span-4 lg:col-span-3 transition-all duration-300`}>
+          <div className={`col-span-12 md:col-span-4 lg:col-span-3 transition-all duration-200`}>
             <div className="surface h-full overflow-hidden">
               <div className="flex items-center justify-between p-4 border-b border-border">
                 <div className="flex items-center gap-2">
@@ -284,59 +278,64 @@ const ReportingAnalyticsHub = () => {
 
       {/* Advanced Analytics View */}
       {activeView === 'analytics' && (
-        <div className="space-y-6">
-          {/* Enhanced Filtering */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <span>Advanced Filtering & Analysis</span>
-                <Badge variant="secondary">
-                  {filteredData.length} records
-                </Badge>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <AdvancedFilterDrillDown
-                data={sampleData}
-                onDataFiltered={handleDataFiltered}
-                onDrillDown={handleDrillDown}
-              />
-            </CardContent>
-          </Card>
-
-          {/* Advanced Analytics Dashboard */}
-          <AdvancedAnalytics />
-        </div>
+        <Suspense fallback={<div className="text-xs text-muted-foreground p-4">Loading analytics…</div>}>
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <span>Advanced Filtering & Analysis</span>
+                  <Badge variant="secondary">
+                    {filteredData.length} records
+                  </Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <AdvancedFilterDrillDown
+                  data={sampleData}
+                  onDataFiltered={handleDataFiltered}
+                  onDrillDown={handleDrillDown}
+                />
+              </CardContent>
+            </Card>
+            <AdvancedAnalytics />
+          </div>
+        </Suspense>
       )}
 
       {/* Interactive Dashboards View */}
       {activeView === 'dashboards' && (
-        <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Real-Time Analytics Dashboard</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <InteractiveAnalyticsDashboard 
-                dealId={null}
-                userId="demo-user"
-                embedded={true}
-              />
-            </CardContent>
-          </Card>
-        </div>
+        <Suspense fallback={<div className="text-xs text-muted-foreground p-4">Loading dashboard…</div>}>
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Real-Time Analytics Dashboard</CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <InteractiveAnalyticsDashboard 
+                  dealId={null}
+                  userId="demo-user"
+                  embedded={true}
+                />
+              </CardContent>
+            </Card>
+          </div>
+        </Suspense>
       )}
 
       {/* Dashboard Builder View */}
       {activeView === 'builder' && (
-        <div className="h-[calc(100vh-200px)]">
-          <InteractiveDashboardBuilder />
-        </div>
+        <Suspense fallback={<div className="text-xs text-muted-foreground p-4">Loading builder…</div>}>
+          <div className="h-[calc(100vh-200px)]">
+            <InteractiveDashboardBuilder />
+          </div>
+        </Suspense>
       )}
 
       {/* Data Connectivity View */}
       {activeView === 'connectivity' && (
-        <DataConnectivityHub />
+        <Suspense fallback={<div className="text-xs text-muted-foreground p-4">Loading data sources…</div>}>
+          <DataConnectivityHub />
+        </Suspense>
       )}
 
       {/* Export Dialog */}

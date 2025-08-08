@@ -360,7 +360,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
     <div className="space-y-8">
       {/* Risk Dashboard Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 border border-destructive/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-destructive mb-1">Value at Risk (95%)</div>
           <div className="text-2xl font-bold text-red-900">
             ${(riskMetrics.valueAtRisk / 1000)?.toFixed(1) || '0.0'}B
@@ -370,7 +370,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-warning mb-1">Expected Shortfall</div>
           <div className="text-2xl font-bold text-orange-900">
             ${(riskMetrics.expectedShortfall / 1000)?.toFixed(1) || '0.0'}B
@@ -380,7 +380,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl p-6 border border-warning/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-warning mb-1">Probability of Loss</div>
           <div className="text-2xl font-bold text-yellow-900">
             {(riskMetrics.probabilityOfLoss * 100)?.toFixed(1) || '0'}%
@@ -390,7 +390,7 @@ const AdvancedRiskAnalytics = ({ modelData, onRiskUpdate }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-primary/20">
+        <div className="surface rounded-xl p-6">
           <div className="text-sm font-medium text-primary mb-1">Sharpe Ratio</div>
           <div className="text-2xl font-bold text-blue-900">
             {riskMetrics.sharpeRatio?.toFixed(2) || '0.00'}

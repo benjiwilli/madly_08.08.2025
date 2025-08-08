@@ -878,21 +878,20 @@ const DealValuationWorkbench = () => {
   return (
     <MarketDataProvider config={{ updateInterval: 300000 }}>
       {/* Phase C: ensure dashboard-root scope */}
-      <div className="dashboard-root min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+      <div className="dashboard-root min-h-screen bg-background">
         <div className="max-w-7xl mx-auto padding-rhythm-lg">
           {/* Page Header */}
-          {/* Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl */}
-          <header className="text-center mb-12 p-6">
+          <header className="text-center mb-8 p-4">
             {/* Phase C: semantic H1/H2/H3 - keep single H1 at top */}
             <h1 id="page-heading" className="sr-only">Deal Valuation Workbench</h1>
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4" aria-hidden="true">
+            <div className="inline-flex items-center justify-center w-14 h-14 bg-primary/10 rounded-2xl mb-3" aria-hidden="true">
               <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
             {/* Phase C: semantic H1/H2/H3 */}
             <h2 className="text-3xl font-bold text-foreground mb-3" aria-level={2} role="heading">Deal Valuation Workbench</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Institutional-grade financial modeling with enhanced risk analytics and validation</p>
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">Institutional-grade financial modeling with enhanced risk analytics and validation</p>
             <div className="flex items-center justify-center gap-4 mt-4">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <div className="w-2 h-2 bg-success rounded-full"></div>
@@ -917,25 +916,26 @@ const DealValuationWorkbench = () => {
             <PageScaffold
               header={
                     // Phase C: normalized sections p-6, cards p-4, gap-6, rounded-2xl
-                    <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm mb-8">
+                    <div className="surface rounded-2xl shadow-sm mb-8">
                   <PageToolbar
                     title="Deal Valuation Workbench"
                     aria-label="Deal Valuation Workbench toolbar"
-                    data-tabs={[
+                    tabs={[
                       { id: 'summary', label: 'Summary', icon: 'Layout' },
                       { id: 'institutional', label: 'Institutional Suite', icon: 'Building' },
                       { id: 'assumptions', label: 'Assumptions', icon: 'Sliders' },
                       { id: 'scenarios', label: 'Scenarios', icon: 'BarChart3' },
                     ]}
-                    data-active-tab={activeTab}
-                    data-on-tab-change={(id) => {
+                    activeTab={activeTab}
+                    onTabChange={(id) => {
                       setActiveTab(id);
                       console.log('Tab change:', id);
                     }}
-                    data-overflow-items={[
+                    overflowItems={[
                       { key: 'insights', label: 'Toggle Insights', icon: 'Lightbulb', onClick: () => console.log('Insights toggle') },
                       { key: 'schedule', label: 'Schedule Report', icon: 'Calendar', onClick: () => console.log('Schedule') },
                     ]}
+                    maxVisibleTabs={5}
                     primaryActions={[
                       { key: 'new', label: 'New', icon: 'FilePlus', 'aria-label': 'Create new valuation', onClick: () => console.log('New valuation') },
                       { key: 'save', label: 'Save', icon: 'Save', 'aria-label': 'Save valuation', onClick: () => { console.log('Save valuation'); saveModelState(); } },
@@ -958,7 +958,7 @@ const DealValuationWorkbench = () => {
               {activeTab === 'summary' && (
                 <div className="space-y-6 p-6">
                   {/* Sticky Key Metrics Header - Prominent positioning */}
-                  <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm">
+                  <div className="sticky top-0 z-20 surface rounded-2xl shadow-sm">
                     <div className="p-4">
                       <QuickStatsBar deal={modelData} />
                     </div>
@@ -969,7 +969,7 @@ const DealValuationWorkbench = () => {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full min-h-[600px]">
                     {/* Deal Navigation Sidebar - 3 columns on large screens */}
                     <div className="col-span-1 lg:col-span-3">
-                      <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm h-full">
+                      <div className="surface rounded-2xl shadow-sm h-full">
                         <div className="p-4">
                           <DealNavigationSidebar
                             selectedDeal={selectedDeal}
@@ -983,7 +983,7 @@ const DealValuationWorkbench = () => {
 
                     {/* Main Valuation Workspace - 6 columns on large screens */}
                     <div className="col-span-1 lg:col-span-6">
-                      <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm h-full">
+                      <div className="surface rounded-2xl shadow-sm h-full">
                         <div className="p-4 lg:p-6">
                           <ValuationWorkspace
                             selectedScenario={selectedScenario}
@@ -996,14 +996,16 @@ const DealValuationWorkbench = () => {
 
                     {/* Enhanced Analytics Panel - 3 columns on large screens */}
                     <div className="col-span-1 lg:col-span-3">
-                      <EnhancedAnalyticsPanel
-                        riskAnalysis={riskAnalysis}
-                        validationResults={validationResults}
-                        workingCapitalAnalysis={workingCapitalAnalysis}
-                        modelData={modelData}
-                      />
+                      <React.Suspense fallback={<div className="text-xs text-muted-foreground p-2">Loading analytics…</div>}>
+                        <EnhancedAnalyticsPanel
+                          riskAnalysis={riskAnalysis}
+                          validationResults={validationResults}
+                          workingCapitalAnalysis={workingCapitalAnalysis}
+                          modelData={modelData}
+                        />
+                      </React.Suspense>
                       {/* Run History panel */}
-                      <div className="mt-6 bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-sm">
+                      <div className="mt-6 surface rounded-2xl shadow-sm">
                         <div className="p-4">
                           {/* Phase C: semantic H1/H2/H3 */}
                           <h3 className="text-base font-semibold text-foreground">Run History</h3>

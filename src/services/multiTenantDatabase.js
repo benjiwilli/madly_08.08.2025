@@ -10,18 +10,27 @@ class MultiTenantDatabase {
   constructor() {
     this.currentTenant = null;
     this.tenantContext = null;
+    this.currentUserId = null;
   }
 
   /**
    * Set the current tenant context for all database operations
    * @param {string} tenantId - The tenant ID to set as context
    */
-  setTenantContext(tenantId) {
+  setTenantContext(tenantId, userId = null) {
     this.currentTenant = tenantId;
+    this.currentUserId = userId;
     this.tenantContext = {
       tenantId,
+      userId: userId || undefined,
       timestamp: new Date().toISOString()
     };
+    // Inform the Supabase mock about current tenant (for RLS in tests)
+    if (typeof supabase.__setTenant === 'function') {
+      try { supabase.__setTenant(tenantId); } catch (_) { /* noop */ }
+    }
+    // Allow chaining via Promise in tests that expect a thenable
+    return Promise.resolve(this.tenantContext);
   }
 
   /**
@@ -46,91 +55,116 @@ class MultiTenantDatabase {
    * @param {Object} options - Query options
    * @returns {Promise} Query result
    */
-  async query(table, options = {}) {
+  async query(table, opOrOptions = {}, dataArg = undefined, optionsArg = undefined) {
+    // Support legacy overloaded signature: (table, operation, data, options)
+    const options = typeof opOrOptions === 'string' 
+      ? {
+          operation: opOrOptions,
+          data: dataArg,
+          ...(optionsArg || {})
+        }
+      : (opOrOptions || {});
+
     if (!this.currentTenant && !options.allowSuperAdmin) {
       throw new Error('Tenant context required for database operations');
     }
 
-    let query = supabase.from(table);
-
-    // Handle count option with proper passthrough
-    if (options.count) {
-      const countType = typeof options.count === 'string' ? options.count : 'exact';
-      query = query.select('*', { count: countType, head: countType === 'exact' });
-    }
-
-    // Apply tenant filter unless it's a super admin operation
-    if (this.currentTenant && !options.ignoreTenantFilter) {
-      query = query.eq('tenant_id', this.currentTenant);
-    }
-
-    // Apply additional filters
-    if (options.filters) {
-      Object.entries(options.filters).forEach(([column, value]) => {
-        if (Array.isArray(value)) {
-          query = query.in(column, value);
-        } else {
-          query = query.eq(column, value);
-        }
-      });
-    }
-
-    // Apply ordering
-    if (options.orderBy) {
-      query = query.order(options.orderBy.column, { 
-        ascending: options.orderBy.ascending !== false 
-      });
-    }
-
-    // Apply limit
-    if (options.limit) {
-      query = query.limit(options.limit);
-    }
-
-    // Apply range
-    if (options.range) {
-      query = query.range(options.range.from, options.range.to);
-    }
+    const base = supabase.from(table);
 
     // Execute query based on operation type
     switch (options.operation) {
       case 'select':
-        if (options.select) {
-          query = query.select(options.select);
-        }
-        const selectResult = await query;
+        {
+          const columns = options.select || '*';
+          const countType = options.count ? (typeof options.count === 'string' ? options.count : 'exact') : undefined;
+          let query = base.select(columns, countType ? { count: countType, head: false } : undefined);
+
+          // Apply tenant filter unless it's a super admin operation
+          if (this.currentTenant && !options.ignoreTenantFilter) {
+            query = query.eq('tenant_id', this.currentTenant);
+          }
+
+          // Apply additional filters
+          if (options.filters) {
+            Object.entries(options.filters).forEach(([column, value]) => {
+              if (Array.isArray(value)) {
+                query = query.in(column, value);
+              } else {
+                query = query.eq(column, value);
+              }
+            });
+          }
+
+          // Apply ordering
+          if (options.orderBy) {
+            const orderColumn = typeof options.orderBy === 'string' ? options.orderBy : options.orderBy.column;
+            const ascending = typeof options.ascending === 'boolean' ? options.ascending : (options.orderBy.ascending !== false);
+            query = query.order(orderColumn, { ascending });
+          }
+
+          // Apply limit
+          if (options.limit) {
+            query = query.limit(options.limit);
+          }
+
+          // Apply range
+          if (options.range) {
+            query = query.range(options.range.from, options.range.to);
+          }
+
+          const selectResult = await query;
         
-        // Return consistent shape for count queries
-        if (options.count) {
-          return {
-            data: selectResult.data || [],
-            count: selectResult.count,
-            error: selectResult.error
-          };
+          // Return consistent shape for count queries
+          if (options.count) {
+            return {
+              data: selectResult.data || [],
+              count: selectResult.count,
+              error: selectResult.error
+            };
+          }
+          return selectResult;
         }
-        return selectResult;
 
       case 'insert':
-        const insertData = this.addTenantId(options.data);
-        return await query.insert(insertData).select();
+        {
+          const insertData = this.addTenantId(options.data);
+          return await base.insert(insertData).select();
+        }
 
       case 'update':
         // Create safer copy to prevent tenant_id updates
         const updateData = { ...options.data };
         delete updateData.tenant_id; // Prevent tenant_id updates
         delete updateData.id; // Prevent id updates
-        return await query.update(updateData).select();
+        return await base.update(updateData)
+          .eq('tenant_id', this.currentTenant)
+          .select();
 
       case 'delete':
-        return await query.delete();
+        return await base
+          .eq('tenant_id', this.currentTenant)
+          .delete();
 
       case 'upsert':
-        const upsertData = this.addTenantId(options.data);
-        return await query.upsert(upsertData).select();
+        {
+          const upsertData = this.addTenantId(options.data);
+          return await base.upsert(upsertData).select();
+        }
 
       default:
-        return await query;
+        return await base.select('*');
     }
+  }
+
+  /**
+   * Batch insert helper used by performance tests
+   * @param {string} table
+   * @param {Array<object>} rows
+   * @returns {Promise<{data: any[], error: any}>}
+   */
+  async batchInsert(table, rows) {
+    const payload = this.addTenantId(rows);
+    return await supabase.from(table).insert(payload).select();
   }
 
   /**

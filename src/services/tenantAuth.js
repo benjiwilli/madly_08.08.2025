@@ -50,10 +50,17 @@ class TenantAuthService {
 
   /**
    * Establish tenant-aware session
-   * @param {Object} session - Auth session
+   * Overloads:
+   *  - establishTenantSession(session)
+   *  - establishTenantSession(userId, tenantId)
    */
-  async establishTenantSession(session) {
+  async establishTenantSession(sessionOrUserId, maybeTenantId) {
     try {
+      const isOverloaded = typeof sessionOrUserId === 'string' && typeof maybeTenantId === 'string';
+      const session = isOverloaded
+        ? { user: { id: sessionOrUserId } }
+        : sessionOrUserId;
+
       // Get user profile with tenant information
       const { data: profile, error } = await supabase
         .from('profiles')
@@ -81,17 +88,18 @@ class TenantAuthService {
       };
 
       // Resolve tenant from routing or user profile
-      const routingTenant = await tenantRouter.resolveTenantFromDomain();
+      const routingTenant = await tenantRouter.resolveTenantFromDomain?.();
       const userTenant = profile.tenant_id;
+      const explicitTenant = isOverloaded ? maybeTenantId : null;
 
       // Validate tenant access
       await this.validateTenantAccess(routingTenant, userTenant);
 
       // Set tenant context
-      const activeTenant = routingTenant || userTenant;
+      const activeTenant = explicitTenant || routingTenant || userTenant;
       if (activeTenant) {
         this.currentTenant = activeTenant;
-        multiTenantDB.setTenantContext(activeTenant);
+        await multiTenantDB.setTenantContext(activeTenant, session.user.id);
       }
 
       // Cache session
@@ -101,9 +109,10 @@ class TenantAuthService {
         timestamp: Date.now()
       });
 
+      return { success: true, tenantId: this.currentTenant, userId: this.currentUser?.id ?? session.user.id };
     } catch (error) {
       console.error('Error establishing tenant session:', error);
-      throw error;
+      return { success: false, error: String(error?.message || error) };
     }
   }
 
@@ -256,9 +265,19 @@ class TenantAuthService {
         .gt('expires_at', new Date().toISOString())
         .single();
 
-      return error ? null : invitation;
+      if (error || !invitation) {
+        return { valid: false, error: error?.message || 'invalid_or_expired' };
+      }
+      return {
+        valid: true,
+        email: invitation.email,
+        tenantId: invitation.tenant_id,
+        role: invitation.role,
+        token: invitation.token,
+        invitation
+      };
     } catch (error) {
-      return null;
+      return { valid: false, error: String(error?.message || error) };
     }
   }
 
@@ -332,10 +351,10 @@ class TenantAuthService {
         cached.timestamp = Date.now();
       }
 
-      return true;
+      return { success: true, tenantId };
     } catch (error) {
       console.error('Error switching tenant:', error);
-      return false;
+      return { success: false, error: String(error?.message || error) };
     }
   }
 
@@ -431,7 +450,10 @@ class TenantAuthService {
    * @returns {string} Invitation token
    */
   generateInvitationToken() {
-    return crypto.randomUUID();
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    return `inv_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
   }
 
   /**
@@ -440,8 +462,15 @@ class TenantAuthService {
    * @returns {string} Invitation URL
    */
   generateInvitationUrl(token) {
-    const baseUrl = window.location.origin;
+    const baseUrl = (typeof window !== 'undefined' && window.location?.origin) ? window.location.origin : 'http://localhost';
     return `${baseUrl}/invite/${token}`;
+  }
+
+  /**
+   * Get current tenant object
+   */
+  async getCurrentTenant() {
+    return { id: this.currentTenant };
   }
 
   /**

@@ -13,6 +13,7 @@ import {
 
 // Mock the AI/ML utilities
 jest.mock('../ai-ml', () => ({
+  __esModule: true,
   advancedDealScoring: jest.fn(() => ({
     score: 75,
     confidence: { score: 0.8, level: 'high' },
@@ -43,6 +44,7 @@ jest.mock('../ai-ml', () => ({
 
 // Mock analytics utilities
 jest.mock('../analytics', () => ({
+  __esModule: true,
   getAnalyticsInsights: jest.fn(() => ({
     insights: []
   })),

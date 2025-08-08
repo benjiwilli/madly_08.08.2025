@@ -19,3 +19,9 @@ export {
   CommandPalette
 } from '../shims/index.jsx';
 export { Sidebar } from './Sidebar';
+
+// New primitives
+export { default as MetricCard } from './primitives/MetricCard';
+export { default as AlertRow } from './primitives/AlertRow';
+export { default as CompactTable } from './primitives/CompactTable';
+export { default as Progress } from './primitives/Progress';

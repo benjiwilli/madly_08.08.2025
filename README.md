@@ -63,10 +63,12 @@ npm install
 
 # Configure environment
 cp .env.example .env
-# Update .env with your OpenRouter API key and optional Supabase credentials
+# Update .env (or create one) with:
+# VITE_DEMO_MODE=true, VITE_USE_MOCKS=1 for mock data in dev
+# Optional: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_OPENROUTER_API_KEY
 
-# Start development server
-npm start
+# Start development server (Vite on port 3001)
+npm run dev
 ```
 
 ### Manual Setup
@@ -78,7 +80,7 @@ npm start
 2. Configure environment:
    ```bash
    cp .env.example .env
-   # Edit .env with your OpenRouter API key and optional Supabase credentials
+   # Edit .env with the keys you need; see Quick Start
    ```
 
 3. (Optional) Set up Supabase database:

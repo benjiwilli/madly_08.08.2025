@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { 
   Users, 
   DollarSign, 
@@ -21,14 +21,15 @@ import PageToolbar from '../../components/layout/PageToolbar';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import Button from '../../components/ui/Button';
 import Icon from '../../components/AppIcon';
+import { MetricCard, AlertRow } from '../../components/ui';
 
-// Feature Components
-import LPPortalDashboard from './components/LPPortalDashboard';
-import QuarterlyReporting from './components/QuarterlyReporting';
-import CapitalCallManagement from './components/CapitalCallManagement';
-import InvestorMeetings from './components/InvestorMeetings';
-import PerformanceAttribution from './components/PerformanceAttribution';
-import InvestorCommunications from './components/InvestorCommunications';
+// Feature Components (lazy-loaded when tab is active)
+const LPPortalDashboard = lazy(() => import('./components/LPPortalDashboard'));
+const QuarterlyReporting = lazy(() => import('./components/QuarterlyReporting'));
+const CapitalCallManagement = lazy(() => import('./components/CapitalCallManagement'));
+const InvestorMeetings = lazy(() => import('./components/InvestorMeetings'));
+const PerformanceAttribution = lazy(() => import('./components/PerformanceAttribution'));
+const InvestorCommunications = lazy(() => import('./components/InvestorCommunications'));
 
 /**
  * Investor Relations Center
@@ -265,69 +266,21 @@ const InvestorRelationsCenter = () => {
 
       {/* Recent Activity & Upcoming Events */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Recent Activity</h3>
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-success/5 rounded-lg">
-                <CheckCircle className="text-success" size={16} />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">Q4 2024 reports sent</p>
-                <p className="text-xs text-muted-foreground">January 15, 2025</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-primary/5 rounded-lg">
-                <Calendar className="text-primary" size={16} />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">Annual LP meeting scheduled</p>
-                <p className="text-xs text-muted-foreground">March 15, 2025</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-purple-50 rounded-lg">
-                <DollarSign className="text-primary" size={16} />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">Capital call CC-008 completed</p>
-                <p className="text-xs text-muted-foreground">December 30, 2024</p>
-              </div>
-            </div>
+        <div className="surface p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-3">Recent Activity</h3>
+          <div className="space-y-2">
+            <AlertRow color="success" title="Q4 2024 reports sent" meta="January 15, 2025" />
+            <AlertRow color="info" title="Annual LP meeting scheduled" meta="March 15, 2025" />
+            <AlertRow color="info" title="Capital call CC-008 completed" meta="December 30, 2024" />
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Upcoming Events</h3>
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-orange-50 rounded-lg">
-                <Clock className="text-warning" size={16} />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">Capital Call CC-009 due</p>
-                <p className="text-xs text-muted-foreground">February 15, 2025</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-primary/5 rounded-lg">
-                <FileText className="text-primary" size={16} />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">Q1 2025 reporting deadline</p>
-                <p className="text-xs text-muted-foreground">April 15, 2025</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3">
-              <div className="p-2 bg-success/5 rounded-lg">
-                <Calendar className="text-success" size={16} />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">Annual LP Meeting</p>
-                <p className="text-xs text-muted-foreground">March 15, 2025</p>
-              </div>
-            </div>
+        <div className="surface p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-3">Upcoming Events</h3>
+          <div className="space-y-2">
+            <AlertRow color="warning" title="Capital Call CC-009 due" meta="February 15, 2025" />
+            <AlertRow color="info" title="Q1 2025 reporting deadline" meta="April 15, 2025" />
+            <AlertRow color="success" title="Annual LP Meeting" meta="March 15, 2025" />
           </div>
         </div>
       </div>
@@ -378,17 +331,41 @@ const InvestorRelationsCenter = () => {
       case 'overview':
         return renderOverview();
       case 'lp-portal':
-        return <LPPortalDashboard investors={investors} />;
+        return (
+          <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading LP Portal…</div>}>
+            <LPPortalDashboard investors={investors} />
+          </Suspense>
+        );
       case 'reporting':
-        return <QuarterlyReporting reports={reports} investors={investors} />;
+        return (
+          <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading Quarterly Reporting…</div>}>
+            <QuarterlyReporting reports={reports} investors={investors} />
+          </Suspense>
+        );
       case 'capital-calls':
-        return <CapitalCallManagement capitalCalls={capitalCalls} investors={investors} />;
+        return (
+          <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading Capital Calls…</div>}>
+            <CapitalCallManagement capitalCalls={capitalCalls} investors={investors} />
+          </Suspense>
+        );
       case 'meetings':
-        return <InvestorMeetings meetings={meetings} investors={investors} />;
+        return (
+          <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading Meetings…</div>}>
+            <InvestorMeetings meetings={meetings} investors={investors} />
+          </Suspense>
+        );
       case 'performance':
-        return <PerformanceAttribution investors={investors} />;
+        return (
+          <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading Performance…</div>}>
+            <PerformanceAttribution investors={investors} />
+          </Suspense>
+        );
       case 'communications':
-        return <InvestorCommunications investors={investors} />;
+        return (
+          <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading Communications…</div>}>
+            <InvestorCommunications investors={investors} />
+          </Suspense>
+        );
       default:
         return renderOverview();
     }
@@ -435,6 +412,7 @@ const InvestorRelationsCenter = () => {
           tabs={tabs.map(t => ({ id: t.id, label: t.label, icon: t.icon }))}
           activeTab={activeTab}
           onTabChange={setActiveTab}
+          maxVisibleTabs={5}
         />
       }
     >
@@ -452,51 +430,11 @@ const InvestorRelationsCenter = () => {
       {/* Quiet KPI band */}
       <div className="px-4 md:px-6 mt-4">
         <div className="surface rhythm-card">
-          <div className="grid grid-cols-12 gap-6">
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">Total LPs</p>
-                  <p className="text-2xl font-semibold">24</p>
-                </div>
-                <div className="p-2 rounded-lg bg-primary/5">
-                  <Users className="text-primary" size={20} />
-                </div>
-              </div>
-            </div>
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">Total Commitments</p>
-                  <p className="text-2xl font-semibold">$500M</p>
-                </div>
-                <div className="p-2 rounded-lg bg-success/5">
-                  <DollarSign className="text-success" size={20} />
-                </div>
-              </div>
-            </div>
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">Average IRR</p>
-                  <p className="text-2xl font-semibold">19.8%</p>
-                </div>
-                <div className="p-2 rounded-lg bg-purple-50">
-                  <TrendingUp className="text-primary" size={20} />
-                </div>
-              </div>
-            </div>
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-muted-foreground">Pending Actions</p>
-                  <p className="text-2xl font-semibold">3</p>
-                </div>
-                <div className="p-2 rounded-lg bg-orange-50">
-                  <AlertTriangle className="text-warning" size={20} />
-                </div>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <MetricCard label="Total LPs" value="24" />
+            <MetricCard label="Total Commitments" value="$500M" />
+            <MetricCard label="Average IRR" value="19.8%" />
+            <MetricCard label="Pending Actions" value="3" />
           </div>
         </div>
       </div>

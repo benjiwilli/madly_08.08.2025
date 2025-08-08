@@ -534,7 +534,7 @@ const FinancialModelBuilder = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+  <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto padding-rhythm-lg">
         {/* Page Header */}
         <div className="text-center mb-12">
@@ -547,7 +547,7 @@ const FinancialModelBuilder = () => {
         
         <PageScaffold
           header={
-            <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-subtle mb-8">
+      <div className="surface rounded-2xl shadow-subtle mb-8">
               <PageToolbar
                 title=""
             tabs={tabs}
@@ -567,7 +567,7 @@ const FinancialModelBuilder = () => {
     >
           {/* Tab-specific helper bars */}
           {activeTab === 'formulas' && (
-            <div className="bg-card/60 backdrop-blur-sm border border-border/30 rounded-lg mb-6">
+      <div className="surface rounded-lg mb-6">
               <div className="p-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <Icon name="Info" className="w-4 h-4" />

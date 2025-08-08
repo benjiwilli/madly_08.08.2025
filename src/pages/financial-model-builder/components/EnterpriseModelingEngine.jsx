@@ -205,7 +205,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                   <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                     {activeMethod === 'dcf' && (
                       <>
-                        <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg">
+                        <div className="surface p-6 rounded-lg">
                           <h4 className="font-medium text-blue-900 mb-2">Enterprise Value</h4>
                           <p className="text-2xl font-bold text-primary">
                             ${(modelResults[activeMethod].enterprise_value / 1000000).toFixed(0)}M
@@ -214,7 +214,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                             Range: ${(modelResults[activeMethod].sensitivity_range[0])}-${(modelResults[activeMethod].sensitivity_range[1])}
                           </p>
                         </div>
-                        <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg">
+                        <div className="surface p-6 rounded-lg">
                           <h4 className="font-medium text-green-900 mb-2">Equity Value</h4>
                           <p className="text-2xl font-bold text-success">
                             ${(modelResults[activeMethod].equity_value / 1000000).toFixed(0)}M
@@ -223,7 +223,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                             IRR: {modelResults[activeMethod].irr}%
                           </p>
                         </div>
-                        <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg">
+                        <div className="surface p-6 rounded-lg">
                           <h4 className="font-medium text-purple-900 mb-2">Per Share Value</h4>
                           <p className="text-2xl font-bold text-purple-700">
                             ${modelResults[activeMethod].per_share_value}
@@ -237,19 +237,19 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
 
                     {activeMethod === 'lbo' && (
                       <>
-                        <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg">
+                        <div className="surface p-6 rounded-lg">
                           <h4 className="font-medium text-orange-900 mb-2">Equity IRR</h4>
                           <p className="text-2xl font-bold text-orange-700">
                             {modelResults[activeMethod].equity_irr}%
                           </p>
                         </div>
-                        <div className="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg">
+                        <div className="surface p-6 rounded-lg">
                           <h4 className="font-medium text-red-900 mb-2">Equity Multiple</h4>
                           <p className="text-2xl font-bold text-destructive">
                             {modelResults[activeMethod].equity_multiple}x
                           </p>
                         </div>
-                        <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-lg">
+                        <div className="surface p-6 rounded-lg">
                           <h4 className="font-medium text-indigo-900 mb-2">Debt Paydown</h4>
                           <p className="text-2xl font-bold text-indigo-700">
                             {(modelResults[activeMethod].debt_paydown * 100).toFixed(0)}%
@@ -260,7 +260,7 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
 
                     {(activeMethod === 'comparable' || activeMethod === 'precedent') && (
                       <>
-                        <div className="bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-lg">
+                        <div className="surface p-6 rounded-lg">
                           <h4 className="font-medium text-teal-900 mb-2">Implied Value</h4>
                           <p className="text-2xl font-bold text-teal-700">
                             ${(modelResults[activeMethod].implied_value / 1000000).toFixed(0)}M
@@ -268,13 +268,13 @@ const EnterpriseModelingEngine = ({ isOpen, onClose, gridData, onModelChange }) 
                         </div>
                         {activeMethod === 'comparable' && (
                           <>
-                            <div className="bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-lg">
+                            <div className="surface p-6 rounded-lg">
                               <h4 className="font-medium text-cyan-900 mb-2">EV/Revenue</h4>
                               <p className="text-2xl font-bold text-cyan-700">
                                 {modelResults[activeMethod].ev_revenue}x
                               </p>
                             </div>
-                            <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-6 rounded-lg">
+                            <div className="surface p-6 rounded-lg">
                               <h4 className="font-medium text-slate-900 mb-2">EV/EBITDA</h4>
                               <p className="text-2xl font-bold text-slate-700">
                                 {modelResults[activeMethod].ev_ebitda}x

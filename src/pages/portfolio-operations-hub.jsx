@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 
 // Layout Components
-import { Breadcrumb, QuickActionToolbar } from '../components/ui';
+import { Breadcrumb, QuickActionToolbar, MetricCard, AlertRow, CompactTable } from '../components/ui';
 import PageToolbar from '../components/layout/PageToolbar';
 import Modal from '../components/ui/Modal';
 import MedispaPortfolioDashboard from '../components/medispa/MedispaPortfolioDashboard';
@@ -907,10 +907,10 @@ const PortfolioOperationsHub = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-muted/50 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-muted-foreground">Loading Portfolio Operations Hub...</p>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-3 text-muted-foreground">Loading Portfolio Operations Hub...</p>
         </div>
       </div>
     );
@@ -1180,75 +1180,10 @@ const PortfolioOverview = ({ dashboardData, companies, initiatives, opportunitie
     <div className="space-y-6">
       {/* Key Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Portfolio Value</p>
-              <p className="text-2xl font-bold text-foreground">
-                {formatCurrency(portfolio_overview.total_valuation)}
-              </p>
-            </div>
-            <div className="bg-success/10 p-3 rounded-lg">
-              <DollarSign className="h-6 w-6 text-success" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <ArrowUpRight className="h-4 w-4 text-green-500 mr-1" />
-            <span className="text-success">+12.5% from last quarter</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Avg Performance</p>
-              <p className={`text-2xl font-bold ${getPerformanceColor(portfolio_overview.average_performance_score)}`}>
-                {portfolio_overview.average_performance_score}
-              </p>
-            </div>
-            <div className="bg-primary/10 p-3 rounded-lg">
-              <TrendingUp className="h-6 w-6 text-primary" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <Star className="h-4 w-4 text-yellow-500 mr-1" />
-            <span className="text-muted-foreground">Performance Score</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Active Companies</p>
-              <p className="text-2xl font-bold text-foreground">{portfolio_overview.total_companies}</p>
-            </div>
-            <div className="bg-purple-100 p-3 rounded-lg">
-              <Building2 className="h-6 w-6 text-primary" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <Activity className="h-4 w-4 text-blue-500 mr-1" />
-            <span className="text-muted-foreground">Across {Object.keys(portfolio_overview.industry_performance).length} industries</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Value Pipeline</p>
-              <p className="text-2xl font-bold text-foreground">
-                {formatCurrency(portfolio_overview.value_creation_summary.total_estimated_value)}
-              </p>
-            </div>
-            <div className="bg-warning/10 p-3 rounded-lg">
-              <Lightbulb className="h-6 w-6 text-warning" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <Target className="h-4 w-4 text-green-500 mr-1" />
-            <span className="text-muted-foreground">{portfolio_overview.value_creation_summary.total_opportunities} opportunities</span>
-          </div>
-        </div>
+        <MetricCard label="Portfolio Value" value={formatCurrency(portfolio_overview.total_valuation)} delta={12.5} />
+        <MetricCard label="Avg Performance" value={portfolio_overview.average_performance_score} delta={0.7} />
+        <MetricCard label="Active Companies" value={portfolio_overview.total_companies} />
+        <MetricCard label="Value Pipeline" value={formatCurrency(portfolio_overview.value_creation_summary.total_estimated_value)} delta={3.2} />
       </div>
 
       {/* Performance Distribution and Stage Distribution */}
@@ -1296,40 +1231,30 @@ const PortfolioOverview = ({ dashboardData, companies, initiatives, opportunitie
 
       {/* Recent Activities and Key Alerts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Recent Activities</h3>
-          <div className="space-y-4">
+        <div className="surface p-4 rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-3">Recent Activities</h3>
+          <div className="space-y-2">
             {recent_activities?.slice(0, 5).map((activity, index) => (
-              <div key={activity.id || index} className="flex items-start space-x-3">
-                <div className={`w-2 h-2 rounded-full mt-2 ${
-                  activity.priority === 'high' ? 'bg-destructive/50' :
-                  activity.priority === 'medium' ? 'bg-warning/50' : 'bg-success/50'
-                }`}></div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm text-foreground">{activity.description}</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {new Date(activity.timestamp).toLocaleString()}
-                  </p>
-                </div>
-              </div>
+              <AlertRow
+                key={activity.id || index}
+                color={activity.priority === 'high' ? 'destructive' : activity.priority === 'medium' ? 'warning' : 'success'}
+                title={activity.description}
+                meta={new Date(activity.timestamp).toLocaleString()}
+              />
             ))}
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-border">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Key Alerts</h3>
-          <div className="space-y-4">
+        <div className="surface p-4 rounded-lg">
+          <h3 className="text-lg font-semibold text-foreground mb-3">Key Alerts</h3>
+          <div className="space-y-2">
             {key_alerts?.slice(0, 5).map((alert, index) => (
-              <div key={alert.id || index} className="flex items-start space-x-3">
-                <AlertTriangle className={`h-5 w-5 mt-0.5 ${
-                  alert.severity === 'high' ? 'text-red-500' :
-                  alert.severity === 'medium' ? 'text-yellow-500' : 'text-blue-500'
-                }`} />
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground">{alert.title}</p>
-                  <p className="text-sm text-muted-foreground">{alert.description}</p>
-                </div>
-              </div>
+              <AlertRow
+                key={alert.id || index}
+                color={alert.severity === 'high' ? 'destructive' : alert.severity === 'medium' ? 'warning' : 'info'}
+                title={alert.title}
+                meta={alert.description}
+              />
             ))}
           </div>
         </div>

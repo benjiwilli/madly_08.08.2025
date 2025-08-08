@@ -1,3 +1,4 @@
+/* @jest-environment node */
 /**
  * Golden parity tests for DCF using curated JSON cases.
  * Ensures pinned policy (rounding, mid-year) yields EV within abs/rel tolerances against vetted targets.

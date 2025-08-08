@@ -4,7 +4,7 @@
  * Core features: Capital accounts, NAV calculations, LP reporting, cash flow management
  */
 
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calculator,
@@ -24,22 +24,22 @@ import {
 } from 'lucide-react';
 import PropTypes from 'prop-types';
 
-import { Breadcrumb, QuickActionToolbar } from '../../components/ui';
+import { Breadcrumb, QuickActionToolbar, MetricCard, AlertRow, CompactTable } from '../../components/ui';
 import PageToolbar from '../../components/layout/PageToolbar';
 // Layout Components
 import PageScaffold from '../../components/layout/PageScaffold';
 
-// Institutional-Grade Feature Components
-import AdvancedNAVEngine from './components/AdvancedNAVEngine';
-import RealtimePricingHub from './components/RealtimePricingHub';
-import WaterfallCalculator from './components/WaterfallCalculator';
-import AutomatedReportingEngine from './components/AutomatedReportingEngine';
-import LPCommunicationCenter from './components/LPCommunicationCenter';
-import CapitalAccountManager from './components/CapitalAccountManager';
-import RegulatoryComplianceHub from './components/RegulatoryComplianceHub';
-import AuditManagementCenter from './components/AuditManagementCenter';
-import TaxAdministrationEngine from './components/TaxAdministrationEngine';
-import OperationalRiskMonitor from './components/OperationalRiskMonitor';
+// Institutional-Grade Feature Components (lazy-loaded when tab is active)
+const AdvancedNAVEngine = lazy(() => import('./components/AdvancedNAVEngine'));
+const RealtimePricingHub = lazy(() => import('./components/RealtimePricingHub'));
+const WaterfallCalculator = lazy(() => import('./components/WaterfallCalculator'));
+const AutomatedReportingEngine = lazy(() => import('./components/AutomatedReportingEngine'));
+const LPCommunicationCenter = lazy(() => import('./components/LPCommunicationCenter'));
+const CapitalAccountManager = lazy(() => import('./components/CapitalAccountManager'));
+const RegulatoryComplianceHub = lazy(() => import('./components/RegulatoryComplianceHub'));
+const AuditManagementCenter = lazy(() => import('./components/AuditManagementCenter'));
+const TaxAdministrationEngine = lazy(() => import('./components/TaxAdministrationEngine'));
+const OperationalRiskMonitor = lazy(() => import('./components/OperationalRiskMonitor'));
 
 // Legacy Components (for backward compatibility)
 import NAVCalculator from './components/NAVCalculator';
@@ -305,7 +305,7 @@ function FundAdministrationHub() {
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Activity */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-border">
+        <div className="lg:col-span-2 surface rounded-xl">
           <div className="p-6 border-b border-border">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-foreground">Recent Activity</h3>
@@ -315,55 +315,35 @@ function FundAdministrationHub() {
             </div>
           </div>
           <div className="p-6">
-            <div className="space-y-4">
+            <div className="space-y-2">
               {recentActivity.map((activity) => (
-                <div key={activity.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${activityColorClass(activity.type)}`}>
-                      {activity.type === 'capital_call' && <Upload size={20} />}
-                      {activity.type === 'distribution' && <Download size={20} />}
-                      {activity.type === 'nav_calculation' && <Calculator size={20} />}
-                      {activity.type === 'lp_report' && <FileText size={20} />}
-                    </div>
-                    <div>
-                      <p className="font-medium text-foreground">{activity.description}</p>
-                      <p className="text-sm text-muted-foreground">{activity.date}</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-semibold text-foreground">{activity.amount}</p>
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${activity.status === 'completed' ? 'bg-success/10 text-green-800' : activity.status === 'in_progress' ? 'bg-warning/10 text-yellow-800' : 'bg-muted text-foreground'}`}>
-                      {activity.status === 'completed' && <CheckCircle size={12} className="mr-1" />}
-                      {activity.status === 'in_progress' && <Clock size={12} className="mr-1" />}
-                      {activity.status.replace('_', ' ')}
-                    </span>
-                  </div>
-                </div>
+                <AlertRow
+                  key={activity.id}
+                  color={activity.type === 'distribution' ? 'success' : activity.type === 'capital_call' ? 'info' : activity.type === 'nav_calculation' ? 'info' : 'warning'}
+                  title={activity.description}
+                  meta={new Date(activity.date).toLocaleDateString()}
+                  trailing={<span className="text-xs text-muted-foreground">{activity.amount}</span>}
+                />
               ))}
             </div>
           </div>
         </div>
 
         {/* Upcoming Tasks */}
-        <div className="bg-white rounded-xl shadow-sm border border-border">
+        <div className="surface rounded-xl">
           <div className="p-6 border-b border-border">
             <h3 className="text-lg font-semibold text-foreground">Upcoming Tasks</h3>
           </div>
           <div className="p-6">
-            <div className="space-y-4">
+            <div className="space-y-2">
               {upcomingTasks.map((task) => (
-                <div key={task.id} className="p-3 border border-border rounded-lg">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <p className="font-medium text-foreground text-sm">{task.task}</p>
-                      <p className="text-xs text-muted-foreground mt-1">Due: {task.dueDate}</p>
-                      <p className="text-xs text-muted-foreground">Assigned: {task.assignee}</p>
-                    </div>
-                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${taskPriorityClass(task.priority)}`}>
-                      {task.priority}
-                    </span>
-                  </div>
-                </div>
+                <AlertRow
+                  key={task.id}
+                  color={task.priority === 'high' ? 'warning' : task.priority === 'medium' ? 'info' : 'success'}
+                  title={task.task}
+                  meta={`Due ${task.dueDate} • ${task.assignee}`}
+                  trailing={<span className="text-xs capitalize text-muted-foreground">{task.priority}</span>}
+                />
               ))}
             </div>
           </div>
@@ -466,7 +446,7 @@ function FundAdministrationHub() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto padding-rhythm-lg">
         {/* Page Header */}
         <div className="text-center mb-12">
@@ -479,13 +459,14 @@ function FundAdministrationHub() {
         
         <PageScaffold
           header={
-            <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-subtle mb-8">
+            <div className="surface rounded-2xl shadow-subtle mb-8">
               <PageToolbar
                 title=""
                 subtitle=""
             tabs={tabs}
             activeTab={activeTab}
             onTabChange={setActiveTab}
+            maxVisibleTabs={5}
             primaryActions={[
               { key: 'new-transaction', label: 'New Transaction', icon: 'Plus', onClick: () => {} },
             ]}
@@ -503,39 +484,19 @@ function FundAdministrationHub() {
             </div>
           }
     >
-          {/* Quiet summary band */}
+          {/* KPI band using MetricCard primitives */}
           <div className="mb-8">
-            <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl shadow-subtle">
-              <div className="p-8">
-                <div className="grid grid-cols-12 gap-8">
-                <div className="col-span-12 md:col-span-3">
-                  <div className="p-4 bg-muted/30 rounded-lg">
-                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Total NAV</div>
-                    <div className="text-2xl font-bold text-foreground">{`$${(fundData.netAssetValue / 1_000_000).toFixed(0)}M`}</div>
-                  </div>
+            <div className="surface rounded-2xl">
+              <div className="p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <MetricCard label="Total NAV" value={`$${(fundData.netAssetValue / 1_000_000).toFixed(0)}M`} delta={'+5.2%'} />
+                  <MetricCard label="Capital Called" value={`$${(fundData.totalCalled / 1_000_000).toFixed(0)}M`} delta={'65%'} />
+                  <MetricCard label="Distributions" value={`$${(fundData.totalDistributed / 1_000_000).toFixed(0)}M`} delta={'+12.3%'} />
+                  <MetricCard label="LPs" value={String(fundData.lpCount)} />
                 </div>
-                <div className="col-span-12 md:col-span-3">
-                  <div className="p-4 bg-muted/30 rounded-lg">
-                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Capital Called</div>
-                    <div className="text-2xl font-bold text-foreground">{`$${(fundData.totalCalled / 1_000_000).toFixed(0)}M`}</div>
-                  </div>
-                </div>
-                <div className="col-span-12 md:col-span-3">
-                  <div className="p-4 bg-muted/30 rounded-lg">
-                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Distributions</div>
-                    <div className="text-2xl font-bold text-foreground">{`$${(fundData.totalDistributed / 1_000_000).toFixed(0)}M`}</div>
-                  </div>
-                </div>
-                <div className="col-span-12 md:col-span-3">
-                  <div className="p-4 bg-muted/30 rounded-lg">
-                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">LPs</div>
-                    <div className="text-2xl font-bold text-foreground">{fundData.lpCount}</div>
-                  </div>
-                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
       {/* Content area */}
       <div className="px-4 md:px-6 mt-6">

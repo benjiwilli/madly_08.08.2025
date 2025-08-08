@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, FileText, Calculator, BarChart3, GitBranch, TrendingUp, CheckSquare, Settings, HelpCircle, Users, Target, Award, Building2, FolderOpen, DollarSign, Shield, Wrench, ChevronDown, ChevronRight, PieChart, Briefcase, Activity, Database, Brain, PanelLeftOpen, PanelLeftClose, MoreHorizontal } from "lucide-react";
+import { LayoutDashboard, FileText, Calculator, BarChart3, GitBranch, TrendingUp, CheckSquare, Settings, HelpCircle, Users, Target, Award, Building2, FolderOpen, DollarSign, Shield, Wrench, ChevronDown, ChevronRight, PieChart, Briefcase, Activity, Database, Brain, PanelLeftOpen, PanelLeftClose, MoreHorizontal, Star, Clock } from "lucide-react";
 import { cn } from "../../utils/cn";
 
 const navigationStructure = [
@@ -375,11 +375,26 @@ function CollapsibleSection({ section, location, collapsed }) {
 export function Sidebar() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [recents, setRecents] = React.useState(() => {
+    try { return JSON.parse(localStorage.getItem('nav_recents') || '[]'); } catch { return []; }
+  });
+  const [favorites] = React.useState(() => {
+    // Seed with Dashboard if nothing persisted yet
+    try {
+      const raw = JSON.parse(localStorage.getItem('nav_favorites') || '[]');
+      return Array.isArray(raw) && raw.length ? raw : ['/dashboard'];
+    } catch {
+      return ['/dashboard'];
+    }
+  });
   const [collapsed, setCollapsed] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("sidebar_collapsed") || "false");
+      const stored = localStorage.getItem("sidebar_collapsed");
+      if (stored != null) return JSON.parse(stored);
+      // Default: collapsed on smaller screens for reduced visual noise
+      return typeof window !== 'undefined' ? window.innerWidth < 1280 : false;
     } catch {
-      return false;
+      return typeof window !== 'undefined' ? window.innerWidth < 1280 : false;
     }
   });
 
@@ -416,6 +431,16 @@ export function Sidebar() {
     };
   }, [collapsed, navigate]);
 
+  // Track recents based on navigation
+  useEffect(() => {
+    const path = location.pathname;
+    setRecents((prev) => {
+      const next = [path, ...prev.filter((p) => p !== path)].slice(0, 6);
+      try { localStorage.setItem('nav_recents', JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }, [location.pathname]);
+
   return (
     <div className={cn(
       "bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col h-screen sticky top-0 transition-all duration-200",
@@ -433,8 +458,45 @@ export function Sidebar() {
         </button>
       </div>
 
+      {/* Quick access */}
+      <nav aria-label="Quick access" className={cn("border-b border-gray-200 dark:border-gray-700", collapsed ? "px-2 py-3" : "px-6 py-4")}> 
+        {/* Favorites */}
+        <div className="mb-2">
+          {!collapsed && <div className="text-xs uppercase tracking-wide text-muted-foreground">Favorites</div>}
+          <div className="mt-1 space-y-1">
+            {favorites.slice(0, 6).map((p) => {
+              const isActive = location.pathname === p;
+              return (
+                <Link key={p} to={p} title={p} className={cn("flex items-center px-3 py-2 text-sm rounded-md",
+                  isActive ? "bg-primary/10 text-primary" : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50")}> 
+                  <span className="sr-only">Favorite:</span>
+                  <Star className={cn("w-4 h-4 mr-2", isActive ? "text-primary" : "text-gray-400")} />
+                  {!collapsed && <span className="truncate">{p.replace(/\//g, ' ').trim() || 'Home'}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+        {/* Recents */}
+        <div>
+          {!collapsed && <div className="text-xs uppercase tracking-wide text-muted-foreground">Recents</div>}
+          <div className="mt-1 space-y-1">
+            {recents.slice(0, 6).map((p) => {
+              const isActive = location.pathname === p;
+              return (
+                <Link key={p} to={p} title={p} className={cn("flex items-center px-3 py-2 text-sm rounded-md",
+                  isActive ? "bg-primary/10 text-primary" : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/50")}> 
+                  <Clock className={cn("w-4 h-4 mr-2", isActive ? "text-primary" : "text-gray-400")} />
+                  {!collapsed && <span className="truncate">{p.replace(/\//g, ' ').trim() || 'Page'}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+
       {/* Navigation */}
-      <nav aria-label="Main navigation" className={cn("flex-1 space-y-3 overflow-y-auto", collapsed ? "px-2 py-4" : "px-6 py-8")}>
+      <nav aria-label="Main navigation" className={cn("flex-1 space-y-3 overflow-y-auto", collapsed ? "px-2 py-4" : "px-6 py-8")}> 
         {navigationStructure.map((section) => {
           if (section.standalone) {
             // Handle standalone items like Dashboard

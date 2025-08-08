@@ -157,8 +157,13 @@ export function PageToolbar({
   secondaryActions = [],
   rightNode,
   className = "",
+  maxVisibleTabs = 5,
   ..._unsafeProps     // ignore unknown props to avoid leaking to DOM
 }) {
+  const [showOverflowTabs, setShowOverflowTabs] = React.useState(false);
+  const visibleTabs = Array.isArray(tabs) ? tabs.slice(0, maxVisibleTabs) : [];
+  const hiddenTabs = Array.isArray(tabs) ? tabs.slice(maxVisibleTabs) : [];
+
   // Render as a pure React widget; never spread unknown props onto a DOM node
   return (
     <div className={["flex flex-col md:flex-row md:items-center md:justify-between gap-3", className].join(" ")}>
@@ -167,8 +172,8 @@ export function PageToolbar({
         {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
         {/* Optional tabs */}
         {Array.isArray(tabs) && tabs.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-2" role="tablist" aria-label="Page sections">
-            {tabs.map(t => {
+          <div className="mt-3 flex flex-wrap items-center gap-2 compact-toolbar" role="tablist" aria-label="Page sections">
+            {visibleTabs.map(t => {
               const isActive = t.id === activeTab;
               return (
                 <button
@@ -185,10 +190,33 @@ export function PageToolbar({
                 </button>
               );
             })}
+            {hiddenTabs.length > 0 && (
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={showOverflowTabs}
+                  aria-controls="page-toolbar-overflow-tabs"
+                  className="px-3 py-1.5 rounded-md text-sm bg-muted hover:bg-muted/70"
+                  onClick={() => setShowOverflowTabs((v) => !v)}
+                >
+                  More
+                </button>
+                {showOverflowTabs && (
+                  <div id="page-toolbar-overflow-tabs" role="menu" className="absolute z-10 mt-2 min-w-[12rem] bg-card border border-border rounded-md shadow-md p-2">
+                    {hiddenTabs.map((t) => (
+                      <button key={t.id} role="menuitem" className="w-full text-left px-3 py-2 rounded hover:bg-muted/60 text-sm" onClick={() => { setShowOverflowTabs(false); onTabChange?.(t.id); }}>
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 compact-toolbar">
         {secondaryActions.map((a) => (
           <Button key={a.key} variant="outline" size="sm" aria-label={a.ariaLabel || a.label} onClick={a.onClick}>{a.label}</Button>
         ))}

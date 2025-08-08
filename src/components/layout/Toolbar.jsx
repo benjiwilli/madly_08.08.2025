@@ -22,8 +22,7 @@ export default function Toolbar({ children, className }) {
   return (
     <div
       className={cn(
-        "bg-card/95 backdrop-blur border-b border-border sticky top-0 z-30",
-        "supports-[backdrop-filter]:bg-card/80",
+        "surface border-b border-border sticky top-0 z-30",
         className
       )}
     >

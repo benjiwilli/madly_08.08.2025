@@ -9,13 +9,10 @@ import RunHistoryPanel from '../components/RunHistoryPanel.jsx';
 import { diffRuns } from '../../../utils/valuation/modelRun';
 
 // Mock the advanced valuation models at the top level
-jest.mock('../../../utils/advancedValuationModels', () => {
-  const actual = jest.requireActual('../../../utils/advancedValuationModels');
-  return {
-    ...actual,
-    runLBOEngine: jest.fn(() => ({ outputs: { irr: 0.12 } })),
-  };
-});
+jest.mock('../../../utils/advancedValuationModels', () => ({
+  __esModule: true,
+  runLBOEngine: jest.fn(() => ({ outputs: { irr: 0.12 } })),
+}));
 
 describe('RunHistoryPanel UI smoke tests', () => {
   beforeEach(() => {

@@ -201,6 +201,15 @@ body.sidebar-collapsed .app-main-inner {
     box-shadow: 0 0 0 2px rgb(var(--color-ring));
   }
 
+  /* Density switches (global) */
+  html[data-density="compact"] .rhythm-card { @apply p-4; }
+  html[data-density="compact"] .rhythm-card-sm { @apply p-3; }
+  html[data-density="compact"] .content-padding { @apply px-4 py-6; }
+  html[data-density="compact"] .content-padding-sm { @apply px-3 py-4; }
+  html[data-density="compact"] .compact-row { @apply h-9; }
+  html[data-density="compact"] .compact-cell { @apply py-2 px-3; }
+  html[data-density="compact"] .compact-toolbar { @apply gap-1; }
+
   /* Selection styles */
   ::selection {
     background-color: rgb(var(--color-primary) / 0.2);

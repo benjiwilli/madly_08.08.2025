@@ -36,6 +36,9 @@ const initialState = {
   loaded: false,
   layout: [], // [{id, x, y, w, h, hidden}]
   quickActions: [], // [{id, pinned, frequency}]
+  ui: {
+    density: (typeof window !== 'undefined' && localStorage.getItem('ui_density')) || 'comfortable', // 'comfortable' | 'compact'
+  },
   featureFlags: {
     ...DEFAULT_FLAGS,
     // env overrides if present
@@ -102,6 +105,13 @@ function reducer(state, action) {
       const next = { ...state, ...action.payload, loaded: true };
       return next;
     }
+    case 'SET_DENSITY': {
+      const density = action.payload === 'compact' ? 'compact' : 'comfortable';
+      const next = { ...state, ui: { ...state.ui, density } };
+      persist(next);
+      try { if (typeof document !== 'undefined') { document.documentElement.setAttribute('data-density', density); localStorage.setItem('ui_density', density); } } catch {}
+      return next;
+    }
     case ACTIONS.SAVE_LAYOUT: {
       const next = { ...state, layout: action.payload || [] };
       persist(next);
@@ -146,6 +156,7 @@ function persist(state) {
     const toSave = {
       layout: state.layout,
       quickActions: state.quickActions,
+      ui: state.ui,
       featureFlags: state.featureFlags,
     };
     localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify(toSave));
@@ -174,6 +185,7 @@ export function UserPrefsProvider({ children }) {
       payload: {
         layout: persisted?.layout || [],
         quickActions: persisted?.quickActions || [],
+        ui: { density: (persisted?.ui?.density || localStorage.getItem('ui_density') || initialState.ui.density) },
         featureFlags: {
           ...initialState.featureFlags,
           ...(persisted?.featureFlags || {}),
@@ -181,6 +193,25 @@ export function UserPrefsProvider({ children }) {
         events: Array.isArray(events) ? events.slice(-500) : [],
       },
     });
+  }, []);
+
+  // Reflect density on the root element for CSS-based switches
+  useEffect(() => {
+    try {
+      const density = state.ui?.density || 'comfortable';
+      document.documentElement.setAttribute('data-density', density);
+      localStorage.setItem('ui_density', density);
+    } catch {}
+  }, [state.ui?.density]);
+
+  // Allow other components (e.g., TopNav) to trigger quick density changes without direct context import
+  useEffect(() => {
+    const handler = (e) => {
+      const d = e?.detail === 'compact' ? 'compact' : 'comfortable';
+      dispatch({ type: 'SET_DENSITY', payload: d });
+    };
+    window.addEventListener('ui:set-density', handler);
+    return () => window.removeEventListener('ui:set-density', handler);
   }, []);
 
   const loadPrefs = useCallback(() => {
@@ -204,6 +235,10 @@ export function UserPrefsProvider({ children }) {
     dispatch({ type: ACTIONS.SET_FLAG, payload: { [flagName]: value } });
   }, []);
 
+  const setDensity = useCallback((density) => {
+    dispatch({ type: 'SET_DENSITY', payload: density });
+  }, []);
+
   const trackEvent = useCallback((type, payload = {}) => {
     dispatch({
       type: ACTIONS.TRACK_EVENT,
@@ -222,10 +257,11 @@ export function UserPrefsProvider({ children }) {
       saveLayout,
       saveQuickActions,
       setFlag,
+      setDensity,
       trackEvent,
       resetPrefs,
     }),
-    [state, loadPrefs, saveLayout, saveQuickActions, setFlag, trackEvent, resetPrefs]
+    [state, loadPrefs, saveLayout, saveQuickActions, setFlag, setDensity, trackEvent, resetPrefs]
   );
 
   return <UserPrefsContext.Provider value={value}>{children}</UserPrefsContext.Provider>;

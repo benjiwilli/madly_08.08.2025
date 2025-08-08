@@ -101,9 +101,8 @@ async function sha256(s) {
   }
   // Node
   try {
-    // eslint-disable-next-line global-require
-    const crypto = require('crypto');
-    return crypto.createHash('sha256').update(s).digest('hex');
+    const { createHash } = await import('node:crypto');
+    return createHash('sha256').update(s).digest('hex');
   } catch (e) {
     // Fallback non-crypto (not recommended, but avoids hard crash in weird envs)
     let hash = 0;
@@ -172,7 +171,8 @@ function diffAny(a, b, opts = {}) {
   if (typeof a === 'number' && typeof b === 'number') {
     const diff = b - a;
     const pctDiff = a === 0 ? null : diff / Math.abs(a);
-    if (Math.abs(diff) <= epsilon) return [];
+    const effective = Math.max(epsilon ?? 0, 1e-9); // guard against float noise
+    if (Math.abs(diff) <= effective) return [];
     return [{
       kind: 'changed',
       path: basePath,

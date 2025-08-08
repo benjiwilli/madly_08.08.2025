@@ -108,10 +108,7 @@ export default defineConfig({
       },
     }
   ],
-  define: {
-    global: 'globalThis',
-    'process.env': {}
-  },
+  // Avoid global/process defines that can interfere with dependency optimizer
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
@@ -137,7 +134,6 @@ export default defineConfig({
         'fs',
         'path',
         'stream',
-        'crypto',
         'pdf-parse'
       ],
       output: {
@@ -263,7 +259,7 @@ export default defineConfig({
   },
   server: {
     // Align dev server port with package.json dev script
-    port: 3000,
+    port: 3001,
     host: 'localhost',
     open: true,
     // Ensure Vite does not pick a random free port, which can break HMR client resolution
@@ -272,7 +268,7 @@ export default defineConfig({
     hmr: {
       protocol: 'ws',
       host: 'localhost',
-      port: 3000
+      port: 3001
     },
     watch: {
       usePolling: true,
@@ -281,7 +277,7 @@ export default defineConfig({
     cors: true
   },
   preview: {
-    port: 3000,
+    port: 3001,
     host: true,
   },
 })

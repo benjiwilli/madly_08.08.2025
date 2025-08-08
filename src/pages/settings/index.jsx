@@ -19,9 +19,10 @@ import {
 } from "lucide-react";
 
 export default function Settings() {
-  const { state, setFlag } = useUserPrefs();
+  const { state, setFlag, setDensity } = useUserPrefs();
   const { theme, setThemeMode } = useTheme();
   const flags = state?.featureFlags || {};
+  const density = state?.ui?.density || 'comfortable';
 
   const toggle = (key) => {
     setFlag(key, !flags[key]);
@@ -93,6 +94,29 @@ export default function Settings() {
               >
                 System
               </Button>
+            </div>
+          </div>
+
+          <div>
+            <label className="text-sm font-medium mb-2 block">Density</label>
+            <div className="flex items-center gap-2">
+              <Button
+                variant={density === 'comfortable' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setDensity('comfortable')}
+              >
+                Comfortable
+              </Button>
+              <Button
+                variant={density === 'compact' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setDensity('compact')}
+              >
+                Compact
+              </Button>
+            </div>
+            <div className="mt-2 text-xs text-muted-foreground">
+              Global setting that reduces paddings, table row height, and toolbar spacing.
             </div>
           </div>
         </CardContent>

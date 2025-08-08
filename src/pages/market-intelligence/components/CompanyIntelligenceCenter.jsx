@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
+import { CompactTable } from '../../../components/ui';
 import { Building2, FileText, Globe2 } from 'lucide-react';
 
 export default function CompanyIntelligenceCenter({ sector }) {
@@ -10,7 +11,7 @@ export default function CompanyIntelligenceCenter({ sector }) {
   ];
 
   return (
-    <Card>
+    <Card className="surface">
       <CardHeader>
         <CardTitle className="flex items-center">
           <Building2 className="h-5 w-5 mr-2 text-foreground" />
@@ -18,30 +19,18 @@ export default function CompanyIntelligenceCenter({ sector }) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="overflow-x-auto border rounded-lg">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Company</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Revenue</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">YoY Growth</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Employees</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">HQ</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {sampleCompanies.map(c => (
-                <tr key={c.name} className="hover:bg-muted/50">
-                  <td className="px-4 py-3 text-sm font-medium text-foreground">{c.name}</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{c.revenue}</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{c.growth}</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{c.employees.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{c.hq}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <CompactTable
+          ariaLabel="Company intelligence table"
+          caption="Company profiles with revenue, growth, employees, and headquarters"
+          columns={[
+            { key: 'name', header: 'Company' },
+            { key: 'revenue', header: 'Revenue' },
+            { key: 'growth', header: 'YoY Growth' },
+            { key: 'employees', header: 'Employees', render: (v) => v.toLocaleString() },
+            { key: 'hq', header: 'HQ' },
+          ]}
+          rows={sampleCompanies}
+        />
         <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
           <div className="p-3 rounded-lg bg-muted/50 text-sm text-foreground flex items-center">
             <FileText className="h-4 w-4 mr-2" />

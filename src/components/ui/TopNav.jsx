@@ -7,7 +7,8 @@ import {
   LogOut, 
   ChevronDown, 
   Plus, 
-  HelpCircle
+  HelpCircle,
+  MoreVertical
 } from 'lucide-react';
 import { GlobalSearch } from './GlobalSearch';
 import { IconButton } from './IconButton';
@@ -121,16 +122,16 @@ export function TopNav() {
   return (
     <header 
       className={cn(
-        'sticky top-0 z-40 border-b bg-white/85 backdrop-blur-xl dark:bg-gray-900/85',
+        'sticky top-0 z-40 border-b bg-white dark:bg-gray-900',
         'border-gray-200/60 dark:border-gray-700/60',
-        'transition-all duration-300 ease-out',
-        scrolled && 'shadow-soft border-gray-200/80 dark:border-gray-700/80'
+        'transition-all duration-200',
+        scrolled ? 'shadow-sm border-gray-200/80 dark:border-gray-700/80' : ''
       )}
     >
       <div className="mx-auto max-w-screen-2xl px-6 lg:px-8">
         {/* Primary navigation landmark */}
         <nav aria-label="Primary" role="navigation">
-          <div className="h-[4.5rem] flex items-center gap-8">
+          <div className="h-14 flex items-center gap-8">
             {/* Left Zone: Logo + Brand */}
             <div className="min-w-[240px] flex items-center">
               <Link 
@@ -143,11 +144,11 @@ export function TopNav() {
                   announceNavigation('/dashboard');
                 }}
               >
-                <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 shadow-subtle shrink-0 group-hover:shadow-soft transition-shadow duration-200">
+                <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-card shadow-sm shrink-0 transition-shadow duration-200">
                   <img
                     src="/assets/images/madlab.png"
                     alt="MAD LAB logo"
-                    className="absolute inset-0 w-full h-full object-contain scale-100 group-hover:scale-105 transition-transform duration-200"
+                    className="absolute inset-0 w-full h-full object-contain"
                     fetchpriority="high"
                     decoding="async"
                   />
@@ -163,40 +164,66 @@ export function TopNav() {
             </div>
 
             {/* Right Zone: Quick Actions + User Menu */}
-            <div className="min-w-[320px] flex items-center justify-end gap-2">
-              {/* New/Create Button */}
-              <IconButton
-                icon={Plus}
-                label="Create new item"
-                onClick={() => { 
-                  navigate('/deal-intake-wizard'); 
-                  setActivePath('/deal-intake-wizard');
-                  announceNavigation('/deal-intake-wizard');
-                }}
-                className="hidden lg:flex hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring focus-visible:ring-primary/30 focus-visible:ring-offset-2"
-              />
-
-              {/* Notifications */}
-              <div className="relative">
-                <div className="p-1 rounded-lg hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors duration-200 focus-within:ring focus-within:ring-primary/30 focus-within:ring-offset-2">
-                  <NotificationDropdown />
+            <div className="min-w-[280px] flex items-center justify-end gap-2">
+              {/* Desktop quick actions */}
+              <div className="hidden md:flex items-center gap-2">
+                <IconButton
+                  icon={Plus}
+                  label="Create new item"
+                  onClick={() => { 
+                    navigate('/deal-intake-wizard'); 
+                    setActivePath('/deal-intake-wizard');
+                    announceNavigation('/deal-intake-wizard');
+                  }}
+                  className="hidden lg:flex hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring focus-visible:ring-primary/30 focus-visible:ring-offset-2"
+                />
+                <div className="relative">
+                  <div className="p-1 rounded-lg hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors duration-200 focus-within:ring focus-within:ring-primary/30 focus-within:ring-offset-2">
+                    <NotificationDropdown />
+                  </div>
                 </div>
+                <IconButton
+                  icon={HelpCircle}
+                  label="Help and support"
+                  onClick={() => { 
+                    navigate('/help'); 
+                    setActivePath('/help');
+                    announceNavigation('/help');
+                  }}
+                  className="hidden md:flex hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring focus-visible:ring-primary/30 focus-visible:ring-offset-2"
+                />
               </div>
 
-              {/* Help */}
-              <IconButton
-                icon={HelpCircle}
-                label="Help and support"
-                onClick={() => { 
-                  navigate('/help'); 
-                  setActivePath('/help');
-                  announceNavigation('/help');
-                }}
-                className="hidden md:flex hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring focus-visible:ring-primary/30 focus-visible:ring-offset-2"
-              />
+              {/* Mobile overflow: kebab with sheet-like dropdown */}
+              <div className="md:hidden relative">
+                <button
+                  className="p-2 rounded-lg hover:bg-gray-50/50 dark:hover:bg-gray-800/30 focus-visible:outline-none focus-visible:ring focus-visible:ring-primary/30 focus-visible:ring-offset-2"
+                  aria-label="Open menu"
+                  onClick={toggleUserMenu}
+                >
+                  <MoreVertical className="w-5 h-5 text-gray-500" />
+                </button>
+                {showUserMenu && (
+                  <div
+                    id="mobile-overflow-menu"
+                    ref={userMenuRef}
+                    className="absolute right-0 mt-2 w-56 bg-white/95 dark:bg-gray-900/95 border border-gray-200/50 dark:border-gray-700/50 rounded-xl shadow-elevated z-50"
+                    role="menu"
+                  >
+                    <button
+                      className="w-full text-left px-4 py-3 text-sm hover:bg-gray-50/80 dark:hover:bg-gray-800/40"
+                      onClick={() => { navigate('/deal-intake-wizard'); setShowUserMenu(false); announceNavigation('/deal-intake-wizard'); }}
+                    >New Deal</button>
+                    <button
+                      className="w-full text-left px-4 py-3 text-sm hover:bg-gray-50/80 dark:hover:bg-gray-800/40"
+                      onClick={() => { navigate('/help'); setShowUserMenu(false); announceNavigation('/help'); }}
+                    >Help & Support</button>
+                  </div>
+                )}
+              </div>
 
               {/* User Menu */}
-              <div className="relative ml-3">
+              <div className="relative ml-2">
                 <button
                   ref={userButtonRef}
                   onClick={toggleUserMenu}
@@ -234,13 +261,29 @@ export function TopNav() {
                     id="user-menu-dropdown"
                     ref={userMenuRef}
                     className={cn(
-                      'absolute right-0 mt-3 w-64 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl',
+                      'absolute right-0 mt-3 w-64 bg-white/95 dark:bg-gray-900/95',
                       'border border-gray-200/50 dark:border-gray-700/50 rounded-2xl shadow-elevated z-50',
                       'animate-in slide-in-from-top-2 fade-in duration-300 ease-out'
                     )}
                     role="menu"
                     aria-label="User menu"
                   >
+                    {/* Quick Density Toggle */}
+                    <div className="px-5 py-3 border-b border-gray-100/50 dark:border-gray-700/50">
+                      <div className="flex items-center justify-between text-sm">
+                        <span>Density</span>
+                        <div className="flex gap-2">
+                          <button className="px-2 py-1 rounded bg-muted text-xs" onClick={() => {
+                            try { const evt = new CustomEvent('ui:set-density', { detail: 'comfortable' }); window.dispatchEvent(evt); } catch {}
+                            setAnnouncement('Density set to comfortable');
+                          }}>Comfortable</button>
+                          <button className="px-2 py-1 rounded bg-muted text-xs" onClick={() => {
+                            try { const evt = new CustomEvent('ui:set-density', { detail: 'compact' }); window.dispatchEvent(evt); } catch {}
+                            setAnnouncement('Density set to compact');
+                          }}>Compact</button>
+                        </div>
+                      </div>
+                    </div>
                     {/* User Info Header */}
                     <div className="px-5 py-4 border-b border-gray-100/50 dark:border-gray-700/50">
                       <div className="flex items-center gap-4">

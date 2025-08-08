@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
+import { CompactTable } from '../../../components/ui';
 import { Target, Trophy, Users, ArrowUpRight } from 'lucide-react';
 
 export default function CompetitiveIntelligenceCenter({ sector }) {
@@ -10,7 +11,7 @@ export default function CompetitiveIntelligenceCenter({ sector }) {
   ];
 
   return (
-    <Card>
+    <Card className="surface">
       <CardHeader>
         <CardTitle className="flex items-center">
           <Target className="h-5 w-5 mr-2 text-destructive" />
@@ -20,42 +21,29 @@ export default function CompetitiveIntelligenceCenter({ sector }) {
       <CardContent>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div className="lg:col-span-2">
-            <div className="overflow-x-auto border rounded-lg">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Company</th>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Share</th>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Momentum</th>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Strengths</th>
-                    <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Risks</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {competitors.map(c => (
-                    <tr key={c.name} className="hover:bg-muted/50">
-                      <td className="px-4 py-3 text-sm font-medium text-foreground">{c.name}</td>
-                      <td className="px-4 py-3 text-sm text-foreground">{c.share.toFixed(1)}%</td>
-                      <td className="px-4 py-3 text-sm">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded ${
-                          c.momentum === 'up' ? 'bg-success/10 text-green-800' :
-                          c.momentum === 'down' ? 'bg-destructive/10 text-red-800' :
-                          'bg-muted text-foreground'
-                        }`}>
-                          <ArrowUpRight className={`h-3 w-3 mr-1 ${
-                            c.momentum === 'up' ? 'rotate-0' :
-                            c.momentum === 'down' ? 'rotate-180' : 'rotate-45'
-                          }`} />
-                          {c.momentum.toUpperCase()}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 text-sm text-foreground">{c.strengths.join(', ')}</td>
-                      <td className="px-4 py-3 text-sm text-foreground">{c.risks.join(', ')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <CompactTable
+              ariaLabel="Competitive intelligence"
+              caption="Competitors with share, momentum, strengths, and risks"
+              columns={[
+                { key: 'name', header: 'Company' },
+                { key: 'share', header: 'Share', render: (v) => `${Number(v).toFixed(1)}%` },
+                { key: 'momentum', header: 'Momentum', render: (v) => (
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded ${
+                    v === 'up' ? 'bg-success/10 text-green-800' :
+                    v === 'down' ? 'bg-destructive/10 text-red-800' :
+                    'bg-muted text-foreground'
+                  }`}>
+                    <ArrowUpRight className={`h-3 w-3 mr-1 ${
+                      v === 'up' ? 'rotate-0' : v === 'down' ? 'rotate-180' : 'rotate-45'
+                    }`} />
+                    {String(v).toUpperCase()}
+                  </span>
+                ) },
+                { key: 'strengths', header: 'Strengths', render: (v) => v.join(', ') },
+                { key: 'risks', header: 'Risks', render: (v) => v.join(', ') },
+              ]}
+              rows={competitors}
+            />
           </div>
           <div className="space-y-3">
             <div className="p-4 rounded-lg bg-destructive/5">

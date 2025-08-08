@@ -20,6 +20,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { Progress } from '../../components/ui';
 import { 
   Building2, TrendingUp, AlertTriangle, DollarSign,
   Plus, Settings, BarChart3, Activity, Clock, ArrowUpRight,
@@ -91,7 +92,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
   return (
     <div className="space-y-8">
       {/* Executive Overview */}
-      <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-8 border border-primary/20">
+      <div className="surface rounded-xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-foreground">Portfolio Command Center</h2>
@@ -117,7 +118,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
 
         {/* Key Portfolio Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="surface rounded-xl p-6">
             <div className="flex items-center justify-between mb-2">
               <div className="text-sm font-medium text-muted-foreground">Portfolio AUM</div>
               <DollarSign className="h-5 w-5 text-primary" />
@@ -129,7 +130,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
             </div>
           </div>
 
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="surface rounded-xl p-6">
             <div className="flex items-center justify-between mb-2">
               <div className="text-sm font-medium text-muted-foreground">Portfolio Companies</div>
               <Building2 className="h-5 w-5 text-primary" />
@@ -138,7 +139,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
             <div className="text-sm text-primary mt-2">8 exits pending</div>
           </div>
 
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="surface rounded-xl p-6">
             <div className="flex items-center justify-between mb-2">
               <div className="text-sm font-medium text-muted-foreground">Avg IRR</div>
               <TrendingUp className="h-5 w-5 text-success" />
@@ -150,7 +151,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
             </div>
           </div>
 
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="surface rounded-xl p-6">
             <div className="flex items-center justify-between mb-2">
               <div className="text-sm font-medium text-muted-foreground">Avg MOIC</div>
               <Award className="h-5 w-5 text-warning" />
@@ -171,7 +172,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
       </div>
 
       {/* Health Indicators Dashboard */}
-      <div className="bg-white rounded-xl border border-border p-6">
+      <div className="surface rounded-xl p-6">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-xl font-semibold text-foreground">Portfolio Health Indicators</h3>
           <div className="flex items-center space-x-2">
@@ -189,7 +190,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {Object.entries(healthIndicators).map(([key, indicator]) => (
-            <div key={key} className="border border-border rounded-lg p-4">
+            <div key={key} className="surface rounded-lg p-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center space-x-2">
                   <div className={`w-3 h-3 rounded-full ${getStatusColor(indicator.status)}`}></div>
@@ -219,7 +220,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
       </div>
 
       {/* Real-Time Alerts */}
-      <div className="bg-white rounded-xl border border-border p-6">
+       <div className="surface rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-foreground">Real-Time Alerts & Opportunities</h3>
           <div className="flex items-center space-x-2">
@@ -233,7 +234,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
         </div>
 
         <div className="space-y-3">
-          <div className="flex items-center space-x-3 p-3 bg-destructive/5 border border-destructive/20 rounded-lg">
+          <div className="surface rounded-lg p-3">
             <AlertTriangle className="h-5 w-5 text-destructive" />
             <div className="flex-1">
               <p className="font-medium text-red-900">HealthTech Analytics - Cash Flow Alert</p>
@@ -244,7 +245,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
             </button>
           </div>
 
-          <div className="flex items-center space-x-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+          <div className="surface rounded-lg p-3">
             <Clock className="h-5 w-5 text-warning" />
             <div className="flex-1">
               <p className="font-medium text-yellow-900">TechFlow Solutions - Exit Readiness</p>
@@ -255,7 +256,7 @@ const PortfolioCommandCenter = ({ data, formatCurrency, formatPercentage, onDril
             </button>
           </div>
 
-          <div className="flex items-center space-x-3 p-3 bg-success/5 border border-success/20 rounded-lg">
+          <div className="surface rounded-lg p-3">
             <Lightbulb className="h-5 w-5 text-success" />
             <div className="flex-1">
               <p className="font-medium text-green-900">Cross-Portfolio Synergy Opportunity</p>
@@ -361,7 +362,7 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
   return (
     <div className="space-y-8">
       {/* Value Creation Summary */}
-      <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 border border-success/20">
+      <div className="surface rounded-xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-green-900">Value Creation Engine</h2>
@@ -454,15 +455,8 @@ const ValueCreationEngine = ({ data, companies, formatCurrency, onInitiativeClic
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div>
                   <div className="text-sm text-muted-foreground">Progress</div>
-                  <div className="flex items-center space-x-2">
-                    <div className="flex-1 bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-primary/50 h-2 rounded-full" 
-                        style={{ width: `${initiative.progress}%` }}
-                      ></div>
-                    </div>
-                    <span className="text-sm font-medium">{initiative.progress}%</span>
-                  </div>
+                  <Progress value={initiative.progress} ariaLabel={`Progress for ${initiative.name}`} />
+                  <span className="text-sm font-medium">{initiative.progress}%</span>
                 </div>
 
                 <div>
@@ -543,7 +537,7 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
   return (
     <div className="space-y-8">
       {/* Analytics Overview */}
-      <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 border border-purple-200">
+      <div className="surface rounded-xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-purple-900">Advanced Analytics Platform</h2>
@@ -597,7 +591,8 @@ const AdvancedAnalyticsPlatform = ({ data, companies, formatCurrency, formatPerc
         <h3 className="text-xl font-semibold text-foreground mb-6">Sector Performance Analysis</h3>
         
         <div className="overflow-x-auto">
-          <table className="min-w-full">
+            {/* TODO(next): normalize to CompactTable */}
+            <table className="min-w-full">
             <thead>
               <tr className="border-b border-border">
                 <th className="text-left py-3 px-4 font-medium text-foreground">Sector</th>
@@ -778,7 +773,7 @@ const ESGIntegrationHub = ({ data, companies, formatCurrency }) => {
   return (
     <div className="space-y-8">
       {/* ESG Overview */}
-      <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl p-8 border border-emerald-200">
+      <div className="surface rounded-xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-emerald-900">ESG Integration Hub</h2>

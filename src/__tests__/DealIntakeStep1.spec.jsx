@@ -88,6 +88,7 @@ jest.mock('../services/openRouterService', () => ({
 
 // Mock ai-ml utils
 jest.mock('../utils/ai-ml', () => ({
+  __esModule: true,
   recognizeFinancialPatterns: jest.fn(() => Promise.resolve({})),
   predictDealOutcome: jest.fn(() => Promise.resolve({})),
   advancedDealScoring: jest.fn(() => Promise.resolve({})),

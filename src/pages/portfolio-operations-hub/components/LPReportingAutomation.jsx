@@ -154,7 +154,7 @@ const LPReportingAutomation = ({ portfolioData, companies, formatCurrency, forma
   return (
     <div className="space-y-8">
       {/* LP Reporting Overview */}
-      <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 border border-primary/20">
+    <div className="surface rounded-xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-blue-900">LP Reporting Automation</h2>

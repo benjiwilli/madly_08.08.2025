@@ -70,10 +70,10 @@ describe('Multi-Tenant Isolation Tests', () => {
       await multiTenantDB.setTenantContext(tenant1.id, user1.id);
       
       // Try to access tenant2 data directly
-      const { data } = await supabase
-        .from('deals')
-        .select('*')
-        .eq('tenant_id', tenant2.id);
+  const { data } = await supabase
+    .from('deals')
+    .select('*')
+    .eq('tenant_id', tenant2.id);
       
       // Should return empty result due to RLS
       expect(data).toEqual([]);
@@ -385,12 +385,12 @@ async function setCustomDomain(tenantId, domain) {
 }
 
 async function resolveTenantFromDomain(domain) {
-  // Mock implementation - would use tenantRouting service
+  // For tests, return the tenant1.id discovered during setup when domain includes 'tenant1'
   if (domain.includes('tenant1')) {
-    return { tenantId: 'tenant1-id', isCustomDomain: false };
+    return { tenantId: tenant1.id, isCustomDomain: false };
   }
   if (domain === 'deals.company.com') {
-    return { tenantId: 'tenant1-id', isCustomDomain: true };
+    return { tenantId: tenant1.id, isCustomDomain: true };
   }
   return { tenantId: null };
 }

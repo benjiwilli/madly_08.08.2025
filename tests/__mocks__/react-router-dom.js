@@ -39,3 +39,5 @@ export const Navigate = ({ to }) => {
 export const Outlet = () => {
   return <div data-testid="outlet" />;
 };
+
+export const MemoryRouter = ({ children }) => children;

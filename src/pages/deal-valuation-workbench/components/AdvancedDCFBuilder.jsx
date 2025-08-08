@@ -243,7 +243,7 @@ export default function AdvancedDCFBuilder({ run, baseParams }) {
   return (
     <div className="space-y-6">
       {/* Institutional Header */}
-      <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-xl p-6 border border-primary/20">
+    <div className="surface rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-2xl font-bold text-foreground">Advanced DCF Builder</h2>
@@ -285,25 +285,25 @@ export default function AdvancedDCFBuilder({ run, baseParams }) {
 
         {/* Key Metrics Summary */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-background/80 backdrop-blur-sm rounded-lg p-4 border border-border/50">
+        <div className="surface rounded-lg p-4">
             <div className="text-sm font-medium text-muted-foreground">Enterprise Value</div>
             <div className="text-2xl font-bold text-foreground">
               ${dcfResults?.totalValue?.toFixed(1) || '0.0'}M
             </div>
           </div>
-          <div className="bg-background/80 backdrop-blur-sm rounded-lg p-4 border border-border/50">
+        <div className="surface rounded-lg p-4">
             <div className="text-sm font-medium text-muted-foreground">WACC</div>
             <div className="text-2xl font-bold text-foreground">
               {((waccResults?.wacc || 0) * 100).toFixed(1)}%
             </div>
           </div>
-          <div className="bg-background/80 backdrop-blur-sm rounded-lg p-4 border border-border/50">
+        <div className="surface rounded-lg p-4">
             <div className="text-sm font-medium text-muted-foreground">Terminal Value</div>
             <div className="text-2xl font-bold text-foreground">
               {((dcfResults?.breakdown?.terminalContribution || 0) * 100).toFixed(0)}%
             </div>
           </div>
-          <div className="bg-background/80 backdrop-blur-sm rounded-lg p-4 border border-border/50">
+        <div className="surface rounded-lg p-4">
             <div className="text-sm font-medium text-muted-foreground">Monte Carlo Scenarios</div>
             <div className="text-2xl font-bold text-foreground">
               {N.toLocaleString()}

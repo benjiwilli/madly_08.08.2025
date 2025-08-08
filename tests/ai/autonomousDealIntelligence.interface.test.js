@@ -15,7 +15,7 @@ import { autonomousDealIntelligence } from '../../src/ai/autonomousDealIntellige
  * Converted to CJS-style jest.mock to guarantee hoisting before module evaluation.
  * This prevents ESM import.meta paths from being executed during tests.
  */
- // Note: In Jest test files, `jest` is already defined globally. Do not re-declare it.
+// Note: In Jest test files, `jest` is already defined globally. Do not re-declare it.
 
 // Hard-hoisted CJS mocks (executed before SUT is evaluated)
 jest.mock('../../src/services/multiTenantDatabase.js', () => ({

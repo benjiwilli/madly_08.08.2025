@@ -192,8 +192,7 @@ const ReportCanvas = ({ selectedTemplate, onAddChart, onRemoveChart, activeFilte
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
         {kpiItems.map((kpi, index) => (
-          <div key={index} className="relative overflow-hidden bg-gradient-to-br from-card to-card/80 border border-border rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-            <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-primary/5 to-accent/5 opacity-60" />
+          <div key={index} className="relative overflow-hidden surface rounded-xl p-4 hover:shadow-md transition-all">
             <div className="flex items-center justify-between mb-2">
               <Icon name={kpi.icon} size={20} className="text-primary" />
               <div className={`text-xs px-2 py-1 rounded-full ${
@@ -454,7 +453,7 @@ const ReportCanvas = ({ selectedTemplate, onAddChart, onRemoveChart, activeFilte
   return (
     <div className="h-full flex flex-col bg-background">
       {/* Canvas Header */}
-      <div className="px-6 py-4 border-b border-border bg-card/95 backdrop-blur sticky top-0 z-20">
+      <div className="px-6 py-4 border-b border-border bg-card sticky top-0 z-20">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="h2">

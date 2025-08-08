@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/Card';
+import { CompactTable } from '../../../components/ui';
 import { Badge } from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
 import Input from '../../../components/ui/Input';
@@ -352,30 +353,16 @@ const FinancialModelIntegration = ({ dealData, extractedData, marketData, valuat
             {/* Cash Flow Projections */}
             <div className="mt-6">
               <h4 className="font-medium text-foreground mb-3">Cash Flow Projections</h4>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b">
-                      <th className="text-left py-2">Year</th>
-                      <th className="text-right py-2">Revenue</th>
-                      <th className="text-right py-2">EBITDA</th>
-                      <th className="text-right py-2">FCF</th>
-                      <th className="text-right py-2">PV</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {dcfModel.cashFlows.map((cf, index) => (
-                      <tr key={index} className="border-b">
-                        <td className="py-2">{cf.year}</td>
-                        <td className="text-right py-2">{formatCurrency(cf.revenue)}</td>
-                        <td className="text-right py-2">{formatCurrency(cf.ebitda)}</td>
-                        <td className="text-right py-2">{formatCurrency(cf.freeCashFlow)}</td>
-                        <td className="text-right py-2">{formatCurrency(cf.presentValue)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <CompactTable
+                columns={[
+                  { header: 'Year', key: 'year' },
+                  { header: 'Revenue', key: 'revenue', render: (v) => formatCurrency(v) },
+                  { header: 'EBITDA', key: 'ebitda', render: (v) => formatCurrency(v) },
+                  { header: 'FCF', key: 'freeCashFlow', render: (v) => formatCurrency(v) },
+                  { header: 'PV', key: 'presentValue', render: (v) => formatCurrency(v) },
+                ]}
+                rows={dcfModel.cashFlows}
+              />
             </div>
           </CardContent>
         </Card>
@@ -391,36 +378,22 @@ const FinancialModelIntegration = ({ dealData, extractedData, marketData, valuat
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2">WACC / Growth</th>
-                    <th className="text-right py-2">5%</th>
-                    <th className="text-right py-2">8%</th>
-                    <th className="text-right py-2">12%</th>
-                    <th className="text-right py-2">15%</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[0.10, 0.12, 0.14, 0.16].map((wacc, index) => (
-                    <tr key={index} className="border-b">
-                      <td className="py-2 font-medium">{formatPercentage(wacc)}</td>
-                  {[0.05, 0.08, 0.12, 0.15].map((growth) => {
-                    const scenario = sensitivityAnalysis.scenarios.find(
-                      s => s.growthRate === growth && s.wacc === wacc
-                    );
-                    return (
-                      <td key={growth} className={`text-right py-2 ${getValuationColor(scenario?.enterpriseValue || 0, dcfModel?.enterpriseValue || 1)}`}>
-                        {formatCurrency(scenario?.enterpriseValue || 0)}
-                      </td>
-                    );
-                  })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <CompactTable
+              columns={[
+                { header: 'WACC / Growth', key: 'wacc', render: (v) => formatPercentage(v) },
+                { header: '5%', key: 'g_5', render: (v) => formatCurrency(v) },
+                { header: '8%', key: 'g_8', render: (v) => formatCurrency(v) },
+                { header: '12%', key: 'g_12', render: (v) => formatCurrency(v) },
+                { header: '15%', key: 'g_15', render: (v) => formatCurrency(v) },
+              ]}
+              rows={[0.10, 0.12, 0.14, 0.16].map((wacc) => ({
+                wacc,
+                g_5: sensitivityAnalysis.scenarios.find(s => s.growthRate === 0.05 && s.wacc === wacc)?.enterpriseValue || 0,
+                g_8: sensitivityAnalysis.scenarios.find(s => s.growthRate === 0.08 && s.wacc === wacc)?.enterpriseValue || 0,
+                g_12: sensitivityAnalysis.scenarios.find(s => s.growthRate === 0.12 && s.wacc === wacc)?.enterpriseValue || 0,
+                g_15: sensitivityAnalysis.scenarios.find(s => s.growthRate === 0.15 && s.wacc === wacc)?.enterpriseValue || 0,
+              }))}
+            />
           </CardContent>
         </Card>
       )}
@@ -435,30 +408,16 @@ const FinancialModelIntegration = ({ dealData, extractedData, marketData, valuat
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2">Year</th>
-                    <th className="text-right py-2">Revenue</th>
-                    <th className="text-right py-2">EBITDA</th>
-                    <th className="text-right py-2">EBITDA Margin</th>
-                    <th className="text-right py-2">Growth Rate</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {projections.map((proj, index) => (
-                    <tr key={index} className="border-b">
-                      <td className="py-2">{proj.year}</td>
-                      <td className="text-right py-2">{formatCurrency(proj.revenue)}</td>
-                      <td className="text-right py-2">{formatCurrency(proj.ebitda)}</td>
-                      <td className="text-right py-2">{proj.ebitdaMargin.toFixed(1)}%</td>
-                      <td className="text-right py-2">{proj.growthRate.toFixed(1)}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <CompactTable
+              columns={[
+                { header: 'Year', key: 'year' },
+                { header: 'Revenue', key: 'revenue', render: (v) => formatCurrency(v) },
+                { header: 'EBITDA', key: 'ebitda', render: (v) => formatCurrency(v) },
+                { header: 'EBITDA Margin', key: 'ebitdaMargin', render: (v) => `${Number(v).toFixed(1)}%` },
+                { header: 'Growth Rate', key: 'growthRate', render: (v) => `${Number(v).toFixed(1)}%` },
+              ]}
+              rows={projections}
+            />
           </CardContent>
         </Card>
       )}

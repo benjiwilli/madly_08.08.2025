@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { CompactTable, Progress } from '../../../components/ui';
 import { motion } from 'framer-motion';
 import {
   Calculator,
@@ -271,31 +272,31 @@ const NAVCalculator = () => {
   return (
     <div className="space-y-6">
       {/* NAV Summary */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl text-white p-6">
+      <div className="surface rounded-xl p-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="md:col-span-2">
             <div className="flex items-center space-x-3 mb-4">
-              <Calculator size={32} />
+              <Calculator size={32} className="text-primary" />
               <div>
-                <h2 className="text-2xl font-bold">Net Asset Value</h2>
-                <p className="text-blue-100">As of {calculationDate}</p>
+                <h2 className="text-2xl font-bold text-foreground">Net Asset Value</h2>
+                <p className="text-muted-foreground">As of {calculationDate}</p>
               </div>
             </div>
-            <div className="text-4xl font-bold mb-2">{formatCurrency(navCalculation.net_asset_value)}</div>
-            <div className="flex items-center space-x-4 text-blue-100">
+            <div className="text-4xl font-bold mb-2 text-foreground">{formatCurrency(navCalculation.net_asset_value)}</div>
+            <div className="flex items-center space-x-4 text-muted-foreground">
               <span>Total Value: {formatCurrency(navCalculation.total_fair_value)}</span>
-              <span>•</span>
+              <span aria-hidden>•</span>
               <span>Cash: {formatCurrency(navCalculation.cash_and_equivalents)}</span>
             </div>
           </div>
           
           <div className="flex flex-col justify-center">
             <div className="text-center">
-              <p className="text-blue-100 text-sm">Total Appreciation</p>
-              <p className="text-2xl font-bold">
+              <p className="text-muted-foreground text-sm">Total Appreciation</p>
+              <p className="text-2xl font-bold text-foreground">
                 {formatCurrency(navCalculation.total_fair_value - navCalculation.total_cost_basis)}
               </p>
-              <p className="text-blue-100 text-sm">
+              <p className="text-muted-foreground text-sm">
                 {(((navCalculation.total_fair_value - navCalculation.total_cost_basis) / navCalculation.total_cost_basis) * 100).toFixed(1)}%
               </p>
             </div>
@@ -305,7 +306,7 @@ const NAVCalculator = () => {
             <button
               onClick={handleCalculateNAV}
               disabled={isCalculating}
-              className="flex items-center justify-center space-x-2 bg-white text-primary px-4 py-2 rounded-lg hover:bg-primary/5 transition-colors disabled:opacity-50"
+              className="flex items-center justify-center space-x-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:opacity-90 transition-colors disabled:opacity-50"
             >
               {isCalculating ? (
                 <RefreshCw size={20} className="animate-spin" />
@@ -315,11 +316,11 @@ const NAVCalculator = () => {
               <span>{isCalculating ? 'Calculating...' : 'Recalculate NAV'}</span>
             </button>
             <div className="grid grid-cols-2 gap-2">
-              <button className="flex items-center justify-center space-x-1 bg-primary/50 text-white px-3 py-2 rounded text-sm hover:bg-blue-400">
+              <button className="flex items-center justify-center space-x-1 bg-primary/10 text-primary px-3 py-2 rounded text-sm hover:bg-primary/20">
                 <Save size={16} />
                 <span>Save</span>
               </button>
-              <button className="flex items-center justify-center space-x-1 bg-primary/50 text-white px-3 py-2 rounded text-sm hover:bg-blue-400">
+              <button className="flex items-center justify-center space-x-1 bg-primary/10 text-primary px-3 py-2 rounded text-sm hover:bg-primary/20">
                 <Download size={16} />
                 <span>Export</span>
               </button>
@@ -331,7 +332,7 @@ const NAVCalculator = () => {
       {/* NAV Calculation Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Portfolio Valuation Summary */}
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <div className="surface rounded-xl p-6">
           <h3 className="text-lg font-semibold text-foreground mb-4">Portfolio Valuation Summary</h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center p-3 bg-success/5 rounded-lg">
@@ -352,7 +353,7 @@ const NAVCalculator = () => {
         </div>
 
         {/* NAV Adjustments */}
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <div className="surface rounded-xl p-6">
           <h3 className="text-lg font-semibold text-foreground mb-4">NAV Adjustments</h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center">
@@ -384,7 +385,7 @@ const NAVCalculator = () => {
       </div>
 
       {/* Portfolio Companies */}
-      <div className="bg-white rounded-xl shadow-sm border border-border">
+      <div className="surface rounded-xl">
         <div className="p-6 border-b border-border">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-foreground">Portfolio Company Valuations</h3>
@@ -395,90 +396,61 @@ const NAVCalculator = () => {
           </div>
         </div>
         
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Company
-                </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Cost Basis
-                </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Fair Value
-                </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Ownership
-                </th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Method
-                </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Multiple
-                </th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {portfolioCompanies.map((company) => {
-                const totalValue = (company.current_valuation + company.fair_value_adjustment) * company.ownership_percentage;
-                const multiple = totalValue / (company.cost_basis * company.ownership_percentage);
-                
+        <div className="p-6 pt-0">
+          <CompactTable
+            ariaLabel="Portfolio company valuations"
+            caption="Portfolio companies with computed fair value, multiples, and actions"
+            columns={[
+              { key: 'company', header: 'Company', render: (_v, row) => (
+                <div>
+                  <div className="text-sm font-medium text-foreground">{row.name}</div>
+                  <div className="text-sm text-muted-foreground">{row.sector}</div>
+                </div>
+              ) },
+              { key: 'cost', header: 'Cost Basis', render: (_v, row) => (
+                <div className="text-right">{formatCurrency(row.cost_basis * row.ownership_percentage)}</div>
+              ) },
+              { key: 'fair', header: 'Fair Value', render: (_v, row) => {
+                const totalValue = (row.current_valuation + row.fair_value_adjustment) * row.ownership_percentage;
                 return (
-                  <tr key={company.id} className="hover:bg-muted/50">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div>
-                        <div className="text-sm font-medium text-foreground">{company.name}</div>
-                        <div className="text-sm text-muted-foreground">{company.sector}</div>
+                  <div className="text-right">
+                    {formatCurrency(totalValue)}
+                    {row.fair_value_adjustment !== 0 && (
+                      <div className={`text-xs ${row.fair_value_adjustment > 0 ? 'text-success' : 'text-destructive'}`}>
+                        {row.fair_value_adjustment > 0 ? '+' : ''}{formatCurrency(row.fair_value_adjustment * row.ownership_percentage)}
                       </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
-                      {formatCurrency(company.cost_basis * company.ownership_percentage)}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
-                      {formatCurrency(totalValue)}
-                      {company.fair_value_adjustment !== 0 && (
-                        <div className={`text-xs ${company.fair_value_adjustment > 0 ? 'text-success' : 'text-destructive'}`}>
-                          {company.fair_value_adjustment > 0 ? '+' : ''}{formatCurrency(company.fair_value_adjustment * company.ownership_percentage)}
-                        </div>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm text-foreground">
-                      {(company.ownership_percentage * 100).toFixed(1)}%
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-center">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getValuationMethodColor(company.valuation_method)}`}>
-                        {company.valuation_method}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <div className="flex items-center justify-end space-x-1">
-                        {multiple >= 2.0 ? (
-                          <TrendingUp size={16} className="text-success" />
-                        ) : multiple < 1.0 ? (
-                          <TrendingDown size={16} className="text-destructive" />
-                        ) : null}
-                        <span className={`${multiple >= 2.0 ? 'text-success' : multiple < 1.0 ? 'text-destructive' : 'text-foreground'}`}>
-                          {multiple.toFixed(2)}x
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-                      <button
-                        onClick={() => setEditingCompany(company)}
-                        className="text-primary hover:text-blue-900"
-                      >
-                        <Edit size={16} />
-                      </button>
-                    </td>
-                  </tr>
+                    )}
+                  </div>
                 );
-              })}
-            </tbody>
-          </table>
+              } },
+              { key: 'ownership', header: 'Ownership', render: (_v, row) => (
+                <div className="text-right">{(row.ownership_percentage * 100).toFixed(1)}%</div>
+              ) },
+              { key: 'method', header: 'Method', render: (_v, row) => (
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getValuationMethodColor(row.valuation_method)}`}>{row.valuation_method}</span>
+              ) },
+              { key: 'multiple', header: 'Multiple', render: (_v, row) => {
+                const totalValue = (row.current_valuation + row.fair_value_adjustment) * row.ownership_percentage;
+                const multiple = totalValue / (row.cost_basis * row.ownership_percentage);
+                return (
+                  <div className="flex items-center justify-end space-x-1">
+                    {multiple >= 2.0 ? (
+                      <TrendingUp size={16} className="text-success" />
+                    ) : multiple < 1.0 ? (
+                      <TrendingDown size={16} className="text-destructive" />
+                    ) : null}
+                    <span className={`${multiple >= 2.0 ? 'text-success' : multiple < 1.0 ? 'text-destructive' : 'text-foreground'}`}>{multiple.toFixed(2)}x</span>
+                  </div>
+                );
+              } },
+              { key: 'actions', header: 'Actions', render: (_v, row) => (
+                <div className="text-center">
+                  <button onClick={() => setEditingCompany(row)} className="text-primary hover:text-blue-900" aria-label={`Edit valuation for ${row.name}`}><Edit size={16} /></button>
+                </div>
+              ) },
+            ]}
+            rows={portfolioCompanies}
+          />
         </div>
       </div>
 

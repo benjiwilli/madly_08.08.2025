@@ -1,4 +1,5 @@
 import React from 'react';
+import { CompactTable } from '../../../components/ui';
 import { 
   TrendingUp, 
   BarChart3,
@@ -26,14 +27,14 @@ const PerformanceAttribution = ({ investors }) => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+      <div className="surface rounded-xl p-6">
         <h2 className="text-xl font-semibold text-foreground">Performance Attribution</h2>
         <p className="text-muted-foreground mt-1">Analyze investor performance and contribution metrics</p>
       </div>
 
       {/* Performance Summary */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <div className="surface rounded-xl p-6">
           <div className="flex items-center space-x-3">
             <div className="p-3 bg-success/5 rounded-lg">
               <TrendingUp className="text-success" size={24} />
@@ -46,7 +47,7 @@ const PerformanceAttribution = ({ investors }) => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <div className="surface rounded-xl p-6">
           <div className="flex items-center space-x-3">
             <div className="p-3 bg-primary/5 rounded-lg">
               <BarChart3 className="text-primary" size={24} />
@@ -59,7 +60,7 @@ const PerformanceAttribution = ({ investors }) => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <div className="surface rounded-xl p-6">
           <div className="flex items-center space-x-3">
             <div className="p-3 bg-purple-50 rounded-lg">
               <PieChart className="text-primary" size={24} />
@@ -72,7 +73,7 @@ const PerformanceAttribution = ({ investors }) => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-border p-6">
+        <div className="surface rounded-xl p-6">
           <div className="flex items-center space-x-3">
             <div className="p-3 bg-orange-50 rounded-lg">
               <Activity className="text-warning" size={24} />
@@ -87,77 +88,35 @@ const PerformanceAttribution = ({ investors }) => {
       </div>
 
       {/* LP Performance Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-border">
+      <div className="surface rounded-xl">
         <div className="p-6 border-b border-border">
           <h3 className="text-lg font-semibold text-foreground">LP Performance Breakdown</h3>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Investor
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Commitment
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Funded
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Distributed
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Current NAV
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  IRR
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  MOIC
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {investors.map((investor) => (
-                <tr key={investor.id} className="hover:bg-muted/50">
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div>
-                      <div className="text-sm font-medium text-foreground">{investor.name}</div>
-                      <div className="text-sm text-muted-foreground">{investor.type}</div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
-                    {formatCurrency(investor.commitment)}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
-                    {formatCurrency(investor.funded)}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
-                    {formatCurrency(investor.distributed)}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-foreground">
-                    {formatCurrency(investor.nav)}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="text-sm font-medium text-success">
-                      {formatPercentage(investor.irr)}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="text-sm font-medium text-primary">
-                      {investor.moic.toFixed(2)}x
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="p-6 pt-0">
+          <CompactTable
+            ariaLabel="Limited partners performance breakdown"
+            caption="Investor commitments, funding, distributions, current NAV, and performance ratios"
+            columns={[
+              { key: 'investor', header: 'Investor', render: (_v, row) => (
+                <div>
+                  <div className="text-sm font-medium text-foreground">{row.name}</div>
+                  <div className="text-sm text-muted-foreground">{row.type}</div>
+                </div>
+              ) },
+              { key: 'commitment', header: 'Commitment', render: (v) => <span className="text-sm">{formatCurrency(v)}</span> },
+              { key: 'funded', header: 'Funded', render: (v) => <span className="text-sm">{formatCurrency(v)}</span> },
+              { key: 'distributed', header: 'Distributed', render: (v) => <span className="text-sm">{formatCurrency(v)}</span> },
+              { key: 'nav', header: 'Current NAV', render: (v) => <span className="text-sm">{formatCurrency(v)}</span> },
+              { key: 'irr', header: 'IRR', render: (v) => <span className="text-sm font-medium text-success">{formatPercentage(v)}</span> },
+              { key: 'moic', header: 'MOIC', render: (v) => <span className="text-sm font-medium text-primary">{v.toFixed(2)}x</span> },
+            ]}
+            rows={investors}
+          />
         </div>
       </div>
 
       {/* Performance Charts Placeholder */}
-      <div className="bg-white rounded-xl shadow-sm border border-border p-8 text-center">
+      <div className="surface rounded-xl p-8 text-center">
         <BarChart3 size={48} className="mx-auto text-gray-400 mb-4" />
         <h3 className="text-lg font-semibold text-foreground mb-2">Performance Analytics</h3>
         <p className="text-muted-foreground mb-6">

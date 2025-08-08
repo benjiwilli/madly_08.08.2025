@@ -85,7 +85,7 @@ const RiskManagementSuite = ({ portfolioData, companies, formatCurrency, formatP
   return (
     <div className="space-y-8">
       {/* Risk Overview Dashboard */}
-      <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-8 border border-destructive/20">
+    <div className="surface rounded-xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-2xl font-bold text-red-900">Risk Management Suite</h2>

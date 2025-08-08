@@ -8,6 +8,7 @@ import EmptyState from "../../components/ui/EmptyState";
 import LoadingSpinner from "../../components/ui/LoadingSpinner";
 import PageScaffold from "../../components/layout/PageScaffold";
 import PageToolbar from "../../components/layout/PageToolbar";
+import { MetricCard, AlertRow } from "../../components/ui";
 import { trackEvent } from "../../utils/analytics";
 import { listTasks, saveTask, deleteTask, getTask, markTaskCompleted, exportTasks, importTasks } from "../../utils/taskRepo";
 import { getDemoTeam } from "../../utils/demoData/teams";
@@ -475,6 +476,16 @@ export default function SmartTaskManager() {
     reader.readAsText(file);
   };
 
+  const taskCounts = useMemo(() => {
+    const counts = { total: tasks.length || 0, active: 0, blocked: 0, done: 0 };
+    for (const t of tasks) {
+      if (t.status === "done") counts.done += 1;
+      else if (t.status === "blocked") counts.blocked += 1;
+      else counts.active += 1;
+    }
+    return counts;
+  }, [tasks]);
+
   return (
     <PageScaffold
       header={
@@ -493,6 +504,7 @@ export default function SmartTaskManager() {
               else if (id === 'active') setFilters((f) => ({ ...f, status: undefined }));
               else if (id === 'inbox') setFilters((f) => ({ ...f, status: "todo" }));
             }}
+            maxVisibleTabs={5}
             primaryActions={[
               { key: 'new', label: 'New Task', icon: 'Plus', onClick: () => setModalOpen(true) },
               { key: 'export', label: 'Export', icon: 'Download', onClick: handleExport },
@@ -520,6 +532,19 @@ export default function SmartTaskManager() {
         </div>
       }
     >
+      {/* KPI band */}
+      <div className="mb-6">
+        <div className="surface">
+          <div className="rhythm-card">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <MetricCard label="Total Tasks" value={String(taskCounts.total)} />
+              <MetricCard label="Active" value={String(taskCounts.active)} />
+              <MetricCard label="Blocked" value={String(taskCounts.blocked)} />
+              <MetricCard label="Completed" value={String(taskCounts.done)} />
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <Card className="surface">
@@ -546,9 +571,7 @@ export default function SmartTaskManager() {
 
       {storageError && (
         <div className="mb-3">
-          <Card className="surface">
-            <div className="rhythm-card text-sm text-amber-700">Warning: {storageError}</div>
-          </Card>
+          <AlertRow color="warning" title="Storage warning" meta={storageError} />
         </div>
       )}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

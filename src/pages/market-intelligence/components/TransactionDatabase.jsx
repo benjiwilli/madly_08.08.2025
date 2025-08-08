@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/Card';
+import { CompactTable } from '../../../components/ui';
 import { Badge } from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
 import { 
@@ -320,156 +321,58 @@ export default function TransactionDatabase({ sector = 'Technology', timeframe =
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-muted/50">
-                <tr>
-                  <th className="px-2 py-3 text-left">
-                    <input
-                      type="checkbox"
-                      checked={selectedTransactions.length === sortedTransactions.length && sortedTransactions.length > 0}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setSelectedTransactions(sortedTransactions.map(t => t.id));
-                        } else {
-                          setSelectedTransactions([]);
-                        }
-                      }}
-                      className="rounded"
-                    />
-                  </th>
-                  <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
-                    onClick={() => handleSort('target')}
-                  >
-                    <div className="flex items-center">
-                      Target Company
-                      <ArrowUpDown className="h-4 w-4 ml-1" />
-                    </div>
-                  </th>
-                  <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
-                    onClick={() => handleSort('dealValue')}
-                  >
-                    <div className="flex items-center">
-                      Deal Value
-                      <ArrowUpDown className="h-4 w-4 ml-1" />
-                    </div>
-                  </th>
-                  <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
-                    onClick={() => handleSort('multiple')}
-                  >
-                    <div className="flex items-center">
-                      Multiple
-                      <ArrowUpDown className="h-4 w-4 ml-1" />
-                    </div>
-                  </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Deal Type
-                  </th>
-                  <th 
-                    className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-muted"
-                    onClick={() => handleSort('announced')}
-                  >
-                    <div className="flex items-center">
-                      Announced
-                      <ArrowUpDown className="h-4 w-4 ml-1" />
-                    </div>
-                  </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {sortedTransactions.map((transaction) => (
-                  <tr key={transaction.id} className="hover:bg-muted/50">
-                    <td className="px-2 py-4">
-                      <input
-                        type="checkbox"
-                        checked={selectedTransactions.includes(transaction.id)}
-                        onChange={() => toggleTransactionSelection(transaction.id)}
-                        className="rounded"
-                      />
-                    </td>
-                    <td className="px-4 py-4">
-                      <div>
-                        <div className="text-sm font-medium text-foreground">
-                          {transaction.target}
-                        </div>
-                        <div className="text-sm text-muted-foreground">
-                          {transaction.targetSubsector} • {transaction.geography}
-                        </div>
-                        <div className="text-xs text-gray-400 mt-1">
-                          Acquirer: {transaction.acquirer}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-4">
-                      <div className="text-sm font-medium text-foreground">
-                        ${(transaction.dealValue / 1000000).toFixed(0)}M
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        Premium: {(transaction.premium * 100).toFixed(0)}%
-                      </div>
-                    </td>
-                    <td className="px-4 py-4">
-                      <div className="text-sm font-medium text-foreground">
-                        {transaction.multiple}x
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        EV/EBITDA
-                      </div>
-                    </td>
-                    <td className="px-4 py-4">
-                      <Badge className={getDealTypeBadge(transaction.dealType)}>
-                        {transaction.dealType}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-4">
-                      <div className="text-sm text-foreground">
-                        {new Date(transaction.announced).toLocaleDateString()}
-                      </div>
-                      {transaction.closed && (
-                        <div className="text-sm text-muted-foreground">
-                          Closed: {new Date(transaction.closed).toLocaleDateString()}
-                        </div>
-                      )}
-                    </td>
-                    <td className="px-4 py-4">
-                      <Badge className={getStatusBadge(transaction.status)}>
-                        {transaction.status}
-                      </Badge>
-                    </td>
-                    <td className="px-4 py-4">
-                      <div className="flex space-x-2">
-                        <button
-                          onClick={() => console.log('View details', transaction.id)}
-                          className="text-primary hover:text-blue-900"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={() => console.log('Bookmark', transaction.id)}
-                          className="text-gray-400 hover:text-yellow-500"
-                        >
-                          <Bookmark className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={() => console.log('Compare', transaction.id)}
-                          className="text-gray-400 hover:text-success"
-                        >
-                          <BarChart3 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <CompactTable
+              columns={[
+                { header: '', key: 'select', render: (_v, row) => (
+                  <input type="checkbox" className="rounded" checked={selectedTransactions.includes(row.id)} onChange={() => toggleTransactionSelection(row.id)} />
+                ) },
+                { header: 'Target Company', key: 'target', render: (_v, row) => (
+                  <div>
+                    <div className="text-sm font-medium text-foreground">{row.target}</div>
+                    <div className="text-sm text-muted-foreground">{row.targetSubsector} • {row.geography}</div>
+                    <div className="text-xs text-gray-400 mt-1">Acquirer: {row.acquirer}</div>
+                  </div>
+                ) },
+                { header: 'Deal Value', key: 'dealValue', render: (v, row) => (
+                  <div>
+                    <div className="text-sm font-medium text-foreground">${(row.dealValue / 1000000).toFixed(0)}M</div>
+                    <div className="text-sm text-muted-foreground">Premium: {(row.premium * 100).toFixed(0)}%</div>
+                  </div>
+                ) },
+                { header: 'Multiple', key: 'multiple', render: (v) => (
+                  <div>
+                    <div className="text-sm font-medium text-foreground">{v}x</div>
+                    <div className="text-sm text-muted-foreground">EV/EBITDA</div>
+                  </div>
+                ) },
+                { header: 'Deal Type', key: 'dealType', render: (v) => (
+                  <Badge className={getDealTypeBadge(v)}>{v}</Badge>
+                ) },
+                { header: 'Announced', key: 'announced', render: (v, row) => (
+                  <div className="text-sm text-foreground">
+                    {new Date(row.announced).toLocaleDateString()}
+                    {row.closed && <div className="text-sm text-muted-foreground">Closed: {new Date(row.closed).toLocaleDateString()}</div>}
+                  </div>
+                ) },
+                { header: 'Status', key: 'status', render: (v) => (
+                  <Badge className={getStatusBadge(v)}>{v}</Badge>
+                ) },
+                { header: 'Actions', key: 'actions', render: (_v, row) => (
+                  <div className="flex space-x-2">
+                    <button onClick={() => console.log('View details', row.id)} className="text-primary hover:text-blue-900">
+                      <Eye className="h-4 w-4" />
+                    </button>
+                    <button onClick={() => console.log('Bookmark', row.id)} className="text-gray-400 hover:text-yellow-500">
+                      <Bookmark className="h-4 w-4" />
+                    </button>
+                    <button onClick={() => console.log('Compare', row.id)} className="text-gray-400 hover:text-success">
+                      <BarChart3 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ) },
+              ]}
+              rows={sortedTransactions}
+            />
           </div>
         </CardContent>
       </Card>

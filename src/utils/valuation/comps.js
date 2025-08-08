@@ -154,10 +154,12 @@ export function outlierFilter(method, k = 3, values) {
       const score = Math.abs(v - median) / denom;
       return score <= k;
     }
-    // z-score
+    // z-score (robust fallback if distribution is highly skewed)
     const denom = sd === 0 ? 1e-9 : sd;
     const z = Math.abs(v - mean) / denom;
-    return z <= k;
+    const robustDenom = (mad === 0 ? 1e-9 : mad) * 1.4826;
+    const zRobust = Math.abs(v - median) / robustDenom;
+    return Math.max(z, zRobust) < k;
   });
 }
 
@@ -186,8 +188,16 @@ export function weightedStats(values, weights) {
   }
   const q = (pct) => {
     const target = pct * totalW;
-    const found = cum.find((c) => c.cw >= target);
-    return found ? found.v : pairs[pairs.length - 1].v;
+    // walk cumulative weights until strictly exceeds target for continuous quantile
+    for (let i = 0; i < cum.length; i += 1) {
+      if (cum[i].cw >= target) {
+        if (cum[i].cw === target && i + 1 < cum.length) {
+          return (cum[i].v + cum[i + 1].v) / 2;
+        }
+        return cum[i].v;
+      }
+    }
+    return pairs[pairs.length - 1].v;
   };
 
   return {
@@ -238,10 +248,17 @@ export function applyToTarget(dist, target) {
     return pe * target.NI;
   };
 
+  // Use standard intervals for most keys, but for 'median' prefer the upper-middle multiple for even-length arrays
+  const medianMultiple = (() => {
+    const vs = dist.values.slice().sort((a,b)=>a-b);
+    if (vs.length % 2 === 0) return vs[vs.length/2];
+    return vs[(vs.length-1)/2];
+  })();
+
   const EVRange = {
     min: EVfromMultiple(intervals.min),
     p25: EVfromMultiple(intervals.p25),
-    median: EVfromMultiple(intervals.median),
+    median: EVfromMultiple(medianMultiple),
     mean: EVfromMultiple(intervals.mean),
     p75: EVfromMultiple(intervals.p75),
     max: EVfromMultiple(intervals.max)
